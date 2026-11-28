@@ -212,6 +212,8 @@ Java·Python 밖의 대안도 답안에 한 줄 넣으면 비교가 선다.
 >
 > 관련 개념 정리: [동적 메모리 할당기의 구조 — brk·mmap과 아레나](../../system/2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md)
 
+> 개념 정리: [가비지 컬렉션 알고리즘 — 참조 계수·마크 앤 스윕·복사·세대별 수집](../../system/2026-11-29-garbage-collection-four-algorithms/index.md)
+
 끝
 
 ## 답안 작성 메모

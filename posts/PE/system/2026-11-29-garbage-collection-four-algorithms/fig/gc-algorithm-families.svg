@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  </defs>
+
+  <!-- 최상위 -->
+  <rect x="330" y="16" width="220" height="50" rx="6" fill="#f1f5f9" stroke="#444" stroke-width="1.5"/>
+  <text x="440" y="38" font-size="15" text-anchor="middle" fill="#222">쓰레기 판단 방식</text>
+  <text x="440" y="57" font-size="13" text-anchor="middle" fill="#444">도달할 수 없는 객체 = 쓰레기</text>
+
+  <!-- 1단: 직접 계수 / 추적 -->
+  <rect x="40" y="110" width="250" height="70" rx="6" fill="#f1f5f9" stroke="#444" stroke-width="1.5"/>
+  <text x="165" y="134" font-size="15" text-anchor="middle" fill="#222">① 참조 계수</text>
+  <text x="165" y="154" font-size="13" text-anchor="middle" fill="#2d6a4f">계수 0이 되는 순간 회수</text>
+  <text x="165" y="172" font-size="13" text-anchor="middle" fill="#9d0208">순환 참조는 못 잡는다</text>
+
+  <rect x="470" y="110" width="370" height="50" rx="6" fill="#f1f5f9" stroke="#444" stroke-width="1.5"/>
+  <text x="655" y="132" font-size="15" text-anchor="middle" fill="#222">추적 (tracing)</text>
+  <text x="655" y="151" font-size="13" text-anchor="middle" fill="#444">루트에서 참조를 따라가 닿는 것만 산 것</text>
+
+  <line x1="400" y1="66" x2="200" y2="106" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="66" x2="640" y2="106" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 2단: 마크 앤 스윕 / 복사 -->
+  <rect x="430" y="200" width="200" height="74" rx="6" fill="#f1f5f9" stroke="#444" stroke-width="1.5"/>
+  <text x="530" y="224" font-size="15" text-anchor="middle" fill="#222">② 마크 앤 스윕</text>
+  <text x="530" y="244" font-size="13" text-anchor="middle" fill="#444">표시 → 힙 전체 스윕</text>
+  <text x="530" y="263" font-size="13" text-anchor="middle" fill="#9d0208">단편화가 남는다</text>
+
+  <rect x="660" y="200" width="200" height="74" rx="6" fill="#f1f5f9" stroke="#444" stroke-width="1.5"/>
+  <text x="760" y="224" font-size="15" text-anchor="middle" fill="#222">③ 복사</text>
+  <text x="760" y="244" font-size="13" text-anchor="middle" fill="#2d6a4f">산 것만 옮겨 빈 공간 연속</text>
+  <text x="760" y="263" font-size="13" text-anchor="middle" fill="#9d0208">공간 절반이 예비</text>
+
+  <line x1="600" y1="160" x2="540" y2="196" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="710" y1="160" x2="750" y2="196" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 3단: 세대별 -->
+  <rect x="430" y="310" width="430" height="100" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="645" y="334" font-size="15" text-anchor="middle" fill="#2d6a4f">④ 세대별 — 대부분의 객체는 일찍 죽는다</text>
+  <rect x="445" y="346" width="190" height="52" rx="4" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.2"/>
+  <text x="540" y="367" font-size="13" text-anchor="middle" fill="#222">젊은 세대 (자주)</text>
+  <text x="540" y="387" font-size="13" text-anchor="middle" fill="#444">eden + survivor 2개</text>
+  <rect x="655" y="346" width="190" height="52" rx="4" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.2"/>
+  <text x="750" y="367" font-size="13" text-anchor="middle" fill="#222">오래된 세대 (드물게)</text>
+  <text x="750" y="387" font-size="13" text-anchor="middle" fill="#444">살아남으면 승격</text>
+  <line x1="635" y1="372" x2="651" y2="372" stroke="#2d6a4f" stroke-width="1.5"/>
+
+  <line x1="530" y1="274" x2="560" y2="306" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="760" y1="274" x2="730" y2="306" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- CPython 결합 -->
+  <rect x="40" y="290" width="330" height="96" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="205" y="314" font-size="14" text-anchor="middle" fill="#b45309">CPython = ① + 순환 수집기</text>
+  <text x="205" y="336" font-size="13" text-anchor="middle" fill="#444">gc_ref = 계수 − 내부 참조</text>
+  <text x="205" y="356" font-size="13" text-anchor="middle" fill="#444">gc_ref &gt; 0 에서 닿으면 산 것</text>
+  <text x="205" y="376" font-size="13" text-anchor="middle" fill="#444">기본 빌드는 3세대 (0·1·2)</text>
+
+  <line x1="165" y1="180" x2="165" y2="286" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+  <line x1="470" y1="150" x2="330" y2="286" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowAmber)"/>
+</svg>
