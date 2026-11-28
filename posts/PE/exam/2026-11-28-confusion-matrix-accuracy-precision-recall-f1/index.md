@@ -158,6 +158,8 @@ F_β(β>1이면 재현율 쪽)를 쓴다.
 
 > 개념 정리: [머신러닝 모델 평가 지표 — 혼동행렬에서 정밀도와 재현율이 갈리는 곳](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
 
+> 개념 정리: [매튜스 상관계수(MCC)와 불균형 데이터의 분류 평가](../../data-analysis/2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md)
+
 > 함께 보기: [기출문제 — 과적합과 과소적합의 원인과 해결](../2026-10-10-overfitting-underfitting-causes-remedies/index.md)
 
 끝

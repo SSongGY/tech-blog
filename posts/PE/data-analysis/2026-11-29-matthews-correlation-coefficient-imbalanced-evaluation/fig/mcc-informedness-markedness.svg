@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/></marker>
+  </defs>
+
+  <text x="440" y="28" font-size="15" text-anchor="middle" fill="#222">혼동행렬 네 칸 → 행 방향(BM)·열 방향(MK) → MCC</text>
+
+  <!-- 혼동행렬 머리 -->
+  <text x="375" y="78" font-size="13" text-anchor="middle" fill="#444">예측 양성</text>
+  <text x="505" y="78" font-size="13" text-anchor="middle" fill="#444">예측 음성</text>
+  <text x="304" y="126" font-size="13" text-anchor="end" fill="#444">실제 양성</text>
+  <text x="304" y="191" font-size="13" text-anchor="end" fill="#444">실제 음성</text>
+
+  <!-- 네 칸 -->
+  <rect x="310" y="90" width="130" height="62" fill="#e8f3ee" stroke="#444" stroke-width="1.5"/>
+  <text x="375" y="127" font-size="15" text-anchor="middle" fill="#2d6a4f">TP</text>
+  <rect x="440" y="90" width="130" height="62" fill="#fbeaea" stroke="#444" stroke-width="1.5"/>
+  <text x="505" y="127" font-size="15" text-anchor="middle" fill="#9d0208">FN</text>
+  <rect x="310" y="152" width="130" height="62" fill="#fbeaea" stroke="#444" stroke-width="1.5"/>
+  <text x="375" y="189" font-size="15" text-anchor="middle" fill="#9d0208">FP</text>
+  <rect x="440" y="152" width="130" height="62" fill="#e8f3ee" stroke="#444" stroke-width="1.5"/>
+  <text x="505" y="189" font-size="15" text-anchor="middle" fill="#2d6a4f">TN</text>
+
+  <!-- 행 방향: BM -->
+  <rect x="20" y="96" width="200" height="112" rx="6" fill="#f1f5f9" stroke="#444" stroke-width="1.5"/>
+  <text x="120" y="118" font-size="14" text-anchor="middle" fill="#222">행 방향 (실제 기준)</text>
+  <text x="120" y="142" font-size="13" text-anchor="middle" fill="#444">TPR = TP / (TP+FN)</text>
+  <text x="120" y="162" font-size="13" text-anchor="middle" fill="#444">TNR = TN / (TN+FP)</text>
+  <text x="120" y="192" font-size="14" text-anchor="middle" fill="#222">BM = TPR + TNR − 1</text>
+
+  <!-- 열 방향: MK -->
+  <rect x="660" y="96" width="200" height="112" rx="6" fill="#f1f5f9" stroke="#444" stroke-width="1.5"/>
+  <text x="760" y="118" font-size="14" text-anchor="middle" fill="#222">열 방향 (예측 기준)</text>
+  <text x="760" y="142" font-size="13" text-anchor="middle" fill="#444">PPV = TP / (TP+FP)</text>
+  <text x="760" y="162" font-size="13" text-anchor="middle" fill="#444">NPV = TN / (TN+FN)</text>
+  <text x="760" y="192" font-size="14" text-anchor="middle" fill="#222">MK = PPV + NPV − 1</text>
+
+  <!-- 칸에서 BM·MK로 -->
+  <line x1="306" y1="152" x2="226" y2="152" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="574" y1="152" x2="654" y2="152" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- MCC -->
+  <rect x="280" y="290" width="320" height="76" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="440" y="320" font-size="16" text-anchor="middle" fill="#2d6a4f">MCC = ±√(BM × MK)</text>
+  <text x="440" y="345" font-size="13" text-anchor="middle" fill="#2d6a4f">네 칸 모두 사용 · −1 ~ +1 · 무작위 = 0</text>
+
+  <line x1="120" y1="212" x2="300" y2="286" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <line x1="760" y1="212" x2="580" y2="286" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- 균형 정확도와 F1 -->
+  <rect x="20" y="290" width="200" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="120" y="320" font-size="13" text-anchor="middle" fill="#b45309">균형 정확도 = (BM+1)/2</text>
+  <text x="120" y="345" font-size="13" text-anchor="middle" fill="#b45309">행 방향만 본다</text>
+
+  <rect x="660" y="290" width="200" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="760" y="320" font-size="13" text-anchor="middle" fill="#b45309">F1 = 2TP / (2TP+FP+FN)</text>
+  <text x="760" y="345" font-size="13" text-anchor="middle" fill="#b45309">TN을 쓰지 않는다</text>
+</svg>

@@ -8877,7 +8877,7 @@ topics:
     angle: "F1이 TN을 쓰지 않는 구조와 정확도가 다수 클래스에 끌리는 문제를 MCC·균형 정확도·특이도와 비교하고, 같은 F1에서 MCC가 갈리는 혼동행렬을 직접 계산해 보인다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-310
     title: "가비지 컬렉션 알고리즘 — 참조 계수·마크 앤 스윕·복사·세대별 수집"
     category: PE
@@ -8888,7 +8888,7 @@ topics:
     angle: "도달 가능성 판단 방식 4가지를 비교하고 순환 참조·일시 정지·단편화에서 각각 무엇을 얻고 잃는지 정리. CPython gc_ref 절차와 HotSpot 세대 구조를 사례로"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-136
     title: "로그인·로그아웃 행을 한 줄 구간으로 — 시작·종료 이벤트 짝짓기"
     category: Database
