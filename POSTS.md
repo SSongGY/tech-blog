@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **861편** · 갱신 2026-11-29
+총 **863편** · 갱신 2026-11-29
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -157,10 +157,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 292편
+## 기술사 (pe) — 294편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-11-29 | [매튜스 상관계수(MCC)와 불균형 데이터의 분류 평가](posts/PE/data-analysis/2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 User Guide, Chicco·Jurman, BMC Genomics 21:6 (2020), Chicco·Tötsch·Jurman, BioData Mining 14:13 (2021) | 실행 검증 |
+| 2026-11-29 | [가비지 컬렉션 알고리즘 — 참조 계수·마크 앤 스윕·복사·세대별 수집](posts/PE/system/2026-11-29-garbage-collection-four-algorithms/index.md) | 중급 | Python 3.13.5, CPython InternalDocs garbage_collector.md (main, 2026-11 열람), Oracle JDK 25 HotSpot GC Tuning Guide | 실행 검증 |
 | 2026-11-28 | [신규성 탐지(novelty detection) — 이상 탐지와 갈리는 지점](posts/PE/data-analysis/2026-11-28-novelty-detection-vs-anomaly-detection/index.md) | 중급 | Python 3.13.5, Pimentel 외, Signal Processing 99, 2014, Chandola·Banerjee·Kumar, ACM CSUR 41(3), 2009, scikit-learn 1.9.1 User Guide | 실행 검증 |
 | 2026-11-28 | [IEEE 730 소프트웨어 품질보증 프로세스 — 3개 그룹 16개 활동과 SQA 계획서](posts/PE/software-engineering/2026-11-28-ieee-730-sqa-process-activities/index.md) | 중급 | IEEE 730-2014, IEEE 730-2026, ISO/IEC/IEEE 12207:2008, ISO 9000:2015 | 문서 근거 |
 | 2026-11-28 | [맥락 아웃라이어 탐지 — 맥락 속성과 행동 속성을 나누는 설계](posts/PE/data-analysis/2026-11-28-contextual-outlier-context-behavioral-attributes/index.md) | 중급 | Python 3.13.5, Chandola·Banerjee·Kumar, ACM CSUR 41(3), 2009, NIST/SEMATECH e-Handbook of Statistical Methods (2012) | 실행 검증 |
