@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **870편** · 갱신 2026-11-30
+총 **872편** · 갱신 2026-11-30
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -158,10 +158,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 295편
+## 기술사 (pe) — 297편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-11-30 | [NIST AI 600-1 생성형 AI 프로파일 — 12가지 위험과 3갈래 분류](posts/PE/ai/2026-11-30-nist-ai-600-1-genai-profile-12-risks/index.md) | 중급 | NIST AI 600-1 Generative AI Profile (2024-07), NIST AI 100-1 AI RMF 1.0 (2023-01) | 문서 근거 |
+| 2026-11-30 | [프로세스 간 통신(IPC) — 공유 메모리와 메시지 전달 모델, 파이프·메시지 큐·공유 메모리 비교](posts/PE/system/2026-11-30-ipc-shared-memory-message-passing-models/index.md) | 중급 | IEEE Std 1003.1-2024 (POSIX.1-2024, Issue 8), Linux man-pages 6.19 | 문서 근거 |
 | 2026-11-29 | [국가 인공지능 윤리기준 — 3대 기본원칙·10대 핵심요건과 자율점검표](posts/PE/ai/2026-11-29-national-ai-ethics-principles-requirements-checklist/index.md) | 중급 | 사람이 중심이 되는 인공지능(AI) 윤리기준 (과학기술정보통신부·관계부처 합동, 2020.12.23.), 인공지능 윤리기준 실천을 위한 자율점검표(안) (과학기술정보통신부·정보통신정책연구원, 2022~2026 판), 신뢰할 수 있는 인공지능 개발 안내서 일반 분야 2024 (과학기술정보통신부·한국정보통신기술협회, 2024.02, 웹판) | 문서 근거 |
 | 2026-11-29 | [매튜스 상관계수(MCC)와 불균형 데이터의 분류 평가](posts/PE/data-analysis/2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 User Guide, Chicco·Jurman, BMC Genomics 21:6 (2020), Chicco·Tötsch·Jurman, BioData Mining 14:13 (2021) | 실행 검증 |
 | 2026-11-29 | [가비지 컬렉션 알고리즘 — 참조 계수·마크 앤 스윕·복사·세대별 수집](posts/PE/system/2026-11-29-garbage-collection-four-algorithms/index.md) | 중급 | Python 3.13.5, CPython InternalDocs garbage_collector.md (main, 2026-11 열람), Oracle JDK 25 HotSpot GC Tuning Guide | 실행 검증 |
