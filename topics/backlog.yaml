@@ -8954,7 +8954,7 @@ topics:
     angle: "AI RMF 대비 생성형 AI에서 새로 생기거나 커지는 위험 12가지, 기술·오남용·생태계 3갈래 분류, 거버넌스·콘텐츠 출처·배포 전 시험·사고 공개 4가지 고려사항"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-313
     title: "프로세스 간 통신(IPC) — 공유 메모리와 메시지 전달 모델, 파이프·메시지 큐·공유 메모리 비교"
     category: PE
@@ -8965,7 +8965,7 @@ topics:
     angle: "두 모델의 데이터 경로와 동기화 책임 차이, PIPE_BUF 원자성, 커널 지속 객체의 수명을 POSIX.1-2024와 man-pages 근거로"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-137
     title: "겹치는 예약 구간을 하나로 합치기 — LAG 대신 누적 MAX로 끊는 자리 찾기"
     category: Database

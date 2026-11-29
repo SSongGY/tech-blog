@@ -265,6 +265,8 @@ IPC는 **격리된 주소 공간을 유지한 채 협력 프로세스가 데이�
 > 관련 기출 답안: [기출문제 — 뮤텍스, 세마포어, 모니터](../2026-10-21-mutex-semaphore-monitor/index.md)
 >
 > 관련 개념 정리: [교착상태 4조건과 해결 기법](../../system/2026-10-12-deadlock-conditions-bankers-algorithm/index.md) · [모니터와 조건변수 — 두 가지 시그널 의미론](../../system/2026-10-26-monitor-condition-variable-signal-semantics/index.md)
+>
+> 개념 정리: [프로세스 간 통신(IPC) — 공유 메모리와 메시지 전달 모델, 파이프·메시지 큐·공유 메모리 비교](../../system/2026-11-30-ipc-shared-memory-message-passing-models/index.md)
 
 끝
 
