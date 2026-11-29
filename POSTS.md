@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **864편** · 갱신 2026-11-29
+총 **867편** · 갱신 2026-11-29
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 123편
+## DB문법 (basics) — 124편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-11-29 | [겹치는 예약 구간을 하나로 합치기 — LAG 대신 누적 MAX로 끊는 자리 찾기](posts/Database/sql-basics/2026-11-29-sql-merge-overlapping-intervals/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-28 | [로그인·로그아웃 행을 한 줄 구간으로 — 시작·종료 이벤트 짝짓기](posts/Database/sql-basics/2026-11-28-sql-pair-start-end-events/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-27 | [NULL을 직전 값으로 채우기 — IGNORE NULLS 없이 COUNT 창으로 묶는 법](posts/Database/sql-basics/2026-11-27-sql-fill-null-with-previous-value/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-26 | [가격 이력 표에서 주문 시점의 가격 찾기 — 시점 조회를 세 가지로 쓰기](posts/Database/sql-basics/2026-11-26-price-history-as-of-lookup/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -157,10 +158,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 294편
+## 기술사 (pe) — 295편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-11-29 | [국가 인공지능 윤리기준 — 3대 기본원칙·10대 핵심요건과 자율점검표](posts/PE/ai/2026-11-29-national-ai-ethics-principles-requirements-checklist/index.md) | 중급 | 사람이 중심이 되는 인공지능(AI) 윤리기준 (과학기술정보통신부·관계부처 합동, 2020.12.23.), 인공지능 윤리기준 실천을 위한 자율점검표(안) (과학기술정보통신부·정보통신정책연구원, 2022~2026 판), 신뢰할 수 있는 인공지능 개발 안내서 일반 분야 2024 (과학기술정보통신부·한국정보통신기술협회, 2024.02, 웹판) | 문서 근거 |
 | 2026-11-29 | [매튜스 상관계수(MCC)와 불균형 데이터의 분류 평가](posts/PE/data-analysis/2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 User Guide, Chicco·Jurman, BMC Genomics 21:6 (2020), Chicco·Tötsch·Jurman, BioData Mining 14:13 (2021) | 실행 검증 |
 | 2026-11-29 | [가비지 컬렉션 알고리즘 — 참조 계수·마크 앤 스윕·복사·세대별 수집](posts/PE/system/2026-11-29-garbage-collection-four-algorithms/index.md) | 중급 | Python 3.13.5, CPython InternalDocs garbage_collector.md (main, 2026-11 열람), Oracle JDK 25 HotSpot GC Tuning Guide | 실행 검증 |
 | 2026-11-28 | [신규성 탐지(novelty detection) — 이상 탐지와 갈리는 지점](posts/PE/data-analysis/2026-11-28-novelty-detection-vs-anomaly-detection/index.md) | 중급 | Python 3.13.5, Pimentel 외, Signal Processing 99, 2014, Chandola·Banerjee·Kumar, ACM CSUR 41(3), 2009, scikit-learn 1.9.1 User Guide | 실행 검증 |
@@ -479,10 +481,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 87편
+## 일반 (general) — 88편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-11-29 | [퓨니코드 — 한글 도메인이 xn-- 로 바뀌는 계산을 RFC 3492대로 직접 해 보기](posts/Backend/network/2026-11-29-punycode-rfc3492-by-hand/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-28 | [하이브리드 논리 시계(HLC) — 물리 시계 오차 안에서 인과 순서를 지키는 타임스탬프](posts/Architecture/datastructure/2026-11-28-hybrid-logical-clock-hlc/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-11-27 | [Bitcask — 추가 전용 로그와 메모리 해시 색인으로 읽기를 한 번에 끝내는 저장 구조](posts/Architecture/datastructure/2026-11-27-bitcask-log-structured-hash-index/index.md) | 중급 | Python 3.13.5, Bitcask 논문 2010-04-27판 | 실행 검증 |
 | 2026-11-26 | [TOTP 6자리 코드는 어떻게 만들어지는가 — RFC 시험 벡터로 맞춰 보는 HOTP·TOTP](posts/Backend/security/2026-11-26-totp-hotp-rfc-test-vectors/index.md) | 중급 | Python 3.13.5, RFC 4226 (2005-12), RFC 6238 (2011-05) | 실행 검증 |
