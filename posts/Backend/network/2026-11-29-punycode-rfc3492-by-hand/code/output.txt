@@ -1,0 +1,60 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Backend\network\2026-11-29-punycode-rfc3492-by-hand
+# 명령      : python punycode_by_hand.py
+# 수행 시각 : 2026-11-29 19:16 (대한민국 표준시)
+# 소요      : 0.3초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+Python 3.13.5 / Windows 11
+sys.maxunicode = 0x10ffff
+
+[1] RFC 3492 7.1 예시 — 직접 구현 vs 기대값 vs 표준 라이브러리 punycode 코덱
+    (A) Arabic (Egyptian)
+      입력 17자 -> 출력 22자 egbpdaj6bu4bxfgehfvwxn
+      기대값과 같음=True  코덱과 같음=True  디코드 왕복=True
+    (B) Chinese (simplified)
+      입력 9자 -> 출력 24자 ihqwcrb4cv8a8dqg056pqjye
+      기대값과 같음=True  코덱과 같음=True  디코드 왕복=True
+    (H) Korean (Hangul syllables)
+      입력 24자 -> 출력 69자 989aomsvi5e83db1d2a355cv1e0vak1dwrv93d5xbh15a0dt30a5jpsd879ccm6fea98c
+      기대값과 같음=True  코덱과 같음=True  디코드 왕복=True
+    (S) -> $1.00 <-
+      입력 11자 -> 출력 12자 -> $1.00 <--
+      기대값과 같음=True  코덱과 같음=True  디코드 왕복=True
+
+[2] '한국어' 를 단계별로 인코딩
+    코드 포인트: U+D55C U+AD6D U+C5B4
+    처리 순서는 코드 포인트가 작은 것부터다 (문자열 순서가 아니다)
+    국 U+AD6D  delta= 44,269  bias= 72  자리=[t=1:29, t=1:4, t=26:26, t=26:1]  -> '3e0b'
+    어 U+C5B4  delta= 12,430  bias= 27  자리=[t=9:10, t=26:30, t=26:33, t=26:1]  -> 'k47b'
+    한 U+D55C  delta= 12,022  bias= 67  자리=[t=1:17, t=5:33, t=26:10]  -> 'r7k'
+    결과: xn--3e0bk47br7k
+    idna 코덱: b'xn--3e0bk47br7k.kr'
+
+[3] 무작위 문자열 2,000개 — 직접 구현 vs punycode 코덱
+    불일치 0건
+
+[4] 레이블 63 옥텟 제한 — 'xn--' 포함 63자 안에 들어가는 최대 글자 수
+    RFC (H) 문장 앞부분   20자 -> 63자  UTF-8 60바이트
+    '가' 반복           56자 -> 63자  UTF-8 168바이트
+    무작위 한글 음절        19자 -> 63자  UTF-8 57바이트
+    영문 소문자           63자 -> 63자  UTF-8 63바이트
+
+[5] idna 코덱(IDNA 2003 nameprep)이 퓨니코드 전에 바꾸는 것
+    'Bücher'     punycode 코덱 'Bcher-kva'  idna 코덱 'xn--bcher-kva'
+    'BÜCHER'     punycode 코덱 'BCHER-2pa'  idna 코덱 'xn--bcher-kva'
+    'straße'     punycode 코덱 'strae-oqa'  idna 코덱 'strasse'
+    'ＡＢＣ한국'      punycode 코덱 '3e0b707esz1aeaf'  idna 코덱 'xn--abc-ot8lk11n'
+    '한국'         punycode 코덱 '3e0b707e'  idna 코덱 'xn--3e0b707e'
+
+[6] 디코더에 넣은 이상한 입력 — 대문자, 끊긴 정수, 숫자가 아닌 문자
+    '3E0BK47BR7K': 받아들임 -> '한국어'
+      코덱: 받아들임 -> '한국어'
+    'ihqwcrb4cv8a8dqg056pqjy': 거부 — 가변 길이 정수가 중간에 끊겼다
+      코덱: 거부 — UnicodeDecodeError
+    'a-#': 거부 — 퓨니코드 숫자가 아니다: '#'
+      코덱: 거부 — UnicodeDecodeError

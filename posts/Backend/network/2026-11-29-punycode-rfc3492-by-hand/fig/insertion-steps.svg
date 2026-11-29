@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="340" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#1a1a1a">'한국어' 인코딩 — 코드 포인트가 작은 글자부터 빈 문자열에 끼워 넣는다</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- 1단계 -->
+  <rect x="20" y="56" width="260" height="128" rx="6" fill="#f4f6f8" stroke="#4a5568"/>
+  <text x="34" y="80" font-size="14" font-weight="bold" fill="#1a1a1a">① U+AD6D '국'</text>
+  <text x="34" y="104" font-size="13" fill="#333">delta = (0xAD6D − 0x80) × 1 + 0</text>
+  <text x="34" y="122" font-size="13" fill="#333">        = 44,269</text>
+  <text x="34" y="146" font-size="13" fill="#333">삽입 위치 0 → '국'</text>
+  <text x="34" y="170" font-size="13" fill="#2d6a4f">출력 3e0b</text>
+
+  <!-- 2단계 -->
+  <rect x="310" y="56" width="260" height="128" rx="6" fill="#f4f6f8" stroke="#4a5568"/>
+  <text x="324" y="80" font-size="14" font-weight="bold" fill="#1a1a1a">② U+C5B4 '어'</text>
+  <text x="324" y="104" font-size="13" fill="#333">delta = 1 + 6,214 × 2 + 1</text>
+  <text x="324" y="122" font-size="13" fill="#333">        = 12,430</text>
+  <text x="324" y="146" font-size="13" fill="#333">삽입 위치 1 → '국어'</text>
+  <text x="324" y="170" font-size="13" fill="#2d6a4f">출력 k47b</text>
+
+  <!-- 3단계 -->
+  <rect x="600" y="56" width="260" height="128" rx="6" fill="#f4f6f8" stroke="#4a5568"/>
+  <text x="614" y="80" font-size="14" font-weight="bold" fill="#1a1a1a">③ U+D55C '한'</text>
+  <text x="614" y="104" font-size="13" fill="#333">delta = 1 + 4,007 × 3 + 0</text>
+  <text x="614" y="122" font-size="13" fill="#333">        = 12,022</text>
+  <text x="614" y="146" font-size="13" fill="#333">삽입 위치 0 → '한국어'</text>
+  <text x="614" y="170" font-size="13" fill="#2d6a4f">출력 r7k</text>
+
+  <line x1="282" y1="120" x2="306" y2="120" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="572" y1="120" x2="596" y2="120" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 출력 -->
+  <rect x="230" y="214" width="420" height="44" rx="6" fill="#2d6a4f"/>
+  <text x="440" y="242" font-size="16" fill="#ffffff" text-anchor="middle">xn--  3e0b · k47b · r7k  →  xn--3e0bk47br7k</text>
+
+  <g font-size="13" fill="#555">
+    <text x="20" y="290">delta = (다음 코드 포인트 − 현재 n) × (지금까지 끼운 글자 수 + 1) + 삽입 위치</text>
+    <text x="20" y="310">맨 앞의 1 은 앞 단계가 끝날 때 넘어온 값, 맨 뒤 + 1 은 '어' 앞에 이미 있는 '국' 한 글자다</text>
+    <text x="20" y="330">각 delta 는 자리마다 문턱값이 다른 36진 가변 길이 정수로 적는다 (bias 로 문턱값을 조정)</text>
+  </g>
+</svg>

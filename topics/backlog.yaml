@@ -8987,4 +8987,4 @@ topics:
     angle: "RFC 3492의 Bootstring 알고리즘(기본 코드 포인트 분리, 델타 인코딩, 가변 길이 정수, 편향 적응)을 파이썬으로 구현해 표준 라이브러리 punycode 코덱과 RFC 7.1 예시 문자열에 대조한다. 한글 도메인 하나를 단계별로 풀어 보고, IDNA 2003과 2008 처리 차이(파이썬 idna 코덱은 2003)도 실측한다"
     code: python
     origin: manual
-    status: todo
+    status: done
