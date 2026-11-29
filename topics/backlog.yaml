@@ -8988,3 +8988,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-175
+    title: "현금창출단위 손상차손 배분 — 공동자산 배분과 개별 자산 하한"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, impairment, ias36, cgu]
+    difficulty: 심화
+    angle: "제1036호 문단 100~105. 본사 건물 같은 공동자산을 배분할 수 있을 때와 없을 때의 두 단계 검사, 영업권 먼저 차감 후 비례 배분, 순공정가치·사용가치·0 하한 때문에 남는 금액의 재배분을 가상 회사로 계산"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-176
+    title: "현금창출단위 손상차손환입 배분 — 영업권 제외와 개별 자산 상한"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, impairment, ias36, reversal]
+    difficulty: 심화
+    angle: "제1036호 문단 117·119·122~125. 현금창출단위 회수가능액이 회복됐을 때 영업권을 빼고 비례 배분, 회수가능액과 손상 없었을 장부금액 중 작은 금액 상한, 상한에 걸린 몫의 재배분, 단위 전체 회복분 중 인식되지 않는 금액을 가상 회사로 계산"
+    code: python
+    origin: manual
+    status: todo
