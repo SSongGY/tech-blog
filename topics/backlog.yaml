@@ -9010,3 +9010,14 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-314
+    title: "협상에 의한 계약 — 기술능력평가와 가격평가 분리, 협상적격자 결정"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "국가계약법 시행령과 계약예규 협상에 의한 계약체결기준을 근거로 기술·가격 평가 배점, 협상적격자 요건, 협상 순서를 정리하고 제안서평가 세부기준(평가위원회·전문평가제)과의 위계를 잇는다"
+    code: none
+    origin: exam
+    status: todo
