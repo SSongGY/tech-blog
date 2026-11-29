@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **869편** · 갱신 2026-11-30
+총 **870편** · 갱신 2026-11-30
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -574,10 +574,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 148편
+## 기출문제 (exam) — 149편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-11-30 | [기출문제 — 조달청 협상계약 제안서평가 세부기준 개정 내용과 대형 SW사업 전문평가제](posts/PE/exam/2026-11-30-pps-proposal-evaluation-revision-expert-evaluation/index.md) | 중급 | 조달청 협상에 의한 계약 제안서평가 세부기준 (2024.9.6. 개정, 2024.9.13. 시행), 같은 세부기준 현행본 (2026.1.26. 시행), 조달청 보도자료 (2024.9.11., 2025.6.26.) | 문서 근거 |
 | 2026-11-29 | [기출문제 — 국가 인공지능 윤리기준의 3대 원칙·10대 요건과 생성형 AI의 역기능](posts/PE/exam/2026-11-29-national-ai-ethics-standard-and-generative-ai-harms/index.md) | 중급 | 사람이 중심이 되는 인공지능(AI) 윤리기준 (과학기술정보통신부·관계부처 합동, 2020.12.23.), 생성형 AI윤리 가이드북 (방송통신위원회·한국지능정보사회진흥원, 2023.12), NIST AI 600-1 Generative AI Profile (2024-07) | 문서 근거 |
 | 2026-11-29 | [기출문제 — 프로세스 간 통신(IPC)의 개념·주요 기법·동기화](posts/PE/exam/2026-11-29-ipc-concepts-techniques-synchronization/index.md) | 중급 | IEEE Std 1003.1-2024 (POSIX.1-2024, Issue 8), Linux man-pages 6.19, Silberschatz·Galvin·Gagne, Operating System Concepts 10th ed. (2018) Ch.3 슬라이드 (S. Weiss 2020 개정판) | 문서 근거 |
 | 2026-11-28 | [기출문제 — 동적 메모리 할당의 필요성, 메모리 누수의 문제, 언어별 해결 방안](posts/PE/exam/2026-11-28-dynamic-memory-allocation-leak-solutions/index.md) | 중급 | ISO/IEC 9899 작업초안 N2310 (2018-11-06), CWE 5.0 (CWE-401·772, 2026-10-28 갱신), Java SE 21 API 문서·JLS SE 21·Troubleshooting Guide 21, JDK 25 HotSpot GC Tuning Guide, Python 3.13.18 문서, CPython main 브랜치 InternalDocs/garbage_collector.md (2026-11 열람), The Rust Programming Language 4.1·15.6장 (2026-11 열람) | 문서 근거 |
