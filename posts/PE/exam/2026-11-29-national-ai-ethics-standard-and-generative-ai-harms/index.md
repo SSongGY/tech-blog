@@ -205,6 +205,7 @@ NIST AI 600-1은 생성형 AI가 새로 만들거나 키우는 위험을 **12가
 > 개념 정리: [인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
 > 개념 정리: [AI 편향의 3가지 범주 — 체계적·계산통계적·인간인지적](../../ai/2026-10-29-nist-ai-bias-three-categories/index.md)
 > 개념 정리: [AI 생성물 표시와 콘텐츠 출처·이력(C2PA)](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md)
+> 개념 정리: [국가 인공지능 윤리기준 — 3대 기본원칙·10대 핵심요건과 자율점검표](../../ai/2026-11-29-national-ai-ethics-principles-requirements-checklist/index.md)
 
 끝
 

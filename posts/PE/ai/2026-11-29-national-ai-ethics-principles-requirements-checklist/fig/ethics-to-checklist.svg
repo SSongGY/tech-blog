@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#1a1a1a">윤리기준에서 점검 문항·개발 요구사항으로 내려가는 구조</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- 윤리기준 (Level 0) -->
+  <rect x="20" y="50" width="840" height="150" rx="8" fill="#f4f6f8" stroke="#9aa5b1" stroke-dasharray="5 3"/>
+  <text x="34" y="72" font-size="13" fill="#555">사람이 중심이 되는 AI 윤리기준 (2020.12) — 자율점검표의 Level 0</text>
+
+  <rect x="340" y="82" width="200" height="34" rx="5" fill="#2d6a4f"/>
+  <text x="440" y="104" font-size="14" fill="#ffffff" text-anchor="middle">최고가치 1 — 인간성</text>
+
+  <rect x="200" y="126" width="480" height="30" rx="5" fill="#ffffff" stroke="#2d6a4f"/>
+  <text x="440" y="146" font-size="13" fill="#1a1a1a" text-anchor="middle">기본원칙 3 — 인간 존엄성 · 사회의 공공선 · 기술의 합목적성</text>
+
+  <rect x="60" y="164" width="760" height="30" rx="5" fill="#ffffff" stroke="#2d6a4f"/>
+  <text x="440" y="184" font-size="13" fill="#1a1a1a" text-anchor="middle">핵심요건 10 — 인권 · 프라이버시 · 다양성 · 침해금지 · 공공성 · 연대성 · 데이터 · 책임성 · 안전성 · 투명성</text>
+
+  <line x1="440" y1="116" x2="440" y2="124" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="156" x2="440" y2="162" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 갈래 -->
+  <line x1="250" y1="201" x2="240" y2="214" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="630" y1="201" x2="640" y2="214" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 자율점검표 -->
+  <text x="40" y="232" font-size="14" font-weight="bold" fill="#1a1a1a">자율점검표 (과기정통부·KISDI)</text>
+  <rect x="40" y="244" width="380" height="54" rx="6" fill="#ffffff" stroke="#4a5568"/>
+  <text x="56" y="266" font-size="13" fill="#1a1a1a">Level 1 공통 — 핵심요건마다 점검 문항</text>
+  <text x="56" y="286" font-size="13" fill="#555">예) E09.03 = 요건 09 안전성 아래 문항</text>
+  <rect x="40" y="310" width="380" height="72" rx="6" fill="#ffffff" stroke="#4a5568"/>
+  <text x="56" y="332" font-size="13" fill="#1a1a1a">Level 2 분야별 — 6개 분야</text>
+  <text x="56" y="352" font-size="13" fill="#555">챗봇·작문·영상 관제(2022), 채용(2023)</text>
+  <text x="56" y="370" font-size="13" fill="#555">영상 합성(2024), 헬스케어(2025)</text>
+  <line x1="230" y1="298" x2="230" y2="308" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 개발안내서 -->
+  <text x="460" y="232" font-size="14" font-weight="bold" fill="#1a1a1a">개발 안내서 (과기정통부·TTA)</text>
+  <rect x="460" y="244" width="380" height="54" rx="6" fill="#ffffff" stroke="#4a5568"/>
+  <text x="476" y="266" font-size="13" fill="#1a1a1a">기술 특성 4 — 10대 요건에서 뽑음</text>
+  <text x="476" y="286" font-size="13" fill="#555">다양성 존중 · 책임성 · 안전성 · 투명성</text>
+  <rect x="460" y="310" width="380" height="72" rx="6" fill="#ffffff" stroke="#4a5568"/>
+  <text x="476" y="332" font-size="13" fill="#1a1a1a">개발 요구사항 15 × 생명주기 5단계</text>
+  <text x="476" y="352" font-size="13" fill="#555">요구사항마다 검증항목</text>
+  <text x="476" y="370" font-size="13" fill="#555">(웹판 1장 69개, KISDI 소개 67개)</text>
+  <line x1="650" y1="298" x2="650" y2="308" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="20" y="408" font-size="13" fill="#555">원칙·요건은 "무엇을 지키는가", 아래 두 갈래는 "지켰는지 어떻게 확인하는가" — 관리 점검과 기술 검증으로 나뉜다</text>
+</svg>

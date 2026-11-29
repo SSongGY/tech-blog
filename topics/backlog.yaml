@@ -8943,7 +8943,7 @@ topics:
     angle: "최고가치 인간성에서 원칙·요건으로 내려가는 구조, 원칙 간 우선순위를 두지 않는 이유, 후속 자율점검표·개발안내서가 요건을 어떻게 점검 항목으로 바꿨는지"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-312
     title: "NIST AI 600-1 생성형 AI 프로파일 — 12가지 위험과 3갈래 분류"
     category: PE
