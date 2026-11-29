@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#1a1a1a">회의실 A 예약 — 3번 예약에서 두 방법이 갈린다</text>
+
+  <!-- 시간 눈금: 09:00 = x120, 1시간 = 140px -->
+  <g font-size="13" fill="#555" text-anchor="middle">
+    <text x="120" y="56">09:00</text>
+    <text x="260" y="56">10:00</text>
+    <text x="400" y="56">11:00</text>
+    <text x="540" y="56">12:00</text>
+    <text x="680" y="56">13:00</text>
+    <text x="820" y="56">14:00</text>
+  </g>
+  <g stroke="#d0d0d0" stroke-width="1">
+    <line x1="120" y1="62" x2="120" y2="380"/>
+    <line x1="260" y1="62" x2="260" y2="380"/>
+    <line x1="400" y1="62" x2="400" y2="380"/>
+    <line x1="540" y1="62" x2="540" y2="380"/>
+    <line x1="680" y1="62" x2="680" y2="380"/>
+    <line x1="820" y1="62" x2="820" y2="380"/>
+  </g>
+
+  <!-- 입력 예약 -->
+  <g font-size="13" fill="#1a1a1a">
+    <text x="20" y="97">예약 1</text>
+    <text x="20" y="133">예약 2</text>
+    <text x="20" y="169">예약 3</text>
+    <text x="20" y="205">예약 4</text>
+    <text x="20" y="241">예약 5</text>
+  </g>
+  <g fill="#4a5568">
+    <rect x="120" y="78" width="420" height="26" rx="3"/>
+    <rect x="190" y="114" width="70" height="26" rx="3"/>
+    <rect x="330" y="150" width="70" height="26" rx="3"/>
+    <rect x="540" y="186" width="70" height="26" rx="3"/>
+    <rect x="680" y="222" width="140" height="26" rx="3"/>
+  </g>
+  <g font-size="13" fill="#ffffff" text-anchor="middle">
+    <text x="330" y="96">09:00–12:00</text>
+    <text x="225" y="132">2</text>
+    <text x="365" y="168">3</text>
+    <text x="575" y="204">4</text>
+    <text x="750" y="240">5</text>
+  </g>
+  <g font-size="13">
+    <text x="410" y="161" fill="#9d0208">LAG: 바로 앞 끝 10:00 &lt; 시작 10:30 → 끊는다</text>
+    <text x="410" y="177" fill="#2d6a4f">누적 MAX: 앞선 끝 최댓값 12:00 ≥ 10:30 → 잇는다</text>
+  </g>
+
+  <line x1="20" y1="266" x2="860" y2="266" stroke="#999" stroke-dasharray="4 3"/>
+
+  <!-- 결과 -->
+  <text x="20" y="292" font-size="13" font-weight="bold" fill="#9d0208">LAG 기준 결과</text>
+  <g fill="#9d0208">
+    <rect x="120" y="300" width="420" height="22" rx="3"/>
+    <rect x="330" y="326" width="70" height="22" rx="3"/>
+    <rect x="540" y="300" width="70" height="22" rx="3"/>
+    <rect x="680" y="300" width="140" height="22" rx="3"/>
+  </g>
+  <g font-size="13" fill="#ffffff" text-anchor="middle">
+    <text x="330" y="316">1,2</text>
+    <text x="365" y="342">3</text>
+    <text x="575" y="316">4</text>
+    <text x="750" y="316">5</text>
+  </g>
+  <text x="410" y="342" font-size="13" fill="#9d0208">3이 1,2 묶음 안에 있는데 따로 남는다</text>
+
+  <text x="20" y="372" font-size="13" font-weight="bold" fill="#2d6a4f">누적 MAX 결과</text>
+  <g fill="#2d6a4f">
+    <rect x="120" y="356" width="490" height="22" rx="3"/>
+    <rect x="680" y="356" width="140" height="22" rx="3"/>
+  </g>
+  <g font-size="13" fill="#ffffff" text-anchor="middle">
+    <text x="365" y="372">1,2,3,4 (09:00–12:30)</text>
+    <text x="750" y="372">5</text>
+  </g>
+</svg>
