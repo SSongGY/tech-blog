@@ -9054,3 +9054,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-177
+    title: "비지배지분이 있는 현금창출단위의 영업권 손상 — 영업권 총액 환산과 손상차손 배분"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, impairment, ias36, goodwill]
+    difficulty: 심화
+    angle: "제1036호 문단 90·104와 부록 C1~C8. 비지배지분을 비례 몫으로 측정해 장부에 없는 비지배지분 몫 영업권을 총액으로 환산해 검사하고, 인식하는 영업권 손상은 지배기업 몫으로 한정하는 과정을 같은 회사의 전부영업권 측정과 나란히 가상 회사로 계산"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-178
+    title: "영업권 배분 단위와 영업 처분 — 상대적 가치로 떼어 내는 영업권"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, impairment, ias36, goodwill]
+    difficulty: 심화
+    angle: "제1036호 문단 80~87·96. 영업권을 내부관리 목적 최저 수준이자 영업부문보다 크지 않은 단위에 배분하는 이유, 단위 안 영업 하나를 처분할 때 처분 영업과 남는 부분의 상대적 가치로 영업권을 떼어 처분손익에 넣는 계산, 조직 재편 때 같은 방식의 재배분을 가상 회사로 계산"
+    code: python
+    origin: manual
+    status: writing

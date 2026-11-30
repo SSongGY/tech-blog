@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">비지배지분을 비례 몫으로 측정한 단위의 영업권 손상검사 (부록 C4~C8)</text>
+
+  <!-- 1단: 장부 영업권 → 총액 환산 -->
+  <rect x="40" y="62" width="230" height="64" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="155" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">장부 영업권</text>
+  <text x="155" y="110" text-anchor="middle" font-size="13" fill="#4b5563">지배기업 몫만 인식됨</text>
+
+  <line x1="270" y1="94" x2="320" y2="94" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="295" y="84" text-anchor="middle" font-size="13" fill="#4b5563">÷ 지분율</text>
+
+  <rect x="322" y="62" width="250" height="64" rx="6" fill="#fdf3e6" stroke="#b45309" stroke-width="2"/>
+  <text x="447" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">총액 환산 영업권</text>
+  <text x="447" y="110" text-anchor="middle" font-size="13" fill="#1f2937">장부에 없는 비지배지분 몫을 더함</text>
+
+  <line x1="572" y1="94" x2="622" y2="94" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="597" y="84" text-anchor="middle" font-size="13" fill="#4b5563">+ 순자산</text>
+
+  <rect x="624" y="62" width="216" height="64" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="732" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">검사 장부금액</text>
+  <text x="732" y="110" text-anchor="middle" font-size="13" fill="#4b5563">대 회수가능액 (문단 90)</text>
+
+  <!-- 2단: 손상차손 -->
+  <line x1="732" y1="126" x2="732" y2="166" stroke="#4b5563" stroke-width="1.5"/>
+  <line x1="732" y1="166" x2="440" y2="166" stroke="#4b5563" stroke-width="1.5"/>
+  <line x1="440" y1="166" x2="440" y2="190" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="220" y="192" width="440" height="64" rx="6" fill="#fbeaea" stroke="#9d0208" stroke-width="2"/>
+  <text x="440" y="218" text-anchor="middle" font-size="14" font-weight="bold" fill="#9d0208">손상차손</text>
+  <text x="440" y="240" text-anchor="middle" font-size="13" fill="#1f2937">총액 환산 영업권 먼저, 남으면 자산 비례 (문단 104)</text>
+
+  <!-- 3단: 세 갈래 -->
+  <line x1="350" y1="256" x2="160" y2="318" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="256" x2="440" y2="318" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="530" y1="256" x2="720" y2="318" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="320" width="240" height="84" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="160" y="346" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">영업권 — 지배기업 몫</text>
+  <text x="160" y="368" text-anchor="middle" font-size="13" fill="#1f2937">영업권 손상차손으로 인식</text>
+  <text x="160" y="388" text-anchor="middle" font-size="13" fill="#1f2937">(C8)</text>
+
+  <rect x="320" y="320" width="240" height="84" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="440" y="346" text-anchor="middle" font-size="14" font-weight="bold" fill="#9d0208">영업권 — 비지배지분 몫</text>
+  <text x="440" y="368" text-anchor="middle" font-size="13" fill="#1f2937">장부에 없으므로 인식하지 않음</text>
+  <text x="440" y="388" text-anchor="middle" font-size="13" fill="#1f2937">(C8)</text>
+
+  <rect x="600" y="320" width="240" height="84" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="720" y="346" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">나머지 자산 몫</text>
+  <text x="720" y="368" text-anchor="middle" font-size="13" fill="#1f2937">전액 인식</text>
+  <text x="720" y="388" text-anchor="middle" font-size="13" fill="#1f2937">(문단 104)</text>
+
+  <!-- 4단: 귀속 -->
+  <line x1="160" y1="404" x2="160" y2="450" stroke="#4b5563" stroke-width="1.5"/>
+  <line x1="720" y1="404" x2="720" y2="450" stroke="#4b5563" stroke-width="1.5"/>
+  <line x1="160" y1="450" x2="720" y2="450" stroke="#4b5563" stroke-width="1.5"/>
+  <line x1="440" y1="450" x2="440" y2="462" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="486" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">인식한 손상차손은 당기손익과 같은 기준으로 지배기업·비지배지분에 귀속 (C6)</text>
+</svg>
