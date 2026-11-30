@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect x="0" y="0" width="880" height="360" fill="#ffffff"/>
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">품목 A — 누적 합 구간이 겹치는 길이가 가져간 수량이다</text>
+
+  <!-- 축 단위: 수량 1개 = 34px, 0 → x=50 -->
+  <text x="14" y="100" font-size="13" fill="#444444">입고</text>
+  <rect x="50" y="70" width="340" height="50" fill="#e8eef7" stroke="#34507a" stroke-width="1.5"/>
+  <text x="220" y="91" font-size="14" text-anchor="middle" fill="#222222">입고 1 (lot_id 1)</text>
+  <text x="220" y="110" font-size="13" text-anchor="middle" fill="#444444">10개 · 단가 100</text>
+  <rect x="390" y="70" width="170" height="50" fill="#e8eef7" stroke="#34507a" stroke-width="1.5"/>
+  <text x="475" y="91" font-size="14" text-anchor="middle" fill="#222222">입고 2</text>
+  <text x="475" y="110" font-size="13" text-anchor="middle" fill="#444444">5개 · 단가 120</text>
+  <rect x="560" y="70" width="272" height="50" fill="#e8eef7" stroke="#34507a" stroke-width="1.5"/>
+  <text x="696" y="91" font-size="14" text-anchor="middle" fill="#222222">입고 3</text>
+  <text x="696" y="110" font-size="13" text-anchor="middle" fill="#444444">8개 · 단가 110</text>
+
+  <text x="14" y="173" font-size="13" fill="#444444">짝</text>
+  <rect x="50" y="150" width="136" height="36" fill="#d8efe2" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="118" y="173" font-size="13" text-anchor="middle" fill="#2d6a4f">출고1←입고1 4</text>
+  <rect x="186" y="150" width="204" height="36" fill="#d8efe2" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="288" y="173" font-size="13" text-anchor="middle" fill="#2d6a4f">출고2←입고1 6</text>
+  <rect x="390" y="150" width="102" height="36" fill="#d8efe2" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="441" y="173" font-size="13" text-anchor="middle" fill="#2d6a4f">2←2 · 3</text>
+  <rect x="492" y="150" width="68" height="36" fill="#d8efe2" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="526" y="173" font-size="13" text-anchor="middle" fill="#2d6a4f">3←2 · 2</text>
+  <rect x="560" y="150" width="204" height="36" fill="#d8efe2" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="662" y="173" font-size="13" text-anchor="middle" fill="#2d6a4f">출고4←입고3 6</text>
+  <rect x="764" y="150" width="68" height="36" fill="#fdf1e2" stroke="#b45309" stroke-width="1.5"/>
+  <text x="798" y="173" font-size="13" text-anchor="middle" fill="#b45309">남음 2</text>
+
+  <text x="14" y="245" font-size="13" fill="#444444">출고</text>
+  <rect x="50" y="215" width="136" height="50" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+  <text x="118" y="236" font-size="14" text-anchor="middle" fill="#222222">출고 1</text>
+  <text x="118" y="255" font-size="13" text-anchor="middle" fill="#444444">4개</text>
+  <rect x="186" y="215" width="306" height="50" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+  <text x="339" y="236" font-size="14" text-anchor="middle" fill="#222222">출고 2</text>
+  <text x="339" y="255" font-size="13" text-anchor="middle" fill="#444444">9개</text>
+  <rect x="492" y="215" width="68" height="50" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+  <text x="526" y="236" font-size="14" text-anchor="middle" fill="#222222">출고 3</text>
+  <text x="526" y="255" font-size="13" text-anchor="middle" fill="#444444">2개</text>
+  <rect x="560" y="215" width="204" height="50" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+  <text x="662" y="236" font-size="14" text-anchor="middle" fill="#222222">출고 4</text>
+  <text x="662" y="255" font-size="13" text-anchor="middle" fill="#444444">6개</text>
+
+  <!-- 누적 수량 눈금 -->
+  <line x1="50" y1="285" x2="832" y2="285" stroke="#888888" stroke-width="1"/>
+  <g font-size="13" text-anchor="middle" fill="#444444">
+    <line x1="50" y1="280" x2="50" y2="290" stroke="#888888"/><text x="50" y="306">0</text>
+    <line x1="186" y1="280" x2="186" y2="290" stroke="#888888"/><text x="186" y="306">4</text>
+    <line x1="390" y1="280" x2="390" y2="290" stroke="#888888"/><text x="390" y="306">10</text>
+    <line x1="492" y1="280" x2="492" y2="290" stroke="#888888"/><text x="492" y="306">13</text>
+    <line x1="560" y1="280" x2="560" y2="290" stroke="#888888"/><text x="560" y="306">15</text>
+    <line x1="764" y1="280" x2="764" y2="290" stroke="#888888"/><text x="764" y="306">21</text>
+    <line x1="832" y1="280" x2="832" y2="290" stroke="#888888"/><text x="832" y="306">23</text>
+  </g>
+  <text x="440" y="336" font-size="13" text-anchor="middle" fill="#444444">누적 수량 — 구간은 [누적 합 − 수량, 누적 합), 겹친 길이 = MIN(두 끝) − MAX(두 시작)</text>
+</svg>

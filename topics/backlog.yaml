@@ -9032,3 +9032,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-138
+    title: "선입선출(FIFO) 매칭 — 입고 묶음과 출고를 누적 합 구간 겹침으로 짝짓기"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, window-function, fifo, basics]
+    difficulty: 중급
+    angle: "입고 묶음과 출고를 각각 누적 합으로 구간을 만들고, 두 구간이 겹치는 길이로 몇 개가 어느 입고에서 나갔는지 계산한다. 반복문 없이 조인 한 번으로 풀리는 것과 동시 경계·재고 부족에서 어떻게 되는지까지"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-052
+    title: "파이썬 dict 해시 충돌 — 같은 해시 키 2만 개가 삽입을 제곱 시간으로 만든다"
+    category: Language
+    subcategory: python
+    track: general
+    tags: [python, dict, hash, hash-flooding, siphash]
+    difficulty: 심화
+    angle: "정수 해시가 2^61-1 로 나눈 나머지라는 공식 규칙으로 해시가 같은 정수 키를 만들어 삽입 시간을 실측한다. 문자열은 PEP 456 의 SipHash 와 무작위 시드로 같은 공격이 막히는 것을 PYTHONHASHSEED 로 확인한다"
+    code: python
+    origin: manual
+    status: todo
