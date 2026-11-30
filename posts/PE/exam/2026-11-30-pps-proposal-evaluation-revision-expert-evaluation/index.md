@@ -195,6 +195,8 @@ verified: true
 함께 요구된다.
 
 > 개념 정리: [정보화 사업 발주와 제안 평가](../../it-management/2026-11-01-it-procurement-rfp-and-proposal-evaluation/index.md)
+>
+> 개념 정리: [협상에 의한 계약 — 기술능력평가와 가격평가 분리, 협상적격자 결정](../../it-management/2026-11-30-negotiated-contract-technical-price-evaluation/index.md)
 
 끝
 

@@ -9020,7 +9020,7 @@ topics:
     angle: "국가계약법 시행령과 계약예규 협상에 의한 계약체결기준을 근거로 기술·가격 평가 배점, 협상적격자 요건, 협상 순서를 정리하고 제안서평가 세부기준(평가위원회·전문평가제)과의 위계를 잇는다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-315
     title: "사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무"
     category: PE

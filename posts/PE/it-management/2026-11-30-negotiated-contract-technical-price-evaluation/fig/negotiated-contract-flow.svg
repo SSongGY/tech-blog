@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">협상에 의한 계약 — 8단계 (계약예규 「협상에 의한 계약체결기준」)</text>
+
+  <!-- 1행: 평가 단계 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="20" y="60" width="190" height="90" rx="6" fill="#f3f3f3" stroke="#555555"/>
+    <text x="115" y="88" font-size="14" font-weight="bold" fill="#222222">① 입찰공고</text>
+    <text x="115" y="112" fill="#444444">제출마감 전일부터</text>
+    <text x="115" y="132" fill="#444444">40일 전 (제4조)</text>
+
+    <rect x="235" y="60" width="190" height="90" rx="6" fill="#f3f3f3" stroke="#555555"/>
+    <text x="330" y="88" font-size="14" font-weight="bold" fill="#222222">② 제안서·가격입찰서</text>
+    <text x="330" y="112" fill="#444444">따로 작성해 제출,</text>
+    <text x="330" y="132" fill="#444444">가격은 봉함 보관 (제6조)</text>
+
+    <rect x="450" y="60" width="190" height="90" rx="6" fill="#e8eef7" stroke="#34507a"/>
+    <text x="545" y="88" font-size="14" font-weight="bold" fill="#222222">③ 기술능력평가 70</text>
+    <text x="545" y="112" fill="#444444">제안서평가위원회 심의</text>
+    <text x="545" y="132" fill="#444444">정량 항목은 공무원 (제7조)</text>
+
+    <rect x="665" y="60" width="195" height="90" rx="6" fill="#e8eef7" stroke="#34507a"/>
+    <text text-anchor="middle" x="762" y="88" font-size="14" font-weight="bold" fill="#222222">④ 입찰가격평가 30</text>
+    <text text-anchor="middle" x="762" y="112" fill="#444444">제안서 평가 뒤 개봉,</text>
+    <text text-anchor="middle" x="762" y="132" fill="#444444">최저가 비율 (제7조의2)</text>
+  </g>
+  <line x1="210" y1="105" x2="231" y2="105" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="425" y1="105" x2="446" y2="105" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="105" x2="661" y2="105" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M762,150 L762,175 L115,175 L115,196" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 2행: 선정·협상 단계 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="20" y="200" width="190" height="100" rx="6" fill="#d8efe2" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="115" y="226" font-size="14" font-weight="bold" fill="#2d6a4f">⑤ 협상적격자 선정</text>
+    <text x="115" y="250" fill="#222222">입찰가격 ≤ 사업예산</text>
+    <text x="115" y="270" fill="#222222">기술점수 ≥ 배점의 85%</text>
+    <text x="115" y="290" fill="#444444">(제8조제1항)</text>
+
+    <rect x="235" y="200" width="190" height="100" rx="6" fill="#d8efe2" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="330" y="226" font-size="14" font-weight="bold" fill="#2d6a4f">⑥ 협상순서 결정</text>
+    <text x="330" y="250" fill="#222222">기술 + 가격 합산 고득점순</text>
+    <text x="330" y="270" fill="#222222">동점이면 기술점수 높은 자</text>
+    <text x="330" y="290" fill="#444444">(제8조제2항)</text>
+
+    <rect x="450" y="200" width="190" height="100" rx="6" fill="#fdf1e2" stroke="#b45309" stroke-width="1.5"/>
+    <text x="545" y="226" font-size="14" font-weight="bold" fill="#b45309">⑦ 순차 협상</text>
+    <text x="545" y="250" fill="#222222">15일 이내, 10일 연장 가능</text>
+    <text x="545" y="270" fill="#222222">결렬되면 차순위와 협상</text>
+    <text x="545" y="290" fill="#444444">(제10조·제13조)</text>
+
+    <rect x="665" y="200" width="195" height="100" rx="6" fill="#f3f3f3" stroke="#555555"/>
+    <text text-anchor="middle" x="762" y="226" font-size="14" font-weight="bold" fill="#222222">⑧ 계약체결</text>
+    <text text-anchor="middle" x="762" y="250" fill="#222222">협상 성립 후 10일 이내</text>
+    <text text-anchor="middle" x="762" y="270" fill="#222222">결과를 서면 통보</text>
+    <text text-anchor="middle" x="762" y="290" fill="#444444">(제14조·제15조)</text>
+  </g>
+  <line x1="210" y1="250" x2="231" y2="250" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="425" y1="250" x2="446" y2="250" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="250" x2="661" y2="250" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="440" y="336" font-size="13" text-anchor="middle" fill="#9d0208">모든 협상적격자와 결렬되면 재공고입찰에 부칠 수 있다 (제10조제3항)</text>
+  <text x="440" y="362" font-size="13" text-anchor="middle" fill="#444444">배점 70 : 30은 별표 기본값이고 분야별 배점한도를 20점 범위에서 가·감 조정할 수 있다 (제7조제2항)</text>
+</svg>
