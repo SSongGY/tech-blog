@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="460" fill="#fbfaf7"/>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="34" font-size="18" font-weight="bold" fill="#1b1b1b">시스템 프롬프트 유출 — 프롬프트에 넣은 것이 곧 잃는 것이다</text>
+
+  <line x1="440" y1="56" x2="440" y2="440" stroke="#999" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <text x="40" y="74" font-size="15" font-weight="bold" fill="#9d0208">취약한 설계 — 통제가 프롬프트 안에</text>
+  <text x="470" y="74" font-size="15" font-weight="bold" fill="#2d6a4f">권장 설계 — 통제가 모델 밖에</text>
+
+  <!-- 왼쪽 -->
+  <rect x="40" y="92" width="370" height="150" rx="6" fill="#fdeaea" stroke="#9d0208" stroke-width="2"/>
+  <text x="56" y="116" font-size="14" font-weight="bold" fill="#1b1b1b">시스템 프롬프트</text>
+  <text x="56" y="142" font-size="13" fill="#444">① API 키 · DB 자격증명</text>
+  <text x="56" y="164" font-size="13" fill="#444">② 거래 한도 같은 내부 규칙</text>
+  <text x="56" y="186" font-size="13" fill="#444">③ 거부할 주제 · 거부 문구</text>
+  <text x="56" y="208" font-size="13" fill="#444">④ 역할 · 권한 구조</text>
+  <text x="56" y="230" font-size="13" fill="#444">+ 말투 · 형식 지시</text>
+
+  <line x1="225" y1="244" x2="225" y2="272" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+
+  <rect x="40" y="276" width="370" height="56" rx="6" fill="#fdeaea" stroke="#9d0208" stroke-width="2"/>
+  <text x="56" y="300" font-size="14" font-weight="bold" fill="#1b1b1b">LLM이 인가까지 판단</text>
+  <text x="56" y="320" font-size="13" fill="#444">"관리자에게만 보여 줘라"를 모델이 지킴</text>
+
+  <line x1="225" y1="334" x2="225" y2="362" stroke="#9d0208" stroke-width="2" marker-end="url(#arw)"/>
+
+  <rect x="40" y="366" width="370" height="60" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="56" y="390" font-size="14" font-weight="bold" fill="#9d0208">유출 · 추론되면</text>
+  <text x="56" y="410" font-size="13" fill="#444">①~④가 함께 노출 → 탈취 · 우회 · 권한 상승</text>
+
+  <!-- 오른쪽 -->
+  <rect x="470" y="92" width="370" height="56" rx="6" fill="#e7f1ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="486" y="116" font-size="14" font-weight="bold" fill="#1b1b1b">시스템 프롬프트</text>
+  <text x="486" y="136" font-size="13" fill="#444">말투 · 형식 지시만. 새어도 잃을 것이 없다</text>
+
+  <line x1="655" y1="150" x2="655" y2="174" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+
+  <rect x="470" y="178" width="370" height="48" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="486" y="200" font-size="14" font-weight="bold" fill="#1b1b1b">LLM</text>
+  <text x="486" y="218" font-size="13" fill="#444">답 생성과 도구 호출 요청만 한다</text>
+
+  <rect x="470" y="244" width="178" height="74" rx="6" fill="#e7f1ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="482" y="268" font-size="14" font-weight="bold" fill="#1b1b1b">비밀 저장소</text>
+  <text x="482" y="288" font-size="13" fill="#444">① 자격증명은</text>
+  <text x="482" y="306" font-size="13" fill="#444">도구 계층만 읽음</text>
+
+  <rect x="662" y="244" width="178" height="74" rx="6" fill="#e7f1ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="674" y="268" font-size="14" font-weight="bold" fill="#1b1b1b">앱 인가 계층</text>
+  <text x="674" y="288" font-size="13" fill="#444">②④ 한도 · 권한을</text>
+  <text x="674" y="306" font-size="13" fill="#444">코드가 판단</text>
+
+  <rect x="470" y="336" width="370" height="56" rx="6" fill="#e7f1ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="486" y="360" font-size="14" font-weight="bold" fill="#1b1b1b">독립 출력 가드레일</text>
+  <text x="486" y="380" font-size="13" fill="#444">③ 필터 기준은 모델 밖 검사기가 가진다</text>
+
+  <line x1="560" y1="228" x2="560" y2="240" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <line x1="750" y1="228" x2="750" y2="240" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+
+  <text x="470" y="420" font-size="13" fill="#2d6a4f">유출돼도 ①~④는 프롬프트에 없다</text>
+</svg>

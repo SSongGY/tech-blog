@@ -9031,7 +9031,7 @@ topics:
     angle: "C-SCRM 정의와 범위(SDLC 전 구간), 기업·업무 프로세스·운영 3계층의 산출물, Frame·Assess·Respond·Monitor 4단계, 핵심 실무 8가지와 기초·지속·고도화 3수준, SP 800-53 SR 통제군, 경영 SCM과의 구분"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-138
     title: "선입선출(FIFO) 매칭 — 입고 묶음과 출고를 누적 합 구간 겹침으로 짝짓기"
     category: Database
@@ -9086,7 +9086,7 @@ topics:
     angle: "OWASP LLM07:2025 기준. 유출 위험 4유형(민감 기능·내부 규칙·필터 기준·권한 정보)과 노출이 아니라 권한 판단을 LLM에 맡긴 설계가 위험이라는 관점, 통제를 LLM 밖에 두는 대응"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-317
     title: "벡터·임베딩 취약점 — RAG의 접근 통제, 임베딩 역전, 문서 오염"
     category: PE

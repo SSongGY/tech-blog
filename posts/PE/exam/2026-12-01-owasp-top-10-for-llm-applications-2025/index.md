@@ -197,6 +197,8 @@ OWASP LLM Top 10 2025판은 LLM이 고객 응대와 내부 업무에 깊이 들�
 >
 > 개념 정리: [과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
 >
+> 개념 정리: [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](../../security/2026-12-01-system-prompt-leakage-controls-outside-llm/index.md)
+>
 > 개념 정리: [웹 취약점 — OWASP Top 10 분류와 대응](../../security/2026-10-29-owasp-top-10-categories-and-defenses/index.md)
 >
 > 개념 정리: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
