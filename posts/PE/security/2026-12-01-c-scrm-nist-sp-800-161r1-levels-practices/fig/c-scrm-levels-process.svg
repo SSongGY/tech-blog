@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#fbfaf7"/>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arwg" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="arwo" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="34" font-size="18" font-weight="bold" fill="#1b1b1b">C-SCRM — 3계층마다 4단계 위험관리가 반복된다</text>
+
+  <!-- 3계층 -->
+  <rect x="40" y="70" width="300" height="80" rx="6" fill="#eef3f8" stroke="#3a5a80" stroke-width="2"/>
+  <text x="56" y="98" font-size="15" font-weight="bold" fill="#1b1b1b">Level 1 기업</text>
+  <text x="56" y="122" font-size="13" fill="#444">방향 · 거버넌스 구조 · 경계 설정</text>
+  <text x="56" y="140" font-size="13" fill="#444">산출물: 상위 전략 · 이행계획 · 정책</text>
+
+  <rect x="40" y="190" width="300" height="80" rx="6" fill="#eef3f8" stroke="#3a5a80" stroke-width="2"/>
+  <text x="56" y="218" font-size="15" font-weight="bold" fill="#1b1b1b">Level 2 업무 프로세스</text>
+  <text x="56" y="242" font-size="13" fill="#444">기업 방향을 업무 단위에 맞게 조정</text>
+  <text x="56" y="260" font-size="13" fill="#444">산출물: 중간 전략 · 정책 · 이행계획</text>
+
+  <rect x="40" y="310" width="300" height="80" rx="6" fill="#eef3f8" stroke="#3a5a80" stroke-width="2"/>
+  <text x="56" y="338" font-size="15" font-weight="bold" fill="#1b1b1b">Level 3 운영</text>
+  <text x="56" y="362" font-size="13" fill="#444">개별 정보시스템 · 통제 맞춤 (SP 800-37)</text>
+  <text x="56" y="380" font-size="13" fill="#444">산출물: 시스템별 C-SCRM 계획</text>
+
+  <!-- 내려가는 방향 (녹색) -->
+  <line x1="150" y1="152" x2="150" y2="186" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arwg)"/>
+  <line x1="150" y1="272" x2="150" y2="306" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arwg)"/>
+  <!-- 올라가는 위험 정보 (주황) -->
+  <line x1="240" y1="306" x2="240" y2="274" stroke="#b45309" stroke-width="2" marker-end="url(#arwo)"/>
+  <line x1="240" y1="186" x2="240" y2="154" stroke="#b45309" stroke-width="2" marker-end="url(#arwo)"/>
+
+  <!-- 범례 -->
+  <line x1="40" y1="414" x2="70" y2="414" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arwg)"/>
+  <text x="78" y="419" font-size="13" fill="#2d6a4f">방향 · 정책이 내려감</text>
+  <line x1="220" y1="414" x2="250" y2="414" stroke="#b45309" stroke-width="2" marker-end="url(#arwo)"/>
+  <text x="258" y="419" font-size="13" fill="#b45309">위험 정보가 올라감 → 전사 위험관리(ERM)</text>
+
+  <!-- 계층과 순환 연결 -->
+  <line x1="350" y1="230" x2="440" y2="230" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="352" y="220" font-size="13" fill="#555">각 계층에서</text>
+
+  <!-- 4단계 순환 (SP 800-39) -->
+  <circle cx="640" cy="230" r="118" fill="none" stroke="#bbb" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="640" y="226" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">SP 800-39</text>
+  <text x="640" y="246" font-size="13" fill="#555" text-anchor="middle">계속 반복</text>
+
+  <rect x="565" y="84" width="150" height="48" rx="6" fill="#ffffff" stroke="#3a5a80" stroke-width="2"/>
+  <text x="640" y="106" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">① 프레이밍</text>
+  <text x="640" y="124" font-size="13" fill="#555" text-anchor="middle">맥락 · 공급망 현황</text>
+
+  <rect x="715" y="206" width="150" height="48" rx="6" fill="#ffffff" stroke="#3a5a80" stroke-width="2"/>
+  <text x="790" y="228" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">② 평가</text>
+  <text x="790" y="246" font-size="13" fill="#555" text-anchor="middle">중요도 · 위협 · 영향</text>
+
+  <rect x="565" y="328" width="150" height="48" rx="6" fill="#ffffff" stroke="#3a5a80" stroke-width="2"/>
+  <text x="640" y="350" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">③ 대응</text>
+  <text x="640" y="368" font-size="13" fill="#555" text-anchor="middle">통제 선택 · 구현</text>
+
+  <rect x="448" y="206" width="134" height="48" rx="6" fill="#ffffff" stroke="#3a5a80" stroke-width="2"/>
+  <text x="515" y="228" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">④ 감시</text>
+  <text x="515" y="246" font-size="13" fill="#555" text-anchor="middle">노출 · 변경 추적</text>
+
+  <path d="M718,118 Q770,150 782,200" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <path d="M782,258 Q770,310 720,342" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <path d="M562,350 Q520,320 515,260" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <path d="M515,202 Q520,140 562,110" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+</svg>
