@@ -9076,3 +9076,36 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-316
+    title: "시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "OWASP LLM07:2025 기준. 유출 위험 4유형(민감 기능·내부 규칙·필터 기준·권한 정보)과 노출이 아니라 권한 판단을 LLM에 맡긴 설계가 위험이라는 관점, 통제를 LLM 밖에 두는 대응"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-317
+    title: "벡터·임베딩 취약점 — RAG의 접근 통제, 임베딩 역전, 문서 오염"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "OWASP LLM08:2025 기준. 무단 접근·다중 테넌트 문맥 유출·임베딩 역전·데이터 오염·동작 변경 위험과 권한 기반 검색·출처 인증·감사 기록 대응"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-318
+    title: "무제한 소비(Unbounded Consumption)와 Denial of Wallet — LLM 서비스의 자원·비용 공격"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "OWASP LLM10:2025 기준. 가변 길이 입력 폭주·DoW·기능적 모델 복제·부채널 공격과 속도 제한·자원 할당·logprob 노출 제한 대응"
+    code: none
+    origin: exam
+    status: todo

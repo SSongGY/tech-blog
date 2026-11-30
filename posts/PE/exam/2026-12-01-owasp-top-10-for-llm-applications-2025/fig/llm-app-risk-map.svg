@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="480" fill="#ffffff"/>
+
+  <text x="440" y="36" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">LLM 애플리케이션 구성요소와 OWASP LLM Top 10 2025 위험의 위치</text>
+  <text x="440" y="60" font-size="13" text-anchor="middle" fill="#555">빨간 글자 = 위험 항목, 놓인 자리 = 그 위험이 들어오는 구성요소</text>
+
+  <!-- 위쪽 위험 표시 -->
+  <text x="30" y="118" font-size="13" fill="#9d0208">LLM01 프롬프트 인젝션</text>
+  <text x="30" y="136" font-size="13" fill="#9d0208">LLM10 무제한 소비</text>
+  <text x="230" y="136" font-size="13" fill="#9d0208">LLM07 시스템 프롬프트 유출</text>
+  <text x="500" y="118" font-size="13" fill="#9d0208">LLM02 민감정보 노출</text>
+  <text x="500" y="136" font-size="13" fill="#9d0208">LLM09 오정보</text>
+  <text x="700" y="118" font-size="13" fill="#9d0208">LLM03 공급망</text>
+  <text x="700" y="136" font-size="13" fill="#9d0208">LLM04 데이터·모델 오염</text>
+
+  <!-- 위쪽 줄 -->
+  <rect x="30" y="170" width="150" height="80" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="105" y="205" font-size="14" text-anchor="middle" fill="#222">사용자</text>
+  <text x="105" y="225" font-size="13" text-anchor="middle" fill="#555">외부 콘텐츠</text>
+
+  <rect x="230" y="150" width="200" height="120" rx="8" fill="#ecfdf5" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="330" y="195" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">LLM 애플리케이션</text>
+  <text x="330" y="217" font-size="13" text-anchor="middle" fill="#555">시스템 프롬프트</text>
+  <text x="330" y="237" font-size="13" text-anchor="middle" fill="#555">입출력 필터·가드레일</text>
+
+  <rect x="500" y="150" width="170" height="120" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="585" y="205" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">LLM 모델</text>
+  <text x="585" y="227" font-size="13" text-anchor="middle" fill="#555">추론</text>
+
+  <rect x="700" y="150" width="160" height="120" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="780" y="195" font-size="14" text-anchor="middle" fill="#222">학습 데이터</text>
+  <text x="780" y="217" font-size="14" text-anchor="middle" fill="#222">사전학습 모델</text>
+  <text x="780" y="239" font-size="13" text-anchor="middle" fill="#555">외부 공급원</text>
+
+  <!-- 아래쪽 줄 -->
+  <rect x="30" y="330" width="150" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="105" y="360" font-size="14" text-anchor="middle" fill="#222">출력 소비처</text>
+  <text x="105" y="380" font-size="13" text-anchor="middle" fill="#555">브라우저·DB·셸</text>
+
+  <rect x="230" y="330" width="200" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="330" y="360" font-size="14" text-anchor="middle" fill="#222">벡터 DB</text>
+  <text x="330" y="380" font-size="13" text-anchor="middle" fill="#555">RAG 검색 대상</text>
+
+  <rect x="500" y="330" width="170" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="585" y="360" font-size="14" text-anchor="middle" fill="#222">도구·하위 시스템</text>
+  <text x="585" y="380" font-size="13" text-anchor="middle" fill="#555">확장(extension)</text>
+
+  <!-- 아래쪽 위험 표시 -->
+  <text x="30" y="424" font-size="13" fill="#9d0208">LLM05 부적절한 출력 처리</text>
+  <text x="230" y="424" font-size="13" fill="#9d0208">LLM08 벡터·임베딩 취약점</text>
+  <text x="500" y="424" font-size="13" fill="#9d0208">LLM06 과도한 에이전시</text>
+
+  <!-- 흐름 -->
+  <line x1="180" y1="210" x2="228" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="191" y="202" font-size="13" fill="#333">요청</text>
+
+  <line x1="430" y1="190" x2="498" y2="190" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="438" y="182" font-size="13" fill="#333">프롬프트</text>
+  <line x1="500" y1="232" x2="432" y2="232" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="452" y="252" font-size="13" fill="#333">응답</text>
+
+  <line x1="700" y1="210" x2="672" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <line x1="330" y1="330" x2="330" y2="272" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="338" y="306" font-size="13" fill="#333">검색 문맥</text>
+
+  <line x1="410" y1="270" x2="520" y2="328" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="470" y="294" font-size="13" fill="#333">함수 호출</text>
+
+  <line x1="250" y1="270" x2="150" y2="328" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="166" y="294" font-size="13" fill="#333">출력</text>
+
+  <text x="440" y="462" font-size="13" text-anchor="middle" fill="#555">학습 데이터·사전학습 모델 → LLM 모델: 학습·배포 경로</text>
+</svg>
