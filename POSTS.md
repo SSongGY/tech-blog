@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **879편** · 갱신 2026-12-01
+총 **881편** · 갱신 2026-12-01
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -159,10 +159,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 298편
+## 기술사 (pe) — 300편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-01 | [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](posts/PE/security/2026-12-01-system-prompt-leakage-controls-outside-llm/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
+| 2026-12-01 | [사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무](posts/PE/security/2026-12-01-c-scrm-nist-sp-800-161r1-levels-practices/index.md) | 중급 | NIST SP 800-161 Rev. 1 (2022-05, 2024-11-01 갱신판), NIST SP 800-53 Rev. 5, NIST SP 800-39 (2011-03) | 문서 근거 |
 | 2026-11-30 | [NIST AI 600-1 생성형 AI 프로파일 — 12가지 위험과 3갈래 분류](posts/PE/ai/2026-11-30-nist-ai-600-1-genai-profile-12-risks/index.md) | 중급 | NIST AI 600-1 Generative AI Profile (2024-07), NIST AI 100-1 AI RMF 1.0 (2023-01) | 문서 근거 |
 | 2026-11-30 | [협상에 의한 계약 — 기술능력평가와 가격평가 분리, 협상적격자 결정](posts/PE/it-management/2026-11-30-negotiated-contract-technical-price-evaluation/index.md) | 중급 | 협상에 의한 계약체결기준 (재정경제부계약예규 제40호, 2026.1.2. 시행), Python 3.13.5 | 실행 검증 |
 | 2026-11-30 | [프로세스 간 통신(IPC) — 공유 메모리와 메시지 전달 모델, 파이프·메시지 큐·공유 메모리 비교](posts/PE/system/2026-11-30-ipc-shared-memory-message-passing-models/index.md) | 중급 | IEEE Std 1003.1-2024 (POSIX.1-2024, Issue 8), Linux man-pages 6.19 | 문서 근거 |
