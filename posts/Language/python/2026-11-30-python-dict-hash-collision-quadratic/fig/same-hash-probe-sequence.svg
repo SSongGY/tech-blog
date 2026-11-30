@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">인덱스 표 8칸에서 네 번째 키를 넣을 때 들르는 칸</text>
+
+  <!-- 위: 해시가 서로 다른 키 -->
+  <text x="40" y="70" font-size="14" font-weight="bold" fill="#2d6a4f">해시가 서로 다른 키 (hash = 0, 1, 2, 3)</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="150" y="85" width="80" height="44" fill="#d8efe2" stroke="#2d6a4f"/><text x="190" y="112" fill="#222222">키 0</text>
+    <rect x="230" y="85" width="80" height="44" fill="#d8efe2" stroke="#2d6a4f"/><text x="270" y="112" fill="#222222">키 1</text>
+    <rect x="310" y="85" width="80" height="44" fill="#d8efe2" stroke="#2d6a4f"/><text x="350" y="112" fill="#222222">키 2</text>
+    <rect x="390" y="85" width="80" height="44" fill="#ffffff" stroke="#2d6a4f" stroke-width="2.5"/><text x="430" y="112" fill="#2d6a4f">새 키 3</text>
+    <rect x="470" y="85" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <rect x="550" y="85" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <rect x="630" y="85" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <rect x="710" y="85" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <text x="190" y="148" fill="#666666">0</text><text x="270" y="148" fill="#666666">1</text>
+    <text x="350" y="148" fill="#666666">2</text><text x="430" y="148" fill="#666666">3</text>
+    <text x="510" y="148" fill="#666666">4</text><text x="590" y="148" fill="#666666">5</text>
+    <text x="670" y="148" fill="#666666">6</text><text x="750" y="148" fill="#666666">7</text>
+  </g>
+  <text x="40" y="112" font-size="13" fill="#444444">칸 번호</text>
+  <text x="440" y="176" font-size="13" text-anchor="middle" fill="#2d6a4f">hash 3 → 칸 3이 비어 있다 → 들른 칸 1개, __eq__ 0번</text>
+
+  <!-- 아래: 해시가 모두 0인 키 -->
+  <text x="40" y="218" font-size="14" font-weight="bold" fill="#9d0208">해시가 모두 0인 키 — 같은 순서로 칸을 돈다</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="150" y="233" width="80" height="44" fill="#f8dcdc" stroke="#9d0208"/><text x="190" y="260" fill="#222222">키 a</text>
+    <rect x="230" y="233" width="80" height="44" fill="#f8dcdc" stroke="#9d0208"/><text x="270" y="260" fill="#222222">키 b</text>
+    <rect x="310" y="233" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <rect x="390" y="233" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <rect x="470" y="233" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <rect x="550" y="233" width="80" height="44" fill="#ffffff" stroke="#999999"/>
+    <rect x="630" y="233" width="80" height="44" fill="#f8dcdc" stroke="#9d0208"/><text x="670" y="260" fill="#222222">키 c</text>
+    <rect x="710" y="233" width="80" height="44" fill="#ffffff" stroke="#9d0208" stroke-width="2.5"/><text x="750" y="260" fill="#9d0208">새 키 d</text>
+    <text x="190" y="296" fill="#9d0208">①</text><text x="270" y="296" fill="#9d0208">②</text>
+    <text x="670" y="296" fill="#9d0208">③</text><text x="750" y="296" fill="#9d0208">④</text>
+  </g>
+  <text x="40" y="260" font-size="13" fill="#444444">칸 번호</text>
+  <text x="440" y="328" font-size="13" text-anchor="middle" fill="#9d0208">칸 0 → 1 → 6 → 7 (j = 5j + 1 mod 8) · 들른 칸 4개, 앞의 세 칸에서 __eq__ 3번</text>
+  <text x="440" y="356" font-size="13" text-anchor="middle" fill="#444444">k번째 키는 앞선 k−1개 키와 모두 비교된다 → n개를 넣으면 n(n−1)/2번</text>
+  <text x="440" y="382" font-size="13" text-anchor="middle" fill="#666666">hash가 0이면 perturb도 0이라 섞는 항이 사라진다. 칸 번호 아래 ①~④는 들른 순서</text>
+</svg>

@@ -9053,4 +9053,4 @@ topics:
     angle: "정수 해시가 2^61-1 로 나눈 나머지라는 공식 규칙으로 해시가 같은 정수 키를 만들어 삽입 시간을 실측한다. 문자열은 PEP 456 의 SipHash 와 무작위 시드로 같은 공격이 막히는 것을 PYTHONHASHSEED 로 확인한다"
     code: python
     origin: manual
-    status: todo
+    status: done
