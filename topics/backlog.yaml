@@ -9021,3 +9021,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-315
+    title: "사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "C-SCRM 정의와 범위(SDLC 전 구간), 기업·업무 프로세스·운영 3계층의 산출물, Frame·Assess·Respond·Monitor 4단계, 핵심 실무 8가지와 기초·지속·고도화 3수준, SP 800-53 SR 통제군, 경영 SCM과의 구분"
+    code: none
+    origin: exam
+    status: todo
