@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **876편** · 갱신 2026-11-30
+총 **878편** · 갱신 2026-11-30
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -734,10 +734,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 176편
+## 주식·재무 (finance) — 178편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-11-30 | [비지배지분이 있는 현금창출단위의 영업권 손상 — 영업권 총액 환산과 손상차손 배분](posts/Finance/statements/2026-11-30-goodwill-impairment-nci-gross-up/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 90·104, 부록 C1~C9) | 실행 검증 |
+| 2026-11-30 | [영업권 배분 단위와 영업 처분 — 상대적 가치로 떼어 내는 영업권](posts/Finance/statements/2026-11-30-goodwill-allocation-disposal-relative-value/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 80~87·90·96) | 실행 검증 |
 | 2026-11-29 | [현금창출단위 손상차손환입 배분 — 영업권 제외와 개별 자산 상한](posts/Finance/statements/2026-11-29-cgu-impairment-reversal-allocation-cap/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 104·105, 117~125) | 실행 검증 |
 | 2026-11-29 | [현금창출단위 손상차손 배분 — 공동자산 배분과 개별 자산 하한](posts/Finance/statements/2026-11-29-cgu-impairment-allocation-corporate-asset-floor/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 100~108) | 실행 검증 |
 | 2026-11-28 | [제조자·판매자 리스제공자 — 개시일 매출이익과 시장이자율 상한](posts/Finance/statements/2026-11-28-manufacturer-dealer-lessor-selling-profit/index.md) | 심화 | Python 3.13.5, K-IFRS 제1116호 리스 (2019.1.1 이후 시작 회계연도 적용, 2023-05-12 개정 의결 반영 게재본) | 실행 검증 |
