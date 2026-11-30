@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="500" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">영업권이 배분된 단위에서 영업을 처분하고 단위를 재편할 때 (문단 86·87)</text>
+
+  <!-- 원래 단위 -->
+  <rect x="140" y="58" width="600" height="138" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2"/>
+  <text x="440" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">현금창출단위 — 영업권이 배분된 최저 수준 (문단 80)</text>
+  <text x="440" y="104" text-anchor="middle" font-size="13" fill="#4b5563">영업부문보다 크지 않아야 한다</text>
+
+  <rect x="170" y="120" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="250" y="144" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">영업 1</text>
+  <text x="250" y="164" text-anchor="middle" font-size="13" fill="#1f2937">남는 부분</text>
+
+  <rect x="360" y="120" width="160" height="56" rx="6" fill="#fdf3e6" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="144" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">영업 2</text>
+  <text x="440" y="164" text-anchor="middle" font-size="13" fill="#1f2937">처분 대상</text>
+
+  <rect x="550" y="120" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="630" y="144" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">영업 3</text>
+  <text x="630" y="164" text-anchor="middle" font-size="13" fill="#1f2937">남는 부분</text>
+
+  <!-- 처분 -->
+  <line x1="440" y1="196" x2="440" y2="248" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="290" y="250" width="300" height="84" rx="6" fill="#fbeaea" stroke="#9d0208" stroke-width="2"/>
+  <text x="440" y="276" text-anchor="middle" font-size="14" font-weight="bold" fill="#9d0208">처분손익 계산 (문단 86)</text>
+  <text x="440" y="298" text-anchor="middle" font-size="13" fill="#1f2937">영업권 × 처분 영업 가치 ÷</text>
+  <text x="440" y="318" text-anchor="middle" font-size="13" fill="#1f2937">(처분 영업 가치 + 남는 부분 가치)</text>
+
+  <!-- 재편 -->
+  <line x1="250" y1="196" x2="170" y2="378" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="630" y1="196" x2="710" y2="378" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="130" y="290" font-size="13" fill="#4b5563">재편</text>
+  <text x="712" y="290" font-size="13" fill="#4b5563">재편</text>
+
+  <rect x="60" y="380" width="230" height="84" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="175" y="406" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">새 단위 A</text>
+  <text x="175" y="428" text-anchor="middle" font-size="13" fill="#1f2937">남은 영업권을 상대적</text>
+  <text x="175" y="448" text-anchor="middle" font-size="13" fill="#1f2937">가치로 재배분 (문단 87)</text>
+
+  <rect x="590" y="380" width="230" height="84" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="705" y="406" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">새 단위 B</text>
+  <text x="705" y="428" text-anchor="middle" font-size="13" fill="#1f2937">남은 영업권을 상대적</text>
+  <text x="705" y="448" text-anchor="middle" font-size="13" fill="#1f2937">가치로 재배분 (문단 87)</text>
+
+  <text x="440" y="420" text-anchor="middle" font-size="13" fill="#4b5563">새 단위마다</text>
+  <text x="440" y="440" text-anchor="middle" font-size="13" fill="#4b5563">영업권 포함 손상검사 (문단 90)</text>
+</svg>
