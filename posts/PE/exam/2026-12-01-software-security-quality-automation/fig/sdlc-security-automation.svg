@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 940 400" width="940" height="400" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect x="-30" y="0" width="940" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrw" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrg" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">생명주기 단계별 보안 자동화</text>
+
+  <!-- 단계 6개 -->
+  <g font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="middle">
+    <rect x="20" y="60" width="122" height="44" rx="6" fill="#e8f1ec" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="81" y="88">① 요구</text>
+    <rect x="163" y="60" width="122" height="44" rx="6" fill="#e8f1ec" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="224" y="88">② 설계</text>
+    <rect x="306" y="60" width="122" height="44" rx="6" fill="#e8f1ec" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="367" y="88">③ 구현</text>
+    <rect x="449" y="60" width="122" height="44" rx="6" fill="#e8f1ec" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="510" y="88">④ 빌드</text>
+    <rect x="592" y="60" width="122" height="44" rx="6" fill="#e8f1ec" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="653" y="88">⑤ 시험</text>
+    <rect x="735" y="60" width="125" height="44" rx="6" fill="#e8f1ec" stroke="#2d6a4f" stroke-width="1.5"/>
+    <text x="797" y="88">⑥ 배포·운영</text>
+  </g>
+  <g stroke="#333333" stroke-width="1.5" marker-end="url(#arr)">
+    <line x1="142" y1="82" x2="161" y2="82"/>
+    <line x1="285" y1="82" x2="304" y2="82"/>
+    <line x1="428" y1="82" x2="447" y2="82"/>
+    <line x1="571" y1="82" x2="590" y2="82"/>
+    <line x1="714" y1="82" x2="733" y2="82"/>
+  </g>
+
+  <!-- 단계별 자동화 -->
+  <g font-size="13" fill="#333333" text-anchor="middle">
+    <text x="81" y="132">점검 기준</text>
+    <text x="81" y="150">KPI·KRI</text>
+    <text x="81" y="174" fill="#555555">PO.4.1</text>
+
+    <text x="224" y="132">위협 모델링</text>
+    <text x="224" y="150">공격 표면 분석</text>
+    <text x="224" y="174" fill="#555555">PW.1.1</text>
+
+    <text x="367" y="132">정적 분석(SAST)</text>
+    <text x="367" y="150">비밀 정보 탐지</text>
+    <text x="367" y="174" fill="#555555">PW.7.2</text>
+
+    <text x="510" y="132">구성 분석(SCA)</text>
+    <text x="510" y="150">빌드 강화 설정</text>
+    <text x="510" y="174" fill="#555555">PW.4.4·PW.6.2</text>
+
+    <text x="653" y="132">동적 분석(DAST)</text>
+    <text x="653" y="150">퍼즈 테스트</text>
+    <text x="653" y="174" fill="#555555">PW.8.2</text>
+
+    <text x="797" y="132">서명·SBOM</text>
+    <text x="797" y="150">새 취약점 재대조</text>
+    <text x="797" y="174" fill="#555555">PS.3.2·RV.1.1</text>
+  </g>
+
+  <!-- 결과가 게이트로 -->
+  <g stroke="#2d6a4f" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrg)">
+    <line x1="367" y1="184" x2="367" y2="226"/>
+    <line x1="510" y1="184" x2="510" y2="226"/>
+    <line x1="653" y1="184" x2="653" y2="226"/>
+    <line x1="797" y1="184" x2="797" y2="226"/>
+  </g>
+
+  <!-- 보안 게이트 -->
+  <rect x="306" y="228" width="554" height="52" rx="6" fill="#fdf3e3" stroke="#b45309" stroke-width="1.5"/>
+  <text x="583" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a1a">보안 게이트 — 기준(①)에 따른 자동 판정</text>
+  <text x="583" y="270" text-anchor="middle" font-size="13" fill="#333333">승인·반려·예외를 기록, 증적 자동 생성 (PO.4.2·PO.3.3)</text>
+
+
+  <!-- 되먹임 -->
+  <rect x="306" y="318" width="554" height="52" rx="6" fill="#fbeaea" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="583" y="340" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a1a">되먹임 — 근본 원인 분석</text>
+  <text x="583" y="360" text-anchor="middle" font-size="13" fill="#333333">같은 원인을 자동 탐지하도록 툴체인 규칙 추가 (RV.3.2)</text>
+  <path d="M797,280 L797,316" fill="none" stroke="#9d0208" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M306,344 L250,344 L250,200 L340,200 L340,186" fill="none" stroke="#9d0208" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="200" y="300" text-anchor="middle" font-size="13" fill="#9d0208">구현·빌드</text>
+  <text x="200" y="318" text-anchor="middle" font-size="13" fill="#9d0208">단계로 반영</text>
+</svg>

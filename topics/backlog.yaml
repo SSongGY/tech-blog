@@ -9109,3 +9109,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-319
+    title: "애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "NIST SSDF PW.7·PW.8과 SP 800-204D를 근거로 도구별로 무엇을 찾고 무엇을 못 찾는지, 생명주기의 어느 단계에 붙는지를 대비한다"
+    code: none
+    origin: exam
+    status: todo
