@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **881편** · 갱신 2026-12-01
+총 **882편** · 갱신 2026-12-01
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -581,10 +581,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 151편
+## 기출문제 (exam) — 152편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-01 | [기출문제 — 소프트웨어 보안 품질의 정의와 중요성, 보안 자동화 도구, 생명주기별 자동화 구현방안](posts/PE/exam/2026-12-01-software-security-quality-automation/index.md) | 중급 | ISO/IEC 25010:2023 (2판, 2023-11), NIST SP 800-218 SSDF 버전 1.1 (2022-02), NIST SP 800-204D (2024-02-12 최종판), 소프트웨어 개발보안 가이드 2021년 12월판 | 문서 근거 |
 | 2026-12-01 | [기출문제 — OWASP Top 10 for LLM Applications 2025의 배경, 보안 위협, 기업의 활용 방안](posts/PE/exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18), OWASP Top 10 for LLM Applications v1.1 (2023-10-16) | 문서 근거 |
 | 2026-11-30 | [기출문제 — 공급망 보안과 제로트러스트 기반 공급망 보안 아키텍처](posts/PE/exam/2026-11-30-supply-chain-security-zero-trust-architecture/index.md) | 중급 | NIST SP 800-161 Rev. 1 (2022-05, 2024-11-01 갱신판), NIST SP 800-207 (2020-08), NIST SP 800-204D (2024-02-12), SLSA v1.2, NIST SP 1800-44A 초기 예비 초안 (2025-07) | 문서 근거 |
 | 2026-11-30 | [기출문제 — 조달청 협상계약 제안서평가 세부기준 개정 내용과 대형 SW사업 전문평가제](posts/PE/exam/2026-11-30-pps-proposal-evaluation-revision-expert-evaluation/index.md) | 중급 | 조달청 협상에 의한 계약 제안서평가 세부기준 (2024.9.6. 개정, 2024.9.13. 시행), 같은 세부기준 현행본 (2026.1.26. 시행), 조달청 보도자료 (2024.9.11., 2025.6.26.) | 문서 근거 |
