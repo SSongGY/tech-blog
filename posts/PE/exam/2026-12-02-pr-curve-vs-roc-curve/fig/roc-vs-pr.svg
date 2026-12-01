@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="480" fill="#ffffff"/>
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">같은 모델, 음성만 10배 — ROC 곡선은 그대로, PR 곡선은 내려간다</text>
+
+  <!-- ROC 패널 -->
+  <text x="220" y="62" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">ROC 곡선 (x: FPR, y: TPR)</text>
+  <rect x="70" y="80" width="300" height="300" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <line x1="70" y1="380" x2="370" y2="80" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="255" y="232" font-size="13" fill="#6b7280">무작위 = 대각선</text>
+  <text x="255" y="252" font-size="13" fill="#6b7280">AUC 0.5</text>
+  <polyline fill="none" stroke="#1f2937" stroke-width="3"
+    points="70,380 70,260 100,260 100,200 130,200 130,170 160,170 160,140 190,140 190,110 250,110 250,80 370,80"/>
+  <text x="225" y="305" font-size="13" fill="#1f2937">균형 · 음성 10배</text>
+  <text x="225" y="327" font-size="13" fill="#1f2937">두 곡선이 겹친다</text>
+  <text x="225" y="349" font-size="13" font-weight="bold" fill="#1f2937">AUC 0.83 → 0.83</text>
+  <text x="70" y="400" font-size="13" text-anchor="middle" fill="#374151">0</text>
+  <text x="370" y="400" font-size="13" text-anchor="middle" fill="#374151">1</text>
+  <text x="220" y="420" font-size="13" text-anchor="middle" fill="#374151">FPR = FP / (FP+TN)</text>
+  <text x="55" y="85" font-size="13" text-anchor="end" fill="#374151">1</text>
+  <text x="55" y="384" font-size="13" text-anchor="end" fill="#374151">0</text>
+
+  <!-- PR 패널 -->
+  <text x="650" y="62" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">PR 곡선 (x: 재현율, y: 정밀도)</text>
+  <rect x="500" y="80" width="300" height="300" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <line x1="500" y1="230" x2="800" y2="230" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="500" y1="352.7" x2="800" y2="352.7" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <polyline fill="none" stroke="#2d6a4f" stroke-width="3"
+    points="530,80 620,80 620,140 650,130 680,123 680,155 710,147 710,170 740,162 740,180 770,172 770,187 770,200 800,192 800,230"/>
+  <polyline fill="none" stroke="#9d0208" stroke-width="3"
+    points="530,80 620,80 620,294 650,280 680,268 680,311 710,302 710,323 740,317 740,330 770,325 770,334 770,341 800,337 800,353"/>
+  <text x="510" y="223" font-size="13" fill="#2d6a4f">무작위 0.50</text>
+  <text x="510" y="372" font-size="13" fill="#9d0208">무작위 0.09</text>
+  <text x="680" y="105" font-size="13" fill="#2d6a4f">균형 AP 0.85</text>
+  <text x="560" y="262" font-size="13" fill="#9d0208">음성 10배 AP 0.55</text>
+  <text x="500" y="400" font-size="13" text-anchor="middle" fill="#374151">0</text>
+  <text x="800" y="400" font-size="13" text-anchor="middle" fill="#374151">1</text>
+  <text x="650" y="420" font-size="13" text-anchor="middle" fill="#374151">재현율 = TP / (TP+FN)</text>
+  <text x="485" y="85" font-size="13" text-anchor="end" fill="#374151">1</text>
+  <text x="485" y="384" font-size="13" text-anchor="end" fill="#374151">0</text>
+
+  <text x="440" y="455" font-size="13" text-anchor="middle" fill="#b45309">FPR은 음성끼리 나눠 비율이 그대로이고, 정밀도는 분모에 FP가 들어가 음성이 늘면 떨어진다</text>
+</svg>
