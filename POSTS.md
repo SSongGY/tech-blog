@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **887편** · 갱신 2026-12-01
+총 **889편** · 갱신 2026-12-02
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -584,10 +584,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 152편
+## 기출문제 (exam) — 154편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-02 | [기출문제 — PR 곡선과 ROC 곡선 비교](posts/PE/exam/2026-12-02-pr-curve-vs-roc-curve/index.md) | 중급 | Python 3.13.5, Saito·Rehmsmeier, PLoS ONE 10(3) e0118432 (2015), scikit-learn 1.9.1 문서, Fawcett, Pattern Recognition Letters 27(8) (2006) | 실행 검증 |
+| 2026-12-02 | [기출문제 — 멀티모달 LLM(Multimodal LLM)의 구성과 학습 단계](posts/PE/exam/2026-12-02-multimodal-llm-architecture/index.md) | 중급 | Yin et al., arXiv:2306.13549v4 (2024-11-29, National Science Review 게재), Liu et al., LLaVA, arXiv:2304.08485v2 (NeurIPS 2023), Alayrac et al., Flamingo, arXiv:2204.14198v2 (NeurIPS 2022), Li et al., BLIP-2, arXiv:2301.12597v3 (2023-06), Radford et al., CLIP, arXiv:2103.00020v1 (2021-02) | 문서 근거 |
 | 2026-12-01 | [기출문제 — 소프트웨어 보안 품질의 정의와 중요성, 보안 자동화 도구, 생명주기별 자동화 구현방안](posts/PE/exam/2026-12-01-software-security-quality-automation/index.md) | 중급 | ISO/IEC 25010:2023 (2판, 2023-11), NIST SP 800-218 SSDF 버전 1.1 (2022-02), NIST SP 800-204D (2024-02-12 최종판), 소프트웨어 개발보안 가이드 2021년 12월판 | 문서 근거 |
 | 2026-12-01 | [기출문제 — OWASP Top 10 for LLM Applications 2025의 배경, 보안 위협, 기업의 활용 방안](posts/PE/exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18), OWASP Top 10 for LLM Applications v1.1 (2023-10-16) | 문서 근거 |
 | 2026-11-30 | [기출문제 — 공급망 보안과 제로트러스트 기반 공급망 보안 아키텍처](posts/PE/exam/2026-11-30-supply-chain-security-zero-trust-architecture/index.md) | 중급 | NIST SP 800-161 Rev. 1 (2022-05, 2024-11-01 갱신판), NIST SP 800-207 (2020-08), NIST SP 800-204D (2024-02-12), SLSA v1.2, NIST SP 1800-44A 초기 예비 초안 (2025-07) | 문서 근거 |

@@ -9164,3 +9164,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-320
+    title: "멀티모달 LLM 연결부 — 선형 투영·Q-Former·게이트 교차 어텐션"
+    category: PE
+    subcategory: emerging-tech
+    track: pe
+    tags: [정보관리기술사, emerging-tech, 개념정리]
+    difficulty: 중급
+    angle: "인코더·LLM을 고정하고 연결부만 학습하는 이유를 LLaVA·BLIP-2·Flamingo 세 설계로 비교"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-321
+    title: "평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "PR 공간에서 직선 보간이 면적을 부풀리는 이유를 계산으로 보이고 계단 합 AP와 비교"
+    code: none
+    origin: exam
+    status: todo
