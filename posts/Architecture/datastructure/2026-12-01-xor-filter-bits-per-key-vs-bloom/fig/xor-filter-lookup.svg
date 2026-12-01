@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Xor 필터 조회 — 세 구간에서 한 칸씩, 세 값의 XOR 가 지문과 같은가</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- 키 -->
+  <rect x="370" y="52" width="140" height="44" rx="8" fill="#f4f4f4" stroke="#444" stroke-width="1.5"/>
+  <text x="440" y="80" text-anchor="middle" font-size="15" fill="#222" font-weight="bold">키 x</text>
+
+  <!-- 배열 B 세 구간 -->
+  <text x="40" y="78" font-size="14" fill="#444">배열 B (c = ⌊1.23·|S|⌋ + 32칸, 칸마다 k비트)</text>
+  <rect x="40" y="162" width="260" height="56" fill="#eef3fb" stroke="#3b5b8c" stroke-width="1.5"/>
+  <rect x="310" y="162" width="260" height="56" fill="#eef3fb" stroke="#3b5b8c" stroke-width="1.5"/>
+  <rect x="580" y="162" width="260" height="56" fill="#eef3fb" stroke="#3b5b8c" stroke-width="1.5"/>
+  <text x="170" y="236" text-anchor="middle" font-size="13" fill="#3b5b8c">[0, ⌊c/3⌋)</text>
+  <text x="440" y="236" text-anchor="middle" font-size="13" fill="#3b5b8c">[⌊c/3⌋, ⌊2c/3⌋)</text>
+  <text x="710" y="236" text-anchor="middle" font-size="13" fill="#3b5b8c">[⌊2c/3⌋, c)</text>
+
+  <!-- 칸 표시 -->
+  <rect x="120" y="170" width="44" height="40" fill="#ffffff" stroke="#3b5b8c" stroke-width="2"/>
+  <text x="142" y="195" text-anchor="middle" font-size="13" fill="#222">B[h0]</text>
+  <rect x="452" y="170" width="44" height="40" fill="#ffffff" stroke="#3b5b8c" stroke-width="2"/>
+  <text x="474" y="195" text-anchor="middle" font-size="13" fill="#222">B[h1]</text>
+  <rect x="660" y="170" width="44" height="40" fill="#ffffff" stroke="#3b5b8c" stroke-width="2"/>
+  <text x="682" y="195" text-anchor="middle" font-size="13" fill="#222">B[h2]</text>
+
+  <line x1="400" y1="96" x2="150" y2="166" stroke="#555" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="450" y1="96" x2="472" y2="166" stroke="#555" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="490" y1="96" x2="676" y2="166" stroke="#555" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="250" y="122" font-size="13" fill="#555">h0(x)</text>
+  <text x="470" y="132" font-size="13" fill="#555">h1(x)</text>
+  <text x="600" y="122" font-size="13" fill="#555">h2(x)</text>
+
+  <!-- XOR -->
+  <rect x="300" y="276" width="280" height="44" rx="8" fill="#f4f4f4" stroke="#444" stroke-width="1.5"/>
+  <text x="440" y="303" text-anchor="middle" font-size="14" fill="#222">B[h0] xor B[h1] xor B[h2]</text>
+  <line x1="142" y1="214" x2="320" y2="274" stroke="#555" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="474" y1="214" x2="450" y2="274" stroke="#555" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="682" y1="214" x2="560" y2="274" stroke="#555" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- 지문 -->
+  <rect x="640" y="276" width="200" height="44" rx="8" fill="#f4f4f4" stroke="#444" stroke-width="1.5"/>
+  <text x="740" y="303" text-anchor="middle" font-size="14" fill="#222">fingerprint(x), k비트</text>
+
+  <!-- 판정 -->
+  <rect x="40" y="346" width="380" height="50" rx="6" fill="#e9f5ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="230" y="368" text-anchor="middle" font-size="14" fill="#2d6a4f" font-weight="bold">같다 → 있을 수 있다</text>
+  <text x="230" y="386" text-anchor="middle" font-size="13" fill="#2d6a4f">회원 키는 항상 같다 (거짓 음성 없음)</text>
+  <rect x="460" y="346" width="380" height="50" rx="6" fill="#fbe9ea" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="650" y="368" text-anchor="middle" font-size="14" fill="#9d0208" font-weight="bold">다르다 → 확실히 없다</text>
+  <text x="650" y="386" text-anchor="middle" font-size="13" fill="#9d0208">비회원이 같을 확률 ε = 1/2^k</text>
+  <text x="610" y="303" text-anchor="middle" font-size="16" fill="#222" font-weight="bold">=?</text>
+</svg>
