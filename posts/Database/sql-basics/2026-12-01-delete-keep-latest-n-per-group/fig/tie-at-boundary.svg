@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">고객 2의 주문 5건 — 3건만 남길 때 세 질의가 고른 행</text>
+
+  <!-- 열 머리 -->
+  <text x="140" y="70" text-anchor="middle" font-size="14" fill="#444">방법</text>
+  <text x="310" y="62" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">10</text>
+  <text x="310" y="80" text-anchor="middle" font-size="13" fill="#555">11-27 21:05</text>
+  <text x="420" y="62" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">9</text>
+  <text x="420" y="80" text-anchor="middle" font-size="13" fill="#555">11-18 16:20</text>
+  <text x="530" y="62" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">8</text>
+  <text x="530" y="80" text-anchor="middle" font-size="13" fill="#b45309">11-09 13:00</text>
+  <text x="640" y="62" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">7</text>
+  <text x="640" y="80" text-anchor="middle" font-size="13" fill="#b45309">11-09 13:00</text>
+  <text x="750" y="62" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">6</text>
+  <text x="750" y="80" text-anchor="middle" font-size="13" fill="#555">11-02 08:10</text>
+  <text x="800" y="44" text-anchor="end" font-size="13" fill="#555">order_id · ordered_at (최신 → 과거)</text>
+
+  <!-- 동점 표시 -->
+  <rect x="478" y="92" width="214" height="276" rx="6" fill="#fdf3e6" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="585" y="386" text-anchor="middle" font-size="13" fill="#b45309">같은 시각 — 3번째 자리를 두고 겹친다</text>
+
+  <!-- 행 A -->
+  <rect x="30" y="104" width="220" height="70" rx="6" fill="#f4f4f4" stroke="#444" stroke-width="1.2"/>
+  <text x="140" y="132" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">A. ROW_NUMBER</text>
+  <text x="140" y="152" text-anchor="middle" font-size="13" fill="#555">ordered_at DESC, order_id DESC</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="270" y="116" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="310" y="143" fill="#2d6a4f">1 남김</text>
+    <rect x="380" y="116" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="420" y="143" fill="#2d6a4f">2 남김</text>
+    <rect x="490" y="116" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="530" y="143" fill="#2d6a4f">3 남김</text>
+    <rect x="600" y="116" width="80" height="44" rx="4" fill="#fbe9ea" stroke="#9d0208"/><text x="640" y="143" fill="#9d0208">4 지움</text>
+    <rect x="710" y="116" width="80" height="44" rx="4" fill="#fbe9ea" stroke="#9d0208"/><text x="750" y="143" fill="#9d0208">5 지움</text>
+  </g>
+
+  <!-- 행 B -->
+  <rect x="30" y="192" width="220" height="70" rx="6" fill="#f4f4f4" stroke="#444" stroke-width="1.2"/>
+  <text x="140" y="220" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">B. 상관 COUNT</text>
+  <text x="140" y="240" text-anchor="middle" font-size="13" fill="#555">나보다 최근 주문 수 ≥ 3</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="270" y="204" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="310" y="231" fill="#2d6a4f">0 남김</text>
+    <rect x="380" y="204" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="420" y="231" fill="#2d6a4f">1 남김</text>
+    <rect x="490" y="204" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="530" y="231" fill="#2d6a4f">2 남김</text>
+    <rect x="600" y="204" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="640" y="231" fill="#2d6a4f">2 남김</text>
+    <rect x="710" y="204" width="80" height="44" rx="4" fill="#fbe9ea" stroke="#9d0208"/><text x="750" y="231" fill="#9d0208">4 지움</text>
+  </g>
+
+  <!-- 행 C -->
+  <rect x="30" y="280" width="220" height="70" rx="6" fill="#f4f4f4" stroke="#444" stroke-width="1.2"/>
+  <text x="140" y="308" text-anchor="middle" font-size="14" fill="#222" font-weight="bold">C. ROW_NUMBER</text>
+  <text x="140" y="328" text-anchor="middle" font-size="13" fill="#555">ordered_at DESC 만</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="270" y="292" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="310" y="319" fill="#2d6a4f">1 남김</text>
+    <rect x="380" y="292" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="420" y="319" fill="#2d6a4f">2 남김</text>
+    <rect x="490" y="292" width="80" height="44" rx="4" fill="#fbe9ea" stroke="#9d0208"/><text x="530" y="319" fill="#9d0208">4 지움</text>
+    <rect x="600" y="292" width="80" height="44" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/><text x="640" y="319" fill="#2d6a4f">3 남김</text>
+    <rect x="710" y="292" width="80" height="44" rx="4" fill="#fbe9ea" stroke="#9d0208"/><text x="750" y="319" fill="#9d0208">5 지움</text>
+  </g>
+</svg>
