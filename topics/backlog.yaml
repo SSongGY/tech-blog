@@ -9142,3 +9142,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-179
+    title: "무형자산 상각 방법 — 수익기준 상각이 막혀 있는 이유와 수익 한도 계약의 예외"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, intangible, amortisation, ifrs]
+    difficulty: 중급
+    angle: "제1038호 문단 97·98·98A~98C. 통행료 총수익 한도가 있는 가상 운영권을 정액법·수익기준으로 상각해 연도별 상각비와 영업이익 차이, 가격 인상이 섞일 때 수익기준이 왜 소비를 못 따라가는지 계산"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-180
+    title: "무형자산 잔존가치 — 영으로 보는 원칙과 두 예외, 상각이 멈추는 경우"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, intangible, residual-value, ifrs]
+    difficulty: 중급
+    angle: "제1038호 문단 100~104. 가상 소프트웨어 라이선스를 잔존가치 0, 제3자 구입약정, 잔존가치가 장부금액을 넘는 경우로 나눠 상각대상금액과 연도별 상각비를 계산하고 추정치 변경을 전진 처리"
+    code: python
+    origin: manual
+    status: todo

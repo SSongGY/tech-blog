@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="주된 한정요소에서 상각 기준으로 이어지는 흐름. 기간이면 정액법 등, 생산량이면 생산량비례법, 고정 총수익이면 수익기준 상각을 쓸 수 있다. 수익기준 상각은 반박되지 않는 한 부적절하다고 보며 예외는 두 가지다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">권리를 끝내는 요소가 상각 기준을 정한다</text>
+
+  <rect x="290" y="52" width="300" height="56" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="75" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">주된 한정요소 식별 (문단 98B)</text>
+  <text x="440" y="96" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">권리가 무엇으로 끝나는가</text>
+
+  <path d="M360 108 L160 150" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M440 108 L440 150" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M520 108 L720 150" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="152" width="240" height="52" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="160" y="174" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">기간</text>
+  <text x="160" y="194" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예: 5년 송출권</text>
+
+  <rect x="320" y="152" width="240" height="52" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="440" y="174" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">생산량</text>
+  <text x="440" y="194" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예: 생산 수량 한도</text>
+
+  <rect x="600" y="152" width="240" height="52" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="720" y="174" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">고정 총수익 (문단 98C)</text>
+  <text x="720" y="194" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예: 누적 통행료 한도</text>
+
+  <path d="M160 204 L160 236" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M440 204 L440 236" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M720 204 L720 236" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="238" width="240" height="52" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="160" y="260" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">정액법 등</text>
+  <text x="160" y="280" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">기간 경과에 배분</text>
+
+  <rect x="320" y="238" width="240" height="52" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="260" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">생산량비례법</text>
+  <text x="440" y="280" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">생산 수량에 배분</text>
+
+  <rect x="600" y="238" width="240" height="52" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="720" y="260" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">수익기준 상각</text>
+  <text x="720" y="280" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">수익 / 총수익 한도</text>
+
+  <rect x="40" y="320" width="800" height="88" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="440" y="344" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">수익기준 상각은 반박되지 않는 한 부적절하다고 본다 (문단 98A)</text>
+  <text x="440" y="368" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">수익에는 판매활동, 판매 수량과 가격 변동, 인플레이션처럼 소비와 직접 관계없는 요소가 섞인다</text>
+  <text x="440" y="392" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예외 ⑴ 수익 측정치로 표현되는 자산(문단 98C)  ⑵ 수익과 소비의 밀접한 관련을 보일 수 있을 때</text>
+</svg>
