@@ -157,6 +157,8 @@ SSDF는 툴체인 실천(PO.3)의 목적을 **사람의 수고를 줄이고 보�
 
 > 개념 정리: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
 
+> 개념 정리: [애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계](../../security/2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md)
+
 끝
 
 ## 답안 작성 메모

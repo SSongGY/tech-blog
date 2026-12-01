@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#fbfaf7"/>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="32" font-size="18" font-weight="bold" fill="#1b1b1b">보안 시험 도구 4가지가 붙는 생명주기 구간</text>
+
+  <!-- 단계 5 -->
+  <rect x="40" y="56" width="148" height="52" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="114" y="88" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">① 코드 작성</text>
+  <rect x="206" y="56" width="148" height="52" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="280" y="88" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">② 커밋</text>
+  <rect x="372" y="56" width="148" height="52" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="446" y="88" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">③ 빌드</text>
+  <rect x="538" y="56" width="148" height="52" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="612" y="88" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">④ 시험 (실행)</text>
+  <rect x="704" y="56" width="148" height="52" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="778" y="88" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">⑤ 배포 · 운영</text>
+
+  <line x1="189" y1="82" x2="203" y2="82" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <line x1="355" y1="82" x2="369" y2="82" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <line x1="521" y1="82" x2="535" y2="82" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <line x1="687" y1="82" x2="701" y2="82" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+
+  <!-- 구분선 -->
+  <line x1="40" y1="128" x2="852" y2="128" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="40" y="150" font-size="13" fill="#666">실행하지 않는 검사</text>
+  <text x="852" y="150" font-size="13" fill="#666" text-anchor="end">실행이 필요한 검사</text>
+
+  <!-- SAST -->
+  <rect x="40" y="166" width="314" height="50" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="56" y="188" font-size="14" font-weight="bold" fill="#1b1b1b">SAST — 내 코드</text>
+  <text x="56" y="207" font-size="13" fill="#444">작성 직후 · 커밋 전 파이프라인 (PW.7)</text>
+
+  <!-- SCA -->
+  <rect x="206" y="230" width="646" height="50" rx="6" fill="#fff4e0" stroke="#b45309" stroke-width="2"/>
+  <text x="222" y="252" font-size="14" font-weight="bold" fill="#1b1b1b">SCA — 가져온 구성요소</text>
+  <text x="222" y="271" font-size="13" fill="#444">전이 의존성까지 열거 → SBOM → 병합 전 검토 → 운영 중 알려진 취약점과 계속 대조 (PW.4.4)</text>
+
+  <!-- Fuzz -->
+  <rect x="538" y="294" width="148" height="50" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="554" y="316" font-size="14" font-weight="bold" fill="#1b1b1b">퍼즈 테스트</text>
+  <text x="554" y="335" font-size="13" fill="#444">입력 처리 (PW.8)</text>
+
+  <!-- DAST -->
+  <rect x="538" y="358" width="148" height="50" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="554" y="380" font-size="14" font-weight="bold" fill="#1b1b1b">DAST</text>
+  <text x="554" y="399" font-size="13" fill="#444">동작 중인 앱 (PW.8)</text>
+
+  <text x="40" y="320" font-size="13" fill="#9d0208">SAST가 못 보는 것</text>
+  <text x="40" y="339" font-size="13" fill="#444">설정 문제 · 인증 · 접근 통제</text>
+  <text x="40" y="380" font-size="13" fill="#9d0208">SCA만 보는 것</text>
+  <text x="40" y="399" font-size="13" fill="#444">오픈소스의 알려진 취약점</text>
+
+  <text x="40" y="428" font-size="13" fill="#666">막대 길이가 곧 그 도구를 돌려야 하는 구간이다. SCA만 운영까지 이어진다</text>
+</svg>
