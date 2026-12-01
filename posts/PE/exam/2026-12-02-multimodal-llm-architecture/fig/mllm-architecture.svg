@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">멀티모달 LLM의 구성 — 인코더 · 연결부 · LLM · (생성기)</text>
+
+  <!-- 입력 -->
+  <rect x="20" y="80" width="120" height="50" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="80" y="110" font-size="14" text-anchor="middle" fill="#1f2937">이미지·음성·영상</text>
+  <rect x="20" y="250" width="120" height="50" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="80" y="280" font-size="14" text-anchor="middle" fill="#1f2937">텍스트 지시문</text>
+
+  <!-- ① 모달리티 인코더 -->
+  <rect x="175" y="70" width="150" height="70" rx="6" fill="#e0ecf8" stroke="#1e40af" stroke-width="2"/>
+  <text x="250" y="98" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">① 모달리티 인코더</text>
+  <text x="250" y="120" font-size="13" text-anchor="middle" fill="#1e3a8a">예: CLIP ViT (보통 고정)</text>
+
+  <!-- ② 연결부 -->
+  <rect x="360" y="70" width="160" height="70" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="98" font-size="14" font-weight="bold" text-anchor="middle" fill="#92400e">② 연결부(인터페이스)</text>
+  <text x="440" y="120" font-size="13" text-anchor="middle" fill="#92400e">선형·MLP / Q-Former</text>
+
+  <!-- 임베딩 -->
+  <rect x="175" y="250" width="150" height="50" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="250" y="280" font-size="14" text-anchor="middle" fill="#1f2937">단어 임베딩</text>
+
+  <!-- ③ LLM -->
+  <rect x="560" y="150" width="150" height="90" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="635" y="180" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b4332">③ 사전학습 LLM</text>
+  <text x="635" y="204" font-size="13" text-anchor="middle" fill="#1b4332">시각 토큰 + 텍스트</text>
+  <text x="635" y="226" font-size="13" text-anchor="middle" fill="#1b4332">토큰을 함께 처리</text>
+
+  <!-- 출력 -->
+  <rect x="745" y="100" width="115" height="50" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="802" y="130" font-size="14" text-anchor="middle" fill="#1f2937">텍스트 응답</text>
+  <rect x="745" y="240" width="115" height="60" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="802" y="265" font-size="13" text-anchor="middle" fill="#1f2937">④ 생성기(선택)</text>
+  <text x="802" y="285" font-size="13" text-anchor="middle" fill="#1f2937">이미지·음성 출력</text>
+
+  <!-- 화살표 -->
+  <line x1="140" y1="105" x2="172" y2="105" stroke="#374151" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="325" y1="105" x2="357" y2="105" stroke="#374151" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="520" y1="115" x2="560" y2="170" stroke="#374151" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="140" y1="275" x2="172" y2="275" stroke="#374151" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="325" y1="275" x2="558" y2="220" stroke="#374151" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="710" y1="175" x2="745" y2="135" stroke="#374151" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="710" y1="220" x2="745" y2="260" stroke="#374151" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <!-- 학습 단계 -->
+  <text x="440" y="345" font-size="13" text-anchor="middle" fill="#b45309">학습: 사전학습(연결부 정렬) → 지시 튜닝(대화 형식) → 정렬 튜닝(선호·환각 억제)</text>
+  <text x="440" y="370" font-size="13" text-anchor="middle" fill="#374151">새로 학습하는 부분은 주로 ②이고, ①·③은 사전학습된 모델을 가져와 고정하거나 일부만 조정한다</text>
+</svg>
