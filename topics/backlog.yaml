@@ -9108,7 +9108,7 @@ topics:
     angle: "OWASP LLM10:2025 기준. 가변 길이 입력 폭주·DoW·기능적 모델 복제·부채널 공격과 속도 제한·자원 할당·logprob 노출 제한 대응"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-319
     title: "애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계"
     category: PE
@@ -9119,7 +9119,7 @@ topics:
     angle: "NIST SSDF PW.7·PW.8과 SP 800-204D를 근거로 도구별로 무엇을 찾고 무엇을 못 찾는지, 생명주기의 어느 단계에 붙는지를 대비한다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-139
     title: "그룹별 최신 N건만 남기고 지우기 — DELETE와 ROW_NUMBER"
     category: Database

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="480" fill="#fbfaf7"/>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="32" font-size="18" font-weight="bold" fill="#1b1b1b">무제한 소비 — 세 가지 피해와 막는 자리</text>
+
+  <!-- 공격 3 -->
+  <rect x="40" y="50" width="250" height="70" rx="6" fill="#fdeaea" stroke="#9d0208" stroke-width="2"/>
+  <text x="56" y="74" font-size="14" font-weight="bold" fill="#9d0208">가용성 공격</text>
+  <text x="56" y="96" font-size="13" fill="#444">입력 폭주 · 연속 입력 초과</text>
+  <text x="56" y="113" font-size="13" fill="#444">자원 집약 질의</text>
+
+  <rect x="315" y="50" width="250" height="70" rx="6" fill="#fdeaea" stroke="#9d0208" stroke-width="2"/>
+  <text x="331" y="74" font-size="14" font-weight="bold" fill="#9d0208">비용 공격</text>
+  <text x="331" y="96" font-size="13" fill="#444">Denial of Wallet</text>
+  <text x="331" y="113" font-size="13" fill="#444">사용당 과금 구조를 노림</text>
+
+  <rect x="590" y="50" width="250" height="70" rx="6" fill="#fdeaea" stroke="#9d0208" stroke-width="2"/>
+  <text x="606" y="74" font-size="14" font-weight="bold" fill="#9d0208">지적재산 공격</text>
+  <text x="606" y="96" font-size="13" fill="#444">API 기반 모델 추출 · 기능적 복제</text>
+  <text x="606" y="113" font-size="13" fill="#444">부채널 공격</text>
+
+  <!-- 공격 화살표 -->
+  <line x1="165" y1="122" x2="530" y2="196" stroke="#9d0208" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="440" y1="122" x2="560" y2="196" stroke="#9d0208" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="715" y1="122" x2="760" y2="196" stroke="#9d0208" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 흐름 4 -->
+  <rect x="40" y="200" width="180" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="130" y="234" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">사용자 · 공격자</text>
+
+  <rect x="250" y="200" width="180" height="56" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="340" y="234" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">API 게이트웨이</text>
+
+  <rect x="460" y="200" width="180" height="56" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="550" y="234" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">추론 서비스</text>
+
+  <rect x="670" y="200" width="180" height="56" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="760" y="226" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">모델</text>
+  <text x="760" y="246" font-size="13" fill="#444" text-anchor="middle">저장소 · 학습 환경</text>
+
+  <line x1="222" y1="228" x2="246" y2="228" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <line x1="432" y1="228" x2="456" y2="228" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+  <line x1="642" y1="228" x2="666" y2="228" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arw)"/>
+
+  <!-- 대응 -->
+  <text x="40" y="284" font-size="13" fill="#444">정상 요청과 공격 요청이</text>
+  <text x="40" y="303" font-size="13" fill="#444">같은 API로 들어온다</text>
+
+  <text x="250" y="284" font-size="13" fill="#2d6a4f">· 입력 크기 검증</text>
+  <text x="250" y="303" font-size="13" fill="#2d6a4f">· 속도 제한 · 할당량</text>
+  <text x="250" y="322" font-size="13" fill="#2d6a4f">· logprob 노출 제한</text>
+
+  <text x="460" y="284" font-size="13" fill="#2d6a4f">· 자원 할당 · 타임아웃</text>
+  <text x="460" y="303" font-size="13" fill="#2d6a4f">· 대기열 상한 · 확장</text>
+  <text x="460" y="322" font-size="13" fill="#2d6a4f">· 점진적 성능 저하</text>
+  <text x="460" y="341" font-size="13" fill="#2d6a4f">· 샌드박스</text>
+
+  <text x="670" y="284" font-size="13" fill="#2d6a4f">· 접근 통제</text>
+  <text x="670" y="303" font-size="13" fill="#2d6a4f">· 중앙 모델 인벤토리</text>
+  <text x="670" y="322" font-size="13" fill="#2d6a4f">· 적대적 강건성 학습</text>
+  <text x="670" y="341" font-size="13" fill="#2d6a4f">· 워터마킹</text>
+
+  <!-- 관측 -->
+  <rect x="250" y="372" width="600" height="52" rx="6" fill="#fff4e0" stroke="#b45309" stroke-width="2"/>
+  <text x="266" y="396" font-size="14" font-weight="bold" fill="#1b1b1b">관측 — 전 구간</text>
+  <text x="266" y="415" font-size="13" fill="#444">로깅 · 자원 사용 모니터링 · 이상 탐지 (추출은 사용량이 아니라 패턴으로 잡는다)</text>
+
+  <text x="40" y="458" font-size="13" fill="#666">세 공격 모두 게이트웨이를 지나 들어오므로, 입구의 토큰 단위 상한이 세 피해를 함께 줄인다</text>
+</svg>
