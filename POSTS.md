@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **885편** · 갱신 2026-12-01
+총 **887편** · 갱신 2026-12-01
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -741,10 +741,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 178편
+## 주식·재무 (finance) — 180편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-01 | [무형자산 잔존가치 — 영으로 보는 원칙과 두 예외, 상각이 멈추는 경우](posts/Finance/statements/2026-12-01-intangible-residual-value-zero-presumption/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1038호 무형자산 (문단 100~104) | 실행 검증 |
+| 2026-12-01 | [무형자산 상각 방법 — 수익기준 상각이 막혀 있는 이유와 수익 한도 계약의 예외](posts/Finance/statements/2026-12-01-intangible-amortisation-method-revenue-based/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1038호 무형자산(문단 98A~98C는 2016-01-01 이후 시작하는 회계연도부터 적용) | 실행 검증 |
 | 2026-11-30 | [비지배지분이 있는 현금창출단위의 영업권 손상 — 영업권 총액 환산과 손상차손 배분](posts/Finance/statements/2026-11-30-goodwill-impairment-nci-gross-up/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 90·104, 부록 C1~C9) | 실행 검증 |
 | 2026-11-30 | [영업권 배분 단위와 영업 처분 — 상대적 가치로 떼어 내는 영업권](posts/Finance/statements/2026-11-30-goodwill-allocation-disposal-relative-value/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 80~87·90·96) | 실행 검증 |
 | 2026-11-29 | [현금창출단위 손상차손환입 배분 — 영업권 제외와 개별 자산 상한](posts/Finance/statements/2026-11-29-cgu-impairment-reversal-allocation-cap/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 104·105, 117~125) | 실행 검증 |
