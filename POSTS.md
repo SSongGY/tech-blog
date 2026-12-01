@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **889편** · 갱신 2026-12-02
+총 **891편** · 갱신 2026-12-02
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -160,10 +160,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 301편
+## 기술사 (pe) — 303편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-02 | [무제한 소비(Unbounded Consumption)와 Denial of Wallet — LLM 서비스의 자원·비용 공격](posts/PE/security/2026-12-02-unbounded-consumption-denial-of-wallet/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
+| 2026-12-02 | [애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계](posts/PE/security/2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md) | 중급 | NIST SP 800-218 SSDF 1.1 (2022-02), NIST IR 8397 (2021-10), NIST SP 800-204D (2024-02) | 문서 근거 |
 | 2026-12-01 | [벡터·임베딩 취약점 — RAG의 접근 통제, 임베딩 역전, 문서 오염](posts/PE/security/2026-12-01-vector-embedding-weaknesses-rag/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
 | 2026-12-01 | [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](posts/PE/security/2026-12-01-system-prompt-leakage-controls-outside-llm/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
 | 2026-12-01 | [사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무](posts/PE/security/2026-12-01-c-scrm-nist-sp-800-161r1-levels-practices/index.md) | 중급 | NIST SP 800-161 Rev. 1 (2022-05, 2024-11-01 갱신판), NIST SP 800-53 Rev. 5, NIST SP 800-39 (2011-03) | 문서 근거 |
