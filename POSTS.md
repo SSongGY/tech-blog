@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **882편** · 갱신 2026-12-01
+총 **885편** · 갱신 2026-12-01
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 125편
+## DB문법 (basics) — 126편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-01 | [그룹별 최신 N건만 남기고 지우기 — DELETE와 ROW_NUMBER](posts/Database/sql-basics/2026-12-01-delete-keep-latest-n-per-group/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-30 | [선입선출(FIFO) 매칭 — 입고 묶음과 출고를 누적 합 구간 겹침으로 짝짓기](posts/Database/sql-basics/2026-11-30-sql-fifo-matching-cumulative-ranges/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-29 | [겹치는 예약 구간을 하나로 합치기 — LAG 대신 누적 MAX로 끊는 자리 찾기](posts/Database/sql-basics/2026-11-29-sql-merge-overlapping-intervals/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-28 | [로그인·로그아웃 행을 한 줄 구간으로 — 시작·종료 이벤트 짝짓기](posts/Database/sql-basics/2026-11-28-sql-pair-start-end-events/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -159,10 +160,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 300편
+## 기술사 (pe) — 301편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-01 | [벡터·임베딩 취약점 — RAG의 접근 통제, 임베딩 역전, 문서 오염](posts/PE/security/2026-12-01-vector-embedding-weaknesses-rag/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
 | 2026-12-01 | [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](posts/PE/security/2026-12-01-system-prompt-leakage-controls-outside-llm/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
 | 2026-12-01 | [사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무](posts/PE/security/2026-12-01-c-scrm-nist-sp-800-161r1-levels-practices/index.md) | 중급 | NIST SP 800-161 Rev. 1 (2022-05, 2024-11-01 갱신판), NIST SP 800-53 Rev. 5, NIST SP 800-39 (2011-03) | 문서 근거 |
 | 2026-11-30 | [NIST AI 600-1 생성형 AI 프로파일 — 12가지 위험과 3갈래 분류](posts/PE/ai/2026-11-30-nist-ai-600-1-genai-profile-12-risks/index.md) | 중급 | NIST AI 600-1 Generative AI Profile (2024-07), NIST AI 100-1 AI RMF 1.0 (2023-01) | 문서 근거 |
@@ -487,10 +489,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 89편
+## 일반 (general) — 90편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-01 | [Xor 필터 — 블룸 필터보다 적은 비트로 같은 오탐률](posts/Architecture/datastructure/2026-12-01-xor-filter-bits-per-key-vs-bloom/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-30 | [파이썬 dict 해시 충돌 — 해시가 같은 정수 3만 2천 개가 set 하나를 3.5초 걸리게 한다](posts/Language/python/2026-11-30-python-dict-hash-collision-quadratic/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-11-29 | [퓨니코드 — 한글 도메인이 xn-- 로 바뀌는 계산을 RFC 3492대로 직접 해 보기](posts/Backend/network/2026-11-29-punycode-rfc3492-by-hand/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-28 | [하이브리드 논리 시계(HLC) — 물리 시계 오차 안에서 인과 순서를 지키는 타임스탬프](posts/Architecture/datastructure/2026-11-28-hybrid-logical-clock-hlc/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
