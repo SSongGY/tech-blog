@@ -1,0 +1,105 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Network\http\2026-12-02-hpack-http2-header-compression
+# 명령      : python run_hpack.py
+# 수행 시각 : 2026-12-02 19:17 (대한민국 표준시)
+# 소요      : 0.1초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+Python 3.13.5 · 허프만 부호화 없음(H=0)
+
+[1] 정수 표현 — 부록 C.1
+     10 를 5비트 접두로 → 0a
+   1337 를 5비트 접두로 → 1f 9a 0a
+     42 를 8비트 접두로 → 2a
+
+[2] 요청 3개 — 부록 C.3 (동적 표 4096옥텟)
+  요청 1: 20옥텟 (HTTP/1.1 식 68바이트) · RFC 와 일치=True · 복호화 일치=True
+      8286 8441 0f77 7777 2e65 7861 6d70 6c65 2e63 6f6d
+      [62] (s =  57) :authority: www.example.com
+      표 크기: 57 / 4096
+  요청 2: 14옥텟 (HTTP/1.1 식 93바이트) · RFC 와 일치=True · 복호화 일치=True
+      8286 84be 5808 6e6f 2d63 6163 6865
+      [62] (s =  53) cache-control: no-cache
+      [63] (s =  57) :authority: www.example.com
+      표 크기: 110 / 4096
+  요청 3: 29옥텟 (HTTP/1.1 식 105바이트) · RFC 와 일치=True · 복호화 일치=True
+      8287 85bf 400a 6375 7374 6f6d 2d6b 6579 0c63 7573 746f 6d2d 7661 6c75 65
+      [62] (s =  54) custom-key: custom-value
+      [63] (s =  53) cache-control: no-cache
+      [64] (s =  57) :authority: www.example.com
+      표 크기: 164 / 4096
+
+[3] 응답 3개 — 부록 C.5 (동적 표 256옥텟)
+  응답 1: 70옥텟 (HTTP/1.1 식 110바이트) · RFC 와 일치=True · 복호화 일치=True
+      4803 3330 3258 0770 7269 7661 7465 611d 4d6f 6e2c 2032 3120 4f63 7420 3230 3133 2032 303a 3133 3a32 3120 474d 546e 1768 7474 7073 3a2f 2f77 7777 2e65 7861 6d70 6c65 2e63 6f6d
+      [62] (s =  63) location: https://www.example.com
+      [63] (s =  65) date: Mon, 21 Oct 2013 20:13:21 GMT
+      [64] (s =  52) cache-control: private
+      [65] (s =  42) :status: 302
+      표 크기: 222 / 256
+  응답 2: 8옥텟 (HTTP/1.1 식 110바이트) · RFC 와 일치=True · 복호화 일치=True
+      4803 3330 37c1 c0bf
+      밀려남: :status: 302
+      [62] (s =  42) :status: 307
+      [63] (s =  63) location: https://www.example.com
+      [64] (s =  65) date: Mon, 21 Oct 2013 20:13:21 GMT
+      [65] (s =  52) cache-control: private
+      표 크기: 222 / 256
+  응답 3: 98옥텟 (HTTP/1.1 식 204바이트) · RFC 와 일치=True · 복호화 일치=True
+      88c1 611d 4d6f 6e2c 2032 3120 4f63 7420 3230 3133 2032 303a 3133 3a32 3220 474d 54c0 5a04 677a 6970 7738 666f 6f3d 4153 444a 4b48 514b 425a 584f 5157 454f 5049 5541 5851 5745 4f49 553b 206d 6178 2d61 6765 3d33 3630 303b 2076 6572 7369 6f6e 3d31
+      밀려남: cache-control: private
+      밀려남: date: Mon, 21 Oct 2013 20:13:21 GMT
+      밀려남: location: https://www.example.com
+      밀려남: :status: 307
+      [62] (s =  98) set-cookie: foo=ASDJKHQKBZXOQWEOPIUAXQWEOIU; max-age=3600; version=1
+      [63] (s =  52) content-encoding: gzip
+      [64] (s =  65) date: Mon, 21 Oct 2013 20:13:22 GMT
+      표 크기: 215 / 256
+
+  부록 C.3·C.5 여섯 블록 전부 일치: True
+
+[4] API 요청 30개를 한 연결로 — 요청 1개는 HTTP/1.1 식으로 303바이트
+      :method: GET
+      :scheme: https
+      :authority: api.example.com
+      :path: /v1/orders/1000
+      accept: application/json
+      accept-encoding: gzip, deflate
+      user-agent: example-client/2.4.1 (linux; x86_64)
+      authorization: Bearer 3f9a1c7e5b2d4086a1c3e5f7092b4d6e8a0c2e4f
+      x-request-id: 6513270e269e0d37f2a74de452e6b438
+
+  정책                                   표 크기    첫 요청      2번째 이후 평균    30개 합계    원문 대비     밀려난 항목
+  A. 전부 색인에 넣는다                        4096     189           59.0     1,900    20.9%          1
+  A. 전부 색인에 넣는다                         512     189          116.0     3,552    39.1%        113
+  A. 전부 색인에 넣는다                         256     189          189.0     5,670    62.4%        177
+  A. 전부 색인에 넣는다                           0     189          189.0     5,670    62.4%          0
+  B. 매번 바뀌는 값은 넣지 않는다                  4096     189           71.0     2,248    24.7%          0
+  B. 매번 바뀌는 값은 넣지 않는다                   512     189           71.0     2,248    24.7%          0
+  B. 매번 바뀌는 값은 넣지 않는다                   256     189          189.0     5,670    62.4%        117
+  B. 매번 바뀌는 값은 넣지 않는다                     0     189          189.0     5,670    62.4%          0
+  C. B + authorization 은 never-indexed   4096     190          120.0     3,670    40.4%          0
+  C. B + authorization 은 never-indexed    512     190          120.0     3,670    40.4%          0
+  C. B + authorization 은 never-indexed    256     190          120.0     3,670    40.4%          0
+  C. B + authorization 은 never-indexed      0     190          190.0     5,700    62.7%          0
+
+[4-2] 같은 요청을 300개로 늘리면 — 동적 표 4096옥텟
+  정책                                      2번째 이후 평균    가장 큰 블록    100옥텟 넘는 블록     밀려난 항목
+  A. 전부 색인에 넣는다                                62.6        177              9        577
+  B. 매번 바뀌는 값은 넣지 않는다                          71.0         71              0          0
+
+[5] 복호화기가 헤더 블록 하나를 건너뛰면
+  순서대로 받은 복호화기:
+      4008 782d 7465 6e61 6e74 0561 6c70 6861 4008 782d 7265 6769 6f6e 0573 656f 756c → [('x-tenant', 'alpha'), ('x-region', 'seoul')]
+      4007 782d 7472 6163 6502 6f6e                        → [('x-trace', 'on')]
+      bf                                                   → [('x-region', 'seoul')]
+      c0                                                   → [('x-tenant', 'alpha')]
+  두 번째 블록을 못 받은 복호화기:
+      4008 782d 7465 6e61 6e74 0561 6c70 6861 4008 782d 7265 6769 6f6e 0573 656f 756c → [('x-tenant', 'alpha'), ('x-region', 'seoul')]
+      (건너뜀)
+      bf                                                   → [('x-tenant', 'alpha')]
+      c0                                                   → HpackError: 색인 64 에 해당하는 항목이 없다

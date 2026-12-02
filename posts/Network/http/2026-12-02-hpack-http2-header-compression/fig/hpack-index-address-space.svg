@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#555"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#9d0208"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="360" fill="#ffffff"/>
+  <text x="440" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">HPACK 색인 주소 공간 — 정적 표 뒤에 동적 표가 이어진다</text>
+
+  <text x="180" y="62" text-anchor="middle" font-size="14" fill="#444">정적 표 — 61개 고정 (색인 1~61)</text>
+  <text x="600" y="62" text-anchor="middle" font-size="14" fill="#444">동적 표 — 연결마다 새로 채움 (색인 62~)</text>
+
+  <!-- 정적 표 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="30" y="76" width="110" height="70" rx="4" fill="#f4f4f4" stroke="#777"/>
+    <text x="85" y="100" font-size="14" font-weight="bold" fill="#222">1</text>
+    <text x="85" y="124" fill="#555">:authority</text>
+    <rect x="140" y="76" width="50" height="70" rx="4" fill="#f4f4f4" stroke="#777"/>
+    <text x="165" y="116" font-size="14" fill="#555">…</text>
+    <rect x="190" y="76" width="140" height="70" rx="4" fill="#f4f4f4" stroke="#777"/>
+    <text x="260" y="100" font-size="14" font-weight="bold" fill="#222">61</text>
+    <text x="260" y="124" fill="#555">www-authenticate</text>
+  </g>
+
+  <!-- 동적 표: 응답 1을 보낸 뒤의 상태 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="360" y="76" width="120" height="70" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/>
+    <text x="420" y="98" font-size="14" font-weight="bold" fill="#222">62</text>
+    <text x="420" y="118" fill="#222">location</text>
+    <text x="420" y="136" fill="#555">63옥텟</text>
+    <rect x="480" y="76" width="120" height="70" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/>
+    <text x="540" y="98" font-size="14" font-weight="bold" fill="#222">63</text>
+    <text x="540" y="118" fill="#222">date</text>
+    <text x="540" y="136" fill="#555">65옥텟</text>
+    <rect x="600" y="76" width="120" height="70" rx="4" fill="#e9f5ee" stroke="#2d6a4f"/>
+    <text x="660" y="98" font-size="14" font-weight="bold" fill="#222">64</text>
+    <text x="660" y="118" fill="#222">cache-control</text>
+    <text x="660" y="136" fill="#555">52옥텟</text>
+    <rect x="720" y="76" width="120" height="70" rx="4" fill="#fbe9ea" stroke="#9d0208"/>
+    <text x="780" y="98" font-size="14" font-weight="bold" fill="#222">65</text>
+    <text x="780" y="118" text-anchor="middle" fill="#222">:status: 302</text>
+    <text x="780" y="136" fill="#555">42옥텟</text>
+  </g>
+  <text x="600" y="168" text-anchor="middle" font-size="13" fill="#555">합계 222옥텟 / 최대 256옥텟</text>
+
+  <!-- 넣는 자리 -->
+  <rect x="330" y="226" width="180" height="50" rx="6" fill="#e9f5ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="420" y="248" text-anchor="middle" font-size="14" fill="#222">:status: 307</text>
+  <text x="420" y="266" text-anchor="middle" font-size="13" fill="#555">새 항목 42옥텟</text>
+  <line x1="372" y1="224" x2="372" y2="150" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="384" y="196" font-size="13" fill="#2d6a4f">넣는 자리: 맨 앞</text>
+
+  <!-- 밀려나는 자리 -->
+  <line x1="828" y1="148" x2="828" y2="222" stroke="#9d0208" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="816" y="196" text-anchor="end" font-size="13" fill="#9d0208">밀려나는 자리: 맨 뒤</text>
+  <text x="840" y="246" text-anchor="end" font-size="13" fill="#9d0208">:status: 302 삭제</text>
+
+  <text x="30" y="312" font-size="13" fill="#222">222 + 42 = 264옥텟은 256을 넘는다. 가장 오래된 65번을 먼저 지우고(180옥텟) 새 항목을 62번에 넣는다(222옥텟).</text>
+  <text x="30" y="334" font-size="13" fill="#222">남아 있던 항목은 색인이 하나씩 커진다 — location은 62에서 63이 된다.</text>
+</svg>
