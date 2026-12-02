@@ -744,3 +744,4 @@
 | 2026-12-02 | pe-318 | PE | 무제한 소비(Unbounded Consumption)와 Denial of Wallet — LLM 서비스의 자원·비용 공격 |
 | 2026-12-02 | pe-319 | PE | 애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계 |
 | 2026-12-02 | db-140 | Database | 상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리 |
+| 2026-12-02 | pe-320 | PE | 멀티모달 LLM 연결부 — 선형 투영·Q-Former·게이트 교차 어텐션 |

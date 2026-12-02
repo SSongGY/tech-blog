@@ -9174,7 +9174,7 @@ topics:
     angle: "인코더·LLM을 고정하고 연결부만 학습하는 이유를 LLaVA·BLIP-2·Flamingo 세 설계로 비교"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-321
     title: "평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유"
     category: PE

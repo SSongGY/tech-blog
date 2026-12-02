@@ -92,6 +92,8 @@ Flamingo의 Perceiver Resampler가 가변 개수의 특징을 64개 토큰으로
 
 > 함께 보기: [RLHF — 사람 피드백 강화학습의 SFT·보상 모델·PPO 3단계](../../emerging-tech/2026-10-13-rlhf-sft-reward-model-ppo/index.md)
 
+> 개념 정리: [멀티모달 LLM 연결부 — 선형 투영·Q-Former·게이트 교차 어텐션](../../emerging-tech/2026-12-02-multimodal-llm-connector-projection-qformer-gated-xattn/index.md)
+
 끝
 
 ## 답안 작성 메모
