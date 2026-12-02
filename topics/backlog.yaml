@@ -9252,3 +9252,14 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-324
+    title: "군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "내부 지표 세 가지가 응집도와 분리도를 각각 어떻게 식으로 만드는지, 볼록 군집 편향이 왜 공통으로 생기는지, 엘보 기법과 무엇이 다른지를 같은 데이터로 계산해 비교한다"
+    code: none
+    origin: exam
+    status: todo

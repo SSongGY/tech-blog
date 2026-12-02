@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **898편** · 갱신 2026-12-02
+총 **900편** · 갱신 2026-12-03
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -589,10 +589,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 156편
+## 기출문제 (exam) — 158편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-03 | [기출문제 — 실루엣 계수](posts/PE/exam/2026-12-03-silhouette-coefficient/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 문서, R cluster 2.1.8.1 문서, Rousseeuw, J. Comput. Appl. Math. 20 (1987) | 실행 검증 |
+| 2026-12-03 | [기출문제 — SIEM과 SOAR 비교](posts/PE/exam/2026-12-03-siem-vs-soar/index.md) | 중급 | NIST SP 800-61r3 (2025-04), NIST SP 800-92 (2006-09), NIST CSF 2.0 (2024-02), ASD·CISA Implementing SIEM and SOAR Platforms (2025-05-27) | 문서 근거 |
 | 2026-12-02 | [기출문제 — 요구사항 추적표(RTM)](posts/PE/exam/2026-12-02-requirements-traceability-matrix/index.md) | 중급 | NASA Systems Engineering Handbook §6.2 (웹판, 2023-07-26 갱신), FDA General Principles of Software Validation V2.0 (2002-01) | 문서 근거 |
 | 2026-12-02 | [기출문제 — PR 곡선과 ROC 곡선 비교](posts/PE/exam/2026-12-02-pr-curve-vs-roc-curve/index.md) | 중급 | Python 3.13.5, Saito·Rehmsmeier, PLoS ONE 10(3) e0118432 (2015), scikit-learn 1.9.1 문서, Fawcett, Pattern Recognition Letters 27(8) (2006) | 실행 검증 |
 | 2026-12-02 | [기출문제 — 멀티모달 LLM(Multimodal LLM)의 구성과 학습 단계](posts/PE/exam/2026-12-02-multimodal-llm-architecture/index.md) | 중급 | Yin et al., arXiv:2306.13549v4 (2024-11-29, National Science Review 게재), Liu et al., LLaVA, arXiv:2304.08485v2 (NeurIPS 2023), Alayrac et al., Flamingo, arXiv:2204.14198v2 (NeurIPS 2022), Li et al., BLIP-2, arXiv:2301.12597v3 (2023-06), Radford et al., CLIP, arXiv:2103.00020v1 (2021-02) | 문서 근거 |
