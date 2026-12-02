@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="fw" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="bw" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">요구사항 추적표가 잇는 산출물 — 양방향 추적</text>
+
+  <!-- chain boxes -->
+  <g font-size="14" fill="#1f2937" text-anchor="middle">
+    <rect x="20" y="110" width="140" height="64" rx="8" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="90" y="138">시스템 요구사항</text>
+    <text x="90" y="158" font-size="13" fill="#4b5563">상위·출처</text>
+
+    <rect x="195" y="110" width="140" height="64" rx="8" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="265" y="138">SW 요구사항</text>
+    <text x="265" y="158" font-size="13" fill="#4b5563">REQ-ID</text>
+
+    <rect x="370" y="110" width="140" height="64" rx="8" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="440" y="138">설계 명세</text>
+    <text x="440" y="158" font-size="13" fill="#4b5563">모듈·인터페이스</text>
+
+    <rect x="545" y="110" width="140" height="64" rx="8" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="615" y="138">소스 코드</text>
+    <text x="615" y="158" font-size="13" fill="#4b5563">모듈·함수</text>
+
+    <rect x="720" y="110" width="140" height="64" rx="8" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="790" y="138">시험 케이스</text>
+    <text x="790" y="158" font-size="13" fill="#4b5563" text-anchor="middle">단위·통합·시스템</text>
+
+    <rect x="290" y="260" width="300" height="56" rx="8" fill="#fff7ed" stroke="#b45309"/>
+    <text x="440" y="285">위험 분석 결과</text>
+    <text x="440" y="304" font-size="13" fill="#4b5563">요구사항·코드·시험이 함께 추적</text>
+  </g>
+
+  <!-- forward arrows (top) -->
+  <g stroke="#2d6a4f" stroke-width="2" fill="none" marker-end="url(#fw)">
+    <line x1="160" y1="122" x2="193" y2="122"/>
+    <line x1="335" y1="122" x2="368" y2="122"/>
+    <line x1="510" y1="122" x2="543" y2="122"/>
+    <line x1="685" y1="122" x2="718" y2="122"/>
+  </g>
+  <!-- backward arrows (bottom) -->
+  <g stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#bw)">
+    <line x1="195" y1="164" x2="162" y2="164"/>
+    <line x1="370" y1="164" x2="337" y2="164"/>
+    <line x1="545" y1="164" x2="512" y2="164"/>
+    <line x1="720" y1="164" x2="687" y2="164"/>
+  </g>
+
+  <!-- risk links -->
+  <g stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4" fill="none">
+    <line x1="265" y1="174" x2="350" y2="260"/>
+    <line x1="615" y1="174" x2="530" y2="260"/>
+    <line x1="790" y1="174" x2="580" y2="262"/>
+  </g>
+
+  <!-- legend -->
+  <g font-size="14">
+    <line x1="60" y1="66" x2="110" y2="66" stroke="#2d6a4f" stroke-width="2" marker-end="url(#fw)"/>
+    <text x="120" y="71" fill="#2d6a4f">순방향 — 요구사항이 빠짐없이 구현·시험됐는가</text>
+    <line x1="110" y1="90" x2="60" y2="90" stroke="#b45309" stroke-width="2" marker-end="url(#bw)"/>
+    <text x="120" y="95" fill="#b45309">역방향 — 산출물마다 근거 요구사항이 있는가</text>
+  </g>
+
+  <text x="440" y="345" text-anchor="middle" font-size="13" fill="#4b5563">RTM은 이 링크를 행(요구사항 ID) × 열(산출물) 표로 기록한 것이다</text>
+</svg>
