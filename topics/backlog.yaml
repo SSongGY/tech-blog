@@ -9186,3 +9186,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-322
+    title: "요구사항 추적성(Requirements Traceability)"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "순방향·역방향·양방향 추적의 정의와 V모델 단계별 추적 링크, 추적 누락이 만드는 금도금·미검증 요구사항"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-323
+    title: "의도 기반 네트워킹(IBN, Intent-Based Networking)"
+    category: PE
+    subcategory: network
+    track: pe
+    tags: [정보관리기술사, network, 개념정리]
+    difficulty: 중급
+    angle: "RFC 9315의 의도 정의·6대 원칙·수명주기(이행·보증)와 정책 기반 관리(PBNM)·서비스 모델과의 차이"
+    code: none
+    origin: exam
+    status: todo
