@@ -9174,7 +9174,7 @@ topics:
     angle: "인코더·LLM을 고정하고 연결부만 학습하는 이유를 LLaVA·BLIP-2·Flamingo 세 설계로 비교"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-321
     title: "평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유"
     category: PE
@@ -9208,3 +9208,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-140
+    title: "상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, top-n, window-function, basics]
+    difficulty: 입문
+    angle: "매출 상위 3개 품목만 이름으로 보이고 나머지는 기타 한 줄로 합친다. ROW_NUMBER와 RANK가 동점에서 갈리는 것, 기타 줄을 맨 아래에 두는 정렬, 품목 수가 N 이하일 때 기타 줄이 생기지 않는 것을 재현한다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-054
+    title: "HPACK — HTTP/2가 헤더를 색인 번호로 줄이는 방식"
+    category: Network
+    subcategory: http
+    track: general
+    tags: [http2, hpack, compression, rfc7541]
+    difficulty: 중급
+    angle: "RFC 7541의 정수 표현·정적 표·동적 표를 직접 구현해 부록 C의 요청·응답 예제 바이트를 그대로 재현하고, 같은 연결에서 요청이 거듭될수록 헤더 블록이 몇 바이트로 줄어드는지 잰다"
+    code: python
+    origin: manual
+    status: writing

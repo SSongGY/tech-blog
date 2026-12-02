@@ -1,0 +1,169 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-02-sql-top-n-and-others-bucket
+# 명령      : python top_n_others.py
+# 수행 시각 : 2026-12-02 19:09 (대한민국 표준시)
+# 소요      : 1.5초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[sale]  15행
+  컬럼         | 타입    | 제약
+  -------------+---------+---------
+  sale_id      | INTEGER | PK
+  store        | TEXT    | NOT NULL
+  product_name | TEXT    | NOT NULL
+  amount       | INTEGER | NOT NULL
+
+  sale_id | store | product_name | amount
+  --------+-------+--------------+-------
+        1 | 강남  | 노트북       |    300
+        2 | 강남  | 노트북       |    200
+        3 | 강남  | 모니터       |    200
+        4 | 강남  | 모니터       |    120
+        5 | 강남  | 키보드       |     90
+        6 | 강남  | 키보드       |     60
+        7 | 강남  | 마우스       |    100
+        8 | 강남  | 마우스       |     50
+        9 | 강남  | 헤드셋       |     90
+       10 | 강남  | 웹캠         |     50
+       11 | 강남  | 웹캠         |     30
+       12 | 강남  | 허브         |     60
+  … 3행 더 있음
+
+[1] 강남점 품목별 합계 — 전체 8줄
+    ('product_name', 'total')
+    ('노트북', 500)
+    ('모니터', 320)
+    ('마우스', 150)
+    ('키보드', 150)
+    ('헤드셋', 90)
+    ('웹캠', 80)
+    ('허브', 60)
+    ('거치대', 40)
+
+[2] 상위 3개 + 기타 — ROW_NUMBER(total DESC, product_name), 순번으로 정렬
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 500, 1, 36.0)
+    ('모니터', 320, 1, 23.0)
+    ('마우스', 150, 1, 10.8)
+    ('기타', 420, 5, 30.2)
+
+[3] 같은 질의를 ORDER BY total DESC 로만 정렬하면
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 500, 1, 36.0)
+    ('기타', 420, 5, 30.2)
+    ('모니터', 320, 1, 23.0)
+    ('마우스', 150, 1, 10.8)
+
+[4-1] 동점 — ROW_NUMBER 에서 product_name 을 빼면 (동점 순서를 정하지 않음)
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 500, 1, 36.0)
+    ('모니터', 320, 1, 23.0)
+    ('마우스', 150, 1, 10.8)
+    ('기타', 420, 5, 30.2)
+[4-2] 동점 — RANK() 로 바꾸면
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 500, 1, 36.0)
+    ('모니터', 320, 1, 23.0)
+    ('마우스', 150, 1, 10.8)
+    ('키보드', 150, 1, 10.8)
+    ('기타', 270, 4, 19.4)
+[4-3] 동점 — DENSE_RANK() 로 바꾸면
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 500, 1, 36.0)
+    ('모니터', 320, 1, 23.0)
+    ('마우스', 150, 1, 10.8)
+    ('키보드', 150, 1, 10.8)
+    ('기타', 270, 4, 19.4)
+[4-4] 세 함수가 매긴 번호를 나란히
+    ('product_name', 'total', 'row_number', 'rank', 'dense_rank')
+    ('노트북', 500, 1, 1, 1)
+    ('모니터', 320, 2, 2, 2)
+    ('마우스', 150, 3, 3, 3)
+    ('키보드', 150, 4, 3, 3)
+    ('헤드셋', 90, 5, 5, 4)
+    ('웹캠', 80, 6, 6, 5)
+    ('허브', 60, 7, 7, 6)
+    ('거치대', 40, 8, 8, 7)
+
+[5-1] 품목이 2개뿐인 판교점 — 상위 3개 + 기타
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 180, 1, 72.0)
+    ('모니터', 70, 1, 28.0)
+[5-2] 기타 줄을 항상 보이려면 — 0원짜리 기타 줄을 UNION ALL 로 깔아 둔다
+    ('label', 'total', 'product_count')
+    ('노트북', 180, 1)
+    ('모니터', 70, 1)
+    ('기타', 0, 0)
+
+[6-1] 품목 이름이 실제로 '기타'(악기)인 행을 넣으면 — GROUP BY label
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 500, 1, 27.9)
+    ('기타', 970, 7, 54.2)
+    ('모니터', 320, 1, 17.9)
+[6-2] 묶음 여부를 GROUP BY 에 같이 넣으면 — GROUP BY rn > 3, label
+    ('label', 'total', 'product_count', 'share_pct')
+    ('노트북', 500, 1, 27.9)
+    ('기타', 400, 1, 22.3)
+    ('모니터', 320, 1, 17.9)
+    ('기타', 570, 6, 31.8)
+
+[7-1] LIMIT + UNION ALL 방법의 결과
+    ('label', 'total')
+    ('노트북', 500)
+    ('모니터', 320)
+    ('마우스', 150)
+    ('기타', 420)
+[7-2] 실행계획 — ROW_NUMBER + CASE
+    QUERY PLAN
+    |--CO-ROUTINE (subquery-4)
+    |  |--CO-ROUTINE ranked
+    |  |  |--CO-ROUTINE (subquery-5)
+    |  |  |  |--CO-ROUTINE product_total
+    |  |  |  |  |--SCAN sale
+    |  |  |  |  `--USE TEMP B-TREE FOR GROUP BY
+    |  |  |  |--SCAN product_total
+    |  |  |  `--USE TEMP B-TREE FOR ORDER BY
+    |  |  `--SCAN (subquery-5)
+    |  |--SCAN ranked
+    |  `--USE TEMP B-TREE FOR GROUP BY
+    |--SCAN (subquery-4)
+    `--USE TEMP B-TREE FOR ORDER BY
+[7-3] 실행계획 — LIMIT + UNION ALL
+    QUERY PLAN
+    |--CO-ROUTINE (subquery-5)
+    |  `--COMPOUND QUERY
+    |     |--LEFT-MOST SUBQUERY
+    |     |  |--MATERIALIZE top_product
+    |     |  |  |--MATERIALIZE product_total
+    |     |  |  |  |--SCAN sale
+    |     |  |  |  `--USE TEMP B-TREE FOR GROUP BY
+    |     |  |  |--SCAN product_total
+    |     |  |  `--USE TEMP B-TREE FOR ORDER BY
+    |     |  `--SCAN top_product
+    |     `--UNION ALL
+    |        |--SCAN product_total
+    |        `--LIST SUBQUERY 4
+    |           |--SCAN product_total
+    |           `--USE TEMP B-TREE FOR ORDER BY
+    |--SCAN (subquery-5)
+    `--USE TEMP B-TREE FOR ORDER BY
+
+[7-4] VDBE 명령 수 — 품목당 판매 20건 (시드 고정)
+        품목 수      판매 행  ROW_NUMBER+CASE  LIMIT+UNION ALL  결과 같음
+         100     2,000           39,642           36,931  True
+       1,000    20,000          393,342          367,252  True
+      10,000   200,000        3,930,342        3,670,294  True
