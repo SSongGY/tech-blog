@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **896편** · 갱신 2026-12-02
+총 **898편** · 갱신 2026-12-02
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -750,10 +750,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 180편
+## 주식·재무 (finance) — 182편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-02 | [무형자산 재평가모형 — 활성시장이 있어야 쓸 수 있는 이유와 재평가잉여금의 이동](posts/Finance/statements/2026-12-02-intangible-revaluation-model-active-market/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1038호 무형자산 (문단 72~87) | 실행 검증 |
+| 2026-12-02 | [무형자산의 제거 — 처분손익 계산, 대체된 부분, 상각을 멈추는 날](posts/Finance/statements/2026-12-02-intangible-derecognition-disposal-gain-replacement/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1038호 무형자산 (문단 112~117) | 실행 검증 |
 | 2026-12-01 | [무형자산 잔존가치 — 영으로 보는 원칙과 두 예외, 상각이 멈추는 경우](posts/Finance/statements/2026-12-01-intangible-residual-value-zero-presumption/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1038호 무형자산 (문단 100~104) | 실행 검증 |
 | 2026-12-01 | [무형자산 상각 방법 — 수익기준 상각이 막혀 있는 이유와 수익 한도 계약의 예외](posts/Finance/statements/2026-12-01-intangible-amortisation-method-revenue-based/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1038호 무형자산(문단 98A~98C는 2016-01-01 이후 시작하는 회계연도부터 적용) | 실행 검증 |
 | 2026-11-30 | [비지배지분이 있는 현금창출단위의 영업권 손상 — 영업권 총액 환산과 손상차손 배분](posts/Finance/statements/2026-11-30-goodwill-impairment-nci-gross-up/index.md) | 심화 | Python 3.13.5, K-IFRS 제1036호 자산손상 (문단 90·104, 부록 C1~C9) | 실행 검증 |
