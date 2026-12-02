@@ -107,6 +107,8 @@ PR로 운영 비율에서의 오경보 부담을 본다.
 
 > 개념 정리: [머신러닝 모델 평가 지표 — 혼동행렬에서 정밀도와 재현율이 갈리는 곳](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
 
+> 개념 정리: [평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유](../../data-analysis/2026-12-03-average-precision-pr-curve-interpolation/index.md)
+
 > 함께 보기: [기출문제 — 혼동행렬로 정확도·정밀도·재현율·F1 계산과 해석](../2026-11-28-confusion-matrix-accuracy-precision-recall-f1/index.md)
 
 끝

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">PR 공간의 두 점 A·B 사이를 잇는 세 가지 방법</text>
+
+  <!-- 좌표 평면 -->
+  <rect x="80" y="80" width="400" height="320" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <text x="280" y="62" font-size="14" text-anchor="middle" fill="#374151">양성 20 · 음성 2000, 국소 편향 5</text>
+
+  <!-- 직선 보간과 개수 보간 사이 = 부풀려진 면적 -->
+  <polygon fill="#9d0208" fill-opacity="0.12" stroke="none"
+    points="137.1,125.7 422.9,354.3 365.7,340.8 308.6,321.6 251.4,291.9 194.3,240.0"/>
+
+  <!-- 계단 합 -->
+  <polyline fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 4"
+    points="137.1,125.7 137.1,354.3 422.9,354.3"/>
+  <!-- 직선 보간 -->
+  <line x1="137.1" y1="125.7" x2="422.9" y2="354.3" stroke="#9d0208" stroke-width="2.5"/>
+  <!-- 개수 보간 -->
+  <polyline fill="none" stroke="#2d6a4f" stroke-width="3"
+    points="137.1,125.7 194.3,240.0 251.4,291.9 308.6,321.6 365.7,340.8 422.9,354.3"/>
+  <circle cx="194.3" cy="240.0" r="4" fill="#2d6a4f"/>
+  <circle cx="251.4" cy="291.9" r="4" fill="#2d6a4f"/>
+  <circle cx="308.6" cy="321.6" r="4" fill="#2d6a4f"/>
+  <circle cx="365.7" cy="340.8" r="4" fill="#2d6a4f"/>
+
+  <!-- 끝점 -->
+  <circle cx="137.1" cy="125.7" r="6" fill="#1f2937"/>
+  <circle cx="422.9" cy="354.3" r="6" fill="#1f2937"/>
+  <text x="150" y="112" font-size="14" font-weight="bold" fill="#1f2937">A (TP 5, FP 5)</text>
+  <text x="372" y="386" font-size="14" font-weight="bold" fill="#1f2937">B (TP 10, FP 30)</text>
+
+  <text x="300" y="205" font-size="13" fill="#9d0208">직선 보간</text>
+  <text x="196" y="318" font-size="13" fill="#2d6a4f">개수 보간</text>
+  <text x="150" y="374" font-size="13" fill="#b45309">계단 합</text>
+
+  <!-- 축 눈금 -->
+  <text x="137.1" y="420" font-size="13" text-anchor="middle" fill="#374151">0.25</text>
+  <text x="422.9" y="420" font-size="13" text-anchor="middle" fill="#374151">0.50</text>
+  <text x="280" y="446" font-size="13" text-anchor="middle" fill="#374151">재현율 = TP / 전체 양성</text>
+  <text x="70" y="130" font-size="13" text-anchor="end" fill="#374151">0.50</text>
+  <text x="70" y="359" font-size="13" text-anchor="end" fill="#374151">0.25</text>
+  <text x="40" y="245" font-size="13" text-anchor="middle" fill="#374151" transform="rotate(-90 40 245)">정밀도 = TP / (TP+FP)</text>
+
+  <!-- 오른쪽 설명 -->
+  <rect x="520" y="80" width="330" height="96" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="536" y="104" font-size="14" font-weight="bold" fill="#b45309">① 계단 합 (AP)</text>
+  <text x="536" y="127" font-size="13" fill="#1f2937">오른쪽 끝점 B의 정밀도로 구간을 채운다</text>
+  <text x="536" y="150" font-size="13" fill="#1f2937">(0.50 − 0.25) × 0.25</text>
+  <text x="536" y="168" font-size="13" font-weight="bold" fill="#1f2937">구간 면적 0.0625</text>
+
+  <rect x="520" y="192" width="330" height="96" rx="6" fill="#f0fdf4" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="536" y="216" font-size="14" font-weight="bold" fill="#2d6a4f">② 개수 보간</text>
+  <text x="536" y="239" font-size="13" fill="#1f2937">TP를 1 늘릴 때마다 FP를 5 늘리고</text>
+  <text x="536" y="259" font-size="13" fill="#1f2937">정밀도를 다시 계산한다</text>
+  <text x="536" y="280" font-size="13" font-weight="bold" fill="#1f2937">구간 면적 0.0802</text>
+
+  <rect x="520" y="304" width="330" height="96" rx="6" fill="#fef2f2" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="536" y="328" font-size="14" font-weight="bold" fill="#9d0208">③ 직선 보간 (사다리꼴)</text>
+  <text x="536" y="351" font-size="13" fill="#1f2937">정밀도가 재현율에 비례해 준다고 본다</text>
+  <text x="536" y="371" font-size="13" fill="#1f2937">색칠한 부분만큼 면적이 늘어난다</text>
+  <text x="536" y="392" font-size="13" font-weight="bold" fill="#1f2937">구간 면적 0.0938 (②의 1.17배)</text>
+</svg>

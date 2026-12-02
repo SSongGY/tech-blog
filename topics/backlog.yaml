@@ -9185,7 +9185,7 @@ topics:
     angle: "PR 공간에서 직선 보간이 면적을 부풀리는 이유를 계산으로 보이고 계단 합 AP와 비교"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-322
     title: "요구사항 추적성(Requirements Traceability)"
     category: PE
@@ -9196,7 +9196,7 @@ topics:
     angle: "순방향·역방향·양방향 추적의 정의와 V모델 단계별 추적 링크, 추적 누락이 만드는 금도금·미검증 요구사항"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-323
     title: "의도 기반 네트워킹(IBN, Intent-Based Networking)"
     category: PE
