@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 392" width="880" height="392" font-family="Segoe UI, Malgun Gothic, sans-serif">
+  <rect x="0" y="0" width="880" height="392" fill="#fdfdfb"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55606e"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="34" font-size="17" font-weight="600" fill="#222">SIEM과 SOAR — 로그에서 조치까지 이어지는 자리</text>
+
+  <!-- 분석가 -->
+  <rect x="335" y="56" width="230" height="42" rx="5" fill="#f4f6f8" stroke="#55606e"/>
+  <text x="450" y="82" font-size="14" text-anchor="middle" fill="#222">보안 분석가 (관제 인력)</text>
+  <line x1="380" y1="98" x2="380" y2="136" stroke="#55606e" marker-end="url(#arrow)"/>
+  <text x="372" y="122" font-size="13" text-anchor="end" fill="#55606e">탐지 규칙 조정</text>
+  <line x1="520" y1="98" x2="520" y2="136" stroke="#55606e" marker-end="url(#arrow)"/>
+  <text x="528" y="122" font-size="13" fill="#55606e">위험한 조치는 승인</text>
+
+  <!-- 로그 출처 -->
+  <rect x="30" y="138" width="150" height="120" rx="5" fill="#eef2f7" stroke="#55606e"/>
+  <text x="46" y="164" font-size="15" font-weight="600" fill="#222">로그 출처</text>
+  <text x="46" y="190" font-size="13" fill="#333">방화벽 · 서버</text>
+  <text x="46" y="212" font-size="13" fill="#333">단말 · 클라우드</text>
+  <text x="46" y="234" font-size="13" fill="#333">애플리케이션</text>
+
+  <!-- SIEM -->
+  <rect x="220" y="138" width="210" height="120" rx="5" fill="#eaf0f6" stroke="#2b5c8a" stroke-width="1.5"/>
+  <text x="236" y="164" font-size="15" font-weight="600" fill="#2b5c8a">SIEM — 무슨 일인지 판단</text>
+  <text x="236" y="190" font-size="13" fill="#333">① 로그 수집 · 형식 통일</text>
+  <text x="236" y="212" font-size="13" fill="#333">② 여러 출처 상관 분석</text>
+  <text x="236" y="234" font-size="13" fill="#333">③ 경보 생성</text>
+
+  <!-- SOAR -->
+  <rect x="470" y="138" width="210" height="120" rx="5" fill="#f6f0e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="486" y="164" font-size="15" font-weight="600" fill="#b45309">SOAR — 정한 절차를 수행</text>
+  <text x="486" y="190" font-size="13" fill="#333">① 경보 접수 · 분류</text>
+  <text x="486" y="212" font-size="13" fill="#333">② 미리 정한 조치 수행</text>
+  <text x="486" y="234" font-size="13" fill="#333">③ 처리 내역 기록</text>
+
+  <!-- 조치 대상 -->
+  <rect x="720" y="138" width="130" height="120" rx="5" fill="#eef2f7" stroke="#55606e"/>
+  <text x="736" y="164" font-size="15" font-weight="600" fill="#222">조치 대상</text>
+  <text x="736" y="190" font-size="13" fill="#333">방화벽 차단</text>
+  <text x="736" y="212" font-size="13" fill="#333">단말 격리</text>
+  <text x="736" y="234" font-size="13" fill="#333">계정 잠금</text>
+
+  <line x1="180" y1="198" x2="218" y2="198" stroke="#55606e" marker-end="url(#arrow)"/>
+  <line x1="430" y1="198" x2="468" y2="198" stroke="#55606e" marker-end="url(#arrow)"/>
+  <line x1="680" y1="198" x2="718" y2="198" stroke="#55606e" marker-end="url(#arrow)"/>
+
+  <!-- 되먹임 -->
+  <path d="M575,258 L575,292 L325,292 L325,262" fill="none" stroke="#55606e" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="450" y="312" font-size="13" text-anchor="middle" fill="#55606e">처리 결과를 탐지 규칙 보정에 되돌린다</text>
+
+  <!-- 주석 -->
+  <rect x="30" y="330" width="820" height="44" rx="5" fill="#f4f6f8" stroke="#55606e"/>
+  <text x="46" y="357" font-size="13" fill="#333">SIEM의 출력(경보)이 SOAR의 입력이다. 경보가 부정확하면 SOAR는 틀린 조치를 빠르게 수행한다.</text>
+</svg>
