@@ -97,6 +97,8 @@ FDA 지침이 단계별 작업 목록에 넣은 추적 분석을 모으면 RTM�
 
 > 개념 정리: [요구공학 — 도출부터 검증까지 4단계](../../software-engineering/2026-09-18-requirements-engineering-four-phases/index.md)
 
+> 개념 정리: [요구사항 추적성 — 순방향·역방향 추적과 링크가 끊긴 자리](../../software-engineering/2026-12-03-requirements-traceability-forward-backward-links/index.md)
+
 > 함께 보기: [기출문제 — 불명확한 요구사항이 만드는 품질저하를 기술부채·코드스멜·리팩토링으로 설명하기](../2026-10-16-unclear-requirements-debt-smell-refactoring/index.md)
 
 끝

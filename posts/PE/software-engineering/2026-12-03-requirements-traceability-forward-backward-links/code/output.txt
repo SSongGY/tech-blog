@@ -1,0 +1,39 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\PE\software-engineering\2026-12-03-requirements-traceability-forward-backward-links
+# 명령      : python trace_links.py
+# 수행 시각 : 2026-12-03 04:10 (대한민국 표준시)
+# 소요      : 0.1초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+Python 3.13.5
+
+[추적 링크]
+  상위 요구사항  SYS-03, SYS-04
+  SW 요구사항  SR-010, SR-011, SR-012, SR-015
+  설계 구성요소  D-AUTH-01, D-AUTH-02, D-UI-07, D-LOG-09
+  소스 코드    SRC-login, SRC-lockout, SRC-theme, SRC-auditlog
+  검증       V-ST-021, V-UT-104, V-ST-040
+  시스템 위험   HZ-02
+  항목 18개, 링크 15개
+
+[1] 순방향 점검 — SW 요구사항에서 아래로
+  요구사항     설계           코드             검증                   판정
+  SR-010     D-AUTH-01      SRC-login        V-ST-021, V-UT-104     이어짐
+  SR-011     D-AUTH-02      SRC-lockout      -                      미검증 (검증 링크 없음)
+  SR-012     -              -                -                      미구현 (설계 링크 없음)
+  SR-015     D-UI-07        SRC-theme        V-ST-040               이어짐
+
+[2] 역방향 점검 — 산출물에서 위로
+  SR-015         부모 요구사항 없음
+  D-LOG-09       근거 요구사항 없음
+  부모가 없는 항목 2개
+
+[3] 영향 분석 — 링크를 따라 닿는 항목
+  SYS-03 변경 → 아래로 9개: SR-010, SR-011, D-AUTH-01, V-ST-021, V-UT-104, HZ-02, D-AUTH-02, SRC-login, SRC-lockout
+  V-UT-104 실패 → 위로 2개: SR-010, SYS-03
+  HZ-02 재평가 → 위로 3개: SR-010, SR-011, SYS-03
+  SRC-auditlog 수정 → 위로 1개: D-LOG-09  (요구사항에 닿지 않는다)
