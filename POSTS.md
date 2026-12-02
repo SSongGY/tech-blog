@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **900편** · 갱신 2026-12-03
+총 **902편** · 갱신 2026-12-03
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -161,10 +161,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 304편
+## 기술사 (pe) — 306편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-03 | [요구사항 추적성 — 순방향·역방향 추적과 링크가 끊긴 자리](posts/PE/software-engineering/2026-12-03-requirements-traceability-forward-backward-links/index.md) | 중급 | Python 3.13.5, NASA Systems Engineering Handbook §6.2 (웹판, 2023-07-26 갱신), NASA Software Engineering Handbook Ver D — SWE-052 (NPR 7150.2D), FDA General Principles of Software Validation V2.0 (2002-01), SEBoK v2.15 (2026-11-30) | 실행 검증 |
+| 2026-12-03 | [평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유](posts/PE/data-analysis/2026-12-03-average-precision-pr-curve-interpolation/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 문서, Davis·Goadrich, ICML 2006 (제23회) | 실행 검증 |
 | 2026-12-02 | [무제한 소비(Unbounded Consumption)와 Denial of Wallet — LLM 서비스의 자원·비용 공격](posts/PE/security/2026-12-02-unbounded-consumption-denial-of-wallet/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
 | 2026-12-02 | [애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계](posts/PE/security/2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md) | 중급 | NIST SP 800-218 SSDF 1.1 (2022-02), NIST IR 8397 (2021-10), NIST SP 800-204D (2024-02) | 문서 근거 |
 | 2026-12-02 | [멀티모달 LLM 연결부 — 선형 투영·Q-Former·게이트 교차 어텐션](posts/PE/emerging-tech/2026-12-02-multimodal-llm-connector-projection-qformer-gated-xattn/index.md) | 중급 | Liu et al., LLaVA, arXiv:2304.08485 (NeurIPS 2023), Li et al., BLIP-2, arXiv:2301.12597v3 (2023-06), Alayrac et al., Flamingo, arXiv:2204.14198v2 (NeurIPS 2022), Yin et al., arXiv:2306.13549v4 (2024-11-29) | 문서 근거 |
