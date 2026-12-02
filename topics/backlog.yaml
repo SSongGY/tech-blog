@@ -9230,3 +9230,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-181
+    title: "무형자산 재평가모형 — 활성시장이 있어야 쓸 수 있는 이유와 재평가잉여금의 이동"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, intangible, revaluation, k-ifrs]
+    difficulty: 중급
+    angle: "제1038호 문단 72~87. 활성시장 조건 때문에 대부분의 무형자산은 원가모형만 쓴다는 점, 재평가 증가·감소가 기타포괄손익과 당기손익으로 갈리는 순서, 활성시장이 없어진 뒤의 장부금액, 잉여금을 이익잉여금으로 옮기는 두 경로를 가상 회사 숫자로 계산한다"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-182
+    title: "무형자산의 제거 — 처분손익 계산, 대체된 부분, 상각을 멈추는 날"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, intangible, derecognition, k-ifrs]
+    difficulty: 중급
+    angle: "제1038호 문단 112~117. 처분과 폐기 두 경로, 처분손익을 수익으로 분류하지 않는 이유, 처분일을 통제 이전으로 정하는 것, 일부를 대체할 때 대체된 부분의 장부금액 추정, 쓰지 않아도 상각이 멈추지 않는다는 점을 가상 회사 숫자로 계산한다"
+    code: python
+    origin: manual
+    status: writing
