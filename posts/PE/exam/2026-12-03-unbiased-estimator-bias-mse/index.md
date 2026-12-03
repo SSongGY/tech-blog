@@ -93,6 +93,8 @@ MIT 수리통계 강의는 추정 절차를 고를 때 `E[δ(X) | θ] = θ`가 *
 
 > 관련 답안: [기출문제 — 잭나이프 기법의 편향 감소와 분산 추정](../2026-09-22-jackknife-resampling/index.md) — 같은 SS/n의 편향을 재표집으로 덜어내는 절차
 
+> 개념 정리: [크라메르-라오 하한과 피셔 정보 — 불편추정량의 분산이 내려갈 수 있는 한계](../../data-analysis/2026-12-04-cramer-rao-lower-bound-fisher-information/index.md)
+
 끝
 
 ## 답안 작성 메모

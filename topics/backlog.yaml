@@ -9262,7 +9262,7 @@ topics:
     angle: "내부 지표 세 가지가 응집도와 분리도를 각각 어떻게 식으로 만드는지, 볼록 군집 편향이 왜 공통으로 생기는지, 엘보 기법과 무엇이 다른지를 같은 데이터로 계산해 비교한다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-325
     title: "크라메르-라오 하한과 피셔 정보 — 불편추정량의 분산이 내려갈 수 있는 한계"
     category: PE
@@ -9273,7 +9273,7 @@ topics:
     angle: "점수 함수와 피셔 정보의 정의, 하한 유도(코시-슈바르츠), 하한을 달성하는 조건이 지수족이라는 점, 정규 평균에서 x̄가 하한을 달성함을 계산으로 확인"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-326
     title: "자기 인정 기술 부채(SATD) — 주석과 커밋에서 부채를 찾는 방법"
     category: PE

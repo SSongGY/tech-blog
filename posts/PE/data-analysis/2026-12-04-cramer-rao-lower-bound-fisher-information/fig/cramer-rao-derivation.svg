@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="450" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444444"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#222222">크라메르-라오 하한 — 점수 함수에서 하한까지 5단계</text>
+
+  <!-- 전제: 정칙 조건 -->
+  <rect x="30" y="44" width="820" height="44" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="440" y="72" text-anchor="middle" font-size="14" fill="#b45309">전제 — 정칙 조건 3가지: 지지집합이 θ와 무관 · ∂log p/∂θ가 존재 · 미분과 적분의 순서 교환</text>
+
+  <!-- 1행 -->
+  <rect x="30" y="112" width="240" height="86" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="150" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">① 로그우도</text>
+  <text x="150" y="170" text-anchor="middle" font-size="14" fill="#222222">log p(x | θ)</text>
+
+  <rect x="320" y="112" width="250" height="86" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="445" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">② 점수 함수 U</text>
+  <text x="445" y="168" text-anchor="middle" font-size="14" fill="#222222">U = ∂ log p / ∂θ</text>
+  <text x="445" y="188" text-anchor="middle" font-size="13" fill="#444444">E[U] = 0</text>
+
+  <rect x="620" y="112" width="230" height="86" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="735" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">③ 피셔 정보 I(θ)</text>
+  <text x="735" y="168" text-anchor="middle" font-size="14" fill="#222222">Var(U) = −E[∂²log p/∂θ²]</text>
+  <text x="735" y="188" text-anchor="middle" font-size="13" fill="#444444">독립 n개면 n · I₁(θ)</text>
+
+  <!-- 2행 -->
+  <rect x="30" y="250" width="240" height="86" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="150" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">④ 추정량 T와 U의 공분산</text>
+  <text x="150" y="308" text-anchor="middle" font-size="14" fill="#222222">E[T] = ψ(θ) 이면</text>
+  <text x="150" y="328" text-anchor="middle" font-size="14" fill="#222222">Cov(T, U) = ψ′(θ)</text>
+
+  <rect x="320" y="250" width="250" height="86" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="445" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">⑤ 코시-슈바르츠 부등식</text>
+  <text x="445" y="310" text-anchor="middle" font-size="14" fill="#222222">Cov(T,U)² ≤ Var(T) · Var(U)</text>
+
+  <rect x="620" y="250" width="230" height="86" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="735" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d6a4f">하한</text>
+  <text x="735" y="306" text-anchor="middle" font-size="14" fill="#222222">Var(T) ≥ ψ′(θ)² / I(θ)</text>
+  <text x="735" y="327" text-anchor="middle" font-size="13" fill="#444444">불편 T면 Var(T) ≥ 1 / I(θ)</text>
+
+  <!-- 등호 조건 -->
+  <rect x="320" y="366" width="530" height="56" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="585" y="390" text-anchor="middle" font-size="14" fill="#2d6a4f" font-weight="bold">등호 조건: U가 T의 일차식 (U = a₁(θ) + a₂(θ)·T)</text>
+  <text x="585" y="410" text-anchor="middle" font-size="13" fill="#222222">모든 θ에서 달성하면 분포는 T를 통계량으로 하는 1모수 지수족이다</text>
+
+  <!-- 화살표 -->
+  <line x1="270" y1="155" x2="316" y2="155" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="570" y1="155" x2="616" y2="155" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="400" y1="198" x2="220" y2="246" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="700" y1="198" x2="520" y2="246" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="270" y1="293" x2="316" y2="293" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="570" y1="293" x2="616" y2="293" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="735" y1="336" x2="735" y2="362" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
