@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="유형자산 후속 원가의 처리 흐름. 인식기준을 충족하지 않는 일상적 수선과 유지는 발생시점에 당기손익으로 인식한다. 부품 교체와 정기 종합검사 원가가 인식기준을 충족하면 장부금액에 더하고, 대체된 부분이나 직전 검사의 남은 장부금액은 제거한다. 그 장부금액을 정하기 어려우면 대체원가나 미래 검사의 추정원가를 지표로 쓴다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="520" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">유형자산을 산 뒤에 쓰는 돈의 처리 흐름</text>
+
+  <rect x="290" y="52" width="300" height="50" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="74" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">후속 원가 발생</text>
+  <text x="440" y="92" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">발생시점에 인식기준 적용 (문단 10)</text>
+
+  <path d="M440 102 L440 130" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="180" y="132" width="520" height="60" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="156" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">인식기준 두 가지를 모두 충족하는가 (문단 7)</text>
+  <text x="440" y="178" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">효익 유입 가능성이 높다 · 원가를 신뢰성 있게 측정할 수 있다</text>
+
+  <path d="M320 192 L180 236" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M560 192 L640 236" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="222" y="214" font-family="sans-serif" font-size="13" fill="#9d0208">아니오</text>
+  <text x="620" y="214" font-family="sans-serif" font-size="13" fill="#2d6a4f">예</text>
+
+  <rect x="30" y="238" width="300" height="86" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="180" y="262" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">일상적인 수선·유지 (문단 12)</text>
+  <text x="180" y="284" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">노무비·소모품비, 사소한 부품</text>
+  <text x="180" y="306" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">발생시점에 당기비용</text>
+
+  <rect x="400" y="238" width="210" height="86" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="505" y="262" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">부품 교체 (문단 13)</text>
+  <text x="505" y="284" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예: 내화벽돌, 항공기 좌석</text>
+  <text x="505" y="306" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">원가를 장부금액에 가산</text>
+
+  <rect x="630" y="238" width="220" height="86" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="740" y="262" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">정기 종합검사 (문단 14)</text>
+  <text x="740" y="284" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">일부 대체로 보아</text>
+  <text x="740" y="306" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">원가를 장부금액에 가산</text>
+
+  <path d="M505 324 L560 368" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M740 324 L680 368" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="400" y="370" width="450" height="60" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="625" y="394" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">옛 것의 남은 장부금액을 제거</text>
+  <text x="625" y="416" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">대체된 부분 · 직전 검사 요소 → 제거손익</text>
+
+  <path d="M625 430 L625 454" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="230" y="456" width="620" height="50" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="540" y="478" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">그 장부금액을 정하기 어려우면</text>
+  <text x="540" y="497" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">대체원가(문단 70)나 다음 검사의 추정원가(문단 14)를 지표로 쓴다</text>
+</svg>
