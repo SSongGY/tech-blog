@@ -9307,3 +9307,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-183
+    title: "유형자산 구성요소별 감가상각 — 유의적인 부분을 나누는 기준과 통째로 상각할 때 생기는 차이"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, ppe, depreciation, k-ifrs]
+    difficulty: 중급
+    angle: "제1016호 문단 43~49. 가상 항공사의 동체·엔진·좌석을 나눠 상각할 때와 통째로 25년 상각할 때의 연도별 비용과 교체 시점 제거손실 비교"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-184
+    title: "유형자산 후속 원가 — 일상 수선, 부품 교체, 정기 종합검사를 장부에 올리는 기준"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, ppe, subsequent-cost, k-ifrs]
+    difficulty: 중급
+    angle: "제1016호 문단 7·12·13·14·70. 가상 해운사 선박의 도크 검사 원가 자본화와 앞당긴 검사의 잔액 제거, 교체 부품 장부금액 추정"
+    code: python
+    origin: manual
+    status: writing

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="유형자산 원가를 유의적인 부분별로 나눠 각각의 내용연수로 감가상각한다. 내용연수와 상각방법이 같은 부분은 한 집단으로 묶을 수 있고, 개별로 유의적이지 않은 부분은 나머지 부분으로 모은다. 부분을 교체하면 대체된 부분의 장부금액을 제거한다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="500" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">유형자산 원가를 부분별로 나눠 상각하는 구조</text>
+
+  <rect x="290" y="52" width="300" height="50" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="74" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">유형자산 한 항목의 원가</text>
+  <text x="440" y="92" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">유의적인 부분별로 배분 (문단 43·44)</text>
+
+  <path d="M330 102 L120 146" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M400 102 L330 146" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M480 102 L550 146" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M550 102 L760 146" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="30" y="148" width="190" height="86" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="125" y="172" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">유의적인 부분 A</text>
+  <text x="125" y="194" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예: 동체</text>
+  <text x="125" y="214" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">자기 내용연수로 상각</text>
+
+  <rect x="240" y="148" width="190" height="86" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="335" y="172" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">유의적인 부분 B</text>
+  <text x="335" y="194" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예: 엔진</text>
+  <text x="335" y="214" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">자기 내용연수로 상각</text>
+
+  <rect x="450" y="148" width="190" height="86" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="545" y="172" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">같은 연수·방법 묶음</text>
+  <text x="545" y="194" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">한 집단으로 통합 가능</text>
+  <text x="545" y="214" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">(문단 45)</text>
+
+  <rect x="660" y="148" width="190" height="86" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="755" y="172" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">나머지 부분</text>
+  <text x="755" y="194" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">개별로 유의적이지 않음</text>
+  <text x="755" y="214" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">근사치로 상각 (문단 46)</text>
+
+  <path d="M440 236 L440 280" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="150" y="282" width="580" height="62" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="306" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">부분별 상각비의 합 = 그 기간의 감가상각비</text>
+  <text x="440" y="328" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">다른 자산의 원가에 들어가지 않으면 당기손익 (문단 48·49)</text>
+
+  <path d="M440 344 L440 386" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="388" width="800" height="90" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="440" y="412" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">부분을 교체할 때 (문단 13·70)</text>
+  <text x="440" y="436" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">새 부분 원가는 장부금액에 더하고, 대체된 부분의 장부금액은 제거한다</text>
+  <text x="440" y="458" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">별도로 상각했는지와 관계없이 제거 — 부분별로 상각했으면 교체 시점에 남은 금액이 작다</text>
+</svg>
