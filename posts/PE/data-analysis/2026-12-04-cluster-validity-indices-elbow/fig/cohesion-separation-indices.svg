@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="460" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444444"/>
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#222222">군집 타당성 지표 — 응집도와 분리도를 어떻게 묶는가</text>
+
+  <!-- 재료 두 가지 -->
+  <rect x="30" y="90" width="250" height="110" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="155" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#2d6a4f">응집도 (군집 안)</text>
+  <text x="155" y="146" text-anchor="middle" font-size="13" fill="#222222">같은 군집 점끼리 얼마나 가까운가</text>
+  <text x="155" y="170" text-anchor="middle" font-size="13" fill="#222222">a(i) · s_i · tr(W_k) = WSS</text>
+
+  <rect x="30" y="270" width="250" height="110" rx="8" fill="#eef2fa" stroke="#1d4e89" stroke-width="2"/>
+  <text x="155" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4e89">분리도 (군집 사이)</text>
+  <text x="155" y="326" text-anchor="middle" font-size="13" fill="#222222">다른 군집과 얼마나 떨어졌는가</text>
+  <text x="155" y="350" text-anchor="middle" font-size="13" fill="#222222">b(i) · d_ij · tr(B_k)</text>
+
+  <!-- 지표 네 가지 -->
+  <rect x="440" y="60" width="410" height="76" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="456" y="86" font-size="15" font-weight="bold" fill="#222222">① 실루엣  (b − a) / max(a, b)</text>
+  <text x="456" y="112" font-size="13" fill="#444444">점 하나 단위 · −1 ~ +1 · 클수록 좋다</text>
+
+  <rect x="440" y="150" width="410" height="76" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="456" y="176" font-size="15" font-weight="bold" fill="#222222">② Davies-Bouldin  평균 max (s_i + s_j) / d_ij</text>
+  <text x="456" y="202" font-size="13" fill="#444444">군집 쌍 단위 · 0 이상 · 작을수록 좋다</text>
+
+  <rect x="440" y="240" width="410" height="76" rx="8" fill="#fafafa" stroke="#444444" stroke-width="1.5"/>
+  <text x="456" y="266" font-size="15" font-weight="bold" fill="#222222">③ Calinski-Harabasz  tr(B)/tr(W) · (n−k)/(k−1)</text>
+  <text x="456" y="292" font-size="13" fill="#444444">분할 전체 단위 · 0 이상 · 클수록 좋다</text>
+
+  <rect x="440" y="330" width="410" height="76" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="456" y="356" font-size="15" font-weight="bold" fill="#b45309">④ 엘보 기법  WSS(k) 곡선의 꺾이는 점</text>
+  <text x="456" y="382" font-size="13" fill="#444444">지표가 아닌 판단 방법 · 분리도를 쓰지 않는다</text>
+
+  <!-- 화살표: 응집도 → 네 가지 -->
+  <line x1="280" y1="130" x2="436" y2="98" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="145" x2="436" y2="188" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="160" x2="436" y2="270" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="180" x2="436" y2="360" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-warn)"/>
+
+  <!-- 화살표: 분리도 → 세 가지 -->
+  <line x1="280" y1="290" x2="436" y2="110" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="305" x2="436" y2="200" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="320" x2="436" y2="284" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="440" y="440" text-anchor="middle" font-size="13" fill="#444444">세 지표 모두 중심·평균 거리를 쓰므로 볼록한 군집에서 높게 나온다 (scikit-learn 2.3.11.5~7 단점 항목)</text>
+</svg>

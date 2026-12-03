@@ -116,6 +116,8 @@ DBSCAN이 찾는 밀도 기반 군집 같은 개념에는 그렇지 않다고 �
 
 > 함께 보기: [기출문제 — 빅데이터 분석기법: 클러스터링, 필터링, 이상치 탐지](../2026-10-21-bigdata-clustering-filtering-outlier-detection/index.md)
 
+> 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
+
 끝
 
 ## 답안 작성 메모
