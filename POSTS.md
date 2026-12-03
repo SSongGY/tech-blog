@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **911편** · 갱신 2026-12-04
+총 **913편** · 갱신 2026-12-04
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -162,10 +162,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 307편
+## 기술사 (pe) — 309편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-04 | [크라메르-라오 하한과 피셔 정보 — 불편추정량의 분산이 내려갈 수 있는 한계](posts/PE/data-analysis/2026-12-04-cramer-rao-lower-bound-fisher-information/index.md) | 심화 | Python 3.13.5, MIT 18.655 Lecture 13, Kempthorne (Spring 2016) | 실행 검증 |
+| 2026-12-04 | [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](posts/PE/data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 User Guide, R cluster 2.1.8.1 문서 | 실행 검증 |
 | 2026-12-03 | [요구사항 추적성 — 순방향·역방향 추적과 링크가 끊긴 자리](posts/PE/software-engineering/2026-12-03-requirements-traceability-forward-backward-links/index.md) | 중급 | Python 3.13.5, NASA Systems Engineering Handbook §6.2 (웹판, 2023-07-26 갱신), NASA Software Engineering Handbook Ver D — SWE-052 (NPR 7150.2D), FDA General Principles of Software Validation V2.0 (2002-01), SEBoK v2.15 (2026-11-30) | 실행 검증 |
 | 2026-12-03 | [의도 기반 네트워킹(IBN, Intent-Based Networking)](posts/PE/network/2026-12-03-intent-based-networking-rfc9315/index.md) | 중급 | RFC 9315 (IRTF NMRG, 2022-10), RFC 9316 (IRTF NMRG, 2022-10), RFC 3198 (2001-11) | 문서 근거 |
 | 2026-12-03 | [평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유](posts/PE/data-analysis/2026-12-03-average-precision-pr-curve-interpolation/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 문서, Davis·Goadrich, ICML 2006 (제23회) | 실행 검증 |
