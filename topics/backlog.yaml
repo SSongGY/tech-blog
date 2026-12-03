@@ -9329,3 +9329,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-327
+    title: "무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인"
+    category: PE
+    subcategory: network
+    track: pe
+    tags: [정보관리기술사, network, 개념정리]
+    difficulty: 중급
+    angle: "802.11bn 초안 기준으로 이웃 AP가 TXOP·출력·빔을 맞추는 방식과 Wi-Fi 7 MLO와의 차이"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-328
+    title: "술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계"
+    category: PE
+    subcategory: database
+    track: pe
+    tags: [정보관리기술사, database, 개념정리]
+    difficulty: 중급
+    angle: "행 잠금이 없는 행을 못 지키는 이유, 술어 잠금의 교집합 판정, 인덱스 간격 잠금으로의 근사와 SSI 술어 잠금 비교"
+    code: none
+    origin: exam
+    status: todo

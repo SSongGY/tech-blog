@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="480" fill="#fbfbf8"/>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">802.11bn — 이웃 AP가 경쟁 대신 협력한다</text>
+  <text x="30" y="56" font-size="13" fill="#555">다중 AP 협력(MAPC)으로 간섭을 줄이고, 이동 도메인(SMD)으로 로밍 손실을 줄인다</text>
+
+  <!-- mobility domain -->
+  <rect x="30" y="76" width="820" height="300" rx="12" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="48" y="100" font-size="14" font-weight="bold" fill="#2d6a4f">이동 도메인(SMD) — 여러 AP를 한 도메인으로 묶는다</text>
+
+  <!-- AP1 -->
+  <rect x="90" y="122" width="200" height="56" rx="8" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="190" y="146" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">AP 1</text>
+  <text x="190" y="166" font-size="13" text-anchor="middle" fill="#555">TXOP 획득 · 협력 개시</text>
+
+  <!-- AP2 -->
+  <rect x="590" y="122" width="200" height="56" rx="8" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="690" y="146" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">AP 2 (이웃 BSS)</text>
+  <text x="690" y="166" font-size="13" text-anchor="middle" fill="#555">협력 참여</text>
+
+  <!-- coordination arrow -->
+  <line x1="294" y1="150" x2="586" y2="150" stroke="#2d6a4f" stroke-width="2.5" marker-end="url(#g)" marker-start="url(#g)"/>
+  <text x="440" y="138" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d6a4f">MAPC</text>
+  <text x="440" y="172" font-size="13" text-anchor="middle" fill="#333">Co-TDMA · Co-SR · Co-BF · Co-RTWT</text>
+
+  <!-- STAs -->
+  <rect x="100" y="250" width="180" height="44" rx="8" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="190" y="277" font-size="13" text-anchor="middle" fill="#1b1b1b">단말 A</text>
+  <rect x="600" y="250" width="180" height="44" rx="8" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="690" y="277" font-size="13" text-anchor="middle" fill="#1b1b1b">단말 B</text>
+
+  <line x1="190" y1="180" x2="190" y2="246" stroke="#3b3b3b" stroke-width="1.5" marker-end="url(#k)"/>
+  <line x1="690" y1="180" x2="690" y2="246" stroke="#3b3b3b" stroke-width="1.5" marker-end="url(#k)"/>
+  <text x="200" y="220" font-size="13" fill="#555">하향 전송</text>
+  <text x="700" y="220" font-size="13" fill="#555">하향 전송</text>
+
+  <!-- null steering hint -->
+  <line x1="290" y1="178" x2="596" y2="256" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="560" y="200" font-size="13" text-anchor="middle" fill="#9d0208">이웃 단말 간섭 → 널·출력 제어·시간 분할</text>
+
+  <!-- moving STA -->
+  <rect x="350" y="312" width="180" height="44" rx="8" fill="#fff7ec" stroke="#b45309" stroke-width="1.5"/>
+  <text x="440" y="339" font-size="13" font-weight="bold" text-anchor="middle" fill="#b45309">이동하는 단말</text>
+  <line x1="346" y1="334" x2="250" y2="334" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="248" y="352" font-size="13" text-anchor="end" fill="#b45309">옛 연결</text>
+  <line x1="534" y1="334" x2="626" y2="334" stroke="#b45309" stroke-width="2" marker-end="url(#o)"/>
+  <text x="632" y="352" font-size="13" fill="#b45309">새 연결을 먼저 맺는다</text>
+
+  <line x1="30" y1="394" x2="850" y2="394" stroke="#d8d8d2" stroke-width="1"/>
+  <text x="30" y="418" font-size="13" fill="#555">목표: EHT 대비 처리량(한 SINR 지점) · 95% 지연 · MPDU 손실을 각각 25% 이상 개선</text>
+  <text x="30" y="440" font-size="13" fill="#555">ELR · DRU · NPCA · DSO 같은 단일 AP 기능은 그림에서 뺐다</text>
+  <text x="30" y="462" font-size="13" fill="#555">MAPC 방식 이름은 802.11bn 초안 D1.4 기준이다</text>
+
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b3b3b"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+</svg>
