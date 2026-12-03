@@ -751,3 +751,4 @@
 | 2026-12-03 | pe-321 | PE | 평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유 |
 | 2026-12-03 | pe-322 | PE | 요구사항 추적성(Requirements Traceability) |
 | 2026-12-03 | db-141 | Database | 누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기 |
+| 2026-12-03 | pe-323 | PE | 의도 기반 네트워킹(IBN, Intent-Based Networking) |

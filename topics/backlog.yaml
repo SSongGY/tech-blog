@@ -9207,7 +9207,7 @@ topics:
     angle: "RFC 9315의 의도 정의·6대 원칙·수명주기(이행·보증)와 정책 기반 관리(PBNM)·서비스 모델과의 차이"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-140
     title: "상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리"
     category: Database

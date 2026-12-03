@@ -94,6 +94,8 @@ RFC 9315는 의도를 ① 운영 의도 ② 규칙 의도 ③ 서비스 의도 �
 
 > 함께 보기: [SDN과 NFV — 제어와 데이터 평면 분리](../../network/2026-09-28-sdn-nfv-control-data-plane/index.md)
 
+> 개념 정리: [의도 기반 네트워킹(IBN, Intent-Based Networking)](../../network/2026-12-03-intent-based-networking-rfc9315/index.md)
+
 끝
 
 ## 답안 작성 메모
