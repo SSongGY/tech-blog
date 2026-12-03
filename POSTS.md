@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **902편** · 갱신 2026-12-03
+총 **904편** · 갱신 2026-12-03
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -591,10 +591,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 158편
+## 기출문제 (exam) — 160편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-03 | [기출문제 — 불편추정량: 편향의 정의, n−1로 나누는 이유, 그리고 MSE](posts/PE/exam/2026-12-03-unbiased-estimator-bias-mse/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods §6.3.2 (2012), MIT 18.655 Lecture 13, Kempthorne (Spring 2016) | 실행 검증 |
+| 2026-12-03 | [기출문제 — 소프트웨어 기술 부채의 유형과 관리 방법](posts/PE/exam/2026-12-03-technical-debt-types-management/index.md) | 중급 | Dagstuhl Seminar 16162 Report (2016), Li·Avgeriou·Liang, JSS 101 (2015), Murillo et al., JSERD 11(1) (2023), Biazotto et al., IST 167 (2024) | 문서 근거 |
 | 2026-12-03 | [기출문제 — 실루엣 계수](posts/PE/exam/2026-12-03-silhouette-coefficient/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 문서, R cluster 2.1.8.1 문서, Rousseeuw, J. Comput. Appl. Math. 20 (1987) | 실행 검증 |
 | 2026-12-03 | [기출문제 — SIEM과 SOAR 비교](posts/PE/exam/2026-12-03-siem-vs-soar/index.md) | 중급 | NIST SP 800-61r3 (2025-04), NIST SP 800-92 (2006-09), NIST CSF 2.0 (2024-02), ASD·CISA Implementing SIEM and SOAR Platforms (2025-05-27) | 문서 근거 |
 | 2026-12-02 | [기출문제 — 요구사항 추적표(RTM)](posts/PE/exam/2026-12-02-requirements-traceability-matrix/index.md) | 중급 | NASA Systems Engineering Handbook §6.2 (웹판, 2023-07-26 갱신), FDA General Principles of Software Validation V2.0 (2002-01) | 문서 근거 |

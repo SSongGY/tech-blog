@@ -9263,3 +9263,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-325
+    title: "크라메르-라오 하한과 피셔 정보 — 불편추정량의 분산이 내려갈 수 있는 한계"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "점수 함수와 피셔 정보의 정의, 하한 유도(코시-슈바르츠), 하한을 달성하는 조건이 지수족이라는 점, 정규 평균에서 x̄가 하한을 달성함을 계산으로 확인"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-326
+    title: "자기 인정 기술 부채(SATD) — 주석과 커밋에서 부채를 찾는 방법"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "SATD의 정의, 주석·커밋·이슈에서 식별하는 방법과 한계, 정적 분석이 못 보는 설계 절충을 드러내는 이유, 관리 활동 8가지 중 식별·문서화와의 관계"
+    code: none
+    origin: exam
+    status: todo
