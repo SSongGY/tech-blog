@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="500" fill="#fbfbf8"/>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">팬텀 충돌 — 아직 없는 행과 부딪힌다</text>
+  <text x="30" y="56" font-size="13" fill="#555">위: 행 잠금만 걸 때 · 아래: 다음 키 잠금이 인덱스 간격까지 덮을 때 (조건 id &gt; 100)</text>
+
+  <!-- timeline -->
+  <text x="30" y="98" font-size="14" font-weight="bold" fill="#1b1b1b">T1</text>
+  <text x="30" y="158" font-size="14" font-weight="bold" fill="#1b1b1b">T2</text>
+  <line x1="70" y1="94" x2="850" y2="94" stroke="#d8d8d2" stroke-width="1"/>
+  <line x1="70" y1="154" x2="850" y2="154" stroke="#d8d8d2" stroke-width="1"/>
+
+  <rect x="80" y="74" width="230" height="40" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="195" y="92" font-size="13" text-anchor="middle" fill="#1b1b1b">① 조건 읽기 id &gt; 100</text>
+  <text x="195" y="108" font-size="13" text-anchor="middle" fill="#555">결과 1건 (102) · 102만 잠금</text>
+
+  <rect x="340" y="134" width="230" height="40" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="455" y="152" font-size="13" text-anchor="middle" fill="#1b1b1b">② INSERT id = 101 · COMMIT</text>
+  <text x="455" y="168" font-size="13" text-anchor="middle" fill="#555">잠긴 행과 겹치지 않아 통과</text>
+
+  <rect x="600" y="74" width="240" height="40" rx="6" fill="#fbe9e9" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="720" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="#9d0208">③ 같은 조건 재조회</text>
+  <text x="720" y="108" font-size="13" text-anchor="middle" fill="#9d0208">결과 2건 — 팬텀 읽기</text>
+
+  <line x1="30" y1="200" x2="850" y2="200" stroke="#d8d8d2" stroke-width="1"/>
+
+  <!-- index leaf -->
+  <text x="30" y="232" font-size="14" font-weight="bold" fill="#1b1b1b">인덱스 리프 (키 순서)</text>
+
+  <rect x="80" y="260" width="110" height="50" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="135" y="290" font-size="14" text-anchor="middle" fill="#1b1b1b">90</text>
+
+  <rect x="390" y="260" width="110" height="50" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="445" y="290" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">102</text>
+
+  <text x="290" y="290" font-size="13" text-anchor="middle" fill="#555">간격 (90, 102)</text>
+  <text x="650" y="290" font-size="13" text-anchor="middle" fill="#555">간격 (102, +∞)</text>
+
+  <!-- next-key lock span -->
+  <rect x="196" y="250" width="654" height="70" rx="8" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="210" y="244" font-size="13" font-weight="bold" fill="#2d6a4f">T1의 다음 키 잠금 범위 = 레코드 102 + 그 앞 간격 + 마지막 레코드 뒤 간격</text>
+
+  <!-- blocked insert -->
+  <line x1="290" y1="400" x2="290" y2="326" stroke="#9d0208" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="200" y="400" width="180" height="40" rx="6" fill="#fbe9e9" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="290" y="425" font-size="13" text-anchor="middle" fill="#9d0208">T2 INSERT 101 → 대기</text>
+  <text x="400" y="418" font-size="13" fill="#555">간격이 잠겨 있어 삽입 의도 잠금이 T1이 끝날 때까지 기다린다</text>
+
+  <line x1="30" y1="460" x2="850" y2="460" stroke="#d8d8d2" stroke-width="1"/>
+  <text x="30" y="484" font-size="13" fill="#555">조건 밖인 91~100 삽입도 같은 간격이라 막힌다 — 술어 잠금을 인덱스 구간으로 근사한 대가다</text>
+
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+</svg>
