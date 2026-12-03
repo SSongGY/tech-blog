@@ -9285,3 +9285,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-141
+    title: "누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, window-function, distinct, basics]
+    difficulty: 입문
+    angle: "날짜별 누적 고유 고객 수를 구할 때 COUNT(DISTINCT) OVER 가 SQLite 에서 에러가 나는 것을 재현하고, 첫 등장 행에 1을 붙여 SUM OVER 로 세는 방법과 상관 부질의 방법을 같은 답인지 대조하고 실행계획을 본다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-055
+    title: "diff는 바뀐 줄을 어떻게 찾는가 — Myers 알고리즘과 difflib가 다른 답을 내는 자리"
+    category: Tooling
+    subcategory: diff
+    track: general
+    tags: [diff, algorithm, lcs, python]
+    difficulty: 중급
+    angle: "Myers 1986 O(ND) 탐색을 논문대로 직접 구현해 최소 편집 수를 구하고, 같은 입력에 파이썬 difflib(Ratcliff-Obershelp 계열)가 최소가 아닌 편집을 내는 경우를 재현한다. 탐색한 대각선 수를 세어 D 에 비례하는지 확인한다"
+    code: python
+    origin: manual
+    status: todo
