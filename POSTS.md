@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **904편** · 갱신 2026-12-03
+총 **907편** · 갱신 2026-12-03
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 127편
+## DB문법 (basics) — 128편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-03 | [누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기](posts/Database/sql-basics/2026-12-03-sql-running-distinct-count/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-02 | [상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리](posts/Database/sql-basics/2026-12-02-sql-top-n-and-others-bucket/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-01 | [그룹별 최신 N건만 남기고 지우기 — DELETE와 ROW_NUMBER](posts/Database/sql-basics/2026-12-01-delete-keep-latest-n-per-group/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-30 | [선입선출(FIFO) 매칭 — 입고 묶음과 출고를 누적 합 구간 겹침으로 짝짓기](posts/Database/sql-basics/2026-11-30-sql-fifo-matching-cumulative-ranges/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -161,11 +162,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 306편
+## 기술사 (pe) — 307편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-03 | [요구사항 추적성 — 순방향·역방향 추적과 링크가 끊긴 자리](posts/PE/software-engineering/2026-12-03-requirements-traceability-forward-backward-links/index.md) | 중급 | Python 3.13.5, NASA Systems Engineering Handbook §6.2 (웹판, 2023-07-26 갱신), NASA Software Engineering Handbook Ver D — SWE-052 (NPR 7150.2D), FDA General Principles of Software Validation V2.0 (2002-01), SEBoK v2.15 (2026-11-30) | 실행 검증 |
+| 2026-12-03 | [의도 기반 네트워킹(IBN, Intent-Based Networking)](posts/PE/network/2026-12-03-intent-based-networking-rfc9315/index.md) | 중급 | RFC 9315 (IRTF NMRG, 2022-10), RFC 9316 (IRTF NMRG, 2022-10), RFC 3198 (2001-11) | 문서 근거 |
 | 2026-12-03 | [평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유](posts/PE/data-analysis/2026-12-03-average-precision-pr-curve-interpolation/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 문서, Davis·Goadrich, ICML 2006 (제23회) | 실행 검증 |
 | 2026-12-02 | [무제한 소비(Unbounded Consumption)와 Denial of Wallet — LLM 서비스의 자원·비용 공격](posts/PE/security/2026-12-02-unbounded-consumption-denial-of-wallet/index.md) | 중급 | OWASP Top 10 for LLM Applications 2025 (Version 2025, 2024-11-18) | 문서 근거 |
 | 2026-12-02 | [애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계](posts/PE/security/2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md) | 중급 | NIST SP 800-218 SSDF 1.1 (2022-02), NIST IR 8397 (2021-10), NIST SP 800-204D (2024-02) | 문서 근거 |
@@ -495,10 +497,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 91편
+## 일반 (general) — 92편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-03 | [diff는 바뀐 줄을 어떻게 찾는가 — Myers 알고리즘과 difflib가 다른 답을 내는 자리](posts/Tooling/diff/2026-12-03-myers-diff-vs-difflib/index.md) | 중급 | Python 3.13.5, git 2.54.0.windows.1 | 실행 검증 |
 | 2026-12-02 | [HPACK — HTTP/2가 헤더를 색인 번호로 줄이는 방식](posts/Network/http/2026-12-02-hpack-http2-header-compression/index.md) | 중급 | Python 3.13.5, RFC 7541 (2015-05), RFC 9113 (2022-06) | 실행 검증 |
 | 2026-12-01 | [Xor 필터 — 블룸 필터보다 적은 비트로 같은 오탐률](posts/Architecture/datastructure/2026-12-01-xor-filter-bits-per-key-vs-bloom/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-30 | [파이썬 dict 해시 충돌 — 해시가 같은 정수 3만 2천 개가 set 하나를 3.5초 걸리게 한다](posts/Language/python/2026-11-30-python-dict-hash-collision-quadratic/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
