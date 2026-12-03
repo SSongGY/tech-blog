@@ -9306,4 +9306,4 @@ topics:
     angle: "Myers 1986 O(ND) 탐색을 논문대로 직접 구현해 최소 편집 수를 구하고, 같은 입력에 파이썬 difflib(Ratcliff-Obershelp 계열)가 최소가 아닌 편집을 내는 경우를 재현한다. 탐색한 대각선 수를 세어 D 에 비례하는지 확인한다"
     code: python
     origin: manual
-    status: todo
+    status: done
