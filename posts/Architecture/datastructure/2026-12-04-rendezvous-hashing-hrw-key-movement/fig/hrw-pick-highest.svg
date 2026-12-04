@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">키 하나에 대해 노드마다 가중치를 계산하고, 가장 큰 노드가 주인이 된다</text>
+  <text x="440" y="58" font-size="13" text-anchor="middle" fill="#444444">Wrand(S, D(k)) = (1103515245 × ((1103515245 × S + 12345) XOR D(k)) + 12345) mod 2^31</text>
+
+  <!-- 왼쪽: 노드 4대 -->
+  <rect x="30" y="76" width="400" height="214" rx="6" fill="#f7f7f7" stroke="#888888"/>
+  <text x="230" y="100" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">키 obj-42, 노드 4대</text>
+
+  <text x="44" y="135" font-size="13" fill="#2d6a4f" font-weight="bold">10.0.0.1</text>
+  <rect x="130" y="122" width="179" height="18" fill="#2d6a4f"/>
+  <text x="317" y="135" font-size="13" fill="#2d6a4f" font-weight="bold">1,926,797,293</text>
+
+  <text x="44" y="175" font-size="13" fill="#222222">10.0.0.4</text>
+  <rect x="130" y="162" width="133" height="18" fill="#8a8a8a"/>
+  <text x="271" y="175" font-size="13" fill="#222222">1,431,126,236</text>
+
+  <text x="44" y="215" font-size="13" fill="#222222">10.0.0.3</text>
+  <rect x="130" y="202" width="30" height="18" fill="#8a8a8a"/>
+  <text x="168" y="215" font-size="13" fill="#222222">321,331,635</text>
+
+  <text x="44" y="255" font-size="13" fill="#222222">10.0.0.2</text>
+  <rect x="130" y="242" width="9" height="18" fill="#8a8a8a"/>
+  <text x="147" y="255" font-size="13" fill="#222222">95,083,158</text>
+
+  <text x="230" y="280" font-size="13" text-anchor="middle" fill="#2d6a4f">주인: 10.0.0.1 (1위)</text>
+
+  <!-- 오른쪽: 10.0.0.1 이 빠짐 -->
+  <rect x="450" y="76" width="400" height="214" rx="6" fill="#f7f7f7" stroke="#888888"/>
+  <text x="650" y="100" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">10.0.0.1 이 빠지면</text>
+
+  <text x="464" y="135" font-size="13" fill="#9d0208">10.0.0.1</text>
+  <rect x="550" y="122" width="179" height="18" fill="none" stroke="#9d0208" stroke-dasharray="5 4"/>
+  <text x="737" y="135" font-size="13" fill="#9d0208">빠짐</text>
+
+  <text x="464" y="175" font-size="13" fill="#2d6a4f" font-weight="bold">10.0.0.4</text>
+  <rect x="550" y="162" width="133" height="18" fill="#2d6a4f"/>
+  <text x="691" y="175" font-size="13" fill="#2d6a4f" font-weight="bold">1,431,126,236</text>
+
+  <text x="464" y="215" font-size="13" fill="#222222">10.0.0.3</text>
+  <rect x="550" y="202" width="30" height="18" fill="#8a8a8a"/>
+  <text x="588" y="215" font-size="13" fill="#222222">321,331,635</text>
+
+  <text x="464" y="255" font-size="13" fill="#222222">10.0.0.2</text>
+  <rect x="550" y="242" width="9" height="18" fill="#8a8a8a"/>
+  <text x="567" y="255" font-size="13" fill="#222222">95,083,158</text>
+
+  <text x="650" y="280" font-size="13" text-anchor="middle" fill="#2d6a4f">주인: 10.0.0.4 (원래 2위)</text>
+
+  <!-- 아래 설명 -->
+  <text x="440" y="326" font-size="13" text-anchor="middle" fill="#222222">다른 노드의 가중치는 그대로이므로, 10.0.0.2 나 10.0.0.3 이 빠져도 obj-42 의 주인은 바뀌지 않는다</text>
+  <text x="440" y="352" font-size="13" text-anchor="middle" fill="#222222">빠진 노드가 1위였던 키만 각자의 2위로 옮겨 간다. 2위는 키마다 달라서 남은 노드에 흩어진다</text>
+  <text x="440" y="378" font-size="13" text-anchor="middle" fill="#b45309">대가: 키 하나를 찾을 때마다 노드 수만큼 가중치를 계산한다</text>
+</svg>
