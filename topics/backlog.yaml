@@ -9351,3 +9351,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-329
+    title: "변분 추론과 ELBO — KL 발산으로 사후분포를 근사하는 원리"
+    category: PE
+    subcategory: ai
+    track: pe
+    tags: [정보관리기술사, ai, 개념정리]
+    difficulty: 중급
+    angle: "VAE 답안에서 쓴 ELBO 분해(로그우도 = ELBO + KL)를 직접 계산으로 검산하고, 평균장 근사와 재매개변수화 기울기를 비교"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-330
+    title: "AGI 수준 분류 — 성능·범용성·자율성 세 축"
+    category: PE
+    subcategory: ai
+    track: pe
+    tags: [정보관리기술사, ai, 개념정리]
+    difficulty: 중급
+    angle: "ISO/IEC 22989의 general/narrow AI 정의와 Morris 외(ICML 2024)의 성능 6단계·자율성 6단계를 비교하고, 기존 AGI 정의 9가지가 어느 칸에 놓이는지 정리"
+    code: none
+    origin: exam
+    status: todo

@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **913편** · 갱신 2026-12-04
+총 **915편** · 갱신 2026-12-04
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -596,11 +596,13 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 162편
+## 기출문제 (exam) — 164편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-04 | [기출문제 — VAE(Variational AutoEncoder)](posts/PE/exam/2026-12-04-variational-autoencoder-elbo-reparameterization/index.md) | 중급 | Kingma & Welling, Auto-Encoding Variational Bayes, arXiv:1312.6114v11 (2022-12), Kingma & Welling, An Introduction to Variational Autoencoders, Foundations and Trends in ML 12(4) (2019), Goodfellow et al., Generative Adversarial Nets, arXiv:1406.2661 (2014) | 문서 근거 |
 | 2026-12-04 | [기출문제 — 팬텀 충돌(Phantom Conflict)](posts/PE/exam/2026-12-04-phantom-conflict-predicate-locking/index.md) | 중급 | Silberschatz·Korth·Sudarshan, Database System Concepts 7th ed. (2019) Ch.18, Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, MySQL 8.4 Reference Manual 17.7, PostgreSQL 16 문서 13.2 | 문서 근거 |
+| 2026-12-04 | [기출문제 — AGI 측면에서 본 ANI(특화 인공지능)의 필요성](posts/PE/exam/2026-12-04-narrow-ai-necessity-toward-agi/index.md) | 중급 | ISO/IEC 22989:2022 3.1.14·3.1.24, Morris et al., Levels of AGI for Operationalizing Progress on the Path to AGI, ICML 2024 (arXiv:2311.02462v5, 2025-09), Shen et al., HuggingGPT, arXiv:2303.17580v4 (2023-12), Schick et al., Toolformer, arXiv:2302.04761v1 (2023-02) | 문서 근거 |
 | 2026-12-04 | [기출문제 — IEEE 802.11bn(UHR, Wi-Fi 8)](posts/PE/exam/2026-12-04-ieee-802-11bn-ultra-high-reliability/index.md) | 중급 | IEEE 802.11 TGbn 상태 페이지 (2026-12-04 확인, D2.0 LB 완료·D2.1), Wilhelmi et al., arXiv:2606.13759v1 (2026-06, 802.11bn D1.4 기준), Samsung Research, IEEE 802.11bn UHR Wi-Fi 8 (2026 확인) | 문서 근거 |
 | 2026-12-03 | [기출문제 — 불편추정량: 편향의 정의, n−1로 나누는 이유, 그리고 MSE](posts/PE/exam/2026-12-03-unbiased-estimator-bias-mse/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods §6.3.2 (2012), MIT 18.655 Lecture 13, Kempthorne (Spring 2016) | 실행 검증 |
 | 2026-12-03 | [기출문제 — 소프트웨어 기술 부채의 유형과 관리 방법](posts/PE/exam/2026-12-03-technical-debt-types-management/index.md) | 중급 | Dagstuhl Seminar 16162 Report (2016), Li·Avgeriou·Liang, JSS 101 (2015), Murillo et al., JSERD 11(1) (2023), Biazotto et al., IST 167 (2024) | 문서 근거 |
