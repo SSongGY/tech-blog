@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="교환으로 취득한 유형자산의 원가 결정 흐름. 교환에 상업적 실질이 없으면 내준 자산의 장부금액을 원가로 한다. 실질이 있어도 두 자산 어느 쪽의 공정가치도 신뢰성 있게 측정할 수 없으면 장부금액을 쓴다. 측정할 수 있으면 내준 자산의 공정가치를 원가로 하되, 받은 자산의 공정가치가 더 명백하면 그것을 쓰고, 장부금액과의 차이는 처분손익이 된다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="500" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">교환으로 받은 유형자산의 원가 정하기</text>
+
+  <rect x="290" y="52" width="300" height="46" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="74" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">비화폐성 자산과 교환</text>
+  <text x="440" y="91" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">현금이 일부 섞여도 같다 (문단 24)</text>
+
+  <path d="M440 98 L440 122" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="150" y="124" width="580" height="70" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="146" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">상업적 실질이 있는가 (문단 25)</text>
+  <text x="440" y="166" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">⑴ 현금흐름 구성(위험·시기·금액)이 다르거나 ⑵ 기업특유가치가 변하고</text>
+  <text x="440" y="184" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">⑶ 그 차이가 교환한 자산의 공정가치에 비해 유의적이다</text>
+
+  <path d="M440 194 L440 226" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="452" y="216" font-family="sans-serif" font-size="13" fill="#2d6a4f">예</text>
+  <path d="M730 160 L790 160 L790 380" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="744" y="152" font-family="sans-serif" font-size="13" fill="#9d0208">아니오</text>
+
+  <rect x="150" y="228" width="580" height="54" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="250" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">어느 한쪽 공정가치를 신뢰성 있게 잴 수 있는가 (문단 26)</text>
+  <text x="440" y="270" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">추정치 범위의 변동이 작거나, 범위 안 확률을 합리적으로 평가할 수 있다</text>
+
+  <path d="M440 282 L300 380" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="352" y="330" font-family="sans-serif" font-size="13" fill="#2d6a4f">예</text>
+  <path d="M600 282 L700 380" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="664" y="330" font-family="sans-serif" font-size="13" fill="#9d0208">아니오</text>
+
+  <rect x="40" y="382" width="460" height="96" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="270" y="406" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">공정가치로 측정 (문단 24·26)</text>
+  <text x="270" y="428" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">원가 = 내준 자산의 공정가치 (+ 지급한 현금)</text>
+  <text x="270" y="448" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">받은 자산의 공정가치가 더 명백하면 그 값</text>
+  <text x="270" y="468" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">장부금액과의 차이 → 처분손익</text>
+
+  <rect x="560" y="382" width="290" height="96" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="705" y="406" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">장부금액을 이어 씀 (문단 24)</text>
+  <text x="705" y="428" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">원가 = 내준 자산의 장부금액</text>
+  <text x="705" y="448" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">교환에서 처분손익이</text>
+  <text x="705" y="468" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">생기지 않는다</text>
+</svg>
