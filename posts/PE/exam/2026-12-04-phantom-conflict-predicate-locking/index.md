@@ -99,7 +99,7 @@ Silberschatz 외는 이 상황을 **팬텀 현상(phantom phenomenon)** 이라 �
 ④ **제품 간 이식 시 동작을 다시 확인한다.** 같은 REPEATABLE READ라도 InnoDB는 잠금으로,
 PostgreSQL은 스냅숏으로 팬텀을 다룬다. 잠금 읽기와 일반 읽기의 결과도 다를 수 있다.
 
-> 개념 정리: [충돌 직렬 가능성과 선행 그래프 — 동시 실행 스케줄이 직렬 실행과 같은지 판정하기](../../database/2026-11-08-conflict-serializability-precedence-graph/index.md) · [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md) · [기출문제 — 데이터베이스 트랜잭션 격리 수준 4가지와 수준별 이상 현상](../2026-11-14-transaction-isolation-levels-and-anomalies/index.md)
+> 개념 정리: [술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계](../../database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md) · [충돌 직렬 가능성과 선행 그래프 — 동시 실행 스케줄이 직렬 실행과 같은지 판정하기](../../database/2026-11-08-conflict-serializability-precedence-graph/index.md) · [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md) · [기출문제 — 데이터베이스 트랜잭션 격리 수준 4가지와 수준별 이상 현상](../2026-11-14-transaction-isolation-levels-and-anomalies/index.md)
 
 끝
 
