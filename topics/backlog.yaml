@@ -9417,3 +9417,14 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-331
+    title: "반정규화 — 절차, 15가지 유형, 중복 데이터 동기화 방안"
+    category: PE
+    subcategory: database
+    track: pe
+    tags: [정보관리기술사, database, 개념정리]
+    difficulty: 중급
+    angle: "정규화와의 트레이드오프, 대안(인덱스·파티션·구체화 뷰)과의 경계, 동기화 방안 비교를 SQLite로 측정"
+    code: none
+    origin: exam
+    status: todo
