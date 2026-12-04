@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#fbfbf8"/>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">VAE 구조 — 분포를 내는 인코더와 재매개변수화</text>
+  <text x="30" y="56" font-size="13" fill="#555">점선 안이 재매개변수화: 무작위성을 ε로 옮겨 z = μ + σ ⊙ ε 가 μ·σ의 미분 가능한 함수가 된다</text>
+
+  <!-- x -->
+  <rect x="30" y="150" width="80" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="70" y="178" font-size="15" font-weight="bold" text-anchor="middle" fill="#1b1b1b">x</text>
+  <text x="70" y="198" font-size="13" text-anchor="middle" fill="#555">입력</text>
+
+  <!-- encoder -->
+  <rect x="140" y="135" width="140" height="90" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="210" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">① 인코더</text>
+  <text x="210" y="192" font-size="13" text-anchor="middle" fill="#555">q_φ(z|x)</text>
+  <text x="210" y="210" font-size="13" text-anchor="middle" fill="#555">신경망</text>
+
+  <!-- reparam box -->
+  <rect x="305" y="85" width="280" height="200" rx="10" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="315" y="104" font-size="13" font-weight="bold" fill="#2d6a4f">③ 재매개변수화</text>
+
+  <rect x="325" y="120" width="90" height="44" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="370" y="147" font-size="14" text-anchor="middle" fill="#2d6a4f">평균 μ</text>
+  <rect x="325" y="200" width="90" height="44" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="370" y="227" font-size="14" text-anchor="middle" fill="#2d6a4f">표준편차 σ</text>
+
+  <rect x="455" y="225" width="115" height="44" rx="6" fill="#fdf3e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="512" y="245" font-size="13" text-anchor="middle" fill="#b45309">ε ~ N(0, I)</text>
+  <text x="512" y="262" font-size="13" text-anchor="middle" fill="#b45309">무작위 잡음</text>
+
+  <rect x="470" y="140" width="100" height="60" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="520" y="166" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">z</text>
+  <text x="520" y="188" font-size="13" text-anchor="middle" fill="#2d6a4f">μ + σ ⊙ ε</text>
+
+  <!-- decoder -->
+  <rect x="610" y="135" width="140" height="90" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="680" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">④ 디코더</text>
+  <text x="680" y="192" font-size="13" text-anchor="middle" fill="#555">p_θ(x|z)</text>
+  <text x="680" y="210" font-size="13" text-anchor="middle" fill="#555">신경망</text>
+
+  <!-- x hat -->
+  <rect x="775" y="150" width="80" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="815" y="178" font-size="15" font-weight="bold" text-anchor="middle" fill="#1b1b1b">x̂</text>
+  <text x="815" y="198" font-size="13" text-anchor="middle" fill="#555">복원·생성</text>
+
+  <!-- arrows -->
+  <g stroke="#3b3b3b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="110" y1="180" x2="136" y2="180"/>
+    <line x1="280" y1="165" x2="321" y2="145"/>
+    <line x1="280" y1="195" x2="321" y2="218"/>
+    <line x1="415" y1="142" x2="466" y2="162"/>
+    <line x1="415" y1="222" x2="466" y2="185"/>
+    <line x1="512" y1="225" x2="516" y2="204"/>
+    <line x1="570" y1="170" x2="606" y2="175"/>
+    <line x1="750" y1="180" x2="771" y2="180"/>
+  </g>
+
+  <!-- prior -->
+  <text x="440" y="320" font-size="13" text-anchor="middle" fill="#1b1b1b">② 사전분포 p(z) = N(0, I) — 생성할 때는 인코더 없이 여기서 z를 뽑는다</text>
+
+  <!-- loss -->
+  <line x1="30" y1="378" x2="850" y2="378" stroke="#d8d8d2" stroke-width="1"/>
+  <text x="30" y="404" font-size="14" font-weight="bold" fill="#1b1b1b">⑤ 손실 = −ELBO</text>
+  <text x="170" y="404" font-size="13" fill="#9d0208">재구성 오차 −E[log p_θ(x|z)]  (x와 x̂의 차이)</text>
+  <text x="530" y="404" font-size="13" fill="#b45309">+ KL( q_φ(z|x) ‖ N(0, I) )  (사전분포와의 거리)</text>
+  <text x="30" y="428" font-size="13" fill="#555">가우시안끼리의 KL은 ½ Σ(1 + log σ² − μ² − σ²)의 부호를 바꾼 값으로 닫힌 식이다</text>
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b3b3b"/>
+    </marker>
+  </defs>
+</svg>
