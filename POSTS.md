@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **921편** · 갱신 2026-12-05
+총 **923편** · 갱신 2026-12-05
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -163,10 +163,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 310편
+## 기술사 (pe) — 312편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-05 | [무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인](posts/PE/network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) | 중급 | IEEE P802.11bn D1.4 (Wilhelmi et al., arXiv:2606.13759v1, 2026-06 기준), IEEE 802.11 TGbn 상태 페이지 (2026-12-05 확인, D2.0 회람 투표 완료·D2.1), IEEE 802.11be-2024 | 문서 근거 |
+| 2026-12-05 | [술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계](posts/PE/database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md) | 중급 | Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, Silberschatz·Korth·Sudarshan, Database System Concepts 7th ed. (2019) Ch.18, Ports·Grittner, PVLDB 5(12) 2012, MySQL 8.4 Reference Manual 17.7, PostgreSQL 16 문서 13.2·20.12 | 문서 근거 |
 | 2026-12-04 | [자기 인정 기술 부채(SATD) — 주석과 커밋에서 부채를 찾는 방법](posts/PE/software-engineering/2026-12-04-satd-self-admitted-technical-debt/index.md) | 중급 | Python 3.13.5, Sierra·Shihab·Kamei, A Survey of Self-Admitted Technical Debt (JSS 2019 프리프린트, 2019-02-28) | 실행 검증 |
 | 2026-12-04 | [크라메르-라오 하한과 피셔 정보 — 불편추정량의 분산이 내려갈 수 있는 한계](posts/PE/data-analysis/2026-12-04-cramer-rao-lower-bound-fisher-information/index.md) | 심화 | Python 3.13.5, MIT 18.655 Lecture 13, Kempthorne (Spring 2016) | 실행 검증 |
 | 2026-12-04 | [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](posts/PE/data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 User Guide, R cluster 2.1.8.1 문서 | 실행 검증 |
