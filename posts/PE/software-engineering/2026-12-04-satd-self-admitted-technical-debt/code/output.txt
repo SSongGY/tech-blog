@@ -1,0 +1,57 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\PE\software-engineering\2026-12-04-satd-self-admitted-technical-debt
+# 명령      : python satd_scan.py
+# 수행 시각 : 2026-12-04 19:17 (대한민국 표준시)
+# 소요      : 13.5초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+Python 3.13.5 표준 라이브러리 (site-packages 제외)
+
+[1] 파일과 주석
+    파일 1,751개 (테스트 1,119 · 나머지 632)
+    주석 91,806개
+
+[2] 패턴별로 걸린 주석 수 (한 주석이 여러 패턴에 걸리면 각각 센다)
+    'todo'                            145
+    'fixme'                            34
+    'xxx'                             500
+    'hack'                             57
+    'is problematic'                    0
+    "this isn't very solid"             0
+    'probably a bug'                    0
+    'hope everything will work'         0
+    'fix this crap'                     0
+
+[3] SATD 주석이 하나라도 있는 파일
+    테스트 아닌 파일    129 /   632 = 20.4%
+    테스트 파일       169 / 1,119 = 15.1%
+
+[4] 주석만 볼 때와 파일 전체를 grep 할 때 — 패턴이 걸린 파일 수
+    테스트 아닌 파일  주석만   129  전체 텍스트   145
+    테스트 파일     주석만   169  전체 텍스트   209
+
+[5] 걸린 주석 표본 — 테스트 아닌 파일, 경로 순 앞 12건 (전체 303건)
+    _pydatetime.py: # TODO(pganssle): Document this
+    _pydatetime.py: # XXX Check that all inputs are ints or floats.
+    _pydatetime.py: # XXX These shouldn't depend on time.localtime(), because that
+    _pydatetime.py: # XXX What follows could be done more efficiently...
+    _pyio.py: # XXX Should this return the number of bytes written???
+    _pyio.py: # XXX Should these be present even if unimplemented?
+    _pyio.py: # XXX: Should seek() be used, instead of passing the position
+    _pyio.py: # XXX  directly to truncate?
+    _pyio.py: # XXX we can implement some more tricks to try and avoid
+    _pyio.py: # XXX The usefulness of this (compared to having two separate IO
+    _pyio.py: # XXX What if we were just reading?
+    _pylong.py: # FIXME: this doesn't support the full syntax that int() supports.
+
+[6] 'hack' 이 걸린 주석 — 테스트 아닌 파일, 앞 6건
+    _pyrepl/commands.py: # this is something of a hack
+    _pyrepl/completing_reader.py: # This is a hack to prevent the cursor jumping
+    _pyrepl/reader.py: # facilitate the tab completion hack implemented for
+    _pyrepl/readline.py: # multiline extension (really a hack) for the end of lines that
+    _pyrepl/simple_interact.py: # ooh, look at the hack:
+    _threading_local.py: # until the bottom of this file (a hack sufficient to worm around the

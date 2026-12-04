@@ -99,6 +99,8 @@ Murillo 등(2023)은 여러 분류에 공통으로 나오는 **코드·설계·�
 
 > 개념 정리: [기술부채 — 측정 방법과 상환 전략](../../software-engineering/2026-10-03-technical-debt-measurement-repayment/index.md)
 
+> 개념 정리: [자기 인정 기술 부채(SATD) — 주석과 커밋에서 부채를 찾는 방법](../../software-engineering/2026-12-04-satd-self-admitted-technical-debt/index.md)
+
 > 관련 답안: [기출문제 — 불명확한 요구사항이 만드는 품질저하를 기술부채·코드스멜·리팩토링으로 설명하기](../2026-10-16-unclear-requirements-debt-smell-refactoring/index.md)
 
 끝
