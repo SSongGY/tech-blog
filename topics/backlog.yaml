@@ -9284,7 +9284,7 @@ topics:
     angle: "SATD의 정의, 주석·커밋·이슈에서 식별하는 방법과 한계, 정적 분석이 못 보는 설계 절충을 드러내는 이유, 관리 활동 8가지 중 식별·문서화와의 관계"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-141
     title: "누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기"
     category: Database
@@ -9373,3 +9373,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-142
+    title: "두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, full-outer-join, except, basics]
+    difficulty: 중급
+    angle: "어제와 오늘 스냅샷 표를 키로 맞대어 추가·삭제·변경·그대로를 한 질의로 분류한다. FULL OUTER JOIN 과 EXCEPT 두 방식을 나란히 돌리고, NULL 이 낀 값 변경을 = 비교가 놓치는 자리를 IS NOT 으로 잡는다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-056
+    title: "랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유"
+    category: Architecture
+    subcategory: datastructure
+    track: general
+    tags: [rendezvous-hashing, hrw, consistent-hashing, load-balancing]
+    difficulty: 중급
+    angle: "RFC 8584 의 HRW 식을 그대로 구현해 mod N·해시 링과 노드 추가·제거 시 이동 키 수, 부하 편차, 조회 비용을 실측한다. 가상 노드 없이 고르게 나뉘는 이유와 조회가 O(N) 인 대가까지"
+    code: python
+    origin: manual
+    status: done

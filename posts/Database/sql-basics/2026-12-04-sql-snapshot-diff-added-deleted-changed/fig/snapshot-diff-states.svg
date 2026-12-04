@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="460" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">기본키로 맞댄 뒤, 양쪽에 있는 행만 값을 IS NOT 으로 비교한다</text>
+
+  <!-- 어제 스냅샷 -->
+  <rect x="40" y="50" width="300" height="186" rx="6" fill="#f5f5f5" stroke="#888888"/>
+  <text x="190" y="74" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">product_prev (어제)</text>
+  <text x="60" y="100" font-size="13" fill="#555555">id</text>
+  <text x="90" y="100" font-size="13" fill="#555555">name</text>
+  <text x="230" y="100" font-size="13" text-anchor="end" fill="#555555">price</text>
+  <text x="310" y="100" font-size="13" text-anchor="end" fill="#555555">stock</text>
+  <text x="60" y="124" font-size="13" fill="#222222">1</text><text x="90" y="124" font-size="13" fill="#222222">볼펜</text><text x="230" y="124" font-size="13" text-anchor="end" fill="#222222">1200</text><text x="310" y="124" font-size="13" text-anchor="end" fill="#222222">50</text>
+  <text x="60" y="146" font-size="13" fill="#222222">2</text><text x="90" y="146" font-size="13" fill="#222222">공책</text><text x="230" y="146" font-size="13" text-anchor="end" fill="#b45309" font-weight="bold">3000</text><text x="310" y="146" font-size="13" text-anchor="end" fill="#222222">20</text>
+  <text x="60" y="168" font-size="13" fill="#222222">3</text><text x="90" y="168" font-size="13" fill="#222222">지우개</text><text x="230" y="168" font-size="13" text-anchor="end" fill="#222222">500</text><text x="310" y="168" font-size="13" text-anchor="end" fill="#b45309" font-weight="bold">NULL</text>
+  <text x="60" y="190" font-size="13" fill="#9d0208" font-weight="bold">4</text><text x="90" y="190" font-size="13" fill="#9d0208" font-weight="bold">자</text><text x="230" y="190" font-size="13" text-anchor="end" fill="#9d0208" font-weight="bold">900</text><text x="310" y="190" font-size="13" text-anchor="end" fill="#9d0208" font-weight="bold">15</text>
+  <text x="60" y="212" font-size="13" fill="#222222">5</text><text x="90" y="212" font-size="13" fill="#222222">풀</text><text x="230" y="212" font-size="13" text-anchor="end" fill="#222222">1500</text><text x="310" y="212" font-size="13" text-anchor="end" fill="#b45309" font-weight="bold">8</text>
+
+  <!-- 오늘 스냅샷 -->
+  <rect x="540" y="50" width="300" height="186" rx="6" fill="#f5f5f5" stroke="#888888"/>
+  <text x="690" y="74" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">product_curr (오늘)</text>
+  <text x="560" y="100" font-size="13" fill="#555555">id</text>
+  <text x="590" y="100" font-size="13" fill="#555555">name</text>
+  <text x="730" y="100" font-size="13" text-anchor="end" fill="#555555">price</text>
+  <text x="810" y="100" font-size="13" text-anchor="end" fill="#555555">stock</text>
+  <text x="560" y="124" font-size="13" fill="#222222">1</text><text x="590" y="124" font-size="13" fill="#222222">볼펜</text><text x="730" y="124" font-size="13" text-anchor="end" fill="#222222">1200</text><text x="810" y="124" font-size="13" text-anchor="end" fill="#222222">50</text>
+  <text x="560" y="146" font-size="13" fill="#222222">2</text><text x="590" y="146" font-size="13" fill="#222222">공책</text><text x="730" y="146" font-size="13" text-anchor="end" fill="#b45309" font-weight="bold">3200</text><text x="810" y="146" font-size="13" text-anchor="end" fill="#222222">20</text>
+  <text x="560" y="168" font-size="13" fill="#222222">3</text><text x="590" y="168" font-size="13" fill="#222222">지우개</text><text x="730" y="168" font-size="13" text-anchor="end" fill="#222222">500</text><text x="810" y="168" font-size="13" text-anchor="end" fill="#b45309" font-weight="bold">30</text>
+  <text x="560" y="190" font-size="13" fill="#222222">5</text><text x="590" y="190" font-size="13" fill="#222222">풀</text><text x="730" y="190" font-size="13" text-anchor="end" fill="#222222">1500</text><text x="810" y="190" font-size="13" text-anchor="end" fill="#b45309" font-weight="bold">NULL</text>
+  <text x="560" y="212" font-size="13" fill="#2d6a4f" font-weight="bold">6</text><text x="590" y="212" font-size="13" fill="#2d6a4f" font-weight="bold">형광펜</text><text x="730" y="212" font-size="13" text-anchor="end" fill="#2d6a4f" font-weight="bold">1800</text><text x="810" y="212" font-size="13" text-anchor="end" fill="#2d6a4f" font-weight="bold">12</text>
+
+  <!-- 가운데 조인 -->
+  <text x="440" y="132" font-size="13" text-anchor="middle" fill="#222222">FULL OUTER JOIN</text>
+  <text x="440" y="152" font-size="13" text-anchor="middle" fill="#222222">ON product_id</text>
+  <line x1="350" y1="142" x2="378" y2="142" stroke="#555555" stroke-width="1.5" marker-start="url(#arrow)"/>
+  <line x1="502" y1="142" x2="530" y2="142" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 화살표: 표 → 상태 -->
+  <line x1="135" y1="236" x2="135" y2="292" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="170" x2="345" y2="292" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="170" x2="555" y2="292" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="765" y1="236" x2="765" y2="292" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 네 가지 상태 -->
+  <rect x="40" y="296" width="190" height="88" rx="6" fill="#fbeaea" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="135" y="322" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">deleted</text>
+  <text x="135" y="344" font-size="13" text-anchor="middle" fill="#222222">어제에만 있는 키</text>
+  <text x="135" y="366" font-size="13" text-anchor="middle" fill="#222222">id 4</text>
+
+  <rect x="250" y="296" width="190" height="88" rx="6" fill="#f0f0f0" stroke="#666666" stroke-width="1.5"/>
+  <text x="345" y="322" font-size="14" font-weight="bold" text-anchor="middle" fill="#444444">same</text>
+  <text x="345" y="344" font-size="13" text-anchor="middle" fill="#222222">양쪽에 있고 값이 같다</text>
+  <text x="345" y="366" font-size="13" text-anchor="middle" fill="#222222">id 1</text>
+
+  <rect x="460" y="296" width="190" height="88" rx="6" fill="#fdf3e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="555" y="322" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">changed</text>
+  <text x="555" y="344" font-size="13" text-anchor="middle" fill="#222222">양쪽에 있고 값이 다르다</text>
+  <text x="555" y="366" font-size="13" text-anchor="middle" fill="#222222">id 2 · 3 · 5</text>
+
+  <rect x="670" y="296" width="190" height="88" rx="6" fill="#e8f3ec" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="765" y="322" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">added</text>
+  <text x="765" y="344" font-size="13" text-anchor="middle" fill="#222222">오늘에만 있는 키</text>
+  <text x="765" y="366" font-size="13" text-anchor="middle" fill="#222222">id 6</text>
+
+  <text x="440" y="418" font-size="13" text-anchor="middle" fill="#b45309">3 · 5번은 한쪽 값이 NULL 인 변경이다. &lt;&gt; 로 비교하면 결과가 NULL 이라 same 으로 떨어진다</text>
+  <text x="440" y="442" font-size="13" text-anchor="middle" fill="#555555">EXCEPT 는 내용이 다른 행만 남기므로 same 칸을 내지 않는다</text>
+</svg>
