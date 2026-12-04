@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **918편** · 갱신 2026-12-04
+총 **920편** · 갱신 2026-12-04
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -768,10 +768,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 184편
+## 주식·재무 (finance) — 186편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-04 | [유형자산 교환 취득 — 상업적 실질이 있으면 공정가치, 없으면 내준 자산의 장부금액](posts/Finance/statements/2026-12-04-ppe-exchange-commercial-substance/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1016호 유형자산 (문단 6·24~26) | 실행 검증 |
+| 2026-12-04 | [유형자산 처분손익 — 순매각금액에서 장부금액을 빼고 수익으로 분류하지 않는다](posts/Finance/statements/2026-12-04-ppe-disposal-gain-not-revenue/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1016호 유형자산 (문단 55·67~72·68A), 기업회계기준서 제1115호 고객과의 계약에서 생기는 수익 (문단 60~65) | 실행 검증 |
 | 2026-12-03 | [유형자산 후속 원가 — 일상 수선, 부품 교체, 정기 종합검사를 장부에 올리는 기준](posts/Finance/statements/2026-12-03-ppe-subsequent-cost-major-inspection/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1016호 유형자산 (문단 7·10·12~14·70) | 실행 검증 |
 | 2026-12-03 | [유형자산 구성요소별 감가상각 — 유의적인 부분을 나누는 기준과 통째로 상각할 때 생기는 차이](posts/Finance/statements/2026-12-03-ppe-component-depreciation-significant-parts/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1016호 유형자산 (문단 43~49·13·70) | 실행 검증 |
 | 2026-12-02 | [무형자산 재평가모형 — 활성시장이 있어야 쓸 수 있는 이유와 재평가잉여금의 이동](posts/Finance/statements/2026-12-02-intangible-revaluation-model-active-market/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1038호 무형자산 (문단 72~87) | 실행 검증 |
