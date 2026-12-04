@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="480" fill="#fbfbf8"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b3b3b"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">다중 AP 협력(MAPC) — 합의는 미리, 협력은 TXOP마다</text>
+  <text x="30" y="56" font-size="13" fill="#555">위: AP 쌍이 협력 관계를 맺는 4단계 · 아래: Co-TDMA 한 번의 프레임 교환</text>
+
+  <!-- procedure -->
+  <rect x="40"  y="80" width="170" height="64" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="125" y="106" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">① 발견</text>
+  <text x="125" y="128" font-size="13" text-anchor="middle" fill="#555">Discovery 요청·응답</text>
+
+  <rect x="250" y="80" width="170" height="64" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="335" y="106" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">② 협상</text>
+  <text x="335" y="128" font-size="13" text-anchor="middle" fill="#555">방식별 수락·거절</text>
+
+  <rect x="460" y="80" width="170" height="64" rx="6" fill="#fdf3e4" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="545" y="106" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">③ 인증 (선택)</text>
+  <text x="545" y="128" font-size="13" text-anchor="middle" fill="#555">PASN 후 보호된 협상</text>
+
+  <rect x="670" y="80" width="170" height="64" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="755" y="106" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">④ 운용</text>
+  <text x="755" y="128" font-size="13" text-anchor="middle" fill="#555">방식별 협력 · 갱신·해제</text>
+
+  <line x1="212" y1="112" x2="246" y2="112" stroke="#3b3b3b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="422" y1="112" x2="456" y2="112" stroke="#3b3b3b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="632" y1="112" x2="666" y2="112" stroke="#3b3b3b" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <line x1="30" y1="170" x2="850" y2="170" stroke="#d8d8d2" stroke-width="1"/>
+
+  <!-- Co-TDMA lanes -->
+  <text x="30" y="214" font-size="14" font-weight="bold" fill="#1b1b1b">협력 개시 AP</text>
+  <text x="30" y="232" font-size="13" fill="#555">(TXOP 획득)</text>
+  <text x="30" y="314" font-size="14" font-weight="bold" fill="#1b1b1b">협력 대상 AP</text>
+  <line x1="150" y1="220" x2="850" y2="220" stroke="#d8d8d2" stroke-width="1"/>
+  <line x1="150" y1="310" x2="850" y2="310" stroke="#d8d8d2" stroke-width="1"/>
+
+  <!-- polling -->
+  <rect x="160" y="200" width="90" height="40" rx="5" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="205" y="225" font-size="13" text-anchor="middle" fill="#1b1b1b">ICF</text>
+  <rect x="260" y="290" width="90" height="40" rx="5" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="305" y="315" font-size="13" text-anchor="middle" fill="#1b1b1b">ICR</text>
+
+  <!-- allocation -->
+  <rect x="360" y="200" width="150" height="40" rx="5" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="435" y="225" font-size="13" text-anchor="middle" fill="#1b1b1b">MU-RTS TXS 트리거</text>
+  <rect x="520" y="290" width="70" height="40" rx="5" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="555" y="315" font-size="13" text-anchor="middle" fill="#1b1b1b">CTS</text>
+
+  <!-- shared time -->
+  <rect x="600" y="290" width="150" height="40" rx="5" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="675" y="315" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d6a4f">자기 BSS 전송</text>
+
+  <!-- return -->
+  <rect x="760" y="290" width="80" height="40" rx="5" fill="#fdf3e4" stroke="#b45309" stroke-width="1.5"/>
+  <text x="800" y="315" font-size="13" text-anchor="middle" fill="#b45309">반환</text>
+
+  <!-- phase labels -->
+  <text x="255" y="370" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b1b1b">폴링</text>
+  <text x="475" y="370" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b1b1b">TXOP 할당</text>
+  <text x="720" y="370" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b1b1b">사용 후 TXOP 반환</text>
+  <line x1="160" y1="352" x2="350" y2="352" stroke="#3b3b3b" stroke-width="1"/>
+  <line x1="360" y1="352" x2="590" y2="352" stroke="#3b3b3b" stroke-width="1"/>
+  <line x1="600" y1="352" x2="840" y2="352" stroke="#3b3b3b" stroke-width="1"/>
+
+  <line x1="30" y1="400" x2="850" y2="400" stroke="#d8d8d2" stroke-width="1"/>
+  <text x="30" y="426" font-size="13" fill="#555">트리거가 다음 AP · 시간 · 채널을 지정한다. 나눠 주는 시간은 같은 주 20 MHz 채널 안에서,</text>
+  <text x="30" y="448" font-size="13" fill="#555">우선순위가 같거나 높은 접근 범주에만, 주 AC와 AC_VI의 TXOP 한도 중 작은 값을 넘지 않게 준다.</text>
+</svg>
