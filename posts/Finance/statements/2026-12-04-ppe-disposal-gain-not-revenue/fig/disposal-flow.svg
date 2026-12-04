@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="유형자산 제거와 처분손익의 흐름. 처분하거나 사용과 처분에서 기대되는 효익이 없으면 제거한다. 처분일은 받는 쪽이 통제를 얻는 날이고, 대가는 제1115호 거래가격 규정으로 정한다. 처분손익은 순매각금액에서 장부금액을 뺀 값이며 당기손익으로 인식하되 수익으로 분류하지 않는다. 임대하던 자산을 정상 영업으로 파는 회사는 재고자산으로 대체해 매각 대가를 수익으로 인식하고, 판매후리스는 제1116호를 따른다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="520" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">유형자산을 내보낼 때 손익이 잡히는 경로</text>
+
+  <rect x="40" y="56" width="420" height="58" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="250" y="80" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">제거 사유 (문단 67)</text>
+  <text x="250" y="101" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">⑴ 처분 · ⑵ 사용·처분에서 기대되는 효익이 없음</text>
+
+  <path d="M250 114 L250 138" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="140" width="420" height="58" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="250" y="164" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">처분일 = 받는 쪽이 통제를 얻는 날 (문단 69)</text>
+  <text x="250" y="185" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">제1115호 수행의무 이행 시기 규정으로 판단</text>
+
+  <path d="M250 198 L250 222" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="224" width="420" height="58" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="250" y="248" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">대가 측정 (문단 72)</text>
+  <text x="250" y="269" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">제1115호 거래가격 규정 — 나눠 받으면 금융요소 조정</text>
+
+  <path d="M250 282 L250 306" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="308" width="420" height="58" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="250" y="332" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">처분손익 = 순매각금액 - 장부금액 (문단 71)</text>
+  <text x="250" y="353" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">상각은 제거일(또는 매각예정 분류일)까지 (문단 55)</text>
+
+  <path d="M250 366 L250 390" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="392" width="420" height="58" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="250" y="416" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">당기손익, 수익으로 분류하지 않음 (문단 68)</text>
+  <text x="250" y="437" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">손익계산서에 차액 한 줄</text>
+
+  <rect x="510" y="140" width="280" height="96" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="650" y="164" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">예외 ① 임대하던 자산을</text>
+  <text x="650" y="182" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">정상 영업으로 판매 (문단 68A)</text>
+  <text x="650" y="204" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">임대 중지 시 재고자산으로 대체</text>
+  <text x="650" y="224" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">매각 대가는 수익(매출) 총액</text>
+
+  <rect x="540" y="270" width="310" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="695" y="296" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">예외 ② 판매후리스 (문단 68·69)</text>
+  <text x="695" y="320" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">제1116호가 손익 범위를 정한다</text>
+
+  <path d="M460 85 L600 85 L600 138" stroke="#444" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <path d="M460 85 L820 85 L820 268" stroke="#444" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="640" y="76" font-family="sans-serif" font-size="13" fill="#444">이 경우는 다른 경로</text>
+</svg>
