@@ -17,6 +17,7 @@ topic_id: gen-026
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`consistent-hashing`)
 > - [Jump 일관 해시 — 메모리 없이 키를 버킷에 나누고, 가운데 버킷은 뺄 수 없는 이유](../2026-11-17-jump-consistent-hash/index.md) — Python 3.13.5, Windows 11
+> - [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](../2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) — Python 3.13.5
 <!-- related:end -->
 
 ## 들어가며

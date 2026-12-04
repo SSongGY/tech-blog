@@ -17,6 +17,7 @@ topic_id: gen-041
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`consistent-hashing`)
 > - [일관 해싱 — 노드를 하나 더했을 때 옮겨지는 키의 비율](../2026-11-07-consistent-hashing-key-movement/index.md) — Python 3.13.5
+> - [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](../2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) — Python 3.13.5
 <!-- related:end -->
 
 ## 들어가며
