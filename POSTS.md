@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **915편** · 갱신 2026-12-04
+총 **918편** · 갱신 2026-12-04
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 128편
+## DB문법 (basics) — 129편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-04 | [두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기](posts/Database/sql-basics/2026-12-04-sql-snapshot-diff-added-deleted-changed/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-03 | [누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기](posts/Database/sql-basics/2026-12-03-sql-running-distinct-count/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-02 | [상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리](posts/Database/sql-basics/2026-12-02-sql-top-n-and-others-bucket/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-01 | [그룹별 최신 N건만 남기고 지우기 — DELETE와 ROW_NUMBER](posts/Database/sql-basics/2026-12-01-delete-keep-latest-n-per-group/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -162,10 +163,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 309편
+## 기술사 (pe) — 310편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-04 | [자기 인정 기술 부채(SATD) — 주석과 커밋에서 부채를 찾는 방법](posts/PE/software-engineering/2026-12-04-satd-self-admitted-technical-debt/index.md) | 중급 | Python 3.13.5, Sierra·Shihab·Kamei, A Survey of Self-Admitted Technical Debt (JSS 2019 프리프린트, 2019-02-28) | 실행 검증 |
 | 2026-12-04 | [크라메르-라오 하한과 피셔 정보 — 불편추정량의 분산이 내려갈 수 있는 한계](posts/PE/data-analysis/2026-12-04-cramer-rao-lower-bound-fisher-information/index.md) | 심화 | Python 3.13.5, MIT 18.655 Lecture 13, Kempthorne (Spring 2016) | 실행 검증 |
 | 2026-12-04 | [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](posts/PE/data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md) | 중급 | Python 3.13.5, scikit-learn 1.9.1 User Guide, R cluster 2.1.8.1 문서 | 실행 검증 |
 | 2026-12-03 | [요구사항 추적성 — 순방향·역방향 추적과 링크가 끊긴 자리](posts/PE/software-engineering/2026-12-03-requirements-traceability-forward-backward-links/index.md) | 중급 | Python 3.13.5, NASA Systems Engineering Handbook §6.2 (웹판, 2023-07-26 갱신), NASA Software Engineering Handbook Ver D — SWE-052 (NPR 7150.2D), FDA General Principles of Software Validation V2.0 (2002-01), SEBoK v2.15 (2026-11-30) | 실행 검증 |
@@ -499,10 +501,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 92편
+## 일반 (general) — 93편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-04 | [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](posts/Architecture/datastructure/2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-03 | [diff는 바뀐 줄을 어떻게 찾는가 — Myers 알고리즘과 difflib가 다른 답을 내는 자리](posts/Tooling/diff/2026-12-03-myers-diff-vs-difflib/index.md) | 중급 | Python 3.13.5, git 2.54.0.windows.1 | 실행 검증 |
 | 2026-12-02 | [HPACK — HTTP/2가 헤더를 색인 번호로 줄이는 방식](posts/Network/http/2026-12-02-hpack-http2-header-compression/index.md) | 중급 | Python 3.13.5, RFC 7541 (2015-05), RFC 9113 (2022-06) | 실행 검증 |
 | 2026-12-01 | [Xor 필터 — 블룸 필터보다 적은 비트로 같은 오탐률](posts/Architecture/datastructure/2026-12-01-xor-filter-bits-per-key-vs-bloom/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
@@ -965,6 +968,7 @@
 
 - [일관 해싱 — 노드를 하나 더했을 때 옮겨지는 키의 비율](posts/Architecture/datastructure/2026-11-07-consistent-hashing-key-movement/index.md) — Python 3.13.5
 - [Jump 일관 해시 — 메모리 없이 키를 버킷에 나누고, 가운데 버킷은 뺄 수 없는 이유](posts/Architecture/datastructure/2026-11-17-jump-consistent-hash/index.md) — Python 3.13.5, Windows 11
+- [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](posts/Architecture/datastructure/2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) — Python 3.13.5
 
 **`constraints`**
 
