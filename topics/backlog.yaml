@@ -9494,3 +9494,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-334
+    title: "가우스-마르코프 정리와 BLUE"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "최소제곱 추정량이 선형 불편 추정량 중 분산 최소가 되는 조건(등분산·무상관 오차)과, 깨지면 WLS·GLS가 왜 더 정밀한지를 시뮬레이션으로 검산"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-335
+    title: "주성분 분석(PCA)과 주성분 회귀"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "공분산 행렬의 고유분해로 직교 성분을 만드는 절차, 설명 분산 비율로 차원을 고르는 기준, 다중공선성 대응으로서 주성분 회귀의 장단점"
+    code: none
+    origin: exam
+    status: todo

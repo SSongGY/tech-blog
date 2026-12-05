@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+
+  <!-- 왼쪽: 등분산성 -->
+  <text x="225" y="32" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">가. 오차의 등분산성 — 잔차도로 본다</text>
+
+  <!-- 그래프 A: 등분산 -->
+  <rect x="40" y="70" width="170" height="210" fill="#f8fafc" stroke="#94a3b8"/>
+  <line x1="40" y1="175" x2="210" y2="175" stroke="#64748b" stroke-dasharray="4 3"/>
+  <line x1="40" y1="150" x2="210" y2="150" stroke="#2d6a4f" stroke-width="1" opacity="0.6"/>
+  <line x1="40" y1="200" x2="210" y2="200" stroke="#2d6a4f" stroke-width="1" opacity="0.6"/>
+  <g fill="#2d6a4f">
+    <circle cx="52" cy="160" r="3.5"/><circle cx="62" cy="192" r="3.5"/><circle cx="74" cy="170" r="3.5"/>
+    <circle cx="85" cy="196" r="3.5"/><circle cx="96" cy="154" r="3.5"/><circle cx="108" cy="183" r="3.5"/>
+    <circle cx="118" cy="165" r="3.5"/><circle cx="130" cy="198" r="3.5"/><circle cx="141" cy="157" r="3.5"/>
+    <circle cx="152" cy="186" r="3.5"/><circle cx="163" cy="152" r="3.5"/><circle cx="174" cy="178" r="3.5"/>
+    <circle cx="185" cy="195" r="3.5"/><circle cx="196" cy="162" r="3.5"/>
+  </g>
+  <text x="125" y="60" font-size="14" text-anchor="middle" fill="#2d6a4f" font-weight="bold">등분산 — 폭이 일정</text>
+  <text x="125" y="300" font-size="13" text-anchor="middle" fill="#334155">예측값 ŷ →</text>
+  <text x="30" y="175" font-size="13" text-anchor="end" fill="#334155">e</text>
+
+  <!-- 그래프 B: 이분산 -->
+  <rect x="240" y="70" width="170" height="210" fill="#f8fafc" stroke="#94a3b8"/>
+  <line x1="240" y1="175" x2="410" y2="175" stroke="#64748b" stroke-dasharray="4 3"/>
+  <line x1="240" y1="168" x2="410" y2="95" stroke="#9d0208" stroke-width="1" opacity="0.6"/>
+  <line x1="240" y1="182" x2="410" y2="255" stroke="#9d0208" stroke-width="1" opacity="0.6"/>
+  <g fill="#9d0208">
+    <circle cx="252" cy="171" r="3.5"/><circle cx="262" cy="180" r="3.5"/><circle cx="274" cy="165" r="3.5"/>
+    <circle cx="285" cy="187" r="3.5"/><circle cx="296" cy="158" r="3.5"/><circle cx="308" cy="196" r="3.5"/>
+    <circle cx="318" cy="150" r="3.5"/><circle cx="330" cy="208" r="3.5"/><circle cx="341" cy="134" r="3.5"/>
+    <circle cx="352" cy="222" r="3.5"/><circle cx="363" cy="121" r="3.5"/><circle cx="374" cy="236" r="3.5"/>
+    <circle cx="385" cy="112" r="3.5"/><circle cx="396" cy="244" r="3.5"/>
+  </g>
+  <text x="325" y="60" font-size="14" text-anchor="middle" fill="#9d0208" font-weight="bold">이분산 — 나팔 모양</text>
+  <text x="325" y="300" font-size="13" text-anchor="middle" fill="#334155">예측값 ŷ →</text>
+
+  <text x="225" y="335" font-size="13" text-anchor="middle" fill="#1f2937">진단: 잔차도 · Breusch-Pagan 검정</text>
+  <text x="225" y="357" font-size="13" text-anchor="middle" fill="#1f2937">대응: 변수 변환 · 가중최소제곱(WLS) · HC 표준오차</text>
+  <text x="225" y="385" font-size="13" text-anchor="middle" fill="#b45309">계수는 불편 — 표준오차와 효율이 틀어진다</text>
+
+  <!-- 구분선 -->
+  <line x1="440" y1="45" x2="440" y2="395" stroke="#cbd5e1"/>
+
+  <!-- 오른쪽: 다중공선성 -->
+  <text x="655" y="32" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">나. 다중공선성 — 설명변수끼리 겹친다</text>
+
+  <rect x="480" y="80" width="110" height="46" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="535" y="108" font-size="14" text-anchor="middle" fill="#1f2937">설명변수 x1</text>
+  <rect x="480" y="200" width="110" height="46" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="535" y="228" font-size="14" text-anchor="middle" fill="#1f2937">설명변수 x2</text>
+  <rect x="730" y="140" width="110" height="46" rx="6" fill="#eff6ff" stroke="#1e40af"/>
+  <text x="785" y="168" font-size="14" text-anchor="middle" fill="#1f2937">종속변수 y</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <line x1="590" y1="103" x2="728" y2="155" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="660" y="118" font-size="13" fill="#334155">b1</text>
+  <line x1="590" y1="223" x2="728" y2="172" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="660" y="220" font-size="13" fill="#334155">b2</text>
+  <line x1="535" y1="130" x2="535" y2="196" stroke="#b45309" stroke-width="2" marker-start="url(#arrow-warn)" marker-end="url(#arrow-warn)"/>
+  <text x="545" y="168" font-size="13" fill="#b45309">상관 r ≈ 0.99</text>
+
+  <text x="655" y="290" font-size="14" text-anchor="middle" fill="#1f2937">VIF(j) = 1 / (1 − R(j)²),  SE(b(j)) ∝ √VIF(j)</text>
+  <text x="655" y="335" font-size="13" text-anchor="middle" fill="#1f2937">진단: VIF · 상태지수 · 상관행렬</text>
+  <text x="655" y="357" font-size="13" text-anchor="middle" fill="#1f2937">대응: 변수 정리 · 주성분 회귀 · 릿지</text>
+  <text x="655" y="385" font-size="13" text-anchor="middle" fill="#b45309">b1·b2 따로는 흔들리고 b1+b2는 안정</text>
+</svg>
