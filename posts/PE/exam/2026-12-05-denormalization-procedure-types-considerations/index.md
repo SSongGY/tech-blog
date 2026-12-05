@@ -184,7 +184,7 @@ IBM Db2 문서는 이를 더 좁게, **여러 테이블에 컬럼을 의도적�
 동기화 책임을 정한 뒤 그 결정을 문서로 남긴다. 구체화 뷰처럼 DBMS가 동기화를 맡는 기능이 늘어나면서,
 손으로 만드는 반정규화는 **DBMS 기능으로 풀 수 없는 경우에만 쓰는 수단**으로 범위가 좁아지고 있다.
 
-> 개념 정리: [정규화 1NF부터 BCNF까지](../../database/2026-09-23-normalization-1nf-to-bcnf/index.md)
+> 개념 정리: [정규화 1NF부터 BCNF까지](../../database/2026-09-23-normalization-1nf-to-bcnf/index.md) · [반정규화 — 절차, 15가지 유형, 중복 데이터 동기화 방안](../../database/2026-12-06-denormalization-types-and-sync-methods/index.md)
 
 끝
 

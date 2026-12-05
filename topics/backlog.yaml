@@ -9372,7 +9372,7 @@ topics:
     angle: "ISO/IEC 22989의 general/narrow AI 정의와 Morris 외(ICML 2024)의 성능 6단계·자율성 6단계를 비교하고, 기존 AGI 정의 9가지가 어느 칸에 놓이는지 정리"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-142
     title: "두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기"
     category: Database
@@ -9427,7 +9427,7 @@ topics:
     angle: "정규화와의 트레이드오프, 대안(인덱스·파티션·구체화 뷰)과의 경계, 동기화 방안 비교를 SQLite로 측정"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-332
     title: "OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)"
     category: PE
