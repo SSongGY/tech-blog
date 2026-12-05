@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">log p(x) = ELBO(q) + KL(q ‖ p(z|x)) — q를 바꿔도 왼쪽은 그대로다</text>
+
+  <!-- 수직선: 값 v 를 x = 120 + (v + 4) * 300 으로 놓는다 -->
+  <line x1="120" y1="270" x2="760" y2="270" stroke="#888888" stroke-width="1"/>
+  <text x="120" y="290" font-size="13" text-anchor="middle" fill="#555555">-4.0</text>
+  <text x="270" y="290" font-size="13" text-anchor="middle" fill="#555555">-3.5</text>
+  <text x="420" y="290" font-size="13" text-anchor="middle" fill="#555555">-3.0</text>
+  <text x="570" y="290" font-size="13" text-anchor="middle" fill="#555555">-2.5</text>
+  <text x="720" y="290" font-size="13" text-anchor="middle" fill="#555555">-2.0</text>
+
+  <!-- log p(x) 기준선 -->
+  <line x1="640" y1="60" x2="640" y2="270" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="648" y="74" font-size="13" fill="#2d6a4f" font-weight="bold">log p(x) = -2.27</text>
+
+  <!-- q1 -->
+  <text x="20" y="114" font-size="13" fill="#222222">q = N(0, 1)</text>
+  <circle cx="294" cy="110" r="6" fill="#9d0208"/>
+  <text x="294" y="96" font-size="13" text-anchor="middle" fill="#9d0208">ELBO -3.42</text>
+  <line x1="300" y1="110" x2="638" y2="110" stroke="#b45309" stroke-width="3"/>
+  <text x="467" y="130" font-size="13" text-anchor="middle" fill="#b45309">KL 1.15</text>
+
+  <!-- q2 -->
+  <text x="20" y="174" font-size="13" fill="#222222">q = N(1.5, 0.2)</text>
+  <circle cx="518" cy="170" r="6" fill="#9d0208"/>
+  <text x="518" y="156" font-size="13" text-anchor="middle" fill="#9d0208">ELBO -2.67</text>
+  <line x1="524" y1="170" x2="638" y2="170" stroke="#b45309" stroke-width="3"/>
+  <text x="581" y="190" font-size="13" text-anchor="middle" fill="#b45309">KL 0.41</text>
+
+  <!-- q3 = 사후분포 -->
+  <text x="20" y="234" font-size="13" fill="#222222">q = N(1, 0.5)</text>
+  <circle cx="640" cy="230" r="6" fill="#2d6a4f"/>
+  <text x="560" y="234" font-size="13" text-anchor="middle" fill="#2d6a4f">= 사후분포, KL 0</text>
+
+  <!-- 절차 3단계 -->
+  <rect x="40" y="320" width="230" height="70" rx="6" fill="#f5f5f5" stroke="#888888"/>
+  <text x="155" y="348" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">① 변분 가족 Q 정하기</text>
+  <text x="155" y="372" font-size="13" text-anchor="middle" fill="#555555">평균장 q(z) = Π q_j(z_j) 등</text>
+
+  <rect x="325" y="320" width="230" height="70" rx="6" fill="#f5f5f5" stroke="#888888"/>
+  <text x="440" y="348" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">② ELBO 최대화</text>
+  <text x="440" y="372" font-size="13" text-anchor="middle" fill="#555555">CAVI · 확률적 경사</text>
+
+  <rect x="610" y="320" width="230" height="70" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="725" y="348" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">③ q* 로 사후분포 대신</text>
+  <text x="725" y="372" font-size="13" text-anchor="middle" fill="#555555">KL 이 남은 만큼이 근사 오차</text>
+
+  <line x1="270" y1="355" x2="323" y2="355" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="555" y1="355" x2="608" y2="355" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="440" y="416" font-size="13" text-anchor="middle" fill="#555555">위 세 점은 z ~ N(0,1), x|z ~ N(z,1), x = 2 에서 계산한 값 (실습 [1])</text>
+</svg>

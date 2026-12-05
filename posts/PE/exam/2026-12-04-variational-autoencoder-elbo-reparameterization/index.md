@@ -105,6 +105,8 @@ ELBO     = E_q(z|x)[ log p(x|z) ]  −  KL( q(z|x) ‖ p(z) )
 
 > 개념 정리: [오토인코더 기반 이상 탐지 — 재구성 오차로 정상에서 벗어난 것을 찾는 원리](../../data-analysis/2026-10-07-autoencoder-reconstruction-anomaly-detection/index.md)
 
+> 개념 정리: [변분 추론과 ELBO — KL 발산으로 사후분포를 근사하는 원리](../../ai/2026-12-05-variational-inference-elbo-kl/index.md)
+
 끝
 
 ## 답안 작성 메모
