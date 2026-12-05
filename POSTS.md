@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **923편** · 갱신 2026-12-05
+총 **924편** · 갱신 2026-12-05
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -601,11 +601,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 165편
+## 기출문제 (exam) — 166편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-05 | [기출문제 — 반정규화의 절차, 유형, 고려사항](posts/PE/exam/2026-12-05-denormalization-procedure-types-considerations/index.md) | 중급 | IBM Db2 13 for z/OS 문서 (Denormalization of tables), Oracle Database 23ai Data Warehousing Guide, Oracle Database 19c PL/SQL Language Reference, 『SQL 전문가 가이드』 2013 학습 기록 | 문서 근거 |
+| 2026-12-05 | [기출문제 — CI/CD 파이프라인의 DevSecOps 적용방안](posts/PE/exam/2026-12-05-cicd-pipeline-devsecops-application/index.md) | 중급 | NIST SP 800-204D (2024-02-12 최종판), OWASP Top 10 CI/CD Security Risks v1.0 (2022-10), SLSA v1.2, NIST SP 800-218 SSDF 버전 1.1 (2022-02) | 문서 근거 |
 | 2026-12-04 | [기출문제 — VAE(Variational AutoEncoder)](posts/PE/exam/2026-12-04-variational-autoencoder-elbo-reparameterization/index.md) | 중급 | Kingma & Welling, Auto-Encoding Variational Bayes, arXiv:1312.6114v11 (2022-12), Kingma & Welling, An Introduction to Variational Autoencoders, Foundations and Trends in ML 12(4) (2019), Goodfellow et al., Generative Adversarial Nets, arXiv:1406.2661 (2014) | 문서 근거 |
 | 2026-12-04 | [기출문제 — 팬텀 충돌(Phantom Conflict)](posts/PE/exam/2026-12-04-phantom-conflict-predicate-locking/index.md) | 중급 | Silberschatz·Korth·Sudarshan, Database System Concepts 7th ed. (2019) Ch.18, Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, MySQL 8.4 Reference Manual 17.7, PostgreSQL 16 문서 13.2 | 문서 근거 |
 | 2026-12-04 | [기출문제 — AGI 측면에서 본 ANI(특화 인공지능)의 필요성](posts/PE/exam/2026-12-04-narrow-ai-necessity-toward-agi/index.md) | 중급 | ISO/IEC 22989:2022 3.1.14·3.1.24, Morris et al., Levels of AGI for Operationalizing Progress on the Path to AGI, ICML 2024 (arXiv:2311.02462v5, 2025-09), Shen et al., HuggingGPT, arXiv:2303.17580v4 (2023-12), Schick et al., Toolformer, arXiv:2302.04761v1 (2023-02) | 문서 근거 |
