@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Kahan 합의 한 걸음 — 창 밖으로 밀린 낮은 자리를 c 에 받아 둔다</text>
+
+  <!-- 가수 창 -->
+  <line x1="220" y1="52" x2="220" y2="300" stroke="#888888" stroke-dasharray="5,4"/>
+  <line x1="660" y1="52" x2="660" y2="300" stroke="#888888" stroke-dasharray="5,4"/>
+  <text x="440" y="64" font-size="13" text-anchor="middle" fill="#555555">결과가 담기는 자리 — 가수 53비트</text>
+
+  <!-- s -->
+  <text x="40" y="104" font-size="14" fill="#222222">s (누적값)</text>
+  <rect x="220" y="86" width="440" height="28" fill="#e9ecef" stroke="#888888"/>
+  <text x="440" y="105" font-size="13" text-anchor="middle" fill="#222222">큰 값</text>
+
+  <!-- y -->
+  <text x="40" y="154" font-size="14" fill="#222222">y = x − c (새 항)</text>
+  <rect x="500" y="136" width="160" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="580" y="155" font-size="13" text-anchor="middle" fill="#2d6a4f">높은 자리</text>
+  <rect x="660" y="136" width="160" height="28" fill="#fdecea" stroke="#9d0208"/>
+  <text x="740" y="155" font-size="13" text-anchor="middle" fill="#9d0208">낮은 자리</text>
+
+  <!-- t -->
+  <text x="40" y="204" font-size="14" fill="#222222">t = s + y</text>
+  <rect x="220" y="186" width="440" height="28" fill="#e9ecef" stroke="#888888"/>
+  <text x="440" y="205" font-size="13" text-anchor="middle" fill="#222222">s + 높은 자리 (낮은 자리는 반올림으로 사라짐)</text>
+
+  <!-- c -->
+  <text x="40" y="254" font-size="14" fill="#222222">c = (t − s) − y</text>
+  <rect x="660" y="236" width="160" height="28" fill="#fdecea" stroke="#9d0208" stroke-width="2"/>
+  <text x="740" y="255" font-size="13" text-anchor="middle" fill="#9d0208">−(낮은 자리)</text>
+  <text x="440" y="255" font-size="13" text-anchor="middle" fill="#555555">t − s 는 높은 자리, 거기서 y 를 빼면</text>
+
+  <text x="40" y="294" font-size="14" fill="#222222">s = t</text>
+
+  <!-- 설명 -->
+  <rect x="40" y="320" width="380" height="72" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="230" y="348" font-size="13" text-anchor="middle" fill="#2d6a4f" font-weight="bold">다음 걸음에서 y = x − c</text>
+  <text x="230" y="372" font-size="13" text-anchor="middle" fill="#222222">잃었던 낮은 자리를 새 항에 되돌려 넣는다</text>
+
+  <rect x="460" y="320" width="380" height="72" rx="6" fill="#fff4e5" stroke="#b45309"/>
+  <text x="650" y="348" font-size="13" text-anchor="middle" fill="#b45309" font-weight="bold">새 항이 s 보다 크면</text>
+  <text x="650" y="372" font-size="13" text-anchor="middle" fill="#222222">잃는 쪽이 s 다 — Neumaier 가 갈라서 받는다</text>
+</svg>
