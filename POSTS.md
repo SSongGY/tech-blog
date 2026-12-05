@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **924편** · 갱신 2026-12-05
+총 **927편** · 갱신 2026-12-05
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 129편
+## DB문법 (basics) — 130편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-05 | [전년 동기 대비 — 날짜를 1년 밀어 붙일 때 2월 29일과 빠진 달에서 생기는 일](posts/Database/sql-basics/2026-12-05-sql-year-over-year-same-month/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-04 | [두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기](posts/Database/sql-basics/2026-12-04-sql-snapshot-diff-added-deleted-changed/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-03 | [누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기](posts/Database/sql-basics/2026-12-03-sql-running-distinct-count/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-02 | [상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리](posts/Database/sql-basics/2026-12-02-sql-top-n-and-others-bucket/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -163,11 +164,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 312편
+## 기술사 (pe) — 313편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-05 | [무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인](posts/PE/network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) | 중급 | IEEE P802.11bn D1.4 (Wilhelmi et al., arXiv:2606.13759v1, 2026-06 기준), IEEE 802.11 TGbn 상태 페이지 (2026-12-05 확인, D2.0 회람 투표 완료·D2.1), IEEE 802.11be-2024 | 문서 근거 |
+| 2026-12-05 | [변분 추론과 ELBO — KL 발산으로 사후분포를 근사하는 원리](posts/PE/ai/2026-12-05-variational-inference-elbo-kl/index.md) | 중급 | Python 3.13.5, Blei, Kucukelbir, McAuliffe, Variational Inference: A Review for Statisticians, arXiv:1601.00670 (JASA 2017) | 실행 검증 |
 | 2026-12-05 | [술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계](posts/PE/database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md) | 중급 | Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, Silberschatz·Korth·Sudarshan, Database System Concepts 7th ed. (2019) Ch.18, Ports·Grittner, PVLDB 5(12) 2012, MySQL 8.4 Reference Manual 17.7, PostgreSQL 16 문서 13.2·20.12 | 문서 근거 |
 | 2026-12-04 | [자기 인정 기술 부채(SATD) — 주석과 커밋에서 부채를 찾는 방법](posts/PE/software-engineering/2026-12-04-satd-self-admitted-technical-debt/index.md) | 중급 | Python 3.13.5, Sierra·Shihab·Kamei, A Survey of Self-Admitted Technical Debt (JSS 2019 프리프린트, 2019-02-28) | 실행 검증 |
 | 2026-12-04 | [크라메르-라오 하한과 피셔 정보 — 불편추정량의 분산이 내려갈 수 있는 한계](posts/PE/data-analysis/2026-12-04-cramer-rao-lower-bound-fisher-information/index.md) | 심화 | Python 3.13.5, MIT 18.655 Lecture 13, Kempthorne (Spring 2016) | 실행 검증 |
@@ -503,10 +505,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 93편
+## 일반 (general) — 94편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-05 | [부동소수 합계는 더하는 순서에 따라 달라진다 — 단순 합, Kahan 보정 합, math.fsum](posts/Language/python/2026-12-05-float-summation-order-kahan-fsum/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-04 | [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](posts/Architecture/datastructure/2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-03 | [diff는 바뀐 줄을 어떻게 찾는가 — Myers 알고리즘과 difflib가 다른 답을 내는 자리](posts/Tooling/diff/2026-12-03-myers-diff-vs-difflib/index.md) | 중급 | Python 3.13.5, git 2.54.0.windows.1 | 실행 검증 |
 | 2026-12-02 | [HPACK — HTTP/2가 헤더를 색인 번호로 줄이는 방식](posts/Network/http/2026-12-02-hpack-http2-header-compression/index.md) | 중급 | Python 3.13.5, RFC 7541 (2015-05), RFC 9113 (2022-06) | 실행 검증 |
