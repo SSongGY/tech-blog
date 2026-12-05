@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **930편** · 갱신 2026-12-06
+총 **932편** · 갱신 2026-12-06
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -164,10 +164,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 313편
+## 기술사 (pe) — 315편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-06 | [AGI 수준 분류 — 성능·범용성·자율성 세 축](posts/PE/ai/2026-12-06-levels-of-agi-performance-generality-autonomy/index.md) | 중급 | ISO/IEC 22989:2022 3.1.14·3.1.24, Morris et al., Levels of AGI for Operationalizing Progress on the Path to AGI, ICML 2024 (arXiv:2311.02462v5, 2025-09-24) | 문서 근거 |
+| 2026-12-06 | [반정규화 — 절차, 15가지 유형, 중복 데이터 동기화 방안](posts/PE/database/2026-12-06-denormalization-types-and-sync-methods/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, IBM Db2 13 for z/OS 문서, Oracle Database 23ai Data Warehousing Guide, Oracle Database 19c PL/SQL Language Reference | 실행 검증 |
 | 2026-12-05 | [무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인](posts/PE/network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) | 중급 | IEEE P802.11bn D1.4 (Wilhelmi et al., arXiv:2606.13759v1, 2026-06 기준), IEEE 802.11 TGbn 상태 페이지 (2026-12-05 확인, D2.0 회람 투표 완료·D2.1), IEEE 802.11be-2024 | 문서 근거 |
 | 2026-12-05 | [변분 추론과 ELBO — KL 발산으로 사후분포를 근사하는 원리](posts/PE/ai/2026-12-05-variational-inference-elbo-kl/index.md) | 중급 | Python 3.13.5, Blei, Kucukelbir, McAuliffe, Variational Inference: A Review for Statisticians, arXiv:1601.00670 (JASA 2017) | 실행 검증 |
 | 2026-12-05 | [술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계](posts/PE/database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md) | 중급 | Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, Silberschatz·Korth·Sudarshan, Database System Concepts 7th ed. (2019) Ch.18, Ports·Grittner, PVLDB 5(12) 2012, MySQL 8.4 Reference Manual 17.7, PostgreSQL 16 문서 13.2·20.12 | 문서 근거 |
