@@ -89,7 +89,7 @@ AI" 단계는 특화 AI 수준에서 열리고, "에이전트로서의 AI"처럼
 - AGI의 정의가 출처마다 다르므로, 도입 계획에서 "AGI 수준"을 말할 때는 어느 정의·분류를 따르는지
   명시한다
 
-> 개념 정리: [기출문제 — 에이전틱 AI(Agentic AI)](../2026-11-19-agentic-ai-components-autonomy-governance/index.md) · [에이전트의 행동 공간과 자율성 — 사람 관여 4단계와 승인 지점 설계](../../emerging-tech/2026-11-21-agent-action-space-autonomy-approval-points/index.md)
+> 개념 정리: [기출문제 — 에이전틱 AI(Agentic AI)](../2026-11-19-agentic-ai-components-autonomy-governance/index.md) · [에이전트의 행동 공간과 자율성 — 사람 관여 4단계와 승인 지점 설계](../../emerging-tech/2026-11-21-agent-action-space-autonomy-approval-points/index.md) · [AGI 수준 분류 — 성능·범용성·자율성 세 축](../../ai/2026-12-06-levels-of-agi-performance-generality-autonomy/index.md)
 
 끝
 

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="500" fill="#fbfbf8"/>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">AGI 수준 분류 — 성능 × 범용성 행렬과 자율성 단계</text>
+  <text x="30" y="56" font-size="13" fill="#555">왼쪽은 무엇을 할 수 있는가(능력), 오른쪽은 사람이 얼마나 맡기는가(배치). 능력이 오를수록 높은 자율성이 열린다</text>
+
+  <!-- left: matrix -->
+  <text x="235" y="90" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">① 성능(깊이) × ② 범용성(넓이)</text>
+  <rect x="30" y="102" width="150" height="34" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1"/>
+  <text x="105" y="124" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b1b1b">성능 단계</text>
+  <rect x="180" y="102" width="135" height="34" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1"/>
+  <text x="247" y="124" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b1b1b">특화(Narrow)</text>
+  <rect x="315" y="102" width="135" height="34" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1"/>
+  <text x="382" y="124" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b1b1b">범용(General)</text>
+
+  <!-- rows: level 5 at top -->
+  <g font-size="13" fill="#1b1b1b">
+    <rect x="30" y="136" width="150" height="48" fill="#ffffff" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="40" y="157">5 초인</text><text x="40" y="175" fill="#555">모든 사람보다 낫다</text>
+    <rect x="30" y="184" width="150" height="48" fill="#ffffff" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="40" y="205">4 탁월</text><text x="40" y="223" fill="#555">상위 1%</text>
+    <rect x="30" y="232" width="150" height="48" fill="#ffffff" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="40" y="253">3 전문가</text><text x="40" y="271" fill="#555">상위 10%</text>
+    <rect x="30" y="280" width="150" height="48" fill="#ffffff" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="40" y="301">2 유능</text><text x="40" y="319" fill="#555">상위 50%</text>
+    <rect x="30" y="328" width="150" height="48" fill="#ffffff" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="40" y="349">1 초기</text><text x="40" y="367" fill="#555">비숙련자 수준</text>
+    <rect x="30" y="376" width="150" height="48" fill="#ffffff" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="40" y="397">0 AI 없음</text><text x="40" y="415" fill="#555">사람이 수행</text>
+  </g>
+
+  <!-- narrow column: all achieved -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="180" y="136" width="135" height="48" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.2"/>
+    <text x="247" y="165" fill="#2d6a4f">AlphaFold</text>
+    <rect x="180" y="184" width="135" height="48" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.2"/>
+    <text x="247" y="213" fill="#2d6a4f">AlphaGo</text>
+    <rect x="180" y="232" width="135" height="48" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.2"/>
+    <text x="247" y="261" fill="#2d6a4f">문법 검사기</text>
+    <rect x="180" y="280" width="135" height="48" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.2"/>
+    <text x="247" y="309" fill="#2d6a4f">음성 비서</text>
+    <rect x="180" y="328" width="135" height="48" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.2"/>
+    <text x="247" y="357" fill="#2d6a4f">규칙 기반</text>
+    <rect x="180" y="376" width="135" height="48" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="247" y="405" fill="#1b1b1b">계산기</text>
+  </g>
+
+  <!-- general column: only level 1 achieved -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="315" y="136" width="135" height="48" fill="#ffffff" stroke="#9d0208" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="382" y="165" fill="#9d0208">ASI · 미달성</text>
+    <rect x="315" y="184" width="135" height="48" fill="#ffffff" stroke="#9d0208" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="382" y="213" fill="#9d0208">미달성</text>
+    <rect x="315" y="232" width="135" height="48" fill="#ffffff" stroke="#9d0208" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="382" y="261" fill="#9d0208">미달성</text>
+    <rect x="315" y="280" width="135" height="48" fill="#ffffff" stroke="#9d0208" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="382" y="309" fill="#9d0208">미달성</text>
+    <rect x="315" y="328" width="135" height="48" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.2"/>
+    <text x="382" y="357" fill="#2d6a4f">대형 언어 모형</text>
+    <rect x="315" y="376" width="135" height="48" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="382" y="397" fill="#1b1b1b">사람 개입</text>
+    <text x="382" y="414" fill="#1b1b1b">컴퓨팅</text>
+  </g>
+
+  <text x="30" y="452" font-size="13" fill="#555">실선 초록: 공개 시스템이 도달 · 점선 빨강: 미달성 (논문 작성 시점 2023-09 기준)</text>
+
+  <!-- arrow -->
+  <line x1="462" y1="280" x2="510" y2="280" stroke="#3b3b3b" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="486" y="268" font-size="13" text-anchor="middle" fill="#555">연다</text>
+
+  <!-- right: autonomy ladder -->
+  <text x="690" y="90" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">③ 자율성(배치 방식)</text>
+  <g font-size="13">
+    <rect x="520" y="102" width="340" height="44" rx="6" fill="#fdf3e6" stroke="#b45309" stroke-width="1.4"/>
+    <text x="532" y="129" font-weight="bold" fill="#1b1b1b">5 에이전트</text><text x="640" y="129" fill="#555">탁월 AGI·ASI에서 가능성 높음</text>
+    <rect x="520" y="154" width="340" height="44" rx="6" fill="#fdf3e6" stroke="#b45309" stroke-width="1.4"/>
+    <text x="532" y="181" font-weight="bold" fill="#1b1b1b">4 전문가</text><text x="640" y="181" fill="#555">전문가 AGI에서 가능성 높음</text>
+    <rect x="520" y="206" width="340" height="44" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+    <text x="532" y="233" font-weight="bold" fill="#1b1b1b">3 협업자</text><text x="640" y="233" fill="#555">초기 AGI부터 가능</text>
+    <rect x="520" y="258" width="340" height="44" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+    <text x="532" y="285" font-weight="bold" fill="#1b1b1b">2 자문가</text><text x="640" y="285" fill="#555">유능 특화 AI부터 가능</text>
+    <rect x="520" y="310" width="340" height="44" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+    <text x="532" y="337" font-weight="bold" fill="#1b1b1b">1 도구</text><text x="640" y="337" fill="#555">초기 특화 AI부터 가능</text>
+    <rect x="520" y="362" width="340" height="44" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1"/>
+    <text x="532" y="389" font-weight="bold" fill="#1b1b1b">0 AI 없음</text><text x="640" y="389" fill="#555">사람이 모두 수행</text>
+  </g>
+  <text x="520" y="430" font-size="13" fill="#555">위로 갈수록 사람의 개입이 줄고 위험의 종류가 바뀐다</text>
+  <text x="520" y="450" font-size="13" fill="#555">(탈숙련 → 과신뢰 → 의인화 → 노동 대체 → 오정렬)</text>
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b3b3b"/>
+    </marker>
+  </defs>
+</svg>
