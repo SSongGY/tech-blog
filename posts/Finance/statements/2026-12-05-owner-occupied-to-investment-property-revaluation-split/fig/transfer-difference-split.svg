@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-label="자가사용부동산을 공정가치모형 투자부동산으로 대체할 때 차액 배분 흐름. 용도 변경의 증거가 있으면 대체 시점까지 감가상각하고 손상차손을 인식한 뒤 공정가치와 장부금액을 비교한다. 감소분은 재평가잉여금 한도까지 기타포괄손익으로 잉여금을 줄이고 나머지는 당기손익이다. 증가분은 이전 손상차손을 한도로 당기손익, 나머지는 재평가잉여금이다. 대체 뒤 공정가치 변동은 당기손익이고, 처분 때 재평가잉여금은 이익잉여금으로 직접 대체할 수 있다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="560" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">자가사용부동산 → 공정가치모형 투자부동산</text>
+
+  <rect x="210" y="52" width="460" height="54" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="74" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">용도 변경의 증거가 있는가 (문단 57 ⑶)</text>
+  <text x="440" y="94" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">자가사용 종료. 경영진의 의도 변경만으로는 증거가 아니다</text>
+
+  <path d="M440 106 L440 130" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="210" y="132" width="460" height="54" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="154" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">대체 시점까지 제1016호 적용 (문단 61·62)</text>
+  <text x="440" y="174" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">감가상각하고 손상차손을 인식한 뒤 장부금액 확정</text>
+
+  <path d="M440 186 L440 210" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="210" y="212" width="460" height="40" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="237" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">차액 = 대체일 공정가치 − 장부금액</text>
+
+  <path d="M330 252 L230 290" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="236" y="272" font-family="sans-serif" font-size="13" fill="#9d0208">감소</text>
+  <path d="M550 252 L650 290" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="614" y="272" font-family="sans-serif" font-size="13" fill="#2d6a4f">증가</text>
+
+  <rect x="30" y="292" width="390" height="104" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="225" y="316" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">감소분 (문단 62 ⑴)</text>
+  <text x="225" y="342" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">① 재평가잉여금 잔액 한도까지</text>
+  <text x="225" y="364" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">기타포괄손익으로 잉여금을 줄인다</text>
+  <text x="225" y="386" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">② 나머지 → 당기손익</text>
+
+  <rect x="460" y="292" width="390" height="104" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="655" y="316" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">증가분 (문단 62 ⑵)</text>
+  <text x="655" y="342" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">(가) 이전 손상차손 환입 한도까지 → 당기손익</text>
+  <text x="655" y="364" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">손상이 없었을 장부금액이 상한</text>
+  <text x="655" y="386" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">(나) 나머지 → 기타포괄손익(재평가잉여금)</text>
+
+  <path d="M225 396 L380 438" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M655 396 L500 438" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="150" y="440" width="580" height="104" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="464" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">대체 뒤에는 공정가치모형 투자부동산</text>
+  <text x="440" y="490" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">공정가치 변동 → 당기손익, 감가상각하지 않는다 (문단 35)</text>
+  <text x="440" y="512" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">처분 때 재평가잉여금 → 이익잉여금으로 직접 대체 가능</text>
+  <text x="440" y="534" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">(당기손익을 거치지 않는다, 문단 62 ⑵(나))</text>
+</svg>

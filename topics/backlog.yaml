@@ -9472,3 +9472,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-187
+    title: "자가사용 건물을 공정가치 투자부동산으로 대체할 때 — 차액이 당기손익과 기타포괄손익으로 나뉘는 기준"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, investment-property, transfer, k-ifrs]
+    difficulty: 중급
+    angle: "제1040호 문단 57·61·62. 용도 변경 증거 네 가지, 대체 시점까지 감가상각·손상 후 차액을 제1016호 재평가처럼 처리. 손상 이력·재평가잉여금 유무가 다른 가상 건물 세 동으로 감소·증가분 배분 계산"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-188
+    title: "투자부동산 대체의 나머지 방향 — 원가모형의 장부금액 승계, 공정가치모형의 간주원가, 재고자산 대체 차액"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, investment-property, deemed-cost, k-ifrs]
+    difficulty: 중급
+    angle: "제1040호 문단 58~60·63~65. 원가모형은 장부금액 승계, 공정가치모형에서 자가사용·재고자산으로 갈 때는 용도 변경일 공정가치가 간주원가, 재고자산과 자가건설 완료분의 차액은 당기손익. 같은 건물을 두 모형으로 들고 있던 가상 회사 둘의 대체 후 손익 비교"
+    code: python
+    origin: manual
+    status: done
