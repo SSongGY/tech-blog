@@ -9428,3 +9428,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-332
+    title: "OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "CICD-SEC-1~10을 흐름·재료·실행·무결성으로 묶고, 직접·간접·공개 PPE 3변형과 격리 노드·설정 파일 보호 대응을 정리"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-333
+    title: "SLSA 빌드 트랙 레벨과 출처 데이터(provenance)"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "SLSA v1.2 Build L0~L3의 요건과 막는 위협(실수·빌드 후 변조·빌드 중 변조), 출처 데이터 서명과 소비자 검증, v1.2 Source 트랙 재도입"
+    code: none
+    origin: exam
+    status: todo
