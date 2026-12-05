@@ -9361,7 +9361,7 @@ topics:
     angle: "VAE 답안에서 쓴 ELBO 분해(로그우도 = ELBO + KL)를 직접 계산으로 검산하고, 평균장 근사와 재매개변수화 기울기를 비교"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-330
     title: "AGI 수준 분류 — 성능·범용성·자율성 세 축"
     category: PE
@@ -9450,3 +9450,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-143
+    title: "전년 동기 대비 — 날짜를 1년 밀어 붙일 때 2월 29일과 빠진 달에서 생기는 일"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, date, self-join, basics]
+    difficulty: 입문
+    angle: "월별 매출을 전년 같은 달과 나란히 놓는 세 방법(LAG 12칸, 연월 키 자기 조인, date 수정자 -1 year)을 돌려 비교한다. 빠진 달이 있으면 LAG가 엉뚱한 달을 집고, 2월 29일을 1년 빼면 3월 1일이 되는 SQLite 정규화와 floor 수정자까지"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-057
+    title: "부동소수 합계는 더하는 순서에 따라 달라진다 — 단순 합, Kahan 보정 합, math.fsum"
+    category: Language
+    subcategory: python
+    track: general
+    tags: [floating-point, summation, kahan, python]
+    difficulty: 중급
+    angle: "같은 수열을 순서만 바꿔 더해 결과가 갈리는 것을 재현하고, 단순 합·쌍별 합·Kahan 보정 합·math.fsum의 오차를 정확한 분수 합과 대조한다. Kahan이 실패하는 입력과 SQLite SUM이 쓰는 방식까지"
+    code: python
+    origin: manual
+    status: done

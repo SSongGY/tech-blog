@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">date(날짜, '-1 year') 로 2024년 날짜를 2023년에 붙일 때</text>
+
+  <!-- 왼쪽: 기본(ceiling) -->
+  <text x="230" y="70" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">기본 (ceiling)</text>
+  <text x="110" y="96" font-size="13" text-anchor="middle" fill="#555555">2024 (올해)</text>
+  <text x="350" y="96" font-size="13" text-anchor="middle" fill="#555555">2023 (전년)</text>
+
+  <rect x="50" y="110" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="110" y="130" font-size="13" text-anchor="middle" fill="#222222">02-27 (13)</text>
+  <rect x="50" y="150" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="110" y="170" font-size="13" text-anchor="middle" fill="#222222">02-28 (14)</text>
+  <rect x="50" y="190" width="120" height="30" rx="4" fill="#fff4e5" stroke="#b45309"/>
+  <text x="110" y="210" font-size="13" text-anchor="middle" fill="#b45309" font-weight="bold">02-29 (15)</text>
+  <rect x="50" y="230" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="110" y="250" font-size="13" text-anchor="middle" fill="#222222">03-01 (16)</text>
+  <rect x="50" y="270" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="110" y="290" font-size="13" text-anchor="middle" fill="#222222">03-02 (17)</text>
+
+  <rect x="290" y="110" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="350" y="130" font-size="13" text-anchor="middle" fill="#222222">02-27 (10)</text>
+  <rect x="290" y="150" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="350" y="170" font-size="13" text-anchor="middle" fill="#222222">02-28 (11)</text>
+  <rect x="290" y="210" width="120" height="30" rx="4" fill="#fdecea" stroke="#9d0208" stroke-width="2"/>
+  <text x="350" y="230" font-size="13" text-anchor="middle" fill="#9d0208" font-weight="bold">03-01 (30)</text>
+  <rect x="290" y="270" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="350" y="290" font-size="13" text-anchor="middle" fill="#222222">03-02 (12)</text>
+
+  <line x1="170" y1="125" x2="288" y2="125" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="170" y1="165" x2="288" y2="165" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="170" y1="205" x2="288" y2="222" stroke="#9d0208" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="170" y1="245" x2="288" y2="228" stroke="#9d0208" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="170" y1="285" x2="288" y2="285" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 오른쪽: floor -->
+  <text x="650" y="70" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">'floor' 를 붙이면</text>
+  <text x="530" y="96" font-size="13" text-anchor="middle" fill="#555555">2024 (올해)</text>
+  <text x="770" y="96" font-size="13" text-anchor="middle" fill="#555555">2023 (전년)</text>
+
+  <rect x="470" y="110" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="530" y="130" font-size="13" text-anchor="middle" fill="#222222">02-27 (13)</text>
+  <rect x="470" y="150" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="530" y="170" font-size="13" text-anchor="middle" fill="#222222">02-28 (14)</text>
+  <rect x="470" y="190" width="120" height="30" rx="4" fill="#fff4e5" stroke="#b45309"/>
+  <text x="530" y="210" font-size="13" text-anchor="middle" fill="#b45309" font-weight="bold">02-29 (15)</text>
+  <rect x="470" y="230" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="530" y="250" font-size="13" text-anchor="middle" fill="#222222">03-01 (16)</text>
+  <rect x="470" y="270" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="530" y="290" font-size="13" text-anchor="middle" fill="#222222">03-02 (17)</text>
+
+  <rect x="710" y="110" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="770" y="130" font-size="13" text-anchor="middle" fill="#222222">02-27 (10)</text>
+  <rect x="710" y="150" width="120" height="30" rx="4" fill="#fdecea" stroke="#9d0208" stroke-width="2"/>
+  <text x="770" y="170" font-size="13" text-anchor="middle" fill="#9d0208" font-weight="bold">02-28 (11)</text>
+  <rect x="710" y="210" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="770" y="230" font-size="13" text-anchor="middle" fill="#222222">03-01 (30)</text>
+  <rect x="710" y="270" width="120" height="30" rx="4" fill="#f5f5f5" stroke="#888888"/>
+  <text x="770" y="290" font-size="13" text-anchor="middle" fill="#222222">03-02 (12)</text>
+
+  <line x1="590" y1="125" x2="708" y2="125" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="165" x2="708" y2="162" stroke="#9d0208" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="590" y1="205" x2="708" y2="169" stroke="#9d0208" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="590" y1="245" x2="708" y2="225" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="285" x2="708" y2="285" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="440" y="340" font-size="13" text-anchor="middle" fill="#222222">2023-02-29 는 없는 날이다. 기본은 3월 1일로, floor 는 전월 말일인 2월 28일로 정한다</text>
+  <text x="440" y="366" font-size="13" text-anchor="middle" fill="#9d0208">어느 쪽이든 전년 하루에 화살표 두 개가 꽂힌다 — 조인으로 더하면 그 날이 두 번 세어진다</text>
+</svg>
