@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-label="투자부동산 대체 방향별 측정. 원가모형은 모든 방향에서 장부금액을 승계한다. 공정가치모형에서 투자부동산을 자가사용부동산이나 재고자산으로 옮기면 용도 변경일 공정가치가 간주원가다. 자가사용부동산에서 오면 차액을 재평가처럼 처리하고, 재고자산에서 오거나 자가건설이 끝나면 차액을 당기손익으로 인식한다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="560" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">투자부동산 대체 — 방향별 측정 (공정가치모형 기준)</text>
+
+  <rect x="330" y="200" width="220" height="70" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="230" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">투자부동산</text>
+  <text x="440" y="252" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">공정가치모형</text>
+
+  <rect x="30" y="200" width="200" height="70" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="130" y="230" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">자가사용부동산</text>
+  <text x="130" y="252" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">제1016호·제1116호</text>
+
+  <rect x="650" y="200" width="200" height="70" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="750" y="230" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">재고자산</text>
+  <text x="750" y="252" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">제1002호</text>
+
+  <rect x="330" y="420" width="220" height="60" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="446" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">건설중 투자부동산</text>
+  <text x="440" y="466" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">공정가치 못 재면 원가 (문단 53)</text>
+
+  <!-- 자가사용 ↔ 투자부동산 -->
+  <path d="M230 218 L326 218" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M330 252 L234 252" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="130" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">→ 자가사용 종료 (문단 57 ⑶)</text>
+  <text x="130" y="116" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">차액을 재평가처럼 처리 (61·62)</text>
+  <path d="M130 124 L270 212" stroke="#b45309" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <text x="130" y="318" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2d6a4f" text-anchor="middle">← 자가사용 개시 (57 ⑴)</text>
+  <text x="130" y="338" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">간주원가 = 대체일 공정가치 (60)</text>
+  <path d="M130 304 L280 258" stroke="#2d6a4f" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+
+  <!-- 투자부동산 ↔ 재고 -->
+  <path d="M550 218 L646 218" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M650 252 L554 252" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="750" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2d6a4f" text-anchor="middle">→ 판매 목적 개발 시작 (57 ⑵)</text>
+  <text x="750" y="116" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">간주원가 = 대체일 공정가치 (60)</text>
+  <path d="M750 124 L600 212" stroke="#2d6a4f" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <text x="750" y="318" font-family="sans-serif" font-size="13" font-weight="bold" fill="#9d0208" text-anchor="middle">← 운용리스 약정 (57 ⑷)</text>
+  <text x="750" y="338" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">차액 → 당기손익 (63·64)</text>
+  <path d="M750 304 L600 258" stroke="#9d0208" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+
+  <!-- 건설중 → 투자부동산 -->
+  <path d="M440 420 L440 274" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="452" y="356" font-family="sans-serif" font-size="13" font-weight="bold" fill="#9d0208">완공 (문단 65)</text>
+  <text x="452" y="376" font-family="sans-serif" font-size="13" fill="#1b1b1b">차액 → 당기손익</text>
+
+  <rect x="30" y="494" width="820" height="56" rx="6" fill="#ffffff" stroke="#444" stroke-width="1"/>
+  <text x="440" y="516" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">원가모형이면 어느 방향이든 대체 전 장부금액을 승계하고 원가를 바꾸지 않는다 (문단 59)</text>
+  <text x="440" y="539" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">처분 결정·재개발만으로는 옮기지 않는다 (문단 58)</text>
+</svg>
