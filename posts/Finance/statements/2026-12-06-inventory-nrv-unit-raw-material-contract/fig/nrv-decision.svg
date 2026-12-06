@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-label="저가법 적용 순서. 비교 단위는 항목별이고 조건을 갖춘 같은 제품군만 묶는다. 확정판매계약 수량은 계약가격, 초과 수량은 일반 판매가격으로 순실현가능가치를 정하고, 원재료는 제품이 원가 이상에 팔리면 감액하지 않는다. 장부금액은 원가와 순실현가능가치 중 작은 금액이고 평가손실은 발생 기간 비용이다. 다음 해 재평가에서 환입하되 최초 장부금액이 한도다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="480" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">저가법 적용 순서 — 무엇과 무엇을 비교하는가</text>
+
+  <!-- 비교 단위 -->
+  <rect x="24" y="150" width="210" height="150" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="129" y="178" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">비교 단위 (문단 29)</text>
+  <text x="129" y="206" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">원칙은 항목별</text>
+  <text x="129" y="230" font-family="sans-serif" font-size="13" fill="#2d6a4f" text-anchor="middle">같은 제품군·같은 지역·</text>
+  <text x="129" y="252" font-family="sans-serif" font-size="13" fill="#2d6a4f" text-anchor="middle">따로 평가 불가면 묶음</text>
+  <text x="129" y="282" font-family="sans-serif" font-size="13" fill="#9d0208" text-anchor="middle">완제품 전체로는 안 된다</text>
+
+  <!-- 순실현가능가치 기준 -->
+  <rect x="300" y="62" width="270" height="76" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="435" y="90" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">확정판매계약 수량</text>
+  <text x="435" y="116" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">계약가격 기준 (문단 31)</text>
+
+  <rect x="300" y="186" width="270" height="76" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="435" y="214" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">초과 수량·일반 재고</text>
+  <text x="435" y="240" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">일반 판매가격 기준 (문단 31)</text>
+
+  <rect x="300" y="310" width="270" height="96" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="435" y="338" font-family="sans-serif" font-size="15" font-weight="bold" fill="#b45309" text-anchor="middle">원재료·소모품 (문단 32)</text>
+  <text x="435" y="364" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">제품이 원가 이상에 팔리면 감액 없음</text>
+  <text x="435" y="388" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">아니면 현행대체원가로 감액</text>
+
+  <!-- 결과 -->
+  <rect x="636" y="150" width="220" height="100" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="746" y="178" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">장부금액</text>
+  <text x="746" y="204" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">원가와 순실현가능가치 중</text>
+  <text x="746" y="226" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">작은 금액 (문단 9)</text>
+
+  <rect x="636" y="306" width="220" height="100" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="746" y="334" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">다음 해 재평가</text>
+  <text x="746" y="360" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">오르면 환입 (문단 33)</text>
+  <text x="746" y="384" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">한도는 최초 장부금액</text>
+
+  <path d="M234 200 L296 104" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M234 224 L296 224" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M234 250 L296 350" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M570 104 L632 180" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M570 224 L632 210" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M570 350 L632 236" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M746 250 L746 302" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="24" y="428" width="832" height="40" rx="6" fill="#ffffff" stroke="#444" stroke-width="1"/>
+  <text x="440" y="453" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">평가손실은 발생 기간 비용, 환입은 그 기간 비용으로 인식한 재고 금액에서 차감 (문단 34)</text>
+</svg>
