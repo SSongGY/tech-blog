@@ -1,0 +1,159 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-06-sql-running-sum-floor-at-zero
+# 명령      : python floor_running_sum.py
+# 수행 시각 : 2026-12-06 19:08 (대한민국 표준시)
+# 소요      : 2.5초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[stock_move]  11행
+  컬럼     | 타입    | 제약
+  ---------+---------+---------
+  move_id  | INTEGER | PK
+  item     | TEXT    | NOT NULL
+  moved_at | TEXT    | NOT NULL
+  qty      | INTEGER | NOT NULL
+
+  move_id | item | moved_at         | qty
+  --------+------+------------------+----
+        1 | A    | 2026-12-01 09:00 |  10
+        2 | A    | 2026-12-01 13:00 |  -4
+        3 | A    | 2026-12-02 09:00 |  -9
+        4 | A    | 2026-12-02 15:00 |   5
+        5 | A    | 2026-12-03 10:00 |  -2
+        6 | A    | 2026-12-03 16:00 |  -6
+        7 | A    | 2026-12-04 09:00 |   8
+        8 | A    | 2026-12-04 14:00 |  -3
+        9 | B    | 2026-12-01 09:00 |   4
+       11 | B    | 2026-12-01 10:00 |   5
+       12 | B    | 2026-12-01 10:00 |  -8
+
+[인덱스]
+  이름                 | 대상 표    | 정의
+  ---------------------+------------+--------------------------------------------------------------------------
+  stock_move_item_time | stock_move | CREATE INDEX stock_move_item_time ON stock_move (item, moved_at, move_id)
+
+[1]·[2] SUM OVER 그대로, 그리고 max(0, …) 로 자르기
+    ('move_id', 'item', 'qty', 'run_sum', 'clipped')
+    (1, 'A', 10, 10, 10)
+    (2, 'A', -4, 6, 6)
+    (3, 'A', -9, -3, 0)
+    (4, 'A', 5, 2, 2)
+    (5, 'A', -2, 0, 0)
+    (6, 'A', -6, -6, 0)
+    (7, 'A', 8, 2, 2)
+    (8, 'A', -3, -1, 0)
+    (9, 'B', 4, 4, 4)
+    (11, 'B', 5, 9, 9)
+    (12, 'B', -8, 1, 1)
+
+[3] 재귀 CTE
+    ('move_id', 'item', 'qty', 'balance')
+    (1, 'A', 10, 10)
+    (2, 'A', -4, 6)
+    (3, 'A', -9, 0)
+    (4, 'A', 5, 5)
+    (5, 'A', -2, 3)
+    (6, 'A', -6, 0)
+    (7, 'A', 8, 8)
+    (8, 'A', -3, 5)
+    (9, 'B', 4, 4)
+    (11, 'B', 5, 9)
+    (12, 'B', -8, 1)
+
+[4] 창 함수 공식
+    ('move_id', 'item', 'qty', 'run_sum', 'short_total', 'balance')
+    (1, 'A', 10, 10, 0, 10)
+    (2, 'A', -4, 6, 0, 6)
+    (3, 'A', -9, -3, 3, 0)
+    (4, 'A', 5, 2, 3, 5)
+    (5, 'A', -2, 0, 3, 3)
+    (6, 'A', -6, -6, 6, 0)
+    (7, 'A', 8, 2, 6, 8)
+    (8, 'A', -3, -1, 6, 5)
+    (9, 'B', 4, 4, 0, 4)
+    (11, 'B', 5, 9, 0, 9)
+    (12, 'B', -8, 1, 0, 1)
+
+    [3]과 [4]의 잔량이 모든 행에서 같은가: True
+
+[5] 대량 데이터 — 품목 수 × 품목당 기록 수
+     10 × 100 =  1000행 | 재귀      103,090 | 창 함수   110,270 | 결과 같음 True
+     10 × 400 =  4000행 | 재귀      412,090 | 창 함수   440,270 | 결과 같음 True
+     40 × 100 =  4000행 | 재귀      412,210 | 창 함수   440,900 | 결과 같음 True
+
+[5-2] PRAGMA automatic_index = OFF 로 같은 재귀 CTE
+     10 × 100 =  1000행 | 재귀    4,484,127
+     10 × 200 =  2000행 | 재귀   17,768,127
+
+[6-1] 실행계획 — 재귀 CTE
+    QUERY PLAN
+    |--CO-ROUTINE walk
+    |  |--SETUP
+    |  |  |--MATERIALIZE numbered
+    |  |  |  |--CO-ROUTINE (subquery-5)
+    |  |  |  |  `--SCAN stock_move USING INDEX stock_move_item_time
+    |  |  |  `--SCAN (subquery-5)
+    |  |  `--SCAN numbered
+    |  `--RECURSIVE STEP
+    |     |--SCAN w
+    |     |--BLOOM FILTER ON n (item=? AND rn=?)
+    |     `--SEARCH n USING AUTOMATIC COVERING INDEX (item=? AND rn=?)
+    |--SCAN walk
+    `--USE TEMP B-TREE FOR ORDER BY
+
+[6-2] 실행계획 — 창 함수 공식
+    QUERY PLAN
+    |--CO-ROUTINE (subquery-3)
+    |  |--CO-ROUTINE s
+    |  |  |--CO-ROUTINE (subquery-4)
+    |  |  |  `--SCAN stock_move USING INDEX stock_move_item_time
+    |  |  `--SCAN (subquery-4)
+    |  |--SCAN s
+    |  `--USE TEMP B-TREE FOR ORDER BY
+    `--SCAN (subquery-3)
+
+[6-3] 실행계획 — 자동 인덱스를 끈 재귀 CTE
+    QUERY PLAN
+    |--CO-ROUTINE walk
+    |  |--SETUP
+    |  |  |--MATERIALIZE numbered
+    |  |  |  |--CO-ROUTINE (subquery-5)
+    |  |  |  |  `--SCAN stock_move USING INDEX stock_move_item_time
+    |  |  |  `--SCAN (subquery-5)
+    |  |  `--SCAN numbered
+    |  `--RECURSIVE STEP
+    |     |--SCAN w
+    |     `--SCAN n
+    |--SCAN walk
+    `--USE TEMP B-TREE FOR ORDER BY
+
+[7] 위쪽 한도가 있을 때 — 용량 10
+[7-1] 재귀 CTE 에 min(용량, …) 을 더하면
+    ('move_id', 'item', 'qty', 'balance')
+    (1, 'C', 8, 8)
+    (2, 'C', 8, 10)
+    (3, 'C', -5, 5)
+
+[7-2] 창 함수 공식 결과에 min(용량, …) 만 씌우면
+    ('move_id', 'qty', 'balance', 'capped')
+    (1, 8, 8, 8)
+    (2, 8, 16, 10)
+    (3, -5, 11, 10)
+
+[8] 같은 시각(10:00) 두 건 — 동점을 무엇으로 푸느냐
+    move_id 오름차순 (+5 먼저): id 9(+4)→4, id 11(+5)→9, id 12(-8)→1
+    move_id 내림차순 (-8 먼저): id 9(+4)→4, id 12(-8)→0, id 11(+5)→5

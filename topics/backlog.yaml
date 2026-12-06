@@ -9538,3 +9538,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-144
+    title: "0 아래로 내려가지 않는 누적 합 — 재귀 CTE와 누적 최솟값 공식"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, window-function, recursive-cte, basics]
+    difficulty: 중급
+    angle: "재고·포인트처럼 바닥이 0인 누적 합은 SUM OVER 하나로 안 된다. 재귀 CTE로 한 행씩 계산한 결과와, 누적 합에서 누적 최솟값을 빼는 창 함수 공식이 같은 답을 내는지 맞춰 보고 VDBE 명령 수로 비용을 비교한다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-058
+    title: "콘텐츠 정의 청킹(CDC) — 앞에 한 바이트를 끼워도 중복 제거가 살아남는 이유"
+    category: Architecture
+    subcategory: datastructure
+    track: general
+    tags: [deduplication, chunking, fastcdc, gear-hash, storage]
+    difficulty: 중급
+    angle: "고정 크기 청킹과 FastCDC의 Gear 해시 청킹을 파이썬으로 구현해, 파일 앞에 바이트를 끼우거나 중간을 고쳤을 때 재사용되는 청크 비율과 청크 크기 분포를 잰다. 정규화 청킹(두 마스크)이 크기 분산을 줄이는지도 확인한다"
+    code: python
+    origin: manual
+    status: todo
