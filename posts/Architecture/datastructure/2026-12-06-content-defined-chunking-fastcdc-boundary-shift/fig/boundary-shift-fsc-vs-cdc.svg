@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff"/>
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">파일 앞에 1바이트를 끼웠을 때 — 경계가 어디에 묶여 있나</text>
+
+  <!-- 고정 크기 -->
+  <text x="20" y="62" font-size="14" font-weight="bold" fill="#222">고정 크기 청킹</text>
+  <text x="140" y="92" font-size="13" text-anchor="end" fill="#333">원본</text>
+  <rect x="150" y="74" width="140" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="290" y="74" width="140" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="430" y="74" width="140" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="570" y="74" width="140" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="710" y="74" width="140" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="220" y="93" font-size="13" text-anchor="middle" fill="#222">C1</text>
+  <text x="360" y="93" font-size="13" text-anchor="middle" fill="#222">C2</text>
+  <text x="500" y="93" font-size="13" text-anchor="middle" fill="#222">C3</text>
+  <text x="640" y="93" font-size="13" text-anchor="middle" fill="#222">C4</text>
+  <text x="780" y="93" font-size="13" text-anchor="middle" fill="#222">C5</text>
+
+  <text x="140" y="134" font-size="13" text-anchor="end" fill="#333">1바이트 삽입</text>
+  <rect x="150" y="116" width="140" height="28" fill="#fdecec" stroke="#9d0208"/>
+  <rect x="290" y="116" width="140" height="28" fill="#fdecec" stroke="#9d0208"/>
+  <rect x="430" y="116" width="140" height="28" fill="#fdecec" stroke="#9d0208"/>
+  <rect x="570" y="116" width="140" height="28" fill="#fdecec" stroke="#9d0208"/>
+  <rect x="710" y="116" width="140" height="28" fill="#fdecec" stroke="#9d0208"/>
+  <rect x="150" y="116" width="6" height="28" fill="#9d0208"/>
+  <text x="220" y="135" font-size="13" text-anchor="middle" fill="#9d0208">새 청크</text>
+  <text x="360" y="135" font-size="13" text-anchor="middle" fill="#9d0208">새 청크</text>
+  <text x="500" y="135" font-size="13" text-anchor="middle" fill="#9d0208">새 청크</text>
+  <text x="640" y="135" font-size="13" text-anchor="middle" fill="#9d0208">새 청크</text>
+  <text x="780" y="135" font-size="13" text-anchor="middle" fill="#9d0208">새 청크</text>
+  <text x="500" y="168" font-size="13" text-anchor="middle" fill="#9d0208">경계가 파일 위치(8KB 배수)에 묶여 있어 모든 청크 내용이 1바이트씩 밀린다 → 재사용 0개</text>
+
+  <!-- CDC -->
+  <text x="20" y="208" font-size="14" font-weight="bold" fill="#222">콘텐츠 정의 청킹</text>
+  <text x="140" y="238" font-size="13" text-anchor="end" fill="#333">원본</text>
+  <rect x="150" y="220" width="110" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="260" y="220" width="190" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="450" y="220" width="120" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="570" y="220" width="180" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="750" y="220" width="100" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="205" y="239" font-size="13" text-anchor="middle" fill="#222">C1</text>
+  <text x="355" y="239" font-size="13" text-anchor="middle" fill="#222">C2</text>
+  <text x="510" y="239" font-size="13" text-anchor="middle" fill="#222">C3</text>
+  <text x="660" y="239" font-size="13" text-anchor="middle" fill="#222">C4</text>
+  <text x="800" y="239" font-size="13" text-anchor="middle" fill="#222">C5</text>
+
+  <text x="140" y="280" font-size="13" text-anchor="end" fill="#333">1바이트 삽입</text>
+  <rect x="150" y="262" width="114" height="28" fill="#fdecec" stroke="#9d0208"/>
+  <rect x="264" y="262" width="190" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="454" y="262" width="120" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="574" y="262" width="180" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="754" y="262" width="100" height="28" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <rect x="150" y="262" width="6" height="28" fill="#9d0208"/>
+  <text x="209" y="281" font-size="13" text-anchor="middle" fill="#9d0208">새 C1</text>
+  <text x="359" y="281" font-size="13" text-anchor="middle" fill="#222">C2</text>
+  <text x="514" y="281" font-size="13" text-anchor="middle" fill="#222">C3</text>
+  <text x="664" y="281" font-size="13" text-anchor="middle" fill="#222">C4</text>
+  <text x="804" y="281" font-size="13" text-anchor="middle" fill="#222">C5</text>
+  <text x="500" y="314" font-size="13" text-anchor="middle" fill="#2d6a4f">경계가 내용(창 안 바이트의 해시가 마스크 조건을 만족하는 자리)에 묶여 있어 함께 1바이트 옮겨 간다</text>
+  <text x="500" y="334" font-size="13" text-anchor="middle" fill="#2d6a4f">→ 바뀐 바이트가 든 청크 하나만 새로 생긴다</text>
+  <text x="440" y="368" font-size="13" text-anchor="middle" fill="#555">빨간 막대 = 끼워 넣은 1바이트 · 초록 = 원본과 같은 청크 · 빨강 = 새 청크 (청크 폭은 개념 표시이며 실측 크기가 아니다)</text>
+</svg>

@@ -9559,4 +9559,4 @@ topics:
     angle: "고정 크기 청킹과 FastCDC의 Gear 해시 청킹을 파이썬으로 구현해, 파일 앞에 바이트를 끼우거나 중간을 고쳤을 때 재사용되는 청크 비율과 청크 크기 분포를 잰다. 정규화 청킹(두 마스크)이 크기 분산을 줄이는지도 확인한다"
     code: python
     origin: manual
-    status: todo
+    status: done
