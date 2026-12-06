@@ -9449,7 +9449,7 @@ topics:
     angle: "SLSA v1.2 Build L0~L3의 요건과 막는 위협(실수·빌드 후 변조·빌드 중 변조), 출처 데이터 서명과 소비자 검증, v1.2 Source 트랙 재도입"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-143
     title: "전년 동기 대비 — 날짜를 1년 밀어 붙일 때 2월 29일과 빠진 달에서 생기는 일"
     category: Database
@@ -9504,7 +9504,7 @@ topics:
     angle: "최소제곱 추정량이 선형 불편 추정량 중 분산 최소가 되는 조건(등분산·무상관 오차)과, 깨지면 WLS·GLS가 왜 더 정밀한지를 시뮬레이션으로 검산"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-335
     title: "주성분 분석(PCA)과 주성분 회귀"
     category: PE

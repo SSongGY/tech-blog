@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **939편** · 갱신 2026-12-07
+총 **941편** · 갱신 2026-12-07
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -165,10 +165,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 316편
+## 기술사 (pe) — 318편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-07 | [SLSA 빌드 트랙 레벨과 출처 데이터(provenance)](posts/PE/security/2026-12-07-slsa-build-levels-provenance/index.md) | 중급 | SLSA v1.2 (2025-11-24 발표) | 문서 근거 |
+| 2026-12-07 | [가우스-마르코프 정리와 BLUE — WLS·GLS가 더 정밀해지는 조건](posts/PE/data-analysis/2026-12-07-gauss-markov-blue-wls-gls/index.md) | 중급 | Python 3.13.5, statsmodels 0.15.0 문서, NIST/SEMATECH e-Handbook of Statistical Methods (2012 개정) | 실행 검증 |
 | 2026-12-06 | [OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)](posts/PE/security/2026-12-06-owasp-cicd-top10-poisoned-pipeline-execution/index.md) | 중급 | OWASP Top 10 CI/CD Security Risks v1.0 (2022-10) | 문서 근거 |
 | 2026-12-06 | [AGI 수준 분류 — 성능·범용성·자율성 세 축](posts/PE/ai/2026-12-06-levels-of-agi-performance-generality-autonomy/index.md) | 중급 | ISO/IEC 22989:2022 3.1.14·3.1.24, Morris et al., Levels of AGI for Operationalizing Progress on the Path to AGI, ICML 2024 (arXiv:2311.02462v5, 2025-09-24) | 문서 근거 |
 | 2026-12-06 | [반정규화 — 절차, 15가지 유형, 중복 데이터 동기화 방안](posts/PE/database/2026-12-06-denormalization-types-and-sync-methods/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, IBM Db2 13 for z/OS 문서, Oracle Database 23ai Data Warehousing Guide, Oracle Database 19c PL/SQL Language Reference | 실행 검증 |
