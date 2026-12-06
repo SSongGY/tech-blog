@@ -183,6 +183,8 @@ CI/CD 파이프라인의 DevSecOps는 보안 도구를 몇 개 끼워 넣는 일
 
 > 개념 정리: [공급망 보안과 SBOM — 목록이 막는 것과 못 막는 것](../../security/2026-10-12-sbom-supply-chain-limits/index.md)
 
+> 개념 정리: [OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)](../../security/2026-12-06-owasp-cicd-top10-poisoned-pipeline-execution/index.md)
+
 끝
 
 ## 답안 작성 메모

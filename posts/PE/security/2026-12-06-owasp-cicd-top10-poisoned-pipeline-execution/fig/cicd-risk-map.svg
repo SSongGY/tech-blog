@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">CI/CD 10대 위험을 파이프라인 위치로 묶기 — 4묶음 10가지</text>
+
+  <!-- 재료 -->
+  <rect x="300" y="50" width="290" height="46" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="445" y="70" font-size="14" text-anchor="middle" fill="#222">외부 패키지 · 서드파티 서비스</text>
+  <text x="445" y="88" font-size="13" text-anchor="middle" fill="#b45309">재료: SEC-3 의존성 · SEC-8 서드파티</text>
+  <line x1="445" y1="96" x2="445" y2="138" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 파이프라인 본체 -->
+  <rect x="20" y="140" width="120" height="56" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="80" y="164" font-size="14" text-anchor="middle" fill="#222">개발자</text>
+  <text x="80" y="183" font-size="13" text-anchor="middle" fill="#555">외부 기여자</text>
+
+  <rect x="180" y="140" width="150" height="56" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="255" y="164" font-size="14" text-anchor="middle" fill="#222">SCM 저장소</text>
+  <text x="255" y="183" font-size="13" text-anchor="middle" fill="#555">코드 · CI 설정 파일</text>
+
+  <rect x="370" y="140" width="150" height="56" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="445" y="164" font-size="14" text-anchor="middle" fill="#222">CI 빌드 노드</text>
+  <text x="445" y="183" font-size="13" text-anchor="middle" fill="#555">비밀 · 네트워크 접근</text>
+
+  <rect x="560" y="140" width="140" height="56" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="630" y="164" font-size="14" text-anchor="middle" fill="#222">산출물 저장소</text>
+  <text x="630" y="183" font-size="13" text-anchor="middle" fill="#555">이미지 · 패키지</text>
+
+  <rect x="740" y="140" width="120" height="56" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="800" y="172" font-size="14" text-anchor="middle" fill="#222">운영 환경</text>
+
+  <line x1="140" y1="168" x2="178" y2="168" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="330" y1="168" x2="368" y2="168" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="520" y1="168" x2="558" y2="168" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="700" y1="168" x2="738" y2="168" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 묶음 라벨 -->
+  <text x="160" y="226" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">흐름 · 권한</text>
+  <text x="160" y="246" font-size="13" text-anchor="middle" fill="#333">SEC-1 흐름 통제</text>
+  <text x="160" y="264" font-size="13" text-anchor="middle" fill="#333">SEC-2 신원 · 접근 관리</text>
+  <text x="160" y="282" font-size="13" text-anchor="middle" fill="#333">SEC-5 파이프라인 기반 접근 통제</text>
+
+  <text x="445" y="226" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">실행 · 설정</text>
+  <text x="445" y="246" font-size="13" text-anchor="middle" fill="#333">SEC-4 오염된 파이프라인 실행</text>
+  <text x="445" y="264" font-size="13" text-anchor="middle" fill="#333">SEC-6 자격 증명 관리</text>
+  <text x="445" y="282" font-size="13" text-anchor="middle" fill="#333">SEC-7 시스템 구성</text>
+
+  <text x="715" y="226" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">무결성 · 가시성</text>
+  <text x="715" y="246" font-size="13" text-anchor="middle" fill="#333">SEC-9 산출물 무결성 검증</text>
+  <text x="715" y="264" font-size="13" text-anchor="middle" fill="#333">(서명 · 단계마다 검증)</text>
+
+  <!-- 가시성 -->
+  <rect x="20" y="314" width="840" height="40" rx="6" fill="#f8fafc" stroke="#555" stroke-dasharray="5 4"/>
+  <text x="440" y="339" font-size="14" text-anchor="middle" fill="#222">모든 구간에 걸침 — SEC-10 로깅 · 가시성 부족 (무결성 · 가시성 묶음)</text>
+  <text x="440" y="384" font-size="13" text-anchor="middle" fill="#555">네 묶음은 답안 구성을 위한 정리이고, 항목 번호와 이름은 OWASP 원문을 따른다</text>
+</svg>

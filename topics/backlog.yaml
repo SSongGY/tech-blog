@@ -9438,7 +9438,7 @@ topics:
     angle: "CICD-SEC-1~10을 흐름·재료·실행·무결성으로 묶고, 직접·간접·공개 PPE 3변형과 격리 노드·설정 파일 보호 대응을 정리"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-333
     title: "SLSA 빌드 트랙 레벨과 출처 데이터(provenance)"
     category: PE
