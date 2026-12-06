@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" role="img" aria-label="고정제조간접원가 1,200이 정상조업도 배부율로 재고 원가와 당기 비용으로 나뉘는 경로. 2년차 600개 생산이면 720이 재고 원가에 배부되고 480은 미배부 비용이 된다. 배부된 720 가운데 판매분 480은 매출원가, 기말재고 200개분 240은 재고자산에 남는다. 3년차 1,500개 생산이면 개당 배부액을 0.80으로 낮춘다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="470" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">고정제조간접원가가 나뉘는 경로 — 마바식품 2년차 (단위: 백만원)</text>
+
+  <rect x="30" y="170" width="200" height="76" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="130" y="200" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">고정제조간접원가</text>
+  <text x="130" y="224" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">한 해 1,200</text>
+
+  <rect x="320" y="80" width="230" height="76" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="435" y="110" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">재고 원가에 배부</text>
+  <text x="435" y="134" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">600개 × 정상 배부율 1.20 = 720</text>
+
+  <rect x="320" y="270" width="230" height="76" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="435" y="300" font-family="sans-serif" font-size="15" font-weight="bold" fill="#9d0208" text-anchor="middle">미배부 → 당기 비용</text>
+  <text x="435" y="324" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">1,200 − 720 = 480 (문단 13)</text>
+
+  <rect x="640" y="40" width="210" height="64" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="745" y="66" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">매출원가</text>
+  <text x="745" y="88" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">판매 400개분 480</text>
+
+  <rect x="640" y="132" width="210" height="64" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="745" y="158" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">기말 재고자산</text>
+  <text x="745" y="180" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">남은 200개분 240</text>
+
+  <path d="M230 196 L316 130" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M230 222 L316 296" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M550 108 L636 76" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M550 130 L636 160" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <text x="650" y="290" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b45309">실제조업도로 나누면</text>
+  <text x="650" y="312" font-family="sans-serif" font-size="13" fill="#1b1b1b">1,200 ÷ 600 = 개당 2.00</text>
+  <text x="650" y="334" font-family="sans-serif" font-size="13" fill="#1b1b1b">기말재고에 160이 더 남는다</text>
+
+  <rect x="30" y="384" width="820" height="68" rx="6" fill="#ffffff" stroke="#444" stroke-width="1"/>
+  <text x="440" y="410" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">덜 만든 해: 개당 배부액을 올리지 않고 남는 몫을 비용으로 (문단 13)</text>
+  <text x="440" y="436" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">더 만든 해: 원가를 넘지 않게 개당 배부액을 낮춘다 — 3년차 1,200 ÷ 1,500 = 0.80 (문단 13)</text>
+</svg>

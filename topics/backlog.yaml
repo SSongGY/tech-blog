@@ -9560,3 +9560,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-189
+    title: "고정제조간접원가와 정상조업도 — 덜 만든 해에 재고 단가가 오르지 않는 이유"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, inventory, overhead, k-ifrs]
+    difficulty: 중급
+    angle: "제1002호 문단 10~13·16. 같은 공장이 정상조업도·저조업·과다생산 세 해에 고정제조간접원가를 실제조업도로 나눴을 때와 정상조업도로 배부했을 때 재고 단가·매출원가·미배부 비용이 어떻게 갈리는지 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-190
+    title: "저가법의 적용 단위 — 항목별 비교, 원재료 감액 예외, 확정판매계약 수량"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, inventory, net-realizable-value, k-ifrs]
+    difficulty: 중급
+    angle: "제1002호 문단 28~34. 항목별과 묶음 적용의 평가손실 차이, 제품이 원가 이상에 팔리면 원재료를 감액하지 않는 규정, 확정판매계약 수량과 초과 수량의 순실현가능가치를 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: writing
