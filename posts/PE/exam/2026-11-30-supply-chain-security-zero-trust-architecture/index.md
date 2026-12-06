@@ -211,7 +211,8 @@ SP 800-204D 구현 전략과 같은 방향).
 > [DevSecOps와 CI/CD 파이프라인 공급망 보안](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md) ·
 > [공급망 보안과 SBOM — 목록이 막는 것과 못 막는 것](../../security/2026-10-12-sbom-supply-chain-limits/index.md) ·
 > [비인간 신원(NHI)과 워크로드 신원 관리](../../security/2026-09-28-non-human-identity-workload-identity/index.md) ·
-> [사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무](../../security/2026-12-01-c-scrm-nist-sp-800-161r1-levels-practices/index.md)
+> [사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무](../../security/2026-12-01-c-scrm-nist-sp-800-161r1-levels-practices/index.md) ·
+> [SLSA 빌드 트랙 레벨과 출처 데이터(provenance)](../../security/2026-12-07-slsa-build-levels-provenance/index.md)
 
 끝
 

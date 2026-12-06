@@ -185,6 +185,8 @@ CI/CD 파이프라인의 DevSecOps는 보안 도구를 몇 개 끼워 넣는 일
 
 > 개념 정리: [OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)](../../security/2026-12-06-owasp-cicd-top10-poisoned-pipeline-execution/index.md)
 
+> 개념 정리: [SLSA 빌드 트랙 레벨과 출처 데이터(provenance)](../../security/2026-12-07-slsa-build-levels-provenance/index.md)
+
 끝
 
 ## 답안 작성 메모

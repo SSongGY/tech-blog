@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">SLSA 빌드 트랙 — 출처 데이터가 만들어지고 검증되는 경로</text>
+
+  <!-- 소스 -->
+  <rect x="20" y="70" width="130" height="62" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="85" y="96" font-size="14" text-anchor="middle" fill="#222">소스 저장소</text>
+  <text x="85" y="116" font-size="13" text-anchor="middle" fill="#555">커밋 · 빌드 설정</text>
+
+  <!-- 빌드 플랫폼 -->
+  <rect x="190" y="52" width="300" height="170" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.8"/>
+  <text x="340" y="74" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">호스팅 빌드 플랫폼 (L2+)</text>
+
+  <rect x="205" y="86" width="140" height="56" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="275" y="109" font-size="14" text-anchor="middle" fill="#222">빌드 단계</text>
+  <text x="275" y="128" font-size="13" text-anchor="middle" fill="#555">사용자 정의 명령</text>
+
+  <rect x="358" y="150" width="122" height="56" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="419" y="173" font-size="14" text-anchor="middle" fill="#222">출처 생성·서명</text>
+  <text x="419" y="192" font-size="13" text-anchor="middle" fill="#2d6a4f">플랫폼 전용 키</text>
+
+  <line x1="350" y1="150" x2="350" y2="212" stroke="#b45309" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="340" y="172" font-size="13" text-anchor="end" fill="#b45309">L3 격리: 빌드 단계는</text>
+  <text x="340" y="190" font-size="13" text-anchor="end" fill="#b45309">서명 키에 닿지 못한다</text>
+
+  <line x1="150" y1="101" x2="203" y2="113" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 산출물 + 출처 -->
+  <rect x="540" y="62" width="140" height="50" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="610" y="84" font-size="14" text-anchor="middle" fill="#222">산출물</text>
+  <text x="610" y="102" font-size="13" text-anchor="middle" fill="#555">sha256 다이제스트</text>
+
+  <rect x="540" y="126" width="140" height="66" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="610" y="148" font-size="14" text-anchor="middle" fill="#222">출처 데이터</text>
+  <text x="610" y="166" font-size="13" text-anchor="middle" fill="#555">in-toto 증명</text>
+  <text x="610" y="183" font-size="13" text-anchor="middle" fill="#555">subject = 다이제스트</text>
+
+  <line x1="345" y1="104" x2="538" y2="88" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="172" x2="538" y2="162" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- 저장소 -->
+  <rect x="725" y="92" width="135" height="62" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="792" y="118" font-size="14" text-anchor="middle" fill="#222">패키지 저장소</text>
+  <text x="792" y="137" font-size="13" text-anchor="middle" fill="#555">함께 배포</text>
+  <line x1="680" y1="112" x2="723" y2="120" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 검증 -->
+  <rect x="300" y="262" width="560" height="152" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.8"/>
+  <text x="580" y="286" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">소비자 · 저장소의 검증 3단계</text>
+
+  <rect x="315" y="300" width="170" height="98" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="400" y="324" font-size="14" text-anchor="middle" fill="#222">① 빌드 레벨 확인</text>
+  <text x="400" y="345" font-size="13" text-anchor="middle" fill="#333">서명 · 다이제스트</text>
+  <text x="400" y="363" font-size="13" text-anchor="middle" fill="#333">builder.id → 신뢰 루트</text>
+  <text x="400" y="383" font-size="13" text-anchor="middle" fill="#555">위협 E·F·G·H</text>
+
+  <rect x="497" y="300" width="170" height="98" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="582" y="324" font-size="14" text-anchor="middle" fill="#222">② 기대값 대조</text>
+  <text x="582" y="345" font-size="13" text-anchor="middle" fill="#333">저장소 · buildType</text>
+  <text x="582" y="363" font-size="13" text-anchor="middle" fill="#333">externalParameters</text>
+  <text x="582" y="383" font-size="13" text-anchor="middle" fill="#555">위협 D</text>
+
+  <rect x="679" y="300" width="170" height="98" rx="6" fill="#f8fafc" stroke="#555" stroke-dasharray="5,3"/>
+  <text x="764" y="324" font-size="14" text-anchor="middle" fill="#222">③ 의존성 재귀 확인</text>
+  <text x="764" y="345" font-size="13" text-anchor="middle" fill="#333">resolvedDependencies</text>
+  <text x="764" y="383" font-size="13" text-anchor="middle" fill="#555">선택 단계</text>
+
+  <line x1="792" y1="154" x2="792" y2="260" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 레벨 사다리 -->
+  <text x="20" y="276" font-size="14" font-weight="bold" fill="#222">레벨 — 막는 위협</text>
+  <text x="20" y="302" font-size="13" fill="#555">L0 보장 없음</text>
+  <text x="20" y="326" font-size="13" fill="#333">L1 출처 존재 — 실수</text>
+  <text x="20" y="350" font-size="13" fill="#333">L2 호스팅·서명 — 빌드 후 변조</text>
+  <text x="20" y="374" font-size="13" fill="#2d6a4f">L3 격리·위조 불가 — 빌드 중 변조</text>
+</svg>
