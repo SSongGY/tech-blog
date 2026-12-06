@@ -231,6 +231,8 @@ rho 0.99 상황에서 세 방법을 같은 횟수로 비교했다.
 
 > 개념 정리: [편향-분산 트레이드오프와 규제 — 모형 용량을 고르는 방법](../../data-analysis/2026-10-10-bias-variance-tradeoff-regularization/index.md)
 
+> 개념 정리: [가우스-마르코프 정리와 BLUE — WLS·GLS가 더 정밀해지는 조건](../../data-analysis/2026-12-07-gauss-markov-blue-wls-gls/index.md)
+
 끝
 
 ## 답안 작성 메모

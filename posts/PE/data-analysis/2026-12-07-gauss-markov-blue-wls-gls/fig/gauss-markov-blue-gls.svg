@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">가우스-마르코프 정리 — 분산 구조에 따라 BLUE가 바뀐다</text>
+
+  <!-- 왼쪽: 정리 -->
+  <rect x="20" y="50" width="410" height="330" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.8"/>
+  <text x="225" y="74" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">Var(e) = σ²I (등분산 · 무상관)</text>
+
+  <rect x="40" y="90" width="370" height="58" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="225" y="113" font-size="14" text-anchor="middle" fill="#222">선형 불편 추정량 β̃ = My</text>
+  <text x="225" y="134" font-size="13" text-anchor="middle" fill="#555">불편 조건 MX = I</text>
+
+  <rect x="40" y="178" width="370" height="58" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="225" y="201" font-size="14" text-anchor="middle" fill="#222">M = (X'X)⁻¹X' + Δ</text>
+  <text x="225" y="222" font-size="13" text-anchor="middle" fill="#555">ΔX = 0 이 따라 나온다</text>
+
+  <rect x="40" y="266" width="370" height="58" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="225" y="289" font-size="14" text-anchor="middle" fill="#222">cov(β̃) = cov(β̂_OLS) + σ²ΔΔ'</text>
+  <text x="225" y="310" font-size="13" text-anchor="middle" fill="#2d6a4f">ΔΔ' ≥ 0 → OLS가 최소 = BLUE</text>
+
+  <line x1="225" y1="148" x2="225" y2="176" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="225" y1="236" x2="225" y2="264" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="225" y="360" font-size="13" text-anchor="middle" fill="#555">정규분포 가정은 쓰지 않는다</text>
+
+  <!-- 오른쪽: GLS -->
+  <rect x="450" y="50" width="410" height="330" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+  <text x="655" y="74" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">Var(e) = Σ (이분산 · 자기상관)</text>
+
+  <rect x="470" y="90" width="370" height="58" rx="6" fill="#fff7ed" stroke="#b45309"/>
+  <text x="655" y="113" font-size="14" text-anchor="middle" fill="#222">OLS: 여전히 불편</text>
+  <text x="655" y="134" font-size="13" text-anchor="middle" fill="#9d0208">최소 분산 아님 · 공식 SE 틀림</text>
+
+  <rect x="470" y="178" width="370" height="58" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="655" y="201" font-size="14" text-anchor="middle" fill="#222">백색화: ΨΨ' = Σ⁻¹, 양변에 Ψ' 곱하기</text>
+  <text x="655" y="222" font-size="13" text-anchor="middle" fill="#555">Var(Ψ'e) = I → 정리의 전제 회복</text>
+
+  <rect x="470" y="266" width="370" height="58" rx="6" fill="#ecfdf5" stroke="#2d6a4f"/>
+  <text x="655" y="289" font-size="14" text-anchor="middle" fill="#222">GLS = (X'Σ⁻¹X)⁻¹X'Σ⁻¹y</text>
+  <text x="655" y="310" font-size="13" text-anchor="middle" fill="#2d6a4f">Σ가 대각이면 WLS (가중치 1/분산)</text>
+
+  <line x1="655" y1="148" x2="655" y2="176" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="655" y1="236" x2="655" y2="264" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="655" y="360" font-size="13" text-anchor="middle" fill="#555">단, Σ를 알아야 한다 — 추정하면 FGLS</text>
+</svg>
