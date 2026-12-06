@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **932편** · 갱신 2026-12-06
+총 **933편** · 갱신 2026-12-06
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -606,11 +606,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 167편
+## 기출문제 (exam) — 168편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-06 | [기출문제 — 회귀모형에서 오차의 등분산성과 다중공선성](posts/PE/exam/2026-12-06-regression-homoscedasticity-multicollinearity/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods §4.2.1·§4.4.4.2·§4.1.4.3 (2012 개정), statsmodels 0.15.0 문서 | 실행 검증 |
+| 2026-12-06 | [기출문제 — 6G 이동통신의 서비스 특징, 성능 요구사항, 주파수 동향](posts/PE/exam/2026-12-06-6g-imt-2030-services-requirements-spectrum/index.md) | 중급 | ITU-R M.2160-0 (2023-11), ITU-R M.2083-0 (2015-09), ITU Resolution 256 (WRC-23), ITU-R Report M.2576 (2026-11 승인) | 문서 근거 |
 | 2026-12-05 | [기출문제 — 반정규화의 절차, 유형, 고려사항](posts/PE/exam/2026-12-05-denormalization-procedure-types-considerations/index.md) | 중급 | IBM Db2 13 for z/OS 문서 (Denormalization of tables), Oracle Database 23ai Data Warehousing Guide, Oracle Database 19c PL/SQL Language Reference, 『SQL 전문가 가이드』 2013 학습 기록 | 문서 근거 |
 | 2026-12-05 | [기출문제 — CI/CD 파이프라인의 DevSecOps 적용방안](posts/PE/exam/2026-12-05-cicd-pipeline-devsecops-application/index.md) | 중급 | NIST SP 800-204D (2024-02-12 최종판), OWASP Top 10 CI/CD Security Risks v1.0 (2022-10), SLSA v1.2, NIST SP 800-218 SSDF 버전 1.1 (2022-02) | 문서 근거 |
 | 2026-12-04 | [기출문제 — VAE(Variational AutoEncoder)](posts/PE/exam/2026-12-04-variational-autoencoder-elbo-reparameterization/index.md) | 중급 | Kingma & Welling, Auto-Encoding Variational Bayes, arXiv:1312.6114v11 (2022-12), Kingma & Welling, An Introduction to Variational Autoencoders, Foundations and Trends in ML 12(4) (2019), Goodfellow et al., Generative Adversarial Nets, arXiv:1406.2661 (2014) | 문서 근거 |
