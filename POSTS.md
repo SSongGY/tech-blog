@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **933편** · 갱신 2026-12-06
+총 **936편** · 갱신 2026-12-06
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 130편
+## DB문법 (basics) — 131편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-06 | [0 아래로 내려가지 않는 누적 합 — 재귀 CTE와 누적 최솟값 공식](posts/Database/sql-basics/2026-12-06-sql-running-sum-floor-at-zero/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-05 | [전년 동기 대비 — 날짜를 1년 밀어 붙일 때 2월 29일과 빠진 달에서 생기는 일](posts/Database/sql-basics/2026-12-05-sql-year-over-year-same-month/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-04 | [두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기](posts/Database/sql-basics/2026-12-04-sql-snapshot-diff-added-deleted-changed/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-03 | [누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기](posts/Database/sql-basics/2026-12-03-sql-running-distinct-count/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -164,10 +165,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 315편
+## 기술사 (pe) — 316편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-06 | [OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)](posts/PE/security/2026-12-06-owasp-cicd-top10-poisoned-pipeline-execution/index.md) | 중급 | OWASP Top 10 CI/CD Security Risks v1.0 (2022-10) | 문서 근거 |
 | 2026-12-06 | [AGI 수준 분류 — 성능·범용성·자율성 세 축](posts/PE/ai/2026-12-06-levels-of-agi-performance-generality-autonomy/index.md) | 중급 | ISO/IEC 22989:2022 3.1.14·3.1.24, Morris et al., Levels of AGI for Operationalizing Progress on the Path to AGI, ICML 2024 (arXiv:2311.02462v5, 2025-09-24) | 문서 근거 |
 | 2026-12-06 | [반정규화 — 절차, 15가지 유형, 중복 데이터 동기화 방안](posts/PE/database/2026-12-06-denormalization-types-and-sync-methods/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, IBM Db2 13 for z/OS 문서, Oracle Database 23ai Data Warehousing Guide, Oracle Database 19c PL/SQL Language Reference | 실행 검증 |
 | 2026-12-05 | [무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인](posts/PE/network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) | 중급 | IEEE P802.11bn D1.4 (Wilhelmi et al., arXiv:2606.13759v1, 2026-06 기준), IEEE 802.11 TGbn 상태 페이지 (2026-12-05 확인, D2.0 회람 투표 완료·D2.1), IEEE 802.11be-2024 | 문서 근거 |
@@ -507,10 +509,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 94편
+## 일반 (general) — 95편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-06 | [콘텐츠 정의 청킹(CDC) — 앞에 한 바이트를 끼워도 중복 제거가 살아남는 이유](posts/Architecture/datastructure/2026-12-06-content-defined-chunking-fastcdc-boundary-shift/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-05 | [부동소수 합계는 더하는 순서에 따라 달라진다 — 단순 합, Kahan 보정 합, math.fsum](posts/Language/python/2026-12-05-float-summation-order-kahan-fsum/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-04 | [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](posts/Architecture/datastructure/2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-03 | [diff는 바뀐 줄을 어떻게 찾는가 — Myers 알고리즘과 difflib가 다른 답을 내는 자리](posts/Tooling/diff/2026-12-03-myers-diff-vs-difflib/index.md) | 중급 | Python 3.13.5, git 2.54.0.windows.1 | 실행 검증 |
