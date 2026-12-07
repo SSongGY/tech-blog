@@ -9515,7 +9515,7 @@ topics:
     angle: "공분산 행렬의 고유분해로 직교 성분을 만드는 절차, 설명 분산 비율로 차원을 고르는 기준, 다중공선성 대응으로서 주성분 회귀의 장단점"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-336
     title: "통합 센싱·통신(ISAC) — 무선 신호로 거리·속도·각도를 추정하는 원리와 6G에서의 역할"
     category: PE

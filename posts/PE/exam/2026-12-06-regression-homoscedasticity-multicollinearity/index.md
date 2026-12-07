@@ -233,6 +233,8 @@ rho 0.99 상황에서 세 방법을 같은 횟수로 비교했다.
 
 > 개념 정리: [가우스-마르코프 정리와 BLUE — WLS·GLS가 더 정밀해지는 조건](../../data-analysis/2026-12-07-gauss-markov-blue-wls-gls/index.md)
 
+> 개념 정리: [주성분 분석(PCA)과 주성분 회귀 — 고유분해 5단계와 버린 성분이 가져가는 것](../../data-analysis/2026-12-07-pca-principal-component-regression/index.md)
+
 끝
 
 ## 답안 작성 메모
