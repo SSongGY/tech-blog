@@ -182,6 +182,8 @@ M.2160은 **하나의 주파수 구간으로 모든 요구를 채울 수 없다*
 지속가능성·보안·상호운용성을 성능과 같은 무게로 요구한다. 서비스와 요구사항의 틀은 M.2160으로 정해졌고,
 남은 큰 변수는 WRC-27에서 결정될 중대역 주파수다.
 
+> 개념 정리: [통합 센싱·통신(ISAC)](../../network/2026-12-08-isac-integrated-sensing-communication/index.md) · [비지상 네트워크(NTN)](../../network/2026-12-08-ntn-non-terrestrial-network-payload/index.md)
+
 끝
 
 ## 답안 작성 메모

@@ -9526,7 +9526,7 @@ topics:
     angle: "ITU-R M.2160 ISAC 시나리오와 센싱 관련 능력 정의를 뼈대로, 레이더 원리와 통신 파형 공유 방식, 측정 지표(정확도·해상도·탐지율·오경보율), 개인정보 쟁점까지"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-337
     title: "비지상 네트워크(NTN) — 위성·HIBS·무인기와 이동통신망의 연동 구조"
     category: PE
@@ -9537,7 +9537,7 @@ topics:
     angle: "3GPP NTN 규격의 투명·재생 중계 구조와 지연·도플러 보상, IMT-2030 유비쿼터스 연결 시나리오에서의 위치"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-144
     title: "0 아래로 내려가지 않는 누적 합 — 재귀 CTE와 누적 최솟값 공식"
     category: Database
