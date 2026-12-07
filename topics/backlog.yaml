@@ -9647,4 +9647,4 @@ topics:
     angle: "RFC 6962 의 Merkle Tree Hash 정의대로 직접 구현해 포함 증명(audit path) 길이를 재고, 키 1만 개 복제본 둘에서 다른 키 k개를 찾는 데 비교한 해시 수를 전수 비교와 견준다. 리프·내부 노드 접두 바이트가 왜 필요한지(두 번째 원상 공격)도 재현한다"
     code: python
     origin: manual
-    status: writing
+    status: done

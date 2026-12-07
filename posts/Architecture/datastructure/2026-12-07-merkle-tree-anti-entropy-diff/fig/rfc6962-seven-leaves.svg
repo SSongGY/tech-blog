@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="450" fill="#ffffff"/>
+
+  <!-- 간선 -->
+  <g stroke="#888" stroke-width="2">
+    <line x1="424" y1="66" x2="235" y2="124"/>
+    <line x1="424" y1="66" x2="612" y2="124"/>
+    <line x1="235" y1="156" x2="145" y2="204"/>
+    <line x1="235" y1="156" x2="325" y2="204"/>
+    <line x1="612" y1="156" x2="525" y2="204"/>
+    <line x1="612" y1="156" x2="700" y2="204"/>
+    <line x1="145" y1="236" x2="100" y2="284"/>
+    <line x1="145" y1="236" x2="190" y2="284"/>
+    <line x1="325" y1="236" x2="280" y2="284"/>
+    <line x1="325" y1="236" x2="370" y2="284"/>
+    <line x1="525" y1="236" x2="480" y2="284"/>
+    <line x1="525" y1="236" x2="570" y2="284"/>
+  </g>
+  <!-- d3 에서 루트까지 다시 계산하는 길 -->
+  <g stroke="#2d6a4f" stroke-width="4">
+    <line x1="370" y1="284" x2="325" y2="236"/>
+    <line x1="325" y1="204" x2="235" y2="156"/>
+    <line x1="235" y1="124" x2="424" y2="66"/>
+  </g>
+
+  <g font-size="15" text-anchor="middle">
+    <rect x="384" y="34" width="80" height="32" rx="5" fill="#eef6f1" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="424" y="56" text-anchor="middle">루트</text>
+
+    <rect x="210" y="124" width="50" height="32" rx="5" fill="#eef6f1" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="235" y="146" text-anchor="middle">k</text>
+    <rect x="587" y="124" width="50" height="32" rx="5" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+    <text x="612" y="146" text-anchor="middle">l</text>
+
+    <rect x="120" y="204" width="50" height="32" rx="5" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+    <text x="145" y="226" text-anchor="middle">g</text>
+    <rect x="300" y="204" width="50" height="32" rx="5" fill="#eef6f1" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="325" y="226" text-anchor="middle">h</text>
+    <rect x="500" y="204" width="50" height="32" rx="5" fill="#f3f4f6" stroke="#555"/>
+    <text x="525" y="226" text-anchor="middle">i</text>
+    <rect x="675" y="204" width="50" height="32" rx="5" fill="#f3f4f6" stroke="#555"/>
+    <text x="700" y="226" text-anchor="middle">j</text>
+
+    <rect x="75" y="284" width="50" height="32" rx="5" fill="#f3f4f6" stroke="#555"/>
+    <text x="100" y="306" text-anchor="middle">a</text>
+    <rect x="165" y="284" width="50" height="32" rx="5" fill="#f3f4f6" stroke="#555"/>
+    <text x="190" y="306" text-anchor="middle">b</text>
+    <rect x="255" y="284" width="50" height="32" rx="5" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+    <text x="280" y="306" text-anchor="middle">c</text>
+    <rect x="345" y="284" width="50" height="32" rx="5" fill="#eef6f1" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="370" y="306" text-anchor="middle">d</text>
+    <rect x="455" y="284" width="50" height="32" rx="5" fill="#f3f4f6" stroke="#555"/>
+    <text x="480" y="306" text-anchor="middle">e</text>
+    <rect x="545" y="284" width="50" height="32" rx="5" fill="#f3f4f6" stroke="#555"/>
+    <text x="570" y="306" text-anchor="middle">f</text>
+  </g>
+
+  <g font-size="14" fill="#444" text-anchor="middle">
+    <text x="100" y="340" text-anchor="middle">d0</text>
+    <text x="190" y="340" text-anchor="middle">d1</text>
+    <text x="280" y="340" text-anchor="middle">d2</text>
+    <text x="370" y="340" text-anchor="middle">d3</text>
+    <text x="480" y="340" text-anchor="middle">d4</text>
+    <text x="570" y="340" text-anchor="middle">d5</text>
+    <text x="700" y="260" text-anchor="middle">d6</text>
+  </g>
+
+  <g font-size="13" fill="#222">
+    <text x="30" y="384">잎 = SHA-256(0x00 ‖ d)   내부 노드 = SHA-256(0x01 ‖ 왼쪽 ‖ 오른쪽)   n=7 이면 k=4 에서 나눈다</text>
+    <text x="30" y="408" fill="#b45309">주황 = d3 의 포함 증명 경로 [c, g, l] — 이 3개만 받으면 루트를 다시 계산할 수 있다</text>
+    <text x="30" y="432" fill="#2d6a4f">초록 = 검증자가 d → h → k → 루트 순으로 직접 계산하는 노드</text>
+  </g>
+</svg>
