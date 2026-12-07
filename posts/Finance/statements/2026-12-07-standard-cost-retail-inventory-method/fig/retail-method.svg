@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="소매재고법이 기말재고 원가를 추정하는 경로. 원가 6,000과 인하 후 판매가 9,100으로 원가율 0.6593을 구하고, 판매가 기준 기말재고 3,400에 곱해 추정 원가 2,241.8을 얻는다. 아래에는 두 방법이 공통으로 지켜야 할 조건인 실제 원가와 유사할 것(문단 21)과 방법별 점검 항목을 적었다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="500" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">소매재고법이 원가를 추정하는 경로 — 자차유통 의류 부문 (단위: 천원)</text>
+
+  <rect x="30" y="70" width="230" height="70" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="145" y="98" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">판매 가능 원가</text>
+  <text x="145" y="122" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">매입 원가 6,000</text>
+
+  <rect x="30" y="170" width="230" height="70" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="145" y="198" font-family="sans-serif" font-size="15" font-weight="bold" fill="#b45309" text-anchor="middle">판매 가능 판매가</text>
+  <text x="145" y="222" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">10,000 − 인하 900 = 9,100</text>
+
+  <rect x="330" y="120" width="220" height="70" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="440" y="148" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">원가율</text>
+  <text x="440" y="172" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">6,000 ÷ 9,100 = 0.6593</text>
+
+  <rect x="330" y="230" width="220" height="70" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="258" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">기말재고 판매가</text>
+  <text x="440" y="282" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">9,100 − 매출 5,700 = 3,400</text>
+
+  <rect x="620" y="170" width="230" height="70" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="735" y="198" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">기말재고 추정 원가</text>
+  <text x="735" y="222" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">3,400 × 0.6593 = 2,241.8</text>
+
+  <path d="M260 110 L326 146" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M260 196 L326 166" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M260 220 L326 252" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M550 160 L616 194" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M550 262 L616 220" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <text x="620" y="276" font-family="sans-serif" font-size="13" font-weight="bold" fill="#9d0208">인하를 무시하면</text>
+  <text x="620" y="298" font-family="sans-serif" font-size="13" fill="#1b1b1b">원가율 0.6000, 추정 2,040.0</text>
+  <text x="620" y="320" font-family="sans-serif" font-size="13" fill="#1b1b1b">실제 원가 2,400보다 15.0% 낮다</text>
+
+  <rect x="30" y="350" width="820" height="130" rx="6" fill="#ffffff" stroke="#444" stroke-width="1"/>
+  <text x="440" y="378" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">두 방법의 공통 조건 — 평가 결과가 실제 원가와 유사할 때만 편의상 사용 (문단 21)</text>
+  <text x="50" y="408" font-family="sans-serif" font-size="13" fill="#1b1b1b">표준원가법: 정상적인 재료·소모품·노무원가와 효율성·생산능력 활용도를 반영, 정기 검토하고 필요하면 조정 (문단 21)</text>
+  <text x="50" y="434" font-family="sans-serif" font-size="13" fill="#1b1b1b">소매재고법: 이익률이 유사하고 품종 변화가 심한 다품종 유통업, 다른 원가측정법을 쓸 수 없을 때 (문단 22)</text>
+  <text x="50" y="460" font-family="sans-serif" font-size="13" fill="#1b1b1b">이익률은 최초 판매가 이하로 인하된 재고를 고려해 계산, 일반적으로 판매부문별 평균이익률 (문단 22)</text>
+</svg>
