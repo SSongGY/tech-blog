@@ -9515,7 +9515,7 @@ topics:
     angle: "공분산 행렬의 고유분해로 직교 성분을 만드는 절차, 설명 분산 비율로 차원을 고르는 기준, 다중공선성 대응으로서 주성분 회귀의 장단점"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-336
     title: "통합 센싱·통신(ISAC) — 무선 신호로 거리·속도·각도를 추정하는 원리와 6G에서의 역할"
     category: PE
@@ -9626,3 +9626,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-145
+    title: "(A,B)와 (B,A)는 같은 쌍이다 — 방향 없는 관계의 중복을 min·max로 정규화하기"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, dedup, self-join, basics]
+    difficulty: 입문
+    angle: "친구·연결 관계처럼 방향이 없는 쌍이 양쪽으로 들어온 표에서 DISTINCT 가 못 거르는 중복을 min/max 스칼라 함수로 정규화해 세고 지우고, CHECK 와 UNIQUE 로 다시 못 들어오게 막는다. 자기 조인 a<b 방식과 결과·실행계획을 비교한다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-059
+    title: "머클 트리 — 복제본 두 개의 차이를 해시 비교 몇 번으로 찾는가"
+    category: Architecture
+    subcategory: datastructure
+    track: general
+    tags: [merkle-tree, hash, anti-entropy, replication]
+    difficulty: 심화
+    angle: "RFC 6962 의 Merkle Tree Hash 정의대로 직접 구현해 포함 증명(audit path) 길이를 재고, 키 1만 개 복제본 둘에서 다른 키 k개를 찾는 데 비교한 해시 수를 전수 비교와 견준다. 리프·내부 노드 접두 바이트가 왜 필요한지(두 번째 원상 공격)도 재현한다"
+    code: python
+    origin: manual
+    status: writing

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+
+  <text x="160" y="40" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">저장된 행 (user_a → user_b)</text>
+  <text x="680" y="40" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">정규화 키 (lo, hi)</text>
+  <text x="420" y="40" font-size="14" text-anchor="middle" fill="#444">lo = min(a,b), hi = max(a,b)</text>
+
+  <!-- 왼쪽: 저장된 8행 -->
+  <g font-size="14" fill="#222">
+    <rect x="80" y="72" width="160" height="34" rx="4" fill="#eef6f1" stroke="#2d6a4f"/>
+    <text x="160" y="94" text-anchor="middle">1 → 2</text>
+    <rect x="80" y="112" width="160" height="34" rx="4" fill="#fdf3e7" stroke="#b45309"/>
+    <text x="160" y="134" text-anchor="middle">2 → 1 (반대 방향)</text>
+    <rect x="80" y="152" width="160" height="34" rx="4" fill="#eef6f1" stroke="#2d6a4f"/>
+    <text x="160" y="174" text-anchor="middle">1 → 3</text>
+    <rect x="80" y="192" width="160" height="34" rx="4" fill="#eef6f1" stroke="#2d6a4f"/>
+    <text x="160" y="214" text-anchor="middle">2 → 3</text>
+    <rect x="80" y="232" width="160" height="34" rx="4" fill="#fdf3e7" stroke="#b45309"/>
+    <text x="160" y="254" text-anchor="middle">3 → 2 (반대 방향)</text>
+    <rect x="80" y="272" width="160" height="34" rx="4" fill="#fbeaea" stroke="#9d0208"/>
+    <text x="160" y="294" text-anchor="middle">2 → 3 (같은 방향)</text>
+    <rect x="80" y="312" width="160" height="34" rx="4" fill="#eef6f1" stroke="#2d6a4f"/>
+    <text x="160" y="334" text-anchor="middle">4 → 1</text>
+    <rect x="80" y="352" width="160" height="34" rx="4" fill="#eef6f1" stroke="#2d6a4f"/>
+    <text x="160" y="374" text-anchor="middle">3 → 3</text>
+  </g>
+
+  <!-- 오른쪽: 정규화 키 5개 -->
+  <g font-size="14" fill="#222">
+    <rect x="600" y="92" width="160" height="34" rx="4" fill="#f3f4f6" stroke="#333"/>
+    <text x="680" y="114" text-anchor="middle">(1, 2) · 2행</text>
+    <rect x="600" y="152" width="160" height="34" rx="4" fill="#f3f4f6" stroke="#333"/>
+    <text x="680" y="174" text-anchor="middle">(1, 3) · 1행</text>
+    <rect x="600" y="212" width="160" height="34" rx="4" fill="#f3f4f6" stroke="#333"/>
+    <text x="680" y="234" text-anchor="middle">(2, 3) · 3행</text>
+    <rect x="600" y="272" width="160" height="34" rx="4" fill="#f3f4f6" stroke="#333"/>
+    <text x="680" y="294" text-anchor="middle">(1, 4) · 1행</text>
+    <rect x="600" y="332" width="160" height="34" rx="4" fill="#f3f4f6" stroke="#333"/>
+    <text x="680" y="354" text-anchor="middle">(3, 3) · 1행</text>
+  </g>
+
+  <!-- 연결선 -->
+  <g stroke-width="2" fill="none">
+    <line x1="240" y1="89" x2="600" y2="109" stroke="#2d6a4f"/>
+    <line x1="240" y1="129" x2="600" y2="109" stroke="#b45309"/>
+    <line x1="240" y1="169" x2="600" y2="169" stroke="#2d6a4f"/>
+    <line x1="240" y1="209" x2="600" y2="229" stroke="#2d6a4f"/>
+    <line x1="240" y1="249" x2="600" y2="229" stroke="#b45309"/>
+    <line x1="240" y1="289" x2="600" y2="229" stroke="#9d0208"/>
+    <line x1="240" y1="329" x2="600" y2="289" stroke="#b45309"/>
+    <line x1="240" y1="369" x2="600" y2="349" stroke="#2d6a4f"/>
+  </g>
+
+  <g font-size="13" fill="#444">
+    <text x="80" y="420">DISTINCT user_a, user_b → 7행 (같은 방향 중복만 빠진다)</text>
+    <text x="80" y="444">DISTINCT min, max → 5행 (방향 없는 관계 수)</text>
+    <text x="600" y="420" fill="#b45309">주황: 반대 방향으로 저장</text>
+    <text x="600" y="444" fill="#9d0208">빨강: 완전히 같은 행</text>
+  </g>
+</svg>
