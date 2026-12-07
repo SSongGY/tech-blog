@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **942편** · 갱신 2026-12-07
+총 **945편** · 갱신 2026-12-07
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 131편
+## DB문법 (basics) — 132편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-07 | [(A,B)와 (B,A)는 같은 쌍이다 — 방향 없는 관계의 중복을 min·max로 정규화하기](posts/Database/sql-basics/2026-12-07-sql-symmetric-pair-dedup-min-max/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-06 | [0 아래로 내려가지 않는 누적 합 — 재귀 CTE와 누적 최솟값 공식](posts/Database/sql-basics/2026-12-06-sql-running-sum-floor-at-zero/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-05 | [전년 동기 대비 — 날짜를 1년 밀어 붙일 때 2월 29일과 빠진 달에서 생기는 일](posts/Database/sql-basics/2026-12-05-sql-year-over-year-same-month/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-04 | [두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기](posts/Database/sql-basics/2026-12-04-sql-snapshot-diff-added-deleted-changed/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -165,11 +166,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 318편
+## 기술사 (pe) — 319편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-07 | [SLSA 빌드 트랙 레벨과 출처 데이터(provenance)](posts/PE/security/2026-12-07-slsa-build-levels-provenance/index.md) | 중급 | SLSA v1.2 (2025-11-24 발표) | 문서 근거 |
+| 2026-12-07 | [주성분 분석(PCA)과 주성분 회귀 — 고유분해 5단계와 버린 성분이 가져가는 것](posts/PE/data-analysis/2026-12-07-pca-principal-component-regression/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods (2012 개정), scikit-learn 1.9.1 문서 | 실행 검증 |
 | 2026-12-07 | [가우스-마르코프 정리와 BLUE — WLS·GLS가 더 정밀해지는 조건](posts/PE/data-analysis/2026-12-07-gauss-markov-blue-wls-gls/index.md) | 중급 | Python 3.13.5, statsmodels 0.15.0 문서, NIST/SEMATECH e-Handbook of Statistical Methods (2012 개정) | 실행 검증 |
 | 2026-12-06 | [OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)](posts/PE/security/2026-12-06-owasp-cicd-top10-poisoned-pipeline-execution/index.md) | 중급 | OWASP Top 10 CI/CD Security Risks v1.0 (2022-10) | 문서 근거 |
 | 2026-12-06 | [AGI 수준 분류 — 성능·범용성·자율성 세 축](posts/PE/ai/2026-12-06-levels-of-agi-performance-generality-autonomy/index.md) | 중급 | ISO/IEC 22989:2022 3.1.14·3.1.24, Morris et al., Levels of AGI for Operationalizing Progress on the Path to AGI, ICML 2024 (arXiv:2311.02462v5, 2025-09-24) | 문서 근거 |
@@ -511,10 +513,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 95편
+## 일반 (general) — 96편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-07 | [머클 트리 — 복제본 두 개의 차이를 해시 비교 몇 번으로 찾는가](posts/Architecture/datastructure/2026-12-07-merkle-tree-anti-entropy-diff/index.md) | 심화 | Python 3.13.5, hashlib SHA-256 (Python 3.13.5 내장) | 실행 검증 |
 | 2026-12-06 | [콘텐츠 정의 청킹(CDC) — 앞에 한 바이트를 끼워도 중복 제거가 살아남는 이유](posts/Architecture/datastructure/2026-12-06-content-defined-chunking-fastcdc-boundary-shift/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-05 | [부동소수 합계는 더하는 순서에 따라 달라진다 — 단순 합, Kahan 보정 합, math.fsum](posts/Language/python/2026-12-05-float-summation-order-kahan-fsum/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-04 | [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](posts/Architecture/datastructure/2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
