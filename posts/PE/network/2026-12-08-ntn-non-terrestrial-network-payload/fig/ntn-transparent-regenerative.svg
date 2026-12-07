@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="470" fill="#fbfbf8"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b3b3b"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">NTN 중계 방식 2가지 — 기지국(gNB)이 지상에 있는가, 위성에 있는가</text>
+  <text x="30" y="56" font-size="13" fill="#555">서비스 링크: 단말 ↔ NTN 페이로드 · 피더 링크: NTN 페이로드 ↔ NTN 게이트웨이</text>
+
+  <!-- transparent row -->
+  <text x="30" y="96" font-size="14" font-weight="bold" fill="#1b1b1b">① 투명 (Transparent)</text>
+  <text x="200" y="96" font-size="13" fill="#555">페이로드는 주파수 변환·증폭만 하는 중계기다</text>
+
+  <rect x="30" y="116" width="110" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="85" y="151" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">단말 (UE)</text>
+
+  <rect x="210" y="116" width="140" height="60" rx="6" fill="#fdf3e4" stroke="#b45309" stroke-width="1.5"/>
+  <text x="280" y="142" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">NTN 페이로드</text>
+  <text x="280" y="162" font-size="13" text-anchor="middle" fill="#555">위성 · HAPS</text>
+
+  <rect x="420" y="116" width="120" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="480" y="151" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">NTN 게이트웨이</text>
+
+  <rect x="580" y="116" width="110" height="60" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="635" y="151" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">gNB (지상)</text>
+
+  <rect x="730" y="116" width="120" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="790" y="142" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">5G 코어</text>
+  <text x="790" y="162" font-size="13" text-anchor="middle" fill="#555">AMF · UPF</text>
+
+  <line x1="142" y1="146" x2="206" y2="146" stroke="#3b3b3b" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="352" y1="146" x2="416" y2="146" stroke="#3b3b3b" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="542" y1="146" x2="576" y2="146" stroke="#3b3b3b" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="692" y1="146" x2="726" y2="146" stroke="#3b3b3b" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="175" y="200" font-size="13" text-anchor="middle" fill="#1b1b1b">서비스 링크</text>
+  <text x="385" y="200" font-size="13" text-anchor="middle" fill="#1b1b1b">피더 링크</text>
+  <text x="710" y="200" font-size="13" text-anchor="middle" fill="#1b1b1b">NG</text>
+  <text x="30" y="226" font-size="13" fill="#555">NR 무선 프로토콜(Uu)은 단말과 지상 gNB 사이에서 끝난다. 위성은 그 신호를 그대로 넘긴다.</text>
+
+  <line x1="30" y1="246" x2="850" y2="246" stroke="#d8d8d2" stroke-width="1"/>
+
+  <!-- regenerative row -->
+  <text x="30" y="282" font-size="14" font-weight="bold" fill="#1b1b1b">② 재생 (Regenerative)</text>
+  <text x="215" y="282" font-size="13" fill="#555">페이로드가 gNB를 싣고 Uu · NG · Xn을 직접 끝낸다</text>
+
+  <rect x="30" y="302" width="110" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="85" y="337" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">단말 (UE)</text>
+
+  <rect x="210" y="302" width="140" height="60" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="280" y="328" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">페이로드 + gNB</text>
+  <text x="280" y="348" font-size="13" text-anchor="middle" fill="#555">위성에 기지국 탑재</text>
+
+  <rect x="420" y="302" width="120" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="480" y="337" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">NTN 게이트웨이</text>
+
+  <rect x="730" y="302" width="120" height="60" rx="6" fill="#f3f3ef" stroke="#3b3b3b" stroke-width="1.2"/>
+  <text x="790" y="328" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">5G 코어</text>
+  <text x="790" y="348" font-size="13" text-anchor="middle" fill="#555">AMF · UPF</text>
+
+  <rect x="210" y="396" width="140" height="44" rx="6" fill="#eef5f0" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="280" y="423" font-size="13" text-anchor="middle" fill="#2d6a4f">다른 위성의 gNB</text>
+
+  <line x1="142" y1="332" x2="206" y2="332" stroke="#3b3b3b" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="352" y1="332" x2="416" y2="332" stroke="#3b3b3b" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="542" y1="332" x2="726" y2="332" stroke="#3b3b3b" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="280" y1="364" x2="280" y2="392" stroke="#2d6a4f" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="175" y="386" font-size="13" text-anchor="middle" fill="#1b1b1b">서비스 링크</text>
+  <text x="385" y="386" font-size="13" text-anchor="middle" fill="#1b1b1b">피더 링크</text>
+  <text x="635" y="322" font-size="13" text-anchor="middle" fill="#1b1b1b">NG (게이트웨이 경유)</text>
+  <text x="365" y="416" font-size="13" fill="#2d6a4f">위성 간 링크 (ISL) · Xn</text>
+  <text x="620" y="416" font-size="13" fill="#555">ISL은 재생 방식에서만 쓴다</text>
+</svg>
