@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-label="결합원가 1,030에서 부산물 C의 순실현가능가치 30을 먼저 빼고, 남은 1,000을 분리점 상대적 판매가치 비율로 주산물 A 689.7과 B 310.3에 나누는 경로. 수량 기준으로 나누면 A 400, B 600이 되어 B의 톤당 원가가 판매가격 0.9를 넘는다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="480" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">결합원가가 제품별 원가로 나뉘는 경로 — 사아화학 1년차 (단위: 백만원)</text>
+
+  <rect x="30" y="180" width="190" height="76" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="125" y="210" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">결합원가</text>
+  <text x="125" y="234" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">분해 공정 1,030</text>
+
+  <rect x="290" y="300" width="230" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="405" y="330" font-family="sans-serif" font-size="15" font-weight="bold" fill="#b45309" text-anchor="middle">부산물 C — 먼저 차감</text>
+  <text x="405" y="354" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">순실현가능가치 40 − 10 = 30</text>
+
+  <rect x="290" y="120" width="230" height="76" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="405" y="150" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">배부 대상 원가</text>
+  <text x="405" y="174" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">1,030 − 30 = 1,000</text>
+
+  <rect x="610" y="60" width="240" height="76" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="730" y="90" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">주산물 A 689.7</text>
+  <text x="730" y="114" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">판매가치 1,200 / 1,740</text>
+
+  <rect x="610" y="170" width="240" height="76" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="730" y="200" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">주산물 B 310.3</text>
+  <text x="730" y="224" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">판매가치 540 / 1,740</text>
+
+  <path d="M220 206 L286 166" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M220 232 L286 320" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M405 300 L405 200" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr)"/>
+  <path d="M520 146 L606 104" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M520 170 L606 204" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <text x="610" y="290" font-family="sans-serif" font-size="13" font-weight="bold" fill="#9d0208">수량(톤)으로 나누면</text>
+  <text x="610" y="312" font-family="sans-serif" font-size="13" fill="#1b1b1b">A 400 · B 600, 둘 다 톤당 1.000</text>
+  <text x="610" y="334" font-family="sans-serif" font-size="13" fill="#1b1b1b">B 판매가격 0.9보다 원가가 높다</text>
+
+  <rect x="30" y="400" width="820" height="62" rx="6" fill="#ffffff" stroke="#444" stroke-width="1"/>
+  <text x="440" y="425" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">전환원가를 제품별로 식별할 수 없으면 합리적이고 일관된 방법으로 배부한다 (문단 14)</text>
+  <text x="440" y="449" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예: 분리 시점 또는 완성 시점의 상대적 판매가치 · 중요하지 않은 부산물은 순실현가능가치로 주산물 원가에서 차감</text>
+</svg>
