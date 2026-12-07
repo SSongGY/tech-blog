@@ -9670,3 +9670,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-342
+    title: "프로그램 관리와 편익 관리 — 정의·인도·종료 생애주기"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "PMI 프로그램 관리 표준 5판의 3단계 생애주기와 편익 식별·실현·지속, 프로젝트 관리와의 성공 기준 차이"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-343
+    title: "프로젝트 포트폴리오 관리(PPM) — 사업 선별·우선순위·균형"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "GovS 002 포트폴리오 관리 6단계와 PMI 포트폴리오 표준, IT 투자 사업 선별 기준과 PPM 도구 연계"
+    code: none
+    origin: exam
+    status: todo

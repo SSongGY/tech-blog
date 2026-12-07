@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">포트폴리오 · 프로그램 · 프로젝트의 포함 관계</text>
+
+  <!-- 층 구분 배경 -->
+  <rect x="20" y="50" width="600" height="108" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <rect x="20" y="170" width="600" height="118" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <rect x="20" y="300" width="600" height="108" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+
+  <!-- 포트폴리오 -->
+  <rect x="150" y="70" width="340" height="68" rx="6" fill="#fff3cd" stroke="#b45309" stroke-width="1.5"/>
+  <text x="320" y="98" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">포트폴리오 (Portfolio)</text>
+  <text x="320" y="120" text-anchor="middle" font-size="13" fill="#1b1b1b">조직 투자의 전부 또는 일부 — 무엇에 투자할지 고른다</text>
+
+  <!-- 프로그램 -->
+  <rect x="40" y="200" width="210" height="68" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="145" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">프로그램 (Programme)</text>
+  <text x="145" y="250" text-anchor="middle" font-size="13" fill="#1b1b1b">관련 프로젝트를 묶어 편익 실현</text>
+
+  <!-- 단독 프로젝트 -->
+  <rect x="275" y="200" width="160" height="68" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="355" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">단독 프로젝트</text>
+  <text x="355" y="250" text-anchor="middle" font-size="13" fill="#1b1b1b">포트폴리오에 바로 속함</text>
+
+  <!-- 운영 업무 -->
+  <rect x="460" y="200" width="145" height="68" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="532" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">운영 업무</text>
+  <text x="532" y="250" text-anchor="middle" font-size="13" fill="#1b1b1b">기타 관련 업무</text>
+
+  <!-- 하위 프로젝트 -->
+  <rect x="40" y="320" width="100" height="68" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="90" y="348" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b1b1b">프로젝트 A1</text>
+  <text x="90" y="370" text-anchor="middle" font-size="13" fill="#1b1b1b">산출물</text>
+
+  <rect x="150" y="320" width="100" height="68" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="200" y="348" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b1b1b">프로젝트 A2</text>
+  <text x="200" y="370" text-anchor="middle" font-size="13" fill="#1b1b1b">산출물</text>
+
+  <!-- 연결선 -->
+  <line x1="220" y1="138" x2="145" y2="200" stroke="#495057" stroke-width="1.5"/>
+  <line x1="320" y1="138" x2="355" y2="200" stroke="#495057" stroke-width="1.5"/>
+  <line x1="420" y1="138" x2="532" y2="200" stroke="#495057" stroke-width="1.5"/>
+  <line x1="110" y1="268" x2="90" y2="320" stroke="#495057" stroke-width="1.5"/>
+  <line x1="180" y1="268" x2="200" y2="320" stroke="#495057" stroke-width="1.5"/>
+
+  <!-- 오른쪽: 층별 질문과 성공 기준 -->
+  <text x="640" y="88" font-size="14" font-weight="bold" fill="#b45309">옳은 일을 고르는가</text>
+  <text x="640" y="110" font-size="13" fill="#1b1b1b">전략 목표 정렬 · 투자 균형</text>
+  <text x="640" y="130" font-size="13" fill="#1b1b1b">주기적으로 반복된다</text>
+
+  <text x="640" y="212" font-size="14" font-weight="bold" fill="#2d6a4f">묶어서 효과를 내는가</text>
+  <text x="640" y="234" font-size="13" fill="#1b1b1b">성과(outcome) · 편익(benefit)</text>
+  <text x="640" y="254" font-size="13" fill="#1b1b1b">트랜치 단위로 나눠 전달</text>
+
+  <text x="640" y="338" font-size="14" font-weight="bold" fill="#495057">일을 제대로 하는가</text>
+  <text x="640" y="360" font-size="13" fill="#1b1b1b">산출물(output) · 범위·일정·원가</text>
+  <text x="640" y="380" font-size="13" fill="#1b1b1b">단계(stage)와 관문(gate)</text>
+
+  <text x="20" y="436" font-size="13" fill="#495057">위로 갈수록 기간이 길고 전략에 가깝다. 프로젝트는 프로그램 안에 들어가거나 포트폴리오에 바로 속한다.</text>
+  <text x="20" y="456" font-size="13" fill="#495057">점선 상자는 프로젝트가 아닌 업무도 포트폴리오에 포함된다는 뜻이다.</text>
+</svg>
