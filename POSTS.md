@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **948편** · 갱신 2026-12-08
+총 **950편** · 갱신 2026-12-08
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -166,10 +166,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 319편
+## 기술사 (pe) — 321편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-08 | [비지상 네트워크(NTN) — 위성·HIBS·무인기와 이동통신망의 연동 구조](posts/PE/network/2026-12-08-ntn-non-terrestrial-network-payload/index.md) | 중급 | 3GPP TS 38.300 V19.4.0 (ETSI TS 138 300, 2026-09), ITU-R M.2160-0 (2023-11), 3GPP Deep Dive: Non-Terrestrial Networks (2026-12 확인) | 문서 근거 |
+| 2026-12-08 | [통합 센싱·통신(ISAC) — 무선 신호로 거리·속도·각도를 추정하는 원리와 6G에서의 역할](posts/PE/network/2026-12-08-isac-integrated-sensing-communication/index.md) | 중급 | ITU-R M.2160-0 (2023-11), 3GPP TS 22.137 V19.1.0 (ETSI TS 122 137, 2026-01), Liu et al., arXiv:2108.07165v1 (2021-08) | 문서 근거 |
 | 2026-12-07 | [SLSA 빌드 트랙 레벨과 출처 데이터(provenance)](posts/PE/security/2026-12-07-slsa-build-levels-provenance/index.md) | 중급 | SLSA v1.2 (2025-11-24 발표) | 문서 근거 |
 | 2026-12-07 | [주성분 분석(PCA)과 주성분 회귀 — 고유분해 5단계와 버린 성분이 가져가는 것](posts/PE/data-analysis/2026-12-07-pca-principal-component-regression/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods (2012 개정), scikit-learn 1.9.1 문서 | 실행 검증 |
 | 2026-12-07 | [가우스-마르코프 정리와 BLUE — WLS·GLS가 더 정밀해지는 조건](posts/PE/data-analysis/2026-12-07-gauss-markov-blue-wls-gls/index.md) | 중급 | Python 3.13.5, statsmodels 0.15.0 문서, NIST/SEMATECH e-Handbook of Statistical Methods (2012 개정) | 실행 검증 |
