@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="arw-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444444"/>
+    </marker>
+    <marker id="arw-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222">AI 디지털교과서 플랫폼 구조 — 공공이 잇고, 민간이 가르친다</text>
+
+  <!-- 사용자 -->
+  <rect x="290" y="48" width="300" height="44" rx="8" fill="#ffffff" stroke="#444444" stroke-width="1.5"/>
+  <text x="440" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#222222">학생 · 교사 · 학부모 (웹 브라우저)</text>
+
+  <!-- 영역 배경 -->
+  <rect x="20" y="118" width="410" height="330" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="420" y="140" text-anchor="end" font-size="14" font-weight="bold" fill="#334155">공공 영역 (교육부 · KERIS)</text>
+  <rect x="450" y="118" width="410" height="330" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="655" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">민간 영역 (발행사 · 에듀테크, SaaS)</text>
+
+  <!-- 원패스 -->
+  <rect x="40" y="156" width="175" height="56" rx="8" fill="#ffffff" stroke="#444444" stroke-width="1.5"/>
+  <text x="127" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#222222">교육디지털원패스</text>
+  <text x="127" y="200" text-anchor="middle" font-size="13" fill="#333333">계정 · 로그인</text>
+
+  <!-- NEIS -->
+  <rect x="235" y="156" width="175" height="56" rx="8" fill="#ffffff" stroke="#444444" stroke-width="1.5"/>
+  <text x="322" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#222222">NEIS</text>
+  <text x="322" y="200" text-anchor="middle" font-size="13" fill="#333333">학적 · 시간표 · 선정 정보</text>
+
+  <!-- 포털 -->
+  <rect x="40" y="250" width="370" height="70" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="225" y="277" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">AI 디지털교과서 포털</text>
+  <text x="225" y="300" text-anchor="middle" font-size="13" fill="#333333">통합 인증 · 책장 · 교과 통합 대시보드</text>
+
+  <!-- 학습데이터 허브 -->
+  <rect x="40" y="362" width="370" height="70" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="225" y="389" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">학습데이터 허브</text>
+  <text x="225" y="412" text-anchor="middle" font-size="13" fill="#333333">국가 수준 학습분석 · 학습이력 통합 관리</text>
+
+  <!-- 발행사 AIDT -->
+  <rect x="470" y="250" width="370" height="70" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="655" y="277" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">교과별 AI 디지털교과서</text>
+  <text x="655" y="300" text-anchor="middle" font-size="13" fill="#333333">진단 · 추천 · AI 튜터 · 콘텐츠 재구성</text>
+
+  <!-- 발행사 데이터 -->
+  <rect x="470" y="362" width="370" height="70" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="655" y="389" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">발행사 학습데이터 수집 · 분석</text>
+  <text x="655" y="412" text-anchor="middle" font-size="13" fill="#333333">서비스 고도화 · 개인화 (가명 · 익명 처리)</text>
+
+  <!-- 화살표 -->
+  <polyline points="290,70 127,70 127,152" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#arw-gray)"/>
+  <line x1="127" y1="212" x2="127" y2="246" stroke="#444444" stroke-width="2" marker-end="url(#arw-gray)"/>
+  <line x1="322" y1="212" x2="322" y2="246" stroke="#444444" stroke-width="2" marker-end="url(#arw-gray)"/>
+  <line x1="410" y1="285" x2="466" y2="285" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arw-green)"/>
+  <text x="438" y="242" text-anchor="middle" font-size="13" fill="#2d6a4f">인증된</text>
+  <text x="438" y="258" text-anchor="middle" font-size="13" fill="#2d6a4f">사용자</text>
+  <line x1="655" y1="320" x2="655" y2="358" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arw-green)"/>
+  <line x1="470" y1="397" x2="414" y2="397" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arw-green)"/>
+  <line x1="225" y1="362" x2="225" y2="324" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arw-green)"/>
+
+  <text x="440" y="476" text-anchor="middle" font-size="13" fill="#444444">발행사 → 허브: 국가 수준 학습데이터셋 (학습시간 · 콘텐츠 수행도 · 학습계획 달성도 · 형성평가 성취도)</text>
+  <text x="440" y="500" text-anchor="middle" font-size="13" fill="#444444">학업성취도 평가 · 지필 평가 결과는 NEIS에 두고 공유하지 않는다</text>
+</svg>
