@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **954편** · 갱신 2026-12-08
+총 **956편** · 갱신 2026-12-08
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -796,10 +796,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 192편
+## 주식·재무 (finance) — 194편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-08 | [매각계획을 철회할 때 — 매각예정 분류를 그만둔 자산의 장부금액과 계속영업손익 조정](posts/Finance/statements/2026-12-08-held-for-sale-plan-withdrawn/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1105호 매각예정비유동자산과 중단영업(2021-04-23 개정) | 실행 검증 |
+| 2026-12-08 | [처분자산집단의 손상차손 배분 — 영업권부터 줄이고 재고·채권은 건드리지 않는 순서](posts/Finance/statements/2026-12-08-disposal-group-impairment-allocation/index.md) | 심화 | Python 3.13.5, 기업회계기준서 제1105호 매각예정비유동자산과 중단영업(2021-04-23 개정), 기업회계기준서 제1036호 자산손상 | 실행 검증 |
 | 2026-12-07 | [표준원가법과 소매재고법 — 실제 원가와 유사할 때만 쓰는 두 측정 방법](posts/Finance/statements/2026-12-07-standard-cost-retail-inventory-method/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1002호 재고자산 (문단 21·22) | 실행 검증 |
 | 2026-12-07 | [연산품 결합원가 배부와 부산물 — 상대적 판매가치 기준과 순실현가능가치 차감](posts/Finance/statements/2026-12-07-joint-cost-relative-sales-value-byproduct/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1002호 재고자산 (문단 9·14) | 실행 검증 |
 | 2026-12-06 | [저가법의 적용 단위 — 항목별 비교, 원재료 감액 예외, 확정판매계약 수량](posts/Finance/statements/2026-12-06-inventory-nrv-unit-raw-material-contract/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1002호 재고자산 (문단 9·28~34) | 실행 검증 |
