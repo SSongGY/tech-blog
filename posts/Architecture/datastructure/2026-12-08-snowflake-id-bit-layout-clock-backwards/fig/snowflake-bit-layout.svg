@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">64비트 정수 하나에 담는 네 칸 — 한 칸 너비는 비트 수에 비례</text>
+
+  <!-- Twitter 행 -->
+  <text x="40" y="66" font-size="14" font-weight="bold" text-anchor="start" fill="#222222">Twitter IdWorker (snowflake-2010)</text>
+  <text x="46" y="86" font-size="13" text-anchor="middle" fill="#555555">63</text>
+  <text x="308" y="86" font-size="13" text-anchor="middle" fill="#555555">62 … 22</text>
+  <text x="596" y="86" font-size="13" text-anchor="middle" fill="#555555">21…17</text>
+  <text x="659" y="86" font-size="13" text-anchor="middle" fill="#555555">16…12</text>
+  <text x="765" y="86" font-size="13" text-anchor="middle" fill="#555555">11 … 0</text>
+
+  <rect x="40" y="94" width="12.5" height="56" fill="#e9ecef" stroke="#495057" stroke-width="1.2"/>
+  <rect x="52.5" y="94" width="512.5" height="56" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="308" y="118" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">시각 41비트</text>
+  <text x="308" y="139" font-size="13" text-anchor="middle" fill="#333333">twepoch(2010-11-04) 이후 밀리초</text>
+  <rect x="565" y="94" width="62.5" height="56" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="596" y="118" font-size="13" font-weight="bold" text-anchor="middle" fill="#b45309">DC</text>
+  <text x="596" y="139" font-size="13" text-anchor="middle" fill="#333333">5비트</text>
+  <rect x="627.5" y="94" width="62.5" height="56" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="659" y="118" font-size="13" font-weight="bold" text-anchor="middle" fill="#b45309">작업자</text>
+  <text x="659" y="139" font-size="13" text-anchor="middle" fill="#333333">5비트</text>
+  <rect x="690" y="94" width="150" height="56" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="765" y="118" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">순번 12비트</text>
+  <text x="765" y="139" font-size="13" text-anchor="middle" fill="#333333">같은 ms 안 0~4095</text>
+
+  <text x="46" y="170" font-size="13" text-anchor="start" fill="#555555">↑ 부호 비트, 늘 0</text>
+  <text x="840" y="170" font-size="13" text-anchor="end" fill="#555555">시프트: 시각 &lt;&lt; 22 · DC &lt;&lt; 17 · 작업자 &lt;&lt; 12</text>
+
+  <!-- Discord 행 -->
+  <text x="40" y="214" font-size="14" font-weight="bold" text-anchor="start" fill="#222222">Discord 문서의 표기</text>
+  <text x="302" y="234" font-size="13" text-anchor="middle" fill="#555555">63 … 22</text>
+  <text x="596" y="234" font-size="13" text-anchor="middle" fill="#555555">21…17</text>
+  <text x="659" y="234" font-size="13" text-anchor="middle" fill="#555555">16…12</text>
+  <text x="765" y="234" font-size="13" text-anchor="middle" fill="#555555">11 … 0</text>
+
+  <rect x="40" y="242" width="525" height="56" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="302" y="266" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">시각 42비트</text>
+  <text x="302" y="287" font-size="13" text-anchor="middle" fill="#333333">2015-01-01 이후 밀리초 · 부호 비트 자리까지 포함</text>
+  <rect x="565" y="242" width="62.5" height="56" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="596" y="266" font-size="13" font-weight="bold" text-anchor="middle" fill="#b45309">작업자</text>
+  <text x="596" y="287" font-size="13" text-anchor="middle" fill="#333333">5비트</text>
+  <rect x="627.5" y="242" width="62.5" height="56" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="659" y="266" font-size="13" font-weight="bold" text-anchor="middle" fill="#b45309">프로세스</text>
+  <text x="659" y="287" font-size="13" text-anchor="middle" fill="#333333">5비트</text>
+  <rect x="690" y="242" width="150" height="56" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="765" y="266" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">증가값 12비트</text>
+  <text x="765" y="287" font-size="13" text-anchor="middle" fill="#333333">ID 낼 때마다 +1</text>
+
+  <text x="40" y="336" font-size="13" text-anchor="start" fill="#9d0208">시각이 맨 위에 있으므로 정수 크기 순서 ≈ 발급 시각 순서. 같은 ms 안에서는 DC·작업자 번호가 순서를 정한다.</text>
+  <text x="40" y="360" font-size="13" text-anchor="start" fill="#9d0208">작업자 번호가 겹치면 나머지 칸이 같아져 같은 ID가 나온다(실습 [5]).</text>
+</svg>

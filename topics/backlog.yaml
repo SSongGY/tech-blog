@@ -9724,4 +9724,4 @@ topics:
     angle: "타임스탬프 41비트·작업자 10비트·순번 12비트 배치를 파이썬으로 구현하고, 가짜 시계로 1ms 안 순번 소진·시계 역행·작업자 ID 중복을 재현한다. UUID v7 글과 비교"
     code: python
     origin: manual
-    status: todo
+    status: done
