@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="450" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">학습 데이터 표준의 분담 — 실행(띄우기)과 기록(모으기)</text>
+
+  <!-- 층 라벨 -->
+  <text x="20" y="66" font-size="14" font-weight="bold" fill="#b45309">실행 층 — 도구를 띄우고 신원·성적을 주고받는다</text>
+  <text x="20" y="278" font-size="14" font-weight="bold" fill="#2d6a4f">기록 층 — 학습 경험을 문장·이벤트로 보내 저장한다</text>
+  <line x1="20" y1="256" x2="860" y2="256" stroke="#adb5bd" stroke-width="1" stroke-dasharray="5,4"/>
+
+  <!-- LMS / 플랫폼 -->
+  <rect x="20" y="82" width="220" height="120" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="130" y="110" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">LMS · 플랫폼</text>
+  <text x="130" y="134" font-size="13" text-anchor="middle" fill="#333333">과정·수강 등록 관리</text>
+  <text x="130" y="156" font-size="13" text-anchor="middle" fill="#333333">LTI의 Platform</text>
+  <text x="130" y="178" font-size="13" text-anchor="middle" fill="#333333">cmi5의 LMS</text>
+
+  <!-- LTI Tool -->
+  <rect x="380" y="82" width="200" height="56" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="480" y="106" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">외부 도구 (Tool)</text>
+  <text x="480" y="127" font-size="13" text-anchor="middle" fill="#333333">퀴즈·실습·교과서 앱</text>
+
+  <!-- cmi5 AU -->
+  <rect x="380" y="150" width="200" height="56" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="480" y="174" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">학습 단위 (AU)</text>
+  <text x="480" y="195" font-size="13" text-anchor="middle" fill="#333333">cmi5 콘텐츠</text>
+
+  <line x1="240" y1="110" x2="378" y2="110" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="309" y="102" font-size="13" text-anchor="middle" fill="#333333">LTI 1.3 실행</text>
+  <text x="309" y="128" font-size="13" text-anchor="middle" fill="#555555">OIDC + JWT</text>
+  <line x1="240" y1="178" x2="378" y2="178" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="309" y="170" font-size="13" text-anchor="middle" fill="#333333">cmi5 실행</text>
+  <text x="309" y="196" font-size="13" text-anchor="middle" fill="#555555">endpoint·fetch</text>
+
+  <!-- LTI Advantage -->
+  <rect x="640" y="82" width="220" height="120" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="750" y="108" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">LTI Advantage 서비스</text>
+  <text x="750" y="132" font-size="13" text-anchor="middle" fill="#333333">Deep Linking 2.0</text>
+  <text x="750" y="154" font-size="13" text-anchor="middle" fill="#333333">성적 (AGS 2.0)</text>
+  <text x="750" y="176" font-size="13" text-anchor="middle" fill="#333333">명단·역할 (NRPS 2.0)</text>
+  <line x1="580" y1="110" x2="638" y2="110" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- LRS -->
+  <rect x="20" y="300" width="240" height="96" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="140" y="326" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">LRS (학습기록저장소)</text>
+  <text x="140" y="350" font-size="13" text-anchor="middle" fill="#333333">xAPI 문장 받기·저장·제공</text>
+  <text x="140" y="372" font-size="13" text-anchor="middle" fill="#333333">문장은 불변, 정정은 무효화</text>
+
+  <!-- Caliper Endpoint -->
+  <rect x="640" y="300" width="220" height="96" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="750" y="326" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">Caliper Endpoint</text>
+  <text x="750" y="350" font-size="13" text-anchor="middle" fill="#333333">이벤트 수신</text>
+  <text x="750" y="372" font-size="13" text-anchor="middle" fill="#333333">JSON-LD, 프로파일 15개</text>
+
+  <!-- 분석 -->
+  <rect x="330" y="350" width="220" height="70" rx="8" fill="#e7f1fa" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="440" y="378" font-size="15" font-weight="bold" text-anchor="middle" fill="#1d4e89">분석·대시보드</text>
+  <text x="440" y="400" font-size="13" text-anchor="middle" fill="#333333">xAPI의 Learning Record Consumer</text>
+
+  <!-- 기록 화살표 -->
+  <polyline points="440,206 440,232 200,232 200,298" fill="none" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="320" y="248" font-size="13" text-anchor="middle" fill="#2d6a4f">xAPI 문장 (actor·verb·object)</text>
+  <polyline points="580,130 610,130 610,232 750,232 750,298" fill="none" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="640" y="248" font-size="13" text-anchor="middle" fill="#2d6a4f">Caliper 이벤트 (Sensor API)</text>
+  <line x1="260" y1="384" x2="328" y2="384" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="384" x2="552" y2="384" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="20" y="440" font-size="13" fill="#555555">ADL xAPI 1.0.3 · IEEE 9274.1.1-2023 · AICC cmi5 Quartz · 1EdTech Caliper 1.2 · 1EdTech LTI 1.3</text>
+</svg>
