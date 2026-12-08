@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+
+  <text x="440" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222">프롬프트 엔지니어링 — 구성요소 6가지와 반복 루프</text>
+
+  <!-- 입력 변수 -->
+  <rect x="40" y="60" width="240" height="50" rx="6" fill="#f1f3f5" stroke="#555555"/>
+  <text x="160" y="90" text-anchor="middle" font-size="14" fill="#222222">입력 변수 (데이터셋 항목)</text>
+  <line x1="160" y1="110" x2="160" y2="138" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 프롬프트 템플릿 -->
+  <rect x="40" y="140" width="240" height="220" rx="6" fill="#e9f5ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="160" y="166" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d6a4f">프롬프트 템플릿</text>
+  <text x="60" y="196" font-size="13" fill="#222222">① 지시 (Directive)</text>
+  <text x="60" y="222" font-size="13" fill="#222222">② 예시 (Examples)</text>
+  <text x="60" y="248" font-size="13" fill="#222222">③ 출력 형식 (Output Formatting)</text>
+  <text x="60" y="274" font-size="13" fill="#222222">④ 스타일 지시 (Style)</text>
+  <text x="60" y="300" font-size="13" fill="#222222">⑤ 역할 (Role)</text>
+  <text x="60" y="326" font-size="13" fill="#222222">⑥ 추가 정보 (Additional Info)</text>
+  <line x1="280" y1="245" x2="338" y2="245" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- LLM 추론 -->
+  <rect x="340" y="210" width="150" height="70" rx="6" fill="#f1f3f5" stroke="#555555"/>
+  <text x="415" y="241" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">LLM 추론</text>
+  <text x="415" y="262" text-anchor="middle" font-size="13" fill="#444444">기법 적용 (CoT 등)</text>
+  <line x1="490" y1="245" x2="528" y2="245" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 답 추출기 -->
+  <rect x="530" y="195" width="170" height="100" rx="6" fill="#f1f3f5" stroke="#555555"/>
+  <text x="615" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">답 추출</text>
+  <text x="615" y="252" text-anchor="middle" font-size="13" fill="#444444">답의 형태 · 답 공간</text>
+  <text x="615" y="274" text-anchor="middle" font-size="13" fill="#444444">추출기 (정규식·LLM)</text>
+  <line x1="700" y1="245" x2="738" y2="245" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 평가 -->
+  <rect x="740" y="195" width="110" height="100" rx="6" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="795" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">평가</text>
+  <text x="795" y="260" text-anchor="middle" font-size="13" fill="#444444">성공 기준</text>
+  <text x="795" y="278" text-anchor="middle" font-size="13" fill="#444444">대비 측정</text>
+
+  <!-- 템플릿 수정 -->
+  <polyline points="795,295 795,405 702,405" fill="none" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-loop)"/>
+  <rect x="400" y="380" width="300" height="50" rx="6" fill="#e9f5ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="550" y="410" text-anchor="middle" font-size="14" fill="#2d6a4f">기법 변경 · 템플릿 수정</text>
+  <polyline points="400,405 160,405 160,362" fill="none" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-loop)"/>
+  <text x="280" y="398" text-anchor="middle" font-size="13" fill="#2d6a4f">반복</text>
+  <text x="440" y="458" text-anchor="middle" font-size="13" fill="#666666">기준을 만족할 때까지 템플릿을 고치고 데이터셋 전체로 다시 평가한다</text>
+</svg>

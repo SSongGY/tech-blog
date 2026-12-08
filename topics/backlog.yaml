@@ -9692,3 +9692,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-344
+    title: "프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)"
+    category: PE
+    subcategory: emerging-tech
+    track: pe
+    tags: [정보관리기술사, emerging-tech, 개념정리]
+    difficulty: 중급
+    angle: "The Prompt Report의 용어 체계(프롬프트·템플릿·기법)와 구성요소 6가지, 58개 기법의 범주를 호출 수·비용 관점으로 정리하고 답 추출(answer engineering)까지 잇는다"
+    code: none
+    origin: exam
+    status: todo
