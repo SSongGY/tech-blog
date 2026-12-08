@@ -188,6 +188,8 @@ The Prompt Report는 프롬프트 기반 방어(지시 문구로 막기)만으�
 >
 > 개념 정리: [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](../../security/2026-12-01-system-prompt-leakage-controls-outside-llm/index.md)
 >
+> 개념 정리: [ReAct — 추론과 행동을 번갈아 생성하는 LLM 에이전트 패턴](../../emerging-tech/2026-12-09-react-reasoning-acting-agent-pattern/index.md)
+>
 > 관련 답안: [기출문제 — 프롬프트 엔지니어링과 하네스 엔지니어링 비교](../2026-09-28-prompt-vs-harness-engineering/index.md)
 >
 > 관련 답안: [기출문제 — 프롬프트 인젝션](../2026-10-27-prompt-injection/index.md)

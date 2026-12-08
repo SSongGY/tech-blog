@@ -9603,7 +9603,7 @@ topics:
     angle: "Yao 외 ICLR 2023 원 논문 기준, Thought-Action-Observation 순환과 사고 사슬(CoT)·행동 전용 방식과의 비교, 도구 호출 실패·환각 전파 지점"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-340
     title: "학습 경험 데이터 표준 — xAPI·LRS·Caliper·LTI·cmi5"
     category: PE
@@ -9614,7 +9614,7 @@ topics:
     angle: "에듀테크 서비스 간 학습 기록을 모으는 표준: xAPI 문장 구조(actor-verb-object), LRS의 역할, Caliper·cmi5·LTI와의 분담을 ADL·1EdTech 명세로 정리"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-341
     title: "지능형 튜터링 시스템(ITS)과 적응형 학습 — 학습자 모델·지식 추적"
     category: PE

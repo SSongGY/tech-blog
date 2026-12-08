@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">ReAct 순환 — 생각(Thought) · 행동(Action) · 관찰(Observation)</text>
+
+  <!-- 영역: LLM 이 생성 -->
+  <rect x="20" y="48" width="500" height="232" rx="8" fill="#f8f9fa" stroke="#495057" stroke-width="1.2" stroke-dasharray="6,3"/>
+  <text x="34" y="70" font-size="14" font-weight="bold" fill="#495057">LLM이 생성하는 것 — 확장된 행동 공간 Â = A ∪ L</text>
+
+  <!-- 영역: 외부 환경 -->
+  <rect x="580" y="48" width="280" height="232" rx="8" fill="#f8f9fa" stroke="#495057" stroke-width="1.2" stroke-dasharray="6,3"/>
+  <text x="594" y="70" font-size="14" font-weight="bold" fill="#495057">외부 환경</text>
+
+  <!-- ① Thought -->
+  <rect x="40" y="88" width="210" height="80" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="145" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">① 생각 (L)</text>
+  <text x="145" y="136" font-size="13" text-anchor="middle" fill="#333333">목표 분해·계획 수정</text>
+  <text x="145" y="156" font-size="13" text-anchor="middle" fill="#333333">환경을 바꾸지 않는다</text>
+
+  <!-- ② Action -->
+  <rect x="290" y="88" width="210" height="80" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="395" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">② 행동 (A)</text>
+  <text x="395" y="136" font-size="13" text-anchor="middle" fill="#333333">search[entity]</text>
+  <text x="395" y="156" font-size="13" text-anchor="middle" fill="#333333">lookup[string] · finish[answer]</text>
+
+  <!-- 환경 -->
+  <rect x="610" y="88" width="230" height="80" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="725" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">도구·환경</text>
+  <text x="725" y="136" font-size="13" text-anchor="middle" fill="#333333">논문: Wikipedia API</text>
+  <text x="725" y="156" font-size="13" text-anchor="middle" fill="#333333">ALFWorld·WebShop</text>
+
+  <!-- ③ Observation -->
+  <rect x="290" y="196" width="210" height="70" rx="8" fill="#e7f1fa" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="395" y="222" font-size="15" font-weight="bold" text-anchor="middle" fill="#1d4e89">③ 관찰</text>
+  <text x="395" y="246" font-size="13" text-anchor="middle" fill="#333333">도구 결과를 맥락에 덧붙임</text>
+
+  <!-- 화살표 -->
+  <line x1="250" y1="128" x2="288" y2="128" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="128" x2="608" y2="128" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="554" y="120" font-size="13" text-anchor="middle" fill="#333333">호출</text>
+  <polyline points="725,168 725,231 502,231" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="612" y="224" font-size="13" text-anchor="middle" fill="#333333">결과</text>
+  <polyline points="290,231 145,231 145,170" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="210" y="224" font-size="13" text-anchor="middle" fill="#333333">다음 생각</text>
+
+  <!-- 비교 줄 -->
+  <text x="20" y="314" font-size="14" font-weight="bold" fill="#222222">같은 순환에서 무엇을 빼느냐로 세 방식이 갈린다</text>
+  <text x="20" y="342" font-size="13" fill="#9d0208">CoT (생각만)</text>
+  <text x="180" y="342" font-size="13" fill="#333333">① → ① → 답 — 외부 근거가 없어 지어낸 사실이 섞인다</text>
+  <text x="20" y="368" font-size="13" fill="#9d0208">Act (행동만)</text>
+  <text x="180" y="368" font-size="13" fill="#333333">② → ③ → ② → ③ — 목표 분해·계획 수정이 없어 길을 잃는다</text>
+  <text x="20" y="394" font-size="13" fill="#2d6a4f">ReAct</text>
+  <text x="180" y="394" font-size="13" fill="#333333">① → ② → ③ → ① … → finish — 생각이 행동을 정하고, 관찰이 생각을 고친다</text>
+  <text x="20" y="424" font-size="13" fill="#555555">맥락 갱신: c(t+1) = (c(t), 생성한 생각 또는 행동과 그 관찰)</text>
+</svg>
