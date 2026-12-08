@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **957편** · 갱신 2026-12-09
+총 **959편** · 갱신 2026-12-09
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -167,10 +167,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 322편
+## 기술사 (pe) — 324편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-09 | [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI의 분담](posts/PE/emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md) | 중급 | ADL xAPI 1.0.3 (2016-09-21), IEEE 9274.1.1-2023, cmi5 Quartz 1st Edition (2016-06-01), 1EdTech Caliper Analytics 1.2 (2020-03-27), 1EdTech LTI 1.3 (2019-04-16) | 문서 근거 |
+| 2026-12-09 | [ReAct — 추론과 행동을 번갈아 생성하는 LLM 에이전트 패턴](posts/PE/emerging-tech/2026-12-09-react-reasoning-acting-agent-pattern/index.md) | 중급 | Yao et al., ReAct, ICLR 2023 (arXiv:2210.03629v3) | 문서 근거 |
 | 2026-12-08 | [비지상 네트워크(NTN) — 위성·HIBS·무인기와 이동통신망의 연동 구조](posts/PE/network/2026-12-08-ntn-non-terrestrial-network-payload/index.md) | 중급 | 3GPP TS 38.300 V19.4.0 (ETSI TS 138 300, 2026-09), ITU-R M.2160-0 (2023-11), 3GPP Deep Dive: Non-Terrestrial Networks (2026-12 확인) | 문서 근거 |
 | 2026-12-08 | [통합 센싱·통신(ISAC) — 무선 신호로 거리·속도·각도를 추정하는 원리와 6G에서의 역할](posts/PE/network/2026-12-08-isac-integrated-sensing-communication/index.md) | 중급 | ITU-R M.2160-0 (2023-11), 3GPP TS 22.137 V19.1.0 (ETSI TS 122 137, 2026-01), Liu et al., arXiv:2108.07165v1 (2021-08) | 문서 근거 |
 | 2026-12-08 | [도메인 적응 사전학습(사후학습) — 파인튜닝과 무엇이 다른가](posts/PE/emerging-tech/2026-12-08-domain-adaptive-pretraining-vs-fine-tuning/index.md) | 중급 | Python 3.13.5, Gururangan et al., ACL 2020 (arXiv:2004.10964), 공공부문 초거대 AI 도입·활용 가이드라인 2.0 (NIA 게시, 2025-04-16), Llama 3 Herd of Models (arXiv:2407.21783) | 실행 검증 |
