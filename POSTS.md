@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **956편** · 갱신 2026-12-09
+총 **957편** · 갱신 2026-12-09
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -619,10 +619,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 172편
+## 기출문제 (exam) — 173편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-09 | [기출문제 — 멀티클라우드의 개념·필요성, 시스템 요구사항과 주요 기술](posts/PE/exam/2026-12-09-multicloud-concept-requirements-technologies/index.md) | 중급 | ISO/IEC FDIS 5140:2023 (최종안 공개 미리보기, 2024 발행), ISO/IEC 22123-1:2023 (공개 미리보기 목차·서문), ISO/IEC 19941:2017 (공개 미리보기 목차·용어), NIST SP 500-292 (2011-09), NIST SP 800-207 (2020-08), FOCUS Specification v1.0 (2024-06) | 문서 근거 |
 | 2026-12-08 | [기출문제 — 프롬프트 엔지니어링의 기술 요소와 활용 방안](posts/PE/exam/2026-12-08-prompt-engineering-elements-applications/index.md) | 중급 | The Prompt Report arXiv:2406.06608v6 (2025-02), Wei et al., NeurIPS 2022 (arXiv:2201.11903), Wang et al., ICLR 2023 (arXiv:2203.11171), Yao et al., ICLR 2023 (arXiv:2210.03629), OWASP Top 10 for LLM Applications 2025 (2024-11-18), Claude Docs · OpenAI API Docs · Gemini API Docs 프롬프트 가이드 (2026-12-08 열람) | 문서 근거 |
 | 2026-12-08 | [기출문제 — IT 프로젝트 관리의 개념·프로세스와 프로젝트·프로그램·포트폴리오 관리 비교](posts/PE/exam/2026-12-08-it-project-program-portfolio-management/index.md) | 중급 | PMBOK Guide 6th Edition (PMI, 2017), PMBOK Guide 8th Edition (PMI, 2025-11), The Standard for Program Management 5th Edition (PMI, 2024-03), The Standard for Portfolio Management 4th Edition (PMI, 2017-11), GovS 002 Project Delivery v2.1 (UK Government, 2025-09), ISO 21500:2021, Brooks, No Silver Bullet (IEEE Computer, 1987) | 문서 근거 |
 | 2026-12-07 | [기출문제 — 공공기관 거대 언어 모델 도입: 5가지 고려사항과 구현 가능한 5가지 아키텍처](posts/PE/exam/2026-12-07-public-sector-llm-adoption-considerations-architectures/index.md) | 중급 | 공공부문 초거대 AI 도입·활용 가이드라인 2.0 (한국지능정보사회진흥원 게시, 2025-04-16), 국가정보원, 국가 망 보안체계 보안 가이드라인 Draft (2025-01, 위 가이드라인 인용분), AWS Prescriptive Guidance, Retrieval Augmented Generation options and architectures on AWS (2026-12 열람), Yao et al., ReAct, ICLR 2023 (arXiv:2210.03629), Gururangan et al., Don't Stop Pretraining, ACL 2020 (arXiv:2004.10964) | 문서 근거 |
