@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">같은 이벤트 19행을 세는 세 가지 방법</text>
+
+  <!-- 원본 -->
+  <rect x="30" y="140" width="170" height="90" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="115" y="172" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">event</text>
+  <text x="115" y="196" font-size="13" text-anchor="middle" fill="#333333">19행 · 사용자 8명</text>
+  <text x="115" y="216" font-size="13" text-anchor="middle" fill="#333333">한 행 = 이벤트 1건</text>
+
+  <!-- 방법 1 -->
+  <line x1="200" y1="160" x2="330" y2="85" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="335" y="55" width="262" height="60" rx="8" fill="#fdecec" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="460" y="80" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">① COUNT(*)</text>
+  <text x="460" y="102" font-size="13" text-anchor="middle" fill="#333333">이벤트 수를 센다</text>
+  <text x="610" y="91" font-size="15" font-weight="bold" text-anchor="start" fill="#9d0208">9 → 5 → 5</text>
+
+  <!-- 방법 2 -->
+  <line x1="200" y1="185" x2="330" y2="185" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="335" y="155" width="262" height="60" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="460" y="180" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">② COUNT(DISTINCT user_id)</text>
+  <text x="460" y="202" font-size="13" text-anchor="middle" fill="#333333">사람 수를 센다 · 순서는 안 본다</text>
+  <text x="610" y="191" font-size="15" font-weight="bold" text-anchor="start" fill="#b45309">7 → 5 → 4</text>
+
+  <!-- 방법 3 -->
+  <line x1="200" y1="210" x2="330" y2="285" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="335" y="255" width="262" height="80" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="460" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">③ 사용자당 1행으로 접기</text>
+  <text x="460" y="302" font-size="13" text-anchor="middle" fill="#333333">GROUP BY user_id + MIN(CASE …)</text>
+  <text x="460" y="322" font-size="13" text-anchor="middle" fill="#333333">앞 단계보다 뒤에 일어난 것만 센다</text>
+  <text x="610" y="301" font-size="15" font-weight="bold" text-anchor="start" fill="#2d6a4f">7 → 4 → 2</text>
+
+  <text x="610" y="130" font-size="13" text-anchor="start" fill="#555555">조회 → 장바구니 → 구매</text>
+  <text x="440" y="368" font-size="13" text-anchor="middle" fill="#555555">숫자는 이 글의 실습 [1]·[2]·[4] 출력이다</text>
+</svg>

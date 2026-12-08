@@ -1,0 +1,95 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-08-sql-funnel-conversion-distinct-users
+# 명령      : python funnel.py
+# 수행 시각 : 2026-12-08 19:09 (대한민국 표준시)
+# 소요      : 0.2초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[event]  19행
+  컬럼        | 타입    | 제약
+  ------------+---------+---------
+  user_id     | INTEGER | NOT NULL
+  step        | TEXT    | NOT NULL
+  occurred_at | TEXT    | NOT NULL
+
+  user_id | step     | occurred_at
+  --------+----------+-----------------
+        1 | view     | 2026-12-01 09:00
+        1 | cart     | 2026-12-01 09:05
+        1 | purchase | 2026-12-01 09:10
+        2 | view     | 2026-12-01 10:00
+        2 | view     | 2026-12-01 10:01
+        2 | view     | 2026-12-01 10:02
+        2 | cart     | 2026-12-01 10:03
+        3 | view     | 2026-12-01 11:00
+        4 | view     | 2026-12-01 12:00
+        4 | cart     | 2026-12-01 12:01
+        4 | purchase | 2026-12-01 12:02
+        4 | purchase | 2026-12-02 08:00
+  … 7행 더 있음
+
+[1] 단계별 COUNT(*) — 이벤트 수
+    ('step', 'events')
+    ('view', 9)
+    ('cart', 5)
+    ('purchase', 5)
+
+[2] 단계별 COUNT(DISTINCT user_id) — 그 단계를 한 번이라도 한 사람 수
+    ('step', 'users', 'who')
+    ('view', 7, '1,2,3,4,6,7,8')
+    ('cart', 5, '1,2,4,6,7')
+    ('purchase', 4, '1,4,5,7')
+
+[3] 사용자별 단계마다 첫 시각 (MIN(CASE ...))
+    ('user_id', 'first_view', 'first_cart', 'first_purchase')
+    (1, '2026-12-01 09:00', '2026-12-01 09:05', '2026-12-01 09:10')
+    (2, '2026-12-01 10:00', '2026-12-01 10:03', None)
+    (3, '2026-12-01 11:00', None, None)
+    (4, '2026-12-01 12:00', '2026-12-01 12:01', '2026-12-01 12:02')
+    (5, None, None, '2026-12-01 13:00')
+    (6, '2026-12-01 14:05', '2026-12-01 14:00', None)
+    (7, '2026-12-01 15:00', '2026-12-01 15:20', '2026-12-01 15:10')
+    (8, '2026-12-01 16:00', None, None)
+
+[4] 순서를 지킨 퍼널 — 앞 단계 첫 시각보다 뒤에 일어난 것만
+    ('viewed', 'carted', 'purchased', 'purchased_who')
+    (7, 4, 2, '1,4')
+
+[4-1] [2] 와 [4] 가 갈린 사람 — 무엇 때문에 빠졌나
+    ('user_id', 'first_view', 'first_cart', 'first_purchase', 'reason')
+    (5, None, None, '2026-12-01 13:00', '조회 기록 없음')
+    (6, '2026-12-01 14:05', '2026-12-01 14:00', None, '장바구니가 조회보다 먼저')
+    (7, '2026-12-01 15:00', '2026-12-01 15:20', '2026-12-01 15:10', '구매가 장바구니보다 먼저')
+
+[5] 전환율 — 정수끼리 나누면 소수점이 버려진다
+    ('cart_rate_int', 'cart_rate_real', 'cart_pct', 'purchase_pct_of_cart', 'purchase_pct_of_view')
+    (0, 0.5714285714285714, 57.1, 50.0, 28.6)
+
+[6] 한 줄 피벗 — CASE 에 ELSE 0 을 붙이면 COUNT(DISTINCT) 가 0 도 값으로 센다
+    ('cart_null', 'cart_else0', 'cart_no_distinct')
+    (5, 6, 5)
+
+[7-1] 실행계획 — 인덱스 없이 단계별 COUNT(DISTINCT)
+    QUERY PLAN
+    |--SCAN event
+    |--USE TEMP B-TREE FOR GROUP BY
+    `--USE TEMP B-TREE FOR count(DISTINCT)
+
+[7-2] 실행계획 — (step, user_id) 인덱스를 만든 뒤
+    QUERY PLAN
+    `--SCAN event USING COVERING INDEX ix_event_step_user_id
+
