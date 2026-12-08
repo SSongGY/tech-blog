@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="매각예정 분류를 그만둘 때의 측정. 분류하지 않았다면의 장부금액과 회수가능액 중 작은 금액으로 재고, 조정액은 계속영업손익에 넣는다. 재평가잉여금 해당분은 제외하고, 종속기업 등은 분류 기간을 수정한다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="460" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">매각예정 분류를 그만둘 때 — 두 금액 중 작은 금액</text>
+
+  <rect x="24" y="56" width="832" height="56" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="80" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">분류 요건(문단 7~9)을 더 이상 충족하지 못한다 (문단 26)</text>
+  <text x="440" y="101" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">매각예정과 분배예정 사이의 직접 재분류는 여기서 빠진다 (문단 26A)</text>
+
+  <path d="M230 112 L230 146" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M650 112 L650 146" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="24" y="148" width="412" height="92" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="230" y="174" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">⑴ 분류하지 않았다면의 장부금액</text>
+  <text x="230" y="198" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">분류 전 장부금액에 그 사이의</text>
+  <text x="230" y="220" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">감가상각·상각·재평가를 반영한 금액</text>
+
+  <rect x="444" y="148" width="412" height="92" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="650" y="174" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">⑵ 회수가능액</text>
+  <text x="650" y="198" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">매각하지 않기로 결정한 날 기준</text>
+  <text x="650" y="220" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">현금창출단위의 일부면 손상 배분 후 장부금액</text>
+
+  <path d="M230 240 L230 262 L436 262 L436 280" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M650 240 L650 262 L444 262 L444 280" stroke="#444" stroke-width="2" fill="none"/>
+
+  <rect x="240" y="282" width="400" height="60" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="306" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">새 장부금액 = 둘 중 작은 금액 (문단 27)</text>
+  <text x="440" y="328" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">이후 남은 내용연수에 걸쳐 감가상각을 다시 한다</text>
+
+  <path d="M440 342 L440 368" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="24" y="370" width="832" height="70" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="440" y="394" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">조정액은 요건을 충족하지 못하게 된 기간의 계속영업손익 (문단 28)</text>
+  <text x="440" y="418" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">재평가잉여금 해당분은 제외 · 종속기업·공동약정·관계기업 지분이면 분류했던 기간의 재무제표를 수정</text>
+</svg>

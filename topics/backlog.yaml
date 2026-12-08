@@ -9725,3 +9725,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-193
+    title: "매각계획을 철회할 때 — 매각예정 분류를 그만둔 자산의 장부금액과 계속영업손익 조정"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, held-for-sale, ifrs, depreciation]
+    difficulty: 중급
+    angle: "제1105호 문단 26~29. 분류하지 않았다면의 장부금액과 회수가능액 중 작은 금액, 조정액은 계속영업손익. fin-120 후속"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-194
+    title: "처분자산집단의 손상차손 배분 — 영업권부터 줄이고 재고·채권은 건드리지 않는 순서"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, held-for-sale, impairment, ifrs]
+    difficulty: 심화
+    angle: "제1105호 문단 4·5·18·19·22·23과 제1036호 104·122. 측정 범위 밖 자산은 자기 기준서로 먼저 재고 손상은 범위 안 비유동자산에만 배분"
+    code: python
+    origin: manual
+    status: writing
