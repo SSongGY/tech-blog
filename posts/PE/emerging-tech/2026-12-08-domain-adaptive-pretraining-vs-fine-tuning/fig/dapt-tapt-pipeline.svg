@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">사전학습 → 도메인 적응(DAPT) → 과업 적응(TAPT) → 미세조정</text>
+
+  <!-- 묶음 표시 -->
+  <rect x="20" y="50" width="610" height="34" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.2"/>
+  <text x="325" y="72" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">라벨 없는 텍스트 · 같은 사전학습 목표(마스크 언어 모델)</text>
+  <rect x="650" y="50" width="210" height="34" rx="6" fill="#fff4e5" stroke="#b45309" stroke-width="1.2"/>
+  <text x="755" y="72" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">라벨 있는 과업 데이터</text>
+
+  <!-- 단계 상자 -->
+  <rect x="20" y="105" width="190" height="110" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="115" y="132" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">① 사전학습</text>
+  <text x="115" y="156" font-size="13" text-anchor="middle" fill="#333333">일반 말뭉치</text>
+  <text x="115" y="176" font-size="13" text-anchor="middle" fill="#333333">RoBERTa: 160GB 이상</text>
+  <text x="115" y="198" font-size="13" text-anchor="middle" fill="#555555">(이미 된 것을 받는다)</text>
+
+  <rect x="230" y="105" width="190" height="110" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="325" y="132" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">② DAPT</text>
+  <text x="325" y="156" font-size="13" text-anchor="middle" fill="#333333">도메인 말뭉치, 대량</text>
+  <text x="325" y="176" font-size="13" text-anchor="middle" fill="#333333">예: 생의학 논문 47GB</text>
+  <text x="325" y="198" font-size="13" text-anchor="middle" fill="#333333">12.5K 단계</text>
+
+  <rect x="440" y="105" width="190" height="110" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="535" y="132" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">③ TAPT</text>
+  <text x="535" y="156" font-size="13" text-anchor="middle" fill="#333333">과업 훈련 세트의 텍스트</text>
+  <text x="535" y="176" font-size="13" text-anchor="middle" fill="#333333">소량, 100 에폭</text>
+  <text x="535" y="198" font-size="13" text-anchor="middle" fill="#333333">예: 80KB, 0.2K 단계</text>
+
+  <rect x="650" y="105" width="210" height="110" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="755" y="132" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">④ 미세조정</text>
+  <text x="755" y="156" font-size="13" text-anchor="middle" fill="#333333">과업 라벨로 분류기 학습</text>
+  <text x="755" y="176" font-size="13" text-anchor="middle" fill="#333333">과업마다 1개 모델</text>
+
+  <line x1="210" y1="160" x2="228" y2="160" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="420" y1="160" x2="438" y2="160" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="630" y1="160" x2="648" y2="160" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 가이드라인 대응 -->
+  <text x="20" y="258" font-size="14" font-weight="bold" text-anchor="start" fill="#222222">공공부문 초거대 AI 가이드라인 2.0의 「데이터 학습 방식」 분류와 대응</text>
+  <rect x="230" y="272" width="190" height="56" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="325" y="296" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d6a4f">③ 사후학습된 모델</text>
+  <text x="325" y="316" font-size="13" text-anchor="middle" fill="#333333">대량 데이터로 추가 학습</text>
+  <rect x="650" y="272" width="210" height="56" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="755" y="296" font-size="13" font-weight="bold" text-anchor="middle" fill="#b45309">② 파인튜닝된 모델</text>
+  <text x="755" y="316" font-size="13" text-anchor="middle" fill="#333333">작업 관련 소량 데이터</text>
+  <line x1="325" y1="215" x2="325" y2="270" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="755" y1="215" x2="755" y2="270" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <text x="20" y="362" font-size="13" text-anchor="start" fill="#9d0208">주의: 같은 가이드라인의 1장은 「사후학습」을 RLHF로 응답을 사람 의도에 맞추는 과정으로 쓴다.</text>
+  <text x="20" y="384" font-size="13" text-anchor="start" fill="#9d0208">LLM 개발 보고서의 post-training(지도 미세조정·선호 최적화)도 이 뜻이다. 문맥으로 가린다.</text>
+</svg>

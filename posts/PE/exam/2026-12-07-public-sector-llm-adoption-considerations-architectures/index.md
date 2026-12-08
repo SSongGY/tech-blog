@@ -201,6 +201,8 @@ verified: true
 >
 > 개념 정리: [매개변수 효율적 미세조정(PEFT) — LoRA·어댑터·프롬프트 튜닝](../../emerging-tech/2026-10-13-peft-lora-adapter-prompt-tuning/index.md)
 >
+> 개념 정리: [도메인 적응 사전학습(사후학습) — 파인튜닝과 무엇이 다른가](../../emerging-tech/2026-12-08-domain-adaptive-pretraining-vs-fine-tuning/index.md)
+>
 > 개념 정리: [에이전트의 행동 공간과 자율성 — 사람 관여 4단계와 승인 지점 설계](../../emerging-tech/2026-11-21-agent-action-space-autonomy-approval-points/index.md)
 >
 > 개념 정리: [국가 망 보안체계(N2SF) — C/S/O 등급분류와 위치-주체-객체 위협 모델](../../security/2026-11-16-n2sf-location-subject-object-threat-model/index.md)

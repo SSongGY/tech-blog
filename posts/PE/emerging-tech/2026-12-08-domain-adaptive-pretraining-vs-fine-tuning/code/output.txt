@@ -1,0 +1,42 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\PE\emerging-tech\2026-12-08-domain-adaptive-pretraining-vs-fine-tuning
+# 명령      : python dapt_tables.py
+# 수행 시각 : 2026-12-08 19:12 (대한민국 표준시)
+# 소요      : 0.1초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+[1] 표 5 — RoBERTa 대비 상승폭 (점)과 과업별 1등
+    과업               DAPT   TAPT    D+T   1등
+    ChemProt         +2.3   +0.7   +2.5   DAPT+TAPT
+    RCT              +0.4   +0.5   +0.6   DAPT+TAPT
+    ACL-ARC         +12.4   +4.4  +12.6   DAPT+TAPT
+    SciERC           +3.5   +2.0   +4.0   DAPT+TAPT
+    HyperPartisan    +1.6   +3.8   +3.4   TAPT
+    AGNews           +0.0   +0.6   +0.7   DAPT+TAPT
+    Helpfulness      +1.4   +3.4   +3.6   DAPT+TAPT
+    IMDB             +0.4   +0.5   +0.6   DAPT+TAPT
+    1등 횟수: {'DAPT': 0, 'TAPT': 1, 'DAPT+TAPT': 7}
+    DAPT 가 RoBERTa 보다 오르지 않은 과업: ['AGNews']
+    TAPT 단독이 DAPT 보다 높은 과업: ['RCT', 'HyperPartisan', 'AGNews', 'Helpfulness', 'IMDB']
+
+[1-1] HyperPartisan — TAPT 90.4 vs DAPT+TAPT 90.0
+    차이 0.4점, 표준편차 TAPT ±5.2 / DAPT+TAPT ±6.6
+    차이가 작은 쪽 표준편차의 8%
+
+[2] 표 3 — 관련 없는 도메인으로 이어 학습(¬DAPT)
+    RoBERTa 보다 나쁨 5개: ChemProt(-2.5), RCT(-0.3), HyperPartisan(-10.2), AGNews(-0.4), IMDB(-0.9)
+    RoBERTa 보다 좋음 2개: ACL-ARC(+3.4), SciERC(+1.9)
+    같음 1개: Helpfulness(+0.0)
+    DAPT 가 ¬DAPT 보다 높은 과업: 8/8
+
+[3] 표 9 — RCT-500 에서 DAPT 와 TAPT 의 비용 비율
+    학습 단계 12.5K / 0.2K = 62.5배   (본문: 약 60배 빠르다)
+    문서 수   25M / 500    = 50,000배
+    저장 공간 47GB / 80KB, 10진(1KB=1000B)   = 587,500배
+    저장 공간 47GB / 80KB, 2진(1KB=1024B)    = 616,038배
+    본문 문장의 저장 공간 비율: 5.8M 배
+

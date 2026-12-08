@@ -9592,7 +9592,7 @@ topics:
     angle: "Gururangan 외 ACL 2020(DAPT·TAPT)을 1차 자료로, 사전학습을 이어 하는 것과 작업 데이터로 미세조정하는 것의 데이터 규모·자원·망각 위험 차이, 공공부문 가이드라인 2.0의 '사후학습된 모델' 분류와 연결"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-339
     title: "ReAct — 추론과 행동을 번갈아 생성하는 LLM 에이전트 패턴"
     category: PE
