@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="480" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">멀티클라우드 구조 — 결정과 제어는 CSC가 가진다</text>
+
+  <!-- CSU -->
+  <rect x="20" y="100" width="120" height="64" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="80" y="127" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSU</text>
+  <text x="80" y="149" text-anchor="middle" font-size="13" fill="#1b1b1b">최종 사용자</text>
+  <line x1="140" y1="132" x2="168" y2="132" stroke="#495057" stroke-width="1.5"/>
+  <polygon points="168,127 178,132 168,137" fill="#495057"/>
+
+  <!-- CSC 영역 -->
+  <rect x="180" y="52" width="680" height="152" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="200" y="76" font-size="14" font-weight="bold" fill="#1b1b1b">CSC (클라우드 서비스 고객) — 관리자·업무 관리자 기능을 직접 맡는다</text>
+
+  <rect x="200" y="92" width="640" height="96" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="520" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">멀티클라우드 관리 계층 (CSC 소유)</text>
+  <text x="520" y="146" text-anchor="middle" font-size="13" fill="#1b1b1b">오케스트레이션 · 데이터 변환·통합 · 통합 ID · 관측 · 비용 관리</text>
+  <text x="520" y="170" text-anchor="middle" font-size="13" fill="#1b1b1b">운영 상호작용(CSU 요청 처리) + 관리·운영 상호작용(설정·감시)</text>
+
+  <!-- CSC → CSP 실선 -->
+  <line x1="290" y1="188" x2="290" y2="286" stroke="#2d6a4f" stroke-width="1.8"/>
+  <line x1="515" y1="188" x2="515" y2="286" stroke="#2d6a4f" stroke-width="1.8"/>
+  <line x1="740" y1="188" x2="740" y2="286" stroke="#2d6a4f" stroke-width="1.8"/>
+  <text x="300" y="242" font-size="13" fill="#2d6a4f">CSA·SLA ①</text>
+  <text x="525" y="242" font-size="13" fill="#2d6a4f">CSA·SLA ②</text>
+  <text x="750" y="242" font-size="13" fill="#2d6a4f">CSA·SLA ③</text>
+
+  <!-- CSP -->
+  <rect x="200" y="286" width="180" height="72" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="290" y="315" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSP1</text>
+  <text x="290" y="338" text-anchor="middle" font-size="13" fill="#1b1b1b">퍼블릭 클라우드 — 컴퓨트</text>
+
+  <rect x="425" y="286" width="180" height="72" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="515" y="315" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSP2</text>
+  <text x="515" y="338" text-anchor="middle" font-size="13" fill="#1b1b1b">퍼블릭 클라우드 — 스토리지</text>
+
+  <rect x="650" y="286" width="180" height="72" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="740" y="315" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSP3</text>
+  <text x="740" y="338" text-anchor="middle" font-size="13" fill="#1b1b1b">퍼블릭 클라우드 — DB</text>
+
+  <!-- CSP 연결형 점선 -->
+  <line x1="380" y1="322" x2="415" y2="322" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="415,317 425,322 415,327" fill="#b45309"/>
+  <text x="290" y="386" font-size="13" fill="#b45309">↑ CSP1의 코드가 CSP2 API를 직접 호출 — 구성은 CSC가 한다</text>
+
+  <!-- 범례 -->
+  <line x1="20" y1="420" x2="60" y2="420" stroke="#2d6a4f" stroke-width="1.8"/>
+  <text x="70" y="425" font-size="13" fill="#1b1b1b">CSC 중재형: 모든 상호작용이 CSC와 각 CSP 사이에서 일어난다. CSP끼리는 서로를 모를 수 있다</text>
+  <line x1="20" y1="450" x2="60" y2="450" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="70" y="455" font-size="13" fill="#1b1b1b">CSP 연결형: 일부 상호작용이 CSP 데이터센터 사이에서 일어나지만, 시작·제어·관리는 CSC가 한다</text>
+</svg>
