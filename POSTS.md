@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **960편** · 갱신 2026-12-09
+총 **963편** · 갱신 2026-12-09
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 133편
+## DB문법 (basics) — 134편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-09 | [평균의 평균은 평균이 아니다 — 묶음 평균을 다시 묶을 때 SUM/COUNT로 계산하기](posts/Database/sql-basics/2026-12-09-sql-average-of-averages-weighted/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-08 | [퍼널 전환율 — 단계별 사용자 수를 이벤트 수가 아니라 사람 수로 세기](posts/Database/sql-basics/2026-12-08-sql-funnel-conversion-distinct-users/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-07 | [(A,B)와 (B,A)는 같은 쌍이다 — 방향 없는 관계의 중복을 min·max로 정규화하기](posts/Database/sql-basics/2026-12-07-sql-symmetric-pair-dedup-min-max/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-06 | [0 아래로 내려가지 않는 누적 합 — 재귀 CTE와 누적 최솟값 공식](posts/Database/sql-basics/2026-12-06-sql-running-sum-floor-at-zero/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -167,12 +168,13 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 324편
+## 기술사 (pe) — 325편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-09 | [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI의 분담](posts/PE/emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md) | 중급 | ADL xAPI 1.0.3 (2016-09-21), IEEE 9274.1.1-2023, cmi5 Quartz 1st Edition (2016-06-01), 1EdTech Caliper Analytics 1.2 (2020-03-27), 1EdTech LTI 1.3 (2019-04-16) | 문서 근거 |
 | 2026-12-09 | [ReAct — 추론과 행동을 번갈아 생성하는 LLM 에이전트 패턴](posts/PE/emerging-tech/2026-12-09-react-reasoning-acting-agent-pattern/index.md) | 중급 | Yao et al., ReAct, ICLR 2023 (arXiv:2210.03629v3) | 문서 근거 |
+| 2026-12-09 | [지능형 튜터링 시스템(ITS)과 적응형 학습 — 학습자 모델·지식 추적](posts/PE/ai/2026-12-09-intelligent-tutoring-system-knowledge-tracing/index.md) | 중급 | Python 3.13.5, Sottilare 외, An Updated Concept for a Generalized Intelligent Framework for Tutoring (U.S. ARL, 2017-05-09), Badrinath·Wang·Pardos, pyBKT, arXiv:2105.00385 (EDM 2021), Piech 외, Deep Knowledge Tracing, arXiv:1506.05908 (NeurIPS 2015) | 실행 검증 |
 | 2026-12-08 | [비지상 네트워크(NTN) — 위성·HIBS·무인기와 이동통신망의 연동 구조](posts/PE/network/2026-12-08-ntn-non-terrestrial-network-payload/index.md) | 중급 | 3GPP TS 38.300 V19.4.0 (ETSI TS 138 300, 2026-09), ITU-R M.2160-0 (2023-11), 3GPP Deep Dive: Non-Terrestrial Networks (2026-12 확인) | 문서 근거 |
 | 2026-12-08 | [통합 센싱·통신(ISAC) — 무선 신호로 거리·속도·각도를 추정하는 원리와 6G에서의 역할](posts/PE/network/2026-12-08-isac-integrated-sensing-communication/index.md) | 중급 | ITU-R M.2160-0 (2023-11), 3GPP TS 22.137 V19.1.0 (ETSI TS 122 137, 2026-01), Liu et al., arXiv:2108.07165v1 (2021-08) | 문서 근거 |
 | 2026-12-08 | [도메인 적응 사전학습(사후학습) — 파인튜닝과 무엇이 다른가](posts/PE/emerging-tech/2026-12-08-domain-adaptive-pretraining-vs-fine-tuning/index.md) | 중급 | Python 3.13.5, Gururangan et al., ACL 2020 (arXiv:2004.10964), 공공부문 초거대 AI 도입·활용 가이드라인 2.0 (NIA 게시, 2025-04-16), Llama 3 Herd of Models (arXiv:2407.21783) | 실행 검증 |
@@ -519,10 +521,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 97편
+## 일반 (general) — 98편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-09 | [Adler-32 — CRC-32보다 빠른 체크섬이 짧은 데이터에서 약한 이유](posts/Architecture/datastructure/2026-12-09-adler32-weak-on-short-data/index.md) | 중급 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
 | 2026-12-08 | [Snowflake ID — 64비트 시간순 ID의 비트 배치와 시계가 거꾸로 갈 때](posts/Architecture/datastructure/2026-12-08-snowflake-id-bit-layout-clock-backwards/index.md) | 중급 | Python 3.13.5, twitter-archive/snowflake 태그 snowflake-2010 (IdWorker.scala) | 실행 검증 |
 | 2026-12-07 | [머클 트리 — 복제본 두 개의 차이를 해시 비교 몇 번으로 찾는가](posts/Architecture/datastructure/2026-12-07-merkle-tree-anti-entropy-diff/index.md) | 심화 | Python 3.13.5, hashlib SHA-256 (Python 3.13.5 내장) | 실행 검증 |
 | 2026-12-06 | [콘텐츠 정의 청킹(CDC) — 앞에 한 바이트를 끼워도 중복 제거가 살아남는 이유](posts/Architecture/datastructure/2026-12-06-content-defined-chunking-fastcdc-boundary-shift/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
