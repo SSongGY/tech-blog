@@ -9769,3 +9769,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-347
+    title: "양자키분배(QKD)와 QKD 네트워크"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "BB84 절차와 도청 검출 원리, ITU-T Y.3800의 QKDN 계층·키 중계·신뢰 노드, 유럽 보안기관이 드는 한계까지"
+    code: none
+    origin: exam
+    status: todo
