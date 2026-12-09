@@ -9802,3 +9802,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-195
+    title: "매각이 1년을 넘길 때 — 1년 요건의 예외와 처분부대원가 현재가치"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, held-for-sale, ifrs, present-value]
+    difficulty: 중급
+    angle: "제1105호 문단 8·9·17·부록 B1. 1년 요건 예외 세 경우를 정리하고, 매각이 2년 뒤일 때 처분부대원가를 할인하면 손상차손과 금융원가로 비용이 어떻게 나뉘는지 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-196
+    title: "현물배당 — 분배예정 자산은 장부금액, 미지급배당은 공정가치로 재는 이유"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, held-for-distribution, dividend, ifrs]
+    difficulty: 중급
+    angle: "제1105호 문단 5A·12A·15A와 해석서 제2117호 문단 10~15. 분배할 자산과 미지급배당의 측정 기준이 달라 생기는 차이가 결제일 당기손익으로 한꺼번에 나오는 과정을 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: writing

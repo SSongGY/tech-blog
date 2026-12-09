@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" role="img" aria-label="매각예정 분류의 1년 요건과 예외. 문단 8은 1년 이내 매각완료를 요구하고, 문단 9와 부록 B1의 세 경우에는 1년 요건을 적용하지 않는다. 이때 매각이 1년 이후면 처분부대원가를 현재가치로 잰다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="540" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">매각예정 분류의 1년 요건과 그 예외</text>
+
+  <rect x="24" y="54" width="832" height="56" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="440" y="78" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">원칙: 분류일부터 1년 이내에 매각완료 요건이 충족될 것으로 예상 (문단 8)</text>
+  <text x="440" y="100" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">분배예정도 같은 1년 요건을 둔다 (문단 12A)</text>
+
+  <path d="M440 110 L440 136" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="24" y="138" width="832" height="56" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="162" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">통제할 수 없는 사건·상황으로 1년을 넘기고, 매각계획 확약의 충분한 증거가 있다 (문단 9)</text>
+  <text x="440" y="184" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">부록 B1의 세 경우 중 하나에 해당하면 1년 요건을 적용하지 않는다</text>
+
+  <path d="M160 194 L160 222" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M440 194 L440 222" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M720 194 L720 222" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="24" y="224" width="272" height="166" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="160" y="250" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">B1⑴ 확약일에 예견된 조건</text>
+  <text x="160" y="278" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">구매자 아닌 제3자가</text>
+  <text x="160" y="300" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">기간을 늘릴 조건을 붙일 것으로 예상</text>
+  <text x="160" y="330" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">가. 확정계약 뒤에야 대응 가능</text>
+  <text x="160" y="352" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">나. 1년 안 확정계약 가능성</text>
+  <text x="160" y="372" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">매우 높음</text>
+
+  <rect x="304" y="224" width="272" height="166" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="440" y="250" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">B1⑵ 계약 뒤 예기치 못한 조건</text>
+  <text x="440" y="278" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">확정구매계약 뒤 구매자나 제3자가</text>
+  <text x="440" y="300" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">예기치 못한 조건을 붙임</text>
+  <text x="440" y="330" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">가. 대응 조치를 적시에 취함</text>
+  <text x="440" y="352" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">나. 지연요인이 긍정적으로</text>
+  <text x="440" y="372" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">해결될 것으로 기대</text>
+
+  <rect x="584" y="224" width="272" height="166" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="720" y="250" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">B1⑶ 첫해에 상황이 바뀜</text>
+  <text x="720" y="278" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">가능성 낮다던 상황이 생겨</text>
+  <text x="720" y="300" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">1년 안에 팔리지 않음</text>
+  <text x="720" y="330" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">가. 첫해에 대응 조치를 취함</text>
+  <text x="720" y="352" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">나. 합리적 가격으로 적극 매각</text>
+  <text x="720" y="372" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">다. 문단 7·8 요건 충족</text>
+
+  <path d="M160 390 L160 412 L440 412 L440 432" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M720 390 L720 412 L440 412" stroke="#444" stroke-width="2" fill="none"/>
+  <path d="M440 390 L440 412" stroke="#444" stroke-width="2" fill="none"/>
+
+  <rect x="24" y="434" width="832" height="84" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="440" y="460" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">매각예정 분류 유지 — 매각이 1년 이후로 예상되면 처분부대원가를 현재가치로 잰다 (문단 17)</text>
+  <text x="440" y="484" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">시간 경과로 늘어나는 현재가치는 금융원가로 당기손익에 넣는다</text>
+  <text x="440" y="506" font-family="sans-serif" font-size="13" fill="#666" text-anchor="middle">어느 경우에도 해당하지 않으면 분류를 그만두고 문단 26~29를 적용한다</text>
+</svg>
