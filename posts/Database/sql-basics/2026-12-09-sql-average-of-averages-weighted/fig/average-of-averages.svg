@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">지점 평균을 다시 묶는 두 가지 방법</text>
+
+  <!-- 지점별 요약 -->
+  <text x="150" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">GROUP BY store 결과</text>
+
+  <rect x="40" y="80" width="220" height="70" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="150" y="108" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">강남점</text>
+  <text x="150" y="132" font-size="13" text-anchor="middle" fill="#333333">결제 2건 · 합 120,000 · 평균 60,000</text>
+
+  <rect x="40" y="170" width="220" height="70" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="150" y="198" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">마포점</text>
+  <text x="150" y="222" font-size="13" text-anchor="middle" fill="#333333">결제 7건 · 합 70,000 · 평균 10,000</text>
+
+  <rect x="40" y="260" width="220" height="70" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="150" y="288" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">수원점</text>
+  <text x="150" y="312" font-size="13" text-anchor="middle" fill="#333333">결제 4건 · 합 80,000 · 평균 20,000</text>
+
+  <!-- 방법 1 -->
+  <line x1="262" y1="160" x2="372" y2="120" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="378" y="70" width="300" height="100" rx="8" fill="#fdecec" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="528" y="96" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">① AVG(지점 평균)</text>
+  <text x="528" y="120" font-size="13" text-anchor="middle" fill="#333333">지점마다 무게 1/3 — 주문 수를 잊는다</text>
+  <text x="528" y="144" font-size="13" text-anchor="middle" fill="#333333">(60,000 + 10,000 + 20,000) ÷ 3</text>
+  <text x="694" y="126" font-size="16" font-weight="bold" text-anchor="start" fill="#9d0208">30,000</text>
+
+  <!-- 방법 2 -->
+  <line x1="262" y1="250" x2="372" y2="270" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="378" y="220" width="300" height="100" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="528" y="246" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">② SUM(합) ÷ SUM(건수)</text>
+  <text x="528" y="270" font-size="13" text-anchor="middle" fill="#333333">지점마다 무게 = 결제 건수</text>
+  <text x="528" y="294" font-size="13" text-anchor="middle" fill="#333333">270,000 ÷ 13</text>
+  <text x="694" y="276" font-size="16" font-weight="bold" text-anchor="start" fill="#2d6a4f">20,769.2</text>
+
+  <text x="694" y="300" font-size="13" text-anchor="start" fill="#555555">원본 AVG(amount)와 같다</text>
+  <text x="440" y="378" font-size="13" text-anchor="middle" fill="#555555">숫자는 이 글의 실습 [1]·[2] 출력이다. 취소 주문(NULL)은 건수에서 빠진다</text>
+</svg>

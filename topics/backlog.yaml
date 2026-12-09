@@ -9780,3 +9780,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-147
+    title: "평균의 평균은 평균이 아니다 — 묶음 평균을 다시 묶을 때 SUM/COUNT로 계산하기"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, avg, aggregate, basics]
+    difficulty: 입문
+    angle: "지점별 AVG를 다시 AVG하면 행 수가 다른 묶음이 같은 무게로 섞이는 것을 재현한다. SUM/COUNT 가중 평균, AVG의 NULL 제외, 정수 컬럼 AVG의 반환 타입까지"
+    code: python
+    origin: manual
+    status: done
