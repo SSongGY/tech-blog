@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#495057"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">프로그램 생애주기 3단계와 편익 관리 5단계</text>
+
+  <!-- 생애주기 -->
+  <text x="30" y="68" font-size="14" font-weight="bold" fill="#495057">생애주기 (PMI 4판·5판)</text>
+  <rect x="30" y="80" width="250" height="80" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="155" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">① 정의 (Definition)</text>
+  <text x="155" y="134" text-anchor="middle" font-size="13" fill="#1b1b1b">구상 → 계획</text>
+
+  <rect x="315" y="80" width="250" height="80" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="440" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">② 인도 (Delivery)</text>
+  <text x="440" y="134" text-anchor="middle" font-size="13" fill="#1b1b1b">구성요소 승인·감독·이전 반복</text>
+
+  <rect x="600" y="80" width="250" height="80" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="725" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">③ 종료 (Closure)</text>
+  <text x="725" y="134" text-anchor="middle" font-size="13" fill="#1b1b1b">통제된 종료 · 인수 조직에 이관</text>
+
+  <line x1="280" y1="120" x2="311" y2="120" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="565" y1="120" x2="596" y2="120" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 편익 관리 -->
+  <text x="30" y="218" font-size="14" font-weight="bold" fill="#2d6a4f">편익 관리 (PMI 4판 4장)</text>
+  <rect x="30" y="230" width="150" height="72" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="105" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">식별</text>
+  <text x="105" y="284" text-anchor="middle" font-size="13" fill="#1b1b1b">무엇이 좋아지나</text>
+
+  <rect x="200" y="230" width="150" height="72" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="275" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">분석·계획</text>
+  <text x="275" y="284" text-anchor="middle" font-size="13" fill="#1b1b1b">지표·목표치·담당</text>
+
+  <rect x="370" y="230" width="150" height="72" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="445" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">인도</text>
+  <text x="445" y="284" text-anchor="middle" font-size="13" fill="#1b1b1b">실적 추적</text>
+
+  <rect x="540" y="230" width="150" height="72" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="615" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">이전</text>
+  <text x="615" y="284" text-anchor="middle" font-size="13" fill="#1b1b1b">운영 조직에 인계</text>
+
+  <rect x="710" y="230" width="150" height="72" rx="6" fill="#fff3cd" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="785" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">지속</text>
+  <text x="785" y="284" text-anchor="middle" font-size="13" fill="#1b1b1b">종료 뒤에도 유지</text>
+
+  <line x1="180" y1="266" x2="196" y2="266" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="350" y1="266" x2="366" y2="266" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="520" y1="266" x2="536" y2="266" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="690" y1="266" x2="706" y2="266" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <text x="30" y="350" font-size="13" fill="#495057">위 줄은 프로그램 조직이 존재하는 기간, 아래 줄은 편익을 다루는 순서다. 아래 줄이 더 길다.</text>
+  <text x="30" y="372" font-size="13" fill="#495057">점선 상자(지속)는 프로그램 종료 뒤 편익 추적을 인수한 운영 조직이 맡는다.</text>
+  <text x="30" y="394" font-size="13" fill="#495057">프로젝트 성공은 산출물 인도로 판정되지만, 프로그램 성공은 편익이 실현돼야 판정된다.</text>
+</svg>

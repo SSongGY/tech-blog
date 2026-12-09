@@ -159,6 +159,10 @@ IT 조직이 이 구분을 놓치면 두 가지가 생긴다. 시스템은 열�
 프로세스로 수행해야 한다.
 
 > 개념 정리: [PMBOK 지식 영역과 프로세스 그룹](../../it-management/2026-10-01-pmbok-knowledge-areas-process-groups/index.md)
+>
+> 개념 정리: [프로그램 관리와 편익 관리 — 정의·인도·종료 생애주기](../../it-management/2026-12-10-program-benefits-management-lifecycle/index.md)
+>
+> 개념 정리: [프로젝트 포트폴리오 관리(PPM) — 사업 선별·우선순위·균형](../../it-management/2026-12-10-project-portfolio-management-selection-balance/index.md)
 
 끝
 
