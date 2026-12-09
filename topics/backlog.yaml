@@ -9791,3 +9791,14 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: gen-061
+    title: "Adler-32 — CRC-32보다 빠른 체크섬이 짧은 데이터에서 약한 이유"
+    category: Architecture
+    subcategory: datastructure
+    track: general
+    tags: [adler32, checksum, crc32, zlib]
+    difficulty: 중급
+    angle: "RFC 1950 정의대로 직접 구현해 zlib.adler32와 맞추고, 짧은 입력에서 s1·s2가 모듈러에 닿지 않아 값이 좁은 구간에 몰리는 것과 충돌 수를 CRC-32와 실측 비교한다. 속도 차이도 잰다"
+    code: python
+    origin: manual
+    status: done
