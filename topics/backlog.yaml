@@ -9625,7 +9625,7 @@ topics:
     angle: "ITS의 4모듈(도메인·학습자·교수·인터페이스), 베이지안 지식 추적과 딥 지식 추적이 학습 경로 추천에 쓰이는 방식, CAI와의 차이"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-145
     title: "(A,B)와 (B,A)는 같은 쌍이다 — 방향 없는 관계의 중복을 min·max로 정규화하기"
     category: Database

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">ITS 4구성요소와 한 문항이 도는 순서</text>
+
+  <!-- 학습자 -->
+  <rect x="24" y="190" width="110" height="64" rx="32" fill="#ffffff" stroke="#495057" stroke-width="1.5"/>
+  <text x="79" y="227" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">학습자</text>
+
+  <!-- ④ 인터페이스 -->
+  <rect x="184" y="172" width="170" height="100" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="269" y="200" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">④ 튜터-학습자</text>
+  <text x="269" y="220" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">인터페이스</text>
+  <text x="269" y="246" font-size="13" text-anchor="middle" fill="#333333">문항·힌트 제시</text>
+  <text x="269" y="264" font-size="13" text-anchor="middle" fill="#333333">응답 수집</text>
+
+  <!-- ① 도메인 모델 -->
+  <rect x="440" y="52" width="220" height="104" rx="8" fill="#fff4e5" stroke="#b45309" stroke-width="1.5"/>
+  <text x="550" y="78" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">① 도메인 모델 (영역 의존)</text>
+  <text x="550" y="102" font-size="13" text-anchor="middle" fill="#333333">문항·정답 기준·오개념</text>
+  <text x="550" y="122" font-size="13" text-anchor="middle" fill="#333333">응답을 기준과 비교해 평가</text>
+  <text x="550" y="142" font-size="13" text-anchor="middle" fill="#333333">전략 → 구체 전술로 변환</text>
+
+  <!-- ② 학습자 모델 -->
+  <rect x="660" y="190" width="200" height="104" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="760" y="216" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">② 학습자 모델</text>
+  <text x="760" y="240" font-size="13" text-anchor="middle" fill="#333333">평가 이력으로 상태 추정</text>
+  <text x="760" y="260" font-size="13" text-anchor="middle" fill="#333333">지식 추적: BKT · DKT</text>
+  <text x="760" y="280" font-size="13" text-anchor="middle" fill="#333333">P(숙련), 다음 정답 확률</text>
+
+  <!-- ③ 교수 모델 -->
+  <rect x="440" y="318" width="220" height="90" rx="8" fill="#e7f0fb" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="550" y="344" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4e89">③ 교수 모델 (영역 독립)</text>
+  <text x="550" y="368" font-size="13" text-anchor="middle" fill="#333333">이 상태면 무엇을 할까</text>
+  <text x="550" y="388" font-size="13" text-anchor="middle" fill="#333333">다음 내용·순서·속도 결정</text>
+
+  <!-- 학습자 ↔ 인터페이스 -->
+  <line x1="134" y1="214" x2="180" y2="214" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="184" y1="234" x2="138" y2="234" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- (a) 인터페이스 → 도메인 : 응답 -->
+  <line x1="330" y1="172" x2="436" y2="120" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="352" y="128" font-size="13" text-anchor="middle" fill="#555555">(a) 응답</text>
+
+  <!-- (b) 도메인 → 학습자 모델 : 평가 결과 -->
+  <line x1="660" y1="120" x2="740" y2="186" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="764" y="150" font-size="13" text-anchor="middle" fill="#555555">(b) 정오·평가</text>
+
+  <!-- (c) 학습자 모델 → 교수 모델 : 상태 -->
+  <line x1="740" y1="294" x2="664" y2="352" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="770" y="336" font-size="13" text-anchor="middle" fill="#555555">(c) 학습자 상태</text>
+
+  <!-- (d) 교수 모델 → 도메인 : 일반 전략 -->
+  <line x1="550" y1="318" x2="550" y2="160" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="558" y="244" font-size="13" text-anchor="start" fill="#555555">(d) 일반 전략</text>
+
+  <!-- (e) 도메인 → 인터페이스 : 구체 전술 -->
+  <line x1="440" y1="146" x2="358" y2="200" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="432" y="214" font-size="13" text-anchor="middle" fill="#555555">(e) 다음 문항</text>
+
+  <text x="440" y="430" font-size="13" text-anchor="middle" fill="#555555">(a)→(e) 한 바퀴가 문항 하나다. 학습자 모델은 바퀴마다 갱신된다</text>
+</svg>
