@@ -9823,4 +9823,4 @@ topics:
     angle: "제1105호 문단 5A·12A·15A와 해석서 제2117호 문단 10~15. 분배할 자산과 미지급배당의 측정 기준이 달라 생기는 차이가 결제일 당기손익으로 한꺼번에 나오는 과정을 가상 회사로 계산한다"
     code: python
     origin: manual
-    status: writing
+    status: done
