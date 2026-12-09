@@ -9680,7 +9680,7 @@ topics:
     angle: "PMI 프로그램 관리 표준 5판의 3단계 생애주기와 편익 식별·실현·지속, 프로젝트 관리와의 성공 기준 차이"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-343
     title: "프로젝트 포트폴리오 관리(PPM) — 사업 선별·우선순위·균형"
     category: PE
@@ -9691,7 +9691,7 @@ topics:
     angle: "GovS 002 포트폴리오 관리 6단계와 PMI 포트폴리오 표준, IT 투자 사업 선별 기준과 PPM 도구 연계"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-344
     title: "프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)"
     category: PE
@@ -9824,3 +9824,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-348
+    title: "데이터 상품 가격 책정 — 버저닝·2부제·질의 기반 가격과 차익거래 방지"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "Pei(2021) 서베이 기준으로 데이터 상품 가격 전략 6가지와 바람직한 성질(진실성·수익 극대화·공정성·차익거래 불가·프라이버시)을 정리하고 질의 기반 가격의 차익거래 예를 든다"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-349
+    title: "Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "섀플리 공정성 4조건과 Data Shapley 정의, 몬테카를로 근사, 복제본으로 몫을 키우는 문제를 작은 예제로 직접 계산해 보인다"
+    code: none
+    origin: exam
+    status: todo

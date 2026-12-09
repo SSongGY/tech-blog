@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8" fill="none" stroke="#4a5568" stroke-width="1.6"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8" fill="none" stroke="#2d6a4f" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">데이터 가치평가에서 거래 가격까지 — 사용가치를 재고, 교환가치로 합의한다</text>
+
+  <!-- row 1: 세 관점 -->
+  <text x="16" y="58" font-size="13" font-weight="bold" fill="#4a5568">① 세 관점의 평가</text>
+
+  <rect x="16" y="68" width="262" height="92" fill="#f4f5f7" stroke="#4a5568" stroke-width="1.6" rx="4"/>
+  <text x="147" y="93" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">원가접근법 — 판매자</text>
+  <text x="28" y="118" font-size="13" fill="#4a5568">수집·가공·저장에 든 원가</text>
+  <text x="28" y="140" font-size="13" fill="#b45309">복제비 ≈ 0 — 거래 1건의 하한 아님</text>
+
+  <rect x="309" y="68" width="262" height="92" fill="#f4f5f7" stroke="#4a5568" stroke-width="1.6" rx="4"/>
+  <text x="440" y="93" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">수익접근법 — 구매자</text>
+  <text x="321" y="118" font-size="13" fill="#4a5568">이 데이터로 늘어날 현금흐름</text>
+  <text x="321" y="140" font-size="13" fill="#4a5568">경제적 수명 · 할인율 · 기여도</text>
+
+  <rect x="602" y="68" width="262" height="92" fill="#f4f5f7" stroke="#2d6a4f" stroke-width="1.6" rx="4"/>
+  <text x="733" y="93" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">시장접근법 — 시장</text>
+  <text x="614" y="118" font-size="13" fill="#4a5568">같거나 유사한 데이터의 거래 사례</text>
+  <text x="614" y="140" font-size="13" fill="#4a5568">대상과의 차이를 비교·조정</text>
+
+  <line x1="147" y1="160" x2="330" y2="208" stroke="#4a5568" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="440" y1="160" x2="440" y2="206" stroke="#4a5568" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="733" y1="160" x2="550" y2="208" stroke="#4a5568" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- row 2: 데이터 가치 -->
+  <text x="16" y="232" font-size="13" font-weight="bold" fill="#4a5568">② 가치 산정</text>
+  <rect x="230" y="210" width="420" height="60" fill="#f4f5f7" stroke="#1b1b1b" stroke-width="2" rx="4"/>
+  <text x="440" y="235" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">데이터 가치(사용가치) — 가액 · 등급 · 점수</text>
+  <text x="440" y="257" text-anchor="middle" font-size="13" fill="#4a5568">평가 요인 4가지가 각 기법의 변수를 정한다</text>
+
+  <line x1="440" y1="270" x2="440" y2="306" stroke="#4a5568" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- row 3: 협상과 가격 모델 -->
+  <text x="16" y="330" font-size="13" font-weight="bold" fill="#4a5568">③ 가격 결정</text>
+  <rect x="120" y="308" width="300" height="72" fill="#f4f5f7" stroke="#4a5568" stroke-width="1.6" rx="4"/>
+  <text x="270" y="334" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">가격 협상 → 교환가치(가격)</text>
+  <text x="132" y="360" font-size="13" fill="#4a5568">평가액은 협상의 근거, 가격과 같지 않다</text>
+
+  <rect x="460" y="308" width="366" height="72" fill="#f4f5f7" stroke="#4a5568" stroke-width="1.6" rx="4"/>
+  <text x="643" y="334" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">가격 모델 6가지</text>
+  <text x="472" y="360" font-size="13" fill="#4a5568">무료 · 사용량 · 패키지 · 정액 · 2부제 · 프리미엄</text>
+
+  <line x1="420" y1="344" x2="458" y2="344" stroke="#4a5568" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="643" y1="380" x2="530" y2="420" stroke="#4a5568" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- row 4: 거래 이력 -->
+  <text x="16" y="444" font-size="13" font-weight="bold" fill="#4a5568">④ 거래 · 축적</text>
+  <rect x="230" y="422" width="420" height="64" fill="#f4f5f7" stroke="#2d6a4f" stroke-width="2" rx="4"/>
+  <text x="440" y="447" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">거래 체결 · 거래 이력 축적</text>
+  <text x="440" y="470" text-anchor="middle" font-size="13" fill="#4a5568">대상 데이터 판 · 범위 · 가격 모델 · 금액을 함께 남긴다</text>
+
+  <!-- feedback -->
+  <path d="M650,454 L846,454 L846,162" fill="none" stroke="#2d6a4f" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+  <text x="838" y="500" text-anchor="end" font-size="13" fill="#2d6a4f">쌓인 거래 사례가 다음 시장접근법의 비교 대상이 된다</text>
+</svg>
