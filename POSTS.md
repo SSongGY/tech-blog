@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **965편** · 갱신 2026-12-10
+총 **966편** · 갱신 2026-12-10
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -624,10 +624,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 174편
+## 기출문제 (exam) — 175편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-10 | [기출문제 — 데이터 거래를 위한 데이터 가치평가: 재화·가치의 특징, 모델과 절차, 활용방안](posts/PE/exam/2026-12-10-data-valuation-for-data-trading/index.md) | 중급 | 데이터 산업진흥 및 이용촉진에 관한 기본법 제14조 (2022-04-20 시행), OECD Digital Economy Papers No. 345 (2022-12), Moody & Walsh, ECIS 1999, Pei, IEEE TKDE 2021 (arXiv:2009.04462v2), 한국과학기술정보연구원 STAR-Value 데이터가치평가 안내 (2026-12-10 열람) | 문서 근거 |
 | 2026-12-09 | [기출문제 — 양자 암호 기술: 양자키분배(QKD)와 양자내성암호(PQC) 비교](posts/PE/exam/2026-12-09-quantum-cryptography-qkd-pqc-comparison/index.md) | 심화 | ITU-T Y.3800 (2019-10-25), Bennett & Brassard, BB84 (1984, TCS 560 재수록 2014), ANSSI·BSI·NLNCSA·Swedish Armed Forces, Position Paper on QKD (2024), NCSC, Quantum networking technologies v1.0 (2025-08-05), NIST FIPS 203·204·205 (2024-08-13), NIST IR 8547 ipd (2024-11-12) | 문서 근거 |
 | 2026-12-09 | [기출문제 — 멀티클라우드의 개념·필요성, 시스템 요구사항과 주요 기술](posts/PE/exam/2026-12-09-multicloud-concept-requirements-technologies/index.md) | 중급 | ISO/IEC FDIS 5140:2023 (최종안 공개 미리보기, 2024 발행), ISO/IEC 22123-1:2023 (공개 미리보기 목차·서문), ISO/IEC 19941:2017 (공개 미리보기 목차·용어), NIST SP 500-292 (2011-09), NIST SP 800-207 (2020-08), FOCUS Specification v1.0 (2024-06) | 문서 근거 |
 | 2026-12-08 | [기출문제 — 프롬프트 엔지니어링의 기술 요소와 활용 방안](posts/PE/exam/2026-12-08-prompt-engineering-elements-applications/index.md) | 중급 | The Prompt Report arXiv:2406.06608v6 (2025-02), Wei et al., NeurIPS 2022 (arXiv:2201.11903), Wang et al., ICLR 2023 (arXiv:2203.11171), Yao et al., ICLR 2023 (arXiv:2210.03629), OWASP Top 10 for LLM Applications 2025 (2024-11-18), Claude Docs · OpenAI API Docs · Gemini API Docs 프롬프트 가이드 (2026-12-08 열람) | 문서 근거 |
