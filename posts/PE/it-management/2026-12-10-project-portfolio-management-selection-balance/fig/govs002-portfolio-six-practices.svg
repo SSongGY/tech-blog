@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#495057"/>
+    </marker>
+    <marker id="arrw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">GovS 002 포트폴리오 관리 실무 6단계</text>
+
+  <!-- 1행: 고르는 단계 -->
+  <text x="40" y="68" font-size="13" font-weight="bold" fill="#495057">고르고 정한다</text>
+  <rect x="40" y="80" width="230" height="78" rx="6" fill="#fff3cd" stroke="#b45309" stroke-width="1.5"/>
+  <text x="155" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">① 비전·전략 설정</text>
+  <text x="155" y="134" text-anchor="middle" font-size="13" fill="#1b1b1b">이후 결정의 판단 기준</text>
+
+  <rect x="325" y="80" width="230" height="78" rx="6" fill="#fff3cd" stroke="#b45309" stroke-width="1.5"/>
+  <text x="440" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">② 정의·계획</text>
+  <text x="440" y="134" text-anchor="middle" font-size="13" fill="#1b1b1b">평가 · 우선순위 · 기준선</text>
+
+  <rect x="610" y="80" width="230" height="78" rx="6" fill="#fff3cd" stroke="#b45309" stroke-width="1.5"/>
+  <text x="725" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">③ 목표·전략 검증</text>
+  <text x="725" y="134" text-anchor="middle" font-size="13" fill="#1b1b1b">유효한가 · 감당되는가</text>
+
+  <!-- 2행: 돌리는 단계 -->
+  <text x="40" y="238" font-size="13" font-weight="bold" fill="#495057">착수시키고 지켜본다</text>
+  <rect x="610" y="250" width="230" height="78" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="725" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">④ 착수 승인</text>
+  <text x="725" y="304" text-anchor="middle" font-size="13" fill="#1b1b1b">목표에 맞고 겹치지 않을 때만</text>
+
+  <rect x="325" y="250" width="230" height="78" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="440" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">⑤ 인도 감시·분석</text>
+  <text x="440" y="304" text-anchor="middle" font-size="13" fill="#1b1b1b">편익·재무·역량·위험 추적</text>
+
+  <rect x="40" y="250" width="230" height="78" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="155" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">⑥ 성과 보고</text>
+  <text x="155" y="304" text-anchor="middle" font-size="13" fill="#1b1b1b">계획 대비 실적 · 예측</text>
+
+  <!-- 화살표 -->
+  <line x1="270" y1="119" x2="321" y2="119" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="555" y1="119" x2="606" y2="119" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="725" y1="158" x2="725" y2="246" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="610" y1="289" x2="559" y2="289" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="325" y1="289" x2="274" y2="289" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 되먹임 -->
+  <path d="M155,250 L155,200 L440,200 L440,162" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrw)"/>
+  <text x="300" y="192" text-anchor="middle" font-size="13" fill="#b45309">재우선순위 · 균형 조정</text>
+
+  <text x="40" y="372" font-size="13" fill="#495057">위 줄(①~③)은 무엇에 투자할지 고르는 일, 아래 줄(④~⑥)은 고른 것을 착수시키고 지켜보는 일이다.</text>
+  <text x="40" y="394" font-size="13" fill="#495057">점선은 보고 결과가 다음 주기의 정의·계획으로 돌아가 구성을 다시 짜는 경로다. 포트폴리오는 끝나지 않고 반복된다.</text>
+  <text x="40" y="416" font-size="13" fill="#495057">단계 이름은 GovS 002 v2.1 포트폴리오 관리 실무 절(§5.3.2~§5.3.7)을 옮긴 것이다.</text>
+</svg>
