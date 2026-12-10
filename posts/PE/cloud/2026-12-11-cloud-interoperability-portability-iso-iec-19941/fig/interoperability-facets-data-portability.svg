@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">상호운용성 5개 층과 데이터 이식성 3개 측면</text>
+
+  <!-- 시스템 A, B -->
+  <rect x="20" y="60" width="110" height="290" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="75" y="196" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">시스템 A</text>
+  <text x="75" y="218" text-anchor="middle" font-size="13" fill="#1b1b1b">CSC 시스템</text>
+  <text x="75" y="236" text-anchor="middle" font-size="13" fill="#1b1b1b">또는 클라우드 서비스</text>
+
+  <rect x="560" y="60" width="110" height="290" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="615" y="196" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">시스템 B</text>
+  <text x="615" y="218" text-anchor="middle" font-size="13" fill="#1b1b1b">클라우드 서비스</text>
+
+  <!-- 5개 층 (아래가 전송) -->
+  <rect x="150" y="60" width="390" height="50" rx="6" fill="#fff3e0" stroke="#b45309" stroke-width="1.5"/>
+  <text x="345" y="83" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">⑤ 정책 — 법·규제·정책상 허용되는가</text>
+  <text x="345" y="102" text-anchor="middle" font-size="13" fill="#9d0208">불일치하면 기술로 풀 수 없을 수 있다</text>
+
+  <rect x="150" y="120" width="390" height="50" rx="6" fill="#fff3e0" stroke="#b45309" stroke-width="1.5"/>
+  <text x="345" y="143" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">④ 행위 — 기대한 결과가 나오는가</text>
+  <text x="345" y="162" text-anchor="middle" font-size="13" fill="#1b1b1b">사전·사후 조건, 제약 명세</text>
+
+  <rect x="150" y="180" width="390" height="50" rx="6" fill="#fff3e0" stroke="#b45309" stroke-width="1.5"/>
+  <text x="345" y="203" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">③ 의미 데이터 — 같은 뜻으로 해석하는가</text>
+  <text x="345" y="222" text-anchor="middle" font-size="13" fill="#1b1b1b">공통 데이터 모델, 온톨로지</text>
+
+  <rect x="150" y="240" width="390" height="50" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="345" y="263" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">② 구문 — 형식을 읽을 수 있는가</text>
+  <text x="345" y="282" text-anchor="middle" font-size="13" fill="#1b1b1b">JSON·XML, 변환기로 맞출 수 있다</text>
+
+  <rect x="150" y="300" width="390" height="50" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="345" y="323" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">① 전송 — 통신 기반이 이어지는가</text>
+  <text x="345" y="342" text-anchor="middle" font-size="13" fill="#1b1b1b">REST over HTTP, MQTT</text>
+
+  <!-- 데이터 이식성 대응 -->
+  <text x="772" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b1b1b">데이터 이식성 3측면</text>
+
+  <rect x="700" y="90" width="144" height="40" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="772" y="115" text-anchor="middle" font-size="13" fill="#1b1b1b">데이터 정책</text>
+  <line x1="670" y1="85" x2="700" y2="110" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <rect x="700" y="185" width="144" height="40" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="772" y="210" text-anchor="middle" font-size="13" fill="#1b1b1b">데이터 의미</text>
+  <line x1="670" y1="205" x2="700" y2="205" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <rect x="700" y="245" width="144" height="40" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="772" y="270" text-anchor="middle" font-size="13" fill="#1b1b1b">데이터 구문</text>
+  <line x1="670" y1="265" x2="700" y2="265" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <text x="772" y="320" text-anchor="middle" font-size="13" fill="#1b1b1b">이식성은 두 시스템이</text>
+  <text x="772" y="338" text-anchor="middle" font-size="13" fill="#1b1b1b">직접 이어질 필요가 없다</text>
+
+  <!-- 범례 -->
+  <rect x="20" y="378" width="24" height="16" rx="3" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="54" y="391" font-size="13" fill="#1b1b1b">불일치해도 어댑터·변환기로 맞추기 쉬운 층</text>
+  <rect x="20" y="404" width="24" height="16" rx="3" fill="#fff3e0" stroke="#b45309" stroke-width="1.5"/>
+  <text x="54" y="417" font-size="13" fill="#1b1b1b">불일치하면 맞추기 어렵거나 불가능한 층</text>
+  <text x="20" y="450" font-size="13" fill="#1b1b1b">층은 서로 독립이며, "상호운용된다"는 선언은 어느 층을 맞췄는지 적을 때만 뜻이 있다.</text>
+</svg>
