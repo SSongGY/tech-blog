@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">Rice 부호어 하나와 FLAC 분할 Rice 잔차의 배치</text>
+
+  <!-- 위: 값 38, k=3 -->
+  <text x="40" y="70" font-size="14" font-weight="bold" text-anchor="start" fill="#222222">① 접은 값 38 = 0b100110, 파라미터 k = 3</text>
+
+  <rect x="60" y="86" width="150" height="44" rx="6" fill="#fff4e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="135" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">100</text>
+  <rect x="210" y="86" width="150" height="44" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="285" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">110</text>
+  <text x="135" y="150" font-size="13" text-anchor="middle" fill="#b45309">상위 비트 = 몫 4</text>
+  <text x="285" y="150" font-size="13" text-anchor="middle" fill="#2d6a4f">하위 k비트 = 나머지</text>
+
+  <line x1="370" y1="108" x2="440" y2="108" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="450" y="86" width="210" height="44" rx="6" fill="#fff4e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="555" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">0000 1</text>
+  <rect x="660" y="86" width="150" height="44" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="735" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">110</text>
+  <text x="555" y="150" font-size="13" text-anchor="middle" fill="#b45309">단항: 0을 4번, 1로 끝</text>
+  <text x="735" y="150" font-size="13" text-anchor="middle" fill="#2d6a4f">이진수 그대로</text>
+  <text x="630" y="176" font-size="13" text-anchor="middle" fill="#333333">부호어 0b00001110 — 몫+1+k = 8비트</text>
+
+  <!-- 아래: 분할 Rice -->
+  <text x="40" y="226" font-size="14" font-weight="bold" text-anchor="start" fill="#222222">② 잔차 블록 (coded residual)</text>
+
+  <rect x="40" y="242" width="90" height="52" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="85" y="264" font-size="13" text-anchor="middle" fill="#222222">방식</text>
+  <text x="85" y="284" font-size="13" text-anchor="middle" fill="#555555">2비트</text>
+
+  <rect x="130" y="242" width="110" height="52" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="185" y="264" font-size="13" text-anchor="middle" fill="#222222">분할 차수 p</text>
+  <text x="185" y="284" font-size="13" text-anchor="middle" fill="#555555">4비트</text>
+
+  <rect x="240" y="242" width="200" height="52" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="340" y="264" font-size="13" text-anchor="middle" fill="#222222">분할 0: k₀ (4·5비트)</text>
+  <text x="340" y="284" font-size="13" text-anchor="middle" fill="#555555">+ 부호어들</text>
+
+  <rect x="440" y="242" width="200" height="52" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="540" y="264" font-size="13" text-anchor="middle" fill="#222222">분할 1: k₁</text>
+  <text x="540" y="284" font-size="13" text-anchor="middle" fill="#555555">+ 부호어들</text>
+
+  <rect x="640" y="242" width="200" height="52" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="740" y="264" font-size="13" text-anchor="middle" fill="#222222">… 분할 2^p − 1</text>
+  <text x="740" y="284" font-size="13" text-anchor="middle" fill="#555555">+ 부호어들</text>
+
+  <text x="40" y="322" font-size="13" text-anchor="start" fill="#333333">· 방식 0b00 = 파라미터 4비트(이스케이프 0b1111), 0b01 = 5비트(이스케이프 0b11111)</text>
+  <text x="40" y="346" font-size="13" text-anchor="start" fill="#333333">· 분할마다 표본 (블록 크기 &gt;&gt; p)개, 첫 분할만 예측 차수만큼 적다</text>
+  <text x="40" y="370" font-size="13" text-anchor="start" fill="#b45309">· 이스케이프면 Rice 대신 5비트 폭 필드 + 고정 길이 2의 보수 잔차</text>
+
+  <text x="440" y="410" font-size="13" text-anchor="middle" fill="#555555">①의 값과 부호어는 RFC 9639의 Rice Code 절 예제이며, 이 글의 실습 [1]이 같은 비트열을 냈다</text>
+</svg>

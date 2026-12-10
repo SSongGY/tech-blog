@@ -9889,4 +9889,4 @@ topics:
     angle: "Rice 부호를 직접 구현해 기하분포 데이터에서 k별 비트 수를 재고 최적 k가 평균에서 어떻게 정해지는지 확인한다. k가 틀리면 몫의 단항 부호가 길어지는 것, varint와 비교, FLAC(RFC 9639)의 잔차 분할 방식까지"
     code: python
     origin: manual
-    status: todo
+    status: done
