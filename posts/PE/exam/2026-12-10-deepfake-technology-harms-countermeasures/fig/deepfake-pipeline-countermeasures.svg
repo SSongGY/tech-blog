@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="520" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">합성 콘텐츠 파이프라인 3단계와 단계별 대응</text>
+
+  <!-- 행 이름 -->
+  <text x="20" y="100" font-size="14" font-weight="bold" fill="#1b1b1b">단계</text>
+  <text x="20" y="250" font-size="14" font-weight="bold" fill="#2d6a4f">기술 대응</text>
+  <text x="20" y="402" font-size="14" font-weight="bold" fill="#1c4e80">제도 대응</text>
+
+  <!-- 1행: 파이프라인 단계 -->
+  <rect x="110" y="58" width="220" height="84" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="220" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">① 생성 (Creation)</text>
+  <text x="220" y="108" text-anchor="middle" font-size="13" fill="#495057">오토인코더 · GAN · 확산 모델</text>
+  <text x="220" y="127" text-anchor="middle" font-size="13" fill="#495057">음성 합성 · 음성 변환</text>
+
+  <rect x="380" y="58" width="220" height="84" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="490" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">② 게시 (Publication)</text>
+  <text x="490" y="108" text-anchor="middle" font-size="13" fill="#495057">플랫폼 업로드 · 공유 · 방송</text>
+  <text x="490" y="127" text-anchor="middle" font-size="13" fill="#495057">메신저 유포</text>
+
+  <rect x="650" y="58" width="210" height="84" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="755" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">③ 소비 (Consumption)</text>
+  <text x="755" y="108" text-anchor="middle" font-size="13" fill="#495057">시청 · 판단 · 행동</text>
+  <text x="755" y="127" text-anchor="middle" font-size="13" fill="#495057">생체 인증 · 송금 승인</text>
+
+  <line x1="330" y1="100" x2="372" y2="100" stroke="#495057" stroke-width="1.8"/>
+  <polygon points="372,95 380,100 372,105" fill="#495057"/>
+  <line x1="600" y1="100" x2="642" y2="100" stroke="#495057" stroke-width="1.8"/>
+  <polygon points="642,95 650,100 642,105" fill="#495057"/>
+
+  <!-- 단계별 위협 -->
+  <text x="220" y="170" text-anchor="middle" font-size="13" fill="#9d0208">위협: 얼굴 교체 · 표정 조작 · 음성 복제</text>
+  <text x="490" y="170" text-anchor="middle" font-size="13" fill="#b45309">재압축 · 메타데이터 제거 → 표시·탐지 약화</text>
+  <text x="755" y="170" text-anchor="middle" font-size="13" fill="#9d0208">위협: 사기 · 허위정보 · 성적 합성물</text>
+
+  <!-- 2행: 기술 대응 -->
+  <rect x="110" y="190" width="220" height="120" rx="8" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="220" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b1b1b">생성 통제 + 표시 삽입</text>
+  <text x="220" y="240" text-anchor="middle" font-size="13" fill="#1b1b1b">학습 데이터 필터링</text>
+  <text x="220" y="260" text-anchor="middle" font-size="13" fill="#1b1b1b">입력(프롬프트) · 출력 필터링</text>
+  <text x="220" y="280" text-anchor="middle" font-size="13" fill="#1b1b1b">워터마크 · 서명 메타데이터</text>
+  <text x="220" y="300" text-anchor="middle" font-size="13" fill="#495057">(NIST §5.1~5.3, §3.1)</text>
+
+  <rect x="380" y="190" width="220" height="120" rx="8" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="490" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b1b1b">유포 차단</text>
+  <text x="490" y="240" text-anchor="middle" font-size="13" fill="#1b1b1b">확인된 합성물 해시 공유</text>
+  <text x="490" y="260" text-anchor="middle" font-size="13" fill="#1b1b1b">(암호 해시 · 지각 해시)</text>
+  <text x="490" y="280" text-anchor="middle" font-size="13" fill="#1b1b1b">출처 데이터 검출</text>
+  <text x="490" y="300" text-anchor="middle" font-size="13" fill="#495057">(NIST §5.4, §3.2)</text>
+
+  <rect x="650" y="190" width="210" height="120" rx="8" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="755" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b1b1b">판별 + 고지</text>
+  <text x="755" y="240" text-anchor="middle" font-size="13" fill="#1b1b1b">자동 콘텐츠 기반 탐지</text>
+  <text x="755" y="260" text-anchor="middle" font-size="13" fill="#1b1b1b">사람 보조 탐지</text>
+  <text x="755" y="280" text-anchor="middle" font-size="13" fill="#1b1b1b">이용자 표시(라벨)</text>
+  <text x="755" y="300" text-anchor="middle" font-size="13" fill="#495057">(NIST §3.2, §3.3)</text>
+
+  <!-- 3행: 제도 -->
+  <rect x="110" y="350" width="750" height="96" rx="8" fill="#e7f5ff" stroke="#1c4e80" stroke-width="1.5"/>
+  <text x="485" y="378" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b1b1b">표시 의무 + 제작·유포·소지 처벌</text>
+  <text x="485" y="402" text-anchor="middle" font-size="13" fill="#1b1b1b">EU AI법 제50조 제4항(배포자 공개 의무) · 인공지능 기본법 제31조(생성 사실 표시)</text>
+  <text x="485" y="424" text-anchor="middle" font-size="13" fill="#1b1b1b">성폭력처벌법 제14조의2(허위영상물 편집·반포·소지·시청) · 공직선거법 제82조의8(선거 전 90일 금지)</text>
+
+  <!-- 설명 -->
+  <line x1="20" y1="466" x2="860" y2="466" stroke="#b45309"/>
+  <text x="36" y="490" font-size="13" fill="#1b1b1b">어느 한 수단도 단독으로 완결되지 않는다 → 세 단계에 겹겹이 두는 <tspan font-weight="bold" fill="#2d6a4f">심층 방어(defense-in-depth)</tspan>로 설계한다.</text>
+  <text x="36" y="510" font-size="13" fill="#1b1b1b">②에서 표시가 떨어져 나가므로 ③의 탐지는 표시가 없을 때를 전제로 둔다.</text>
+</svg>

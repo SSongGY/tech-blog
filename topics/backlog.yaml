@@ -9846,3 +9846,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-350
+    title: "생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "Goodfellow 2014 원 논문의 가치 함수와 최적해(D=1/2), 모드 붕괴 같은 학습 불안정, VAE·확산 모델과의 비교"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-351
+    title: "확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "Ho et al. 2020 원 논문의 순방향 마르코프 연쇄·분산 스케줄·잡음 예측 학습, GAN·VAE와의 비교"
+    code: none
+    origin: exam
+    status: todo
