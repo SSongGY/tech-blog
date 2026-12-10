@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">확장성 해싱 — 디렉터리, 전역 깊이, 지역 깊이</text>
+
+  <!-- 조회 경로 -->
+  <rect x="30" y="150" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="105" y="175" text-anchor="middle" font-size="14" fill="#222">h(k) = 001011</text>
+  <rect x="30" y="230" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#555"/>
+  <text x="105" y="255" text-anchor="middle" font-size="14" fill="#222">하위 3비트 = 011</text>
+  <line x1="105" y1="190" x2="105" y2="228" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M180,250 L240,250 L240,216 L298,216" fill="none" stroke="#2d6a4f" stroke-width="2.5" marker-end="url(#arrg)"/>
+  <text x="105" y="300" text-anchor="middle" font-size="13" fill="#2d6a4f">① 디렉터리 1쪽</text>
+  <text x="105" y="320" text-anchor="middle" font-size="13" fill="#2d6a4f">② 버킷 1쪽</text>
+
+  <!-- 디렉터리 -->
+  <text x="340" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">디렉터리</text>
+  <text x="340" y="86" text-anchor="middle" font-size="13" fill="#b45309">전역 깊이 3 → 8칸</text>
+  <g font-size="14" text-anchor="middle" fill="#222">
+    <rect x="300" y="90" width="80" height="36" fill="#fff" stroke="#555"/><text x="340" y="113">000</text>
+    <rect x="300" y="126" width="80" height="36" fill="#fff" stroke="#555"/><text x="340" y="149">001</text>
+    <rect x="300" y="162" width="80" height="36" fill="#fff" stroke="#555"/><text x="340" y="185">010</text>
+    <rect x="300" y="198" width="80" height="36" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/><text x="340" y="221">011</text>
+    <rect x="300" y="234" width="80" height="36" fill="#fff" stroke="#555"/><text x="340" y="257">100</text>
+    <rect x="300" y="270" width="80" height="36" fill="#fff" stroke="#555"/><text x="340" y="293">101</text>
+    <rect x="300" y="306" width="80" height="36" fill="#fff" stroke="#555"/><text x="340" y="329">110</text>
+    <rect x="300" y="342" width="80" height="36" fill="#fff" stroke="#555"/><text x="340" y="365">111</text>
+  </g>
+
+  <!-- 포인터 -->
+  <g stroke="#555" stroke-width="1.3" fill="none">
+    <line x1="380" y1="108" x2="558" y2="102" marker-end="url(#arr)"/>
+    <line x1="380" y1="144" x2="558" y2="168" marker-end="url(#arr)"/>
+    <line x1="380" y1="288" x2="558" y2="176" marker-end="url(#arr)"/>
+    <line x1="380" y1="180" x2="558" y2="238" marker-end="url(#arr)"/>
+    <line x1="380" y1="324" x2="558" y2="246" marker-end="url(#arr)"/>
+    <line x1="380" y1="360" x2="558" y2="316" marker-end="url(#arr)"/>
+    <line x1="380" y1="252" x2="558" y2="382" marker-end="url(#arr)"/>
+  </g>
+  <line x1="380" y1="216" x2="558" y2="308" stroke="#2d6a4f" stroke-width="2.5" marker-end="url(#arrg)"/>
+
+  <!-- 버킷 -->
+  <text x="690" y="62" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">버킷(데이터 페이지, 용량 2)</text>
+  <g font-size="13" fill="#222">
+    <rect x="560" y="80" width="260" height="44" rx="4" fill="#fff" stroke="#555"/>
+    <text x="572" y="99">A · 지역 깊이 3</text><text x="572" y="117" fill="#555">010000, 100000</text>
+    <rect x="560" y="150" width="260" height="44" rx="4" fill="#fff" stroke="#555"/>
+    <text x="572" y="169">B · 지역 깊이 2</text><text x="572" y="187" fill="#555">000101</text>
+    <rect x="560" y="220" width="260" height="44" rx="4" fill="#fff" stroke="#555"/>
+    <text x="572" y="239">C · 지역 깊이 2</text><text x="572" y="257" fill="#555">001010</text>
+    <rect x="560" y="290" width="260" height="44" rx="4" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="572" y="309">D · 지역 깊이 2</text><text x="572" y="327" fill="#555">000111, 001011</text>
+    <rect x="560" y="360" width="260" height="44" rx="4" fill="#fff" stroke="#555"/>
+    <text x="572" y="379">E · 지역 깊이 3 (A의 짝)</text><text x="572" y="397" fill="#555">000100</text>
+  </g>
+
+  <text x="440" y="440" text-anchor="middle" font-size="13" fill="#b45309">지역 깊이 &lt; 전역 깊이인 버킷(B·C·D)은 디렉터리 2칸이 함께 가리킨다</text>
+  <text x="440" y="460" text-anchor="middle" font-size="13" fill="#555">지역 깊이 = 전역 깊이인 버킷(A·E)이 넘치면 디렉터리가 2배가 된다</text>
+</svg>

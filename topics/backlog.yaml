@@ -9912,3 +9912,14 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-352
+    title: "동적 해싱 — 확장성 해싱과 선형 해싱"
+    category: PE
+    subcategory: database
+    track: pe
+    tags: [정보관리기술사, database, 개념정리]
+    difficulty: 중급
+    angle: "디렉터리 유무, 분할 대상(넘친 버킷 대 라운드 로빈), 오버플로 페이지 처리, 성장 모양을 대비하고 같은 해시값이 몰릴 때 두 기법이 각각 어떻게 무너지는지까지"
+    code: none
+    origin: exam
+    status: todo
