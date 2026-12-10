@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **969편** · 갱신 2026-12-10
+총 **972편** · 갱신 2026-12-10
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 134편
+## DB문법 (basics) — 135편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-10 | [두 날짜 사이 영업일 세기 — 주말과 공휴일 표를 빼는 두 가지 방법](posts/Database/sql-basics/2026-12-10-sql-business-days-between-dates/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-09 | [평균의 평균은 평균이 아니다 — 묶음 평균을 다시 묶을 때 SUM/COUNT로 계산하기](posts/Database/sql-basics/2026-12-09-sql-average-of-averages-weighted/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-08 | [퍼널 전환율 — 단계별 사용자 수를 이벤트 수가 아니라 사람 수로 세기](posts/Database/sql-basics/2026-12-08-sql-funnel-conversion-distinct-users/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-07 | [(A,B)와 (B,A)는 같은 쌍이다 — 방향 없는 관계의 중복을 min·max로 정규화하기](posts/Database/sql-basics/2026-12-07-sql-symmetric-pair-dedup-min-max/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -168,10 +169,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 327편
+## 기술사 (pe) — 328편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-10 | [프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)](posts/PE/emerging-tech/2026-12-10-prompt-engineering-components-technique-taxonomy/index.md) | 중급 | The Prompt Report arXiv:2406.06608v6 (2025-02-26) | 문서 근거 |
 | 2026-12-10 | [프로젝트 포트폴리오 관리(PPM) — 사업 선별·우선순위·균형](posts/PE/it-management/2026-12-10-project-portfolio-management-selection-balance/index.md) | 중급 | GovS 002 Project Delivery v2.1 (UK Government, 2025-09), ISO 21504:2022, The Standard for Portfolio Management 4th Edition (PMI, 2017-11), Cooper·Edgett·Kleinschmidt (1997) Research-Technology Management 40(5)·40(6) | 문서 근거 |
 | 2026-12-10 | [프로그램 관리와 편익 관리 — 정의·인도·종료 생애주기](posts/PE/it-management/2026-12-10-program-benefits-management-lifecycle/index.md) | 중급 | The Standard for Program Management 4th Edition (PMI, 2017), The Standard for Program Management 5th Edition (PMI, 2024-03), GovS 002 Project Delivery v2.1 (UK Government, 2025-09), IPA Guide for Effective Benefits Management in Major Projects (2017-10), ISO 21503:2022 | 문서 근거 |
 | 2026-12-09 | [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI의 분담](posts/PE/emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md) | 중급 | ADL xAPI 1.0.3 (2016-09-21), IEEE 9274.1.1-2023, cmi5 Quartz 1st Edition (2016-06-01), 1EdTech Caliper Analytics 1.2 (2020-03-27), 1EdTech LTI 1.3 (2019-04-16) | 문서 근거 |
@@ -523,10 +525,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 98편
+## 일반 (general) — 99편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-10 | [골롬-라이스 부호 — 작은 정수가 몰린 데이터를 파라미터 k 하나로 줄이는 원리](posts/Architecture/datastructure/2026-12-10-golomb-rice-coding-parameter-k/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-09 | [Adler-32 — CRC-32보다 빠른 체크섬이 짧은 데이터에서 약한 이유](posts/Architecture/datastructure/2026-12-09-adler32-weak-on-short-data/index.md) | 중급 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
 | 2026-12-08 | [Snowflake ID — 64비트 시간순 ID의 비트 배치와 시계가 거꾸로 갈 때](posts/Architecture/datastructure/2026-12-08-snowflake-id-bit-layout-clock-backwards/index.md) | 중급 | Python 3.13.5, twitter-archive/snowflake 태그 snowflake-2010 (IdWorker.scala) | 실행 검증 |
 | 2026-12-07 | [머클 트리 — 복제본 두 개의 차이를 해시 비교 몇 번으로 찾는가](posts/Architecture/datastructure/2026-12-07-merkle-tree-anti-entropy-diff/index.md) | 심화 | Python 3.13.5, hashlib SHA-256 (Python 3.13.5 내장) | 실행 검증 |
