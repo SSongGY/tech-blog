@@ -9890,3 +9890,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-197
+    title: "후불조건 구입 — 재고자산·유형자산·투자부동산의 원가를 현금가격상당액으로 적고 차액을 이자비용으로 나누는 방법"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, deferred-payment, financing-component, k-ifrs]
+    difficulty: 중급
+    angle: "제1002호 문단 18, 제1016호 문단 23, 제1040호 문단 24를 나란히 놓고 같은 3년 후불 매입을 현금가격 원가와 이자비용으로 나누어 매출원가·영업이익·금융원가가 어떻게 갈리는지 계산한다"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-198
+    title: "투자부동산의 처분과 제3자 보상 — 처분손익의 대가 산정과 보험금을 손상과 따로 적는 이유"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, investment-property, derecognition, k-ifrs]
+    difficulty: 중급
+    angle: "제1040호 문단 66~73. 후불로 받는 처분대가를 제1115호 거래가격 규정으로 할인해 처분손익을 계산하고, 화재 손상·보험금·대체 건물을 별개 사건으로 나눠 적는 처리를 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: done
