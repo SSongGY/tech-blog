@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">문의 6 (2026-03-27 ~ 2026-04-03, 양 끝 포함)의 영업일</text>
+
+  <!-- 요일 번호 줄 -->
+  <text x="40" y="78" font-size="13" text-anchor="start" fill="#555555">%w</text>
+  <text x="125" y="78" font-size="13" text-anchor="middle" fill="#555555">5</text>
+  <text x="215" y="78" font-size="13" text-anchor="middle" fill="#555555">6</text>
+  <text x="305" y="78" font-size="13" text-anchor="middle" fill="#555555">0</text>
+  <text x="395" y="78" font-size="13" text-anchor="middle" fill="#555555">1</text>
+  <text x="485" y="78" font-size="13" text-anchor="middle" fill="#555555">2</text>
+  <text x="575" y="78" font-size="13" text-anchor="middle" fill="#555555">3</text>
+  <text x="665" y="78" font-size="13" text-anchor="middle" fill="#555555">4</text>
+  <text x="755" y="78" font-size="13" text-anchor="middle" fill="#555555">5</text>
+
+  <!-- 날짜 칸: 영업일 초록, 주말 회색, 휴무일 빨강 테두리 -->
+  <rect x="85" y="90" width="80" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="125" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">3/27</text>
+  <text x="125" y="138" font-size="13" text-anchor="middle" fill="#2d6a4f">금 · 영업</text>
+
+  <rect x="175" y="90" width="80" height="64" rx="6" fill="#e9ecef" stroke="#9d0208" stroke-width="2.5"/>
+  <text x="215" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">3/28</text>
+  <text x="215" y="138" font-size="13" text-anchor="middle" fill="#9d0208">토 · 휴무</text>
+
+  <rect x="265" y="90" width="80" height="64" rx="6" fill="#e9ecef" stroke="#868e96" stroke-width="1.5"/>
+  <text x="305" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">3/29</text>
+  <text x="305" y="138" font-size="13" text-anchor="middle" fill="#555555">일</text>
+
+  <rect x="355" y="90" width="80" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="395" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">3/30</text>
+  <text x="395" y="138" font-size="13" text-anchor="middle" fill="#2d6a4f">월 · 영업</text>
+
+  <rect x="445" y="90" width="80" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="485" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">3/31</text>
+  <text x="485" y="138" font-size="13" text-anchor="middle" fill="#2d6a4f">화 · 영업</text>
+
+  <rect x="535" y="90" width="80" height="64" rx="6" fill="#fdecec" stroke="#9d0208" stroke-width="2.5"/>
+  <text x="575" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">4/1</text>
+  <text x="575" y="138" font-size="13" text-anchor="middle" fill="#9d0208">수 · 휴무</text>
+
+  <rect x="625" y="90" width="80" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="665" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">4/2</text>
+  <text x="665" y="138" font-size="13" text-anchor="middle" fill="#2d6a4f">목 · 영업</text>
+
+  <rect x="715" y="90" width="80" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="755" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">4/3</text>
+  <text x="755" y="138" font-size="13" text-anchor="middle" fill="#2d6a4f">금 · 영업</text>
+
+  <!-- 방법 A -->
+  <rect x="40" y="186" width="800" height="52" rx="8" fill="#f8f9fa" stroke="#495057" stroke-width="1.2"/>
+  <text x="60" y="218" font-size="14" font-weight="bold" text-anchor="start" fill="#222222">방법 A</text>
+  <text x="140" y="218" font-size="13" text-anchor="start" fill="#333333">하루씩 펼쳐 %w가 0·6이 아니고 휴무일 표에 없는 날을 센다 → 초록 칸 5개</text>
+  <text x="820" y="218" font-size="16" font-weight="bold" text-anchor="end" fill="#2d6a4f">5</text>
+
+  <!-- 방법 B -->
+  <rect x="40" y="252" width="800" height="52" rx="8" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.2"/>
+  <text x="60" y="284" font-size="14" font-weight="bold" text-anchor="start" fill="#2d6a4f">방법 B</text>
+  <text x="140" y="284" font-size="13" text-anchor="start" fill="#333333">평일 수 6 (식으로 계산) − 평일에 낀 휴무일 1 (4/1)</text>
+  <text x="820" y="284" font-size="16" font-weight="bold" text-anchor="end" fill="#2d6a4f">5</text>
+
+  <!-- 틀린 B -->
+  <rect x="40" y="318" width="800" height="52" rx="8" fill="#fdecec" stroke="#9d0208" stroke-width="1.2"/>
+  <text x="60" y="350" font-size="14" font-weight="bold" text-anchor="start" fill="#9d0208">틀린 B</text>
+  <text x="140" y="350" font-size="13" text-anchor="start" fill="#333333">평일 수 6 − 구간의 휴무일 전부 2 (3/28 토요일까지) → 주말을 한 번 더 뺀다</text>
+  <text x="820" y="350" font-size="16" font-weight="bold" text-anchor="end" fill="#9d0208">4</text>
+
+  <text x="440" y="400" font-size="13" text-anchor="middle" fill="#555555">요일 번호와 값은 실습 [1]·[2]·[3]·[3-1] 출력이다. 굵은 빨간 테두리가 휴무일 표에 있는 날이다</text>
+</svg>
