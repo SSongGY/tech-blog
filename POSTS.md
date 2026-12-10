@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **968편** · 갱신 2026-12-10
+총 **969편** · 갱신 2026-12-10
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -626,10 +626,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 175편
+## 기출문제 (exam) — 176편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-10 | [기출문제 — 딥페이크의 개념과 핵심 기술, 문제점, 대응방안](posts/PE/exam/2026-12-10-deepfake-technology-harms-countermeasures/index.md) | 중급 | NIST AI 100-4 (2024-11), Regulation (EU) 2024/1689 Article 3(60)·Article 50, Rössler et al., FaceForensics++, ICCV 2019 (arXiv:1901.08971), Goodfellow et al., arXiv:1406.2661 (2014), Ho et al., DDPM, arXiv:2006.11239 (2020), 성폭력처벌법 제14조의2 (2024-10-16 시행), 공직선거법 제82조의8 (2024-01-29 시행) | 문서 근거 |
 | 2026-12-10 | [기출문제 — 데이터 거래를 위한 데이터 가치평가: 재화·가치의 특징, 모델과 절차, 활용방안](posts/PE/exam/2026-12-10-data-valuation-for-data-trading/index.md) | 중급 | 데이터 산업진흥 및 이용촉진에 관한 기본법 제14조 (2022-04-20 시행), OECD Digital Economy Papers No. 345 (2022-12), Moody & Walsh, ECIS 1999, Pei, IEEE TKDE 2021 (arXiv:2009.04462v2), 한국과학기술정보연구원 STAR-Value 데이터가치평가 안내 (2026-12-10 열람) | 문서 근거 |
 | 2026-12-09 | [기출문제 — 양자 암호 기술: 양자키분배(QKD)와 양자내성암호(PQC) 비교](posts/PE/exam/2026-12-09-quantum-cryptography-qkd-pqc-comparison/index.md) | 심화 | ITU-T Y.3800 (2019-10-25), Bennett & Brassard, BB84 (1984, TCS 560 재수록 2014), ANSSI·BSI·NLNCSA·Swedish Armed Forces, Position Paper on QKD (2024), NCSC, Quantum networking technologies v1.0 (2025-08-05), NIST FIPS 203·204·205 (2024-08-13), NIST IR 8547 ipd (2024-11-12) | 문서 근거 |
 | 2026-12-09 | [기출문제 — 멀티클라우드의 개념·필요성, 시스템 요구사항과 주요 기술](posts/PE/exam/2026-12-09-multicloud-concept-requirements-technologies/index.md) | 중급 | ISO/IEC FDIS 5140:2023 (최종안 공개 미리보기, 2024 발행), ISO/IEC 22123-1:2023 (공개 미리보기 목차·서문), ISO/IEC 19941:2017 (공개 미리보기 목차·용어), NIST SP 500-292 (2011-09), NIST SP 800-207 (2020-08), FOCUS Specification v1.0 (2024-06) | 문서 근거 |
