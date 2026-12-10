@@ -9702,7 +9702,7 @@ topics:
     angle: "The Prompt Report의 용어 체계(프롬프트·템플릿·기법)와 구성요소 6가지, 58개 기법의 범주를 호출 수·비용 관점으로 정리하고 답 추출(answer engineering)까지 잇는다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-146
     title: "퍼널 전환율 — 단계별 사용자 수를 이벤트 수가 아니라 사람 수로 세기"
     category: Database
