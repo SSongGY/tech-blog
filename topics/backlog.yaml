@@ -9757,7 +9757,7 @@ topics:
     angle: "누가 통제하는가(CSC·주 CSP·CSP 연합)로 네 배치 모델을 가르고, 멀티클라우드 하위 유형 2가지와 연합 클라우드 관리 역할을 ISO/IEC 5140 기준으로 정리"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-346
     title: "클라우드 상호운용성과 이식성 — ISO/IEC 19941의 5개 상호운용성 층과 데이터·애플리케이션 이식성"
     category: PE
@@ -9768,7 +9768,7 @@ topics:
     angle: "전송·구문·의미 데이터·행위·정책 5개 층과 데이터 이식성 3유형을 정의하고, 이식성이 이전 비용·위험의 문제라는 관점을 사례로 보인다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-347
     title: "양자키분배(QKD)와 QKD 네트워크"
     category: PE

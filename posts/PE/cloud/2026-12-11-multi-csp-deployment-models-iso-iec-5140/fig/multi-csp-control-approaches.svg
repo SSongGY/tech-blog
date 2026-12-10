@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="480" fill="#ffffff"/>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">다중 CSP 배치 모델의 세 가지 접근 — 누가 결합을 통제하는가</text>
+
+  <!-- 패널 구분 -->
+  <rect x="16" y="50" width="272" height="330" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+  <rect x="304" y="50" width="272" height="330" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+  <rect x="592" y="50" width="272" height="330" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+
+  <text x="152" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">① 멀티클라우드</text>
+  <text x="440" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">② 인터클라우드</text>
+  <text x="728" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">③ 연합 클라우드</text>
+
+  <!-- ① 멀티클라우드: CSC가 통제 -->
+  <rect x="62" y="96" width="180" height="60" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="152" y="122" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSC</text>
+  <text x="152" y="143" text-anchor="middle" font-size="13" fill="#1b1b1b">조합·변환·통합 수행</text>
+
+  <line x1="100" y1="156" x2="85" y2="246" stroke="#2d6a4f" stroke-width="1.8"/>
+  <line x1="204" y1="156" x2="219" y2="246" stroke="#2d6a4f" stroke-width="1.8"/>
+  <text x="38" y="206" font-size="13" fill="#2d6a4f">SLA ①</text>
+  <text x="226" y="206" font-size="13" fill="#2d6a4f">SLA ②</text>
+
+  <rect x="32" y="246" width="106" height="56" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="85" y="279" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSP1</text>
+  <rect x="166" y="246" width="106" height="56" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="219" y="279" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSP2</text>
+
+  <text x="152" y="334" text-anchor="middle" font-size="13" fill="#1b1b1b">CSP끼리는 서로를 모를 수 있다</text>
+  <text x="152" y="356" text-anchor="middle" font-size="13" fill="#1b1b1b">통제 주체: CSC</text>
+
+  <!-- ② 인터클라우드: 주 CSP가 통제 -->
+  <rect x="350" y="96" width="180" height="50" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="440" y="127" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSC</text>
+
+  <line x1="440" y1="146" x2="440" y2="176" stroke="#495057" stroke-width="1.8"/>
+  <text x="450" y="166" font-size="13" fill="#495057">SLA 1개</text>
+
+  <rect x="350" y="176" width="180" height="56" rx="6" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="440" y="202" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">주 CSP</text>
+  <text x="440" y="222" text-anchor="middle" font-size="13" fill="#1b1b1b">보조 CSP 서비스를 결합</text>
+
+  <line x1="440" y1="232" x2="440" y2="262" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <rect x="350" y="262" width="180" height="50" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="440" y="293" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">보조 CSP</text>
+
+  <text x="440" y="334" text-anchor="middle" font-size="13" fill="#1b1b1b">CSC는 주 CSP 한 곳만 상대한다</text>
+  <text x="440" y="356" text-anchor="middle" font-size="13" fill="#1b1b1b">통제 주체: 주 CSP</text>
+
+  <!-- ③ 연합 클라우드: CSP 연합이 통제 -->
+  <rect x="638" y="96" width="180" height="50" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="728" y="127" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSC</text>
+  <line x1="680" y1="146" x2="663" y2="196" stroke="#495057" stroke-width="1.8"/>
+
+  <rect x="608" y="176" width="240" height="140" rx="8" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="728" y="194" text-anchor="middle" font-size="13" fill="#2d6a4f">CSF 도메인 (협약·거버넌스)</text>
+  <rect x="620" y="204" width="96" height="44" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="668" y="232" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSP A</text>
+  <rect x="740" y="204" width="96" height="44" rx="6" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="788" y="232" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b1b1b">CSP B</text>
+  <line x1="716" y1="226" x2="740" y2="226" stroke="#2d6a4f" stroke-width="1.8"/>
+  <rect x="650" y="262" width="156" height="44" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="728" y="289" text-anchor="middle" font-size="13" fill="#1b1b1b">CSF 관리 역할 4가지</text>
+
+  <text x="728" y="334" text-anchor="middle" font-size="13" fill="#1b1b1b">CSP끼리 알고 자원을 공유한다</text>
+  <text x="728" y="356" text-anchor="middle" font-size="13" fill="#1b1b1b">통제 주체: CSP 연합</text>
+
+  <!-- 범례 -->
+  <rect x="20" y="398" width="24" height="16" rx="3" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="54" y="411" font-size="13" fill="#1b1b1b">결합을 통제하는 주체</text>
+  <line x1="240" y1="406" x2="280" y2="406" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="290" y="411" font-size="13" fill="#1b1b1b">CSC에게 보이지 않는 CSP 간 이용</text>
+  <text x="20" y="440" font-size="13" fill="#1b1b1b">세 접근은 배타적이지 않아 함께 쓸 수 있다.</text>
+  <text x="20" y="462" font-size="13" fill="#1b1b1b">하이브리드 클라우드는 통제 주체가 아니라 결합하는 클라우드의 종류로 가른다.</text>
+</svg>
