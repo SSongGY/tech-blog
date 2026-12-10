@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **975편** · 갱신 2026-12-11
+총 **977편** · 갱신 2026-12-11
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -169,10 +169,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 328편
+## 기술사 (pe) — 330편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-11 | [멀티클라우드·하이브리드·인터클라우드·연합 클라우드 — ISO/IEC 5140의 다중 CSP 배치 모델](posts/PE/cloud/2026-12-11-multi-csp-deployment-models-iso-iec-5140/index.md) | 중급 | ISO/IEC 5140:2024 (발행본 목차·서문, FDIS 2023 공개 미리보기 §1~§7.3), ITU-T Y.3511 (2014-03), NIST SP 500-332 (2020-02), NIST SP 800-145 (2011-09) | 문서 근거 |
+| 2026-12-11 | [클라우드 상호운용성과 이식성 — ISO/IEC 19941의 5개 상호운용성 층과 데이터·애플리케이션 이식성](posts/PE/cloud/2026-12-11-cloud-interoperability-portability-iso-iec-19941/index.md) | 중급 | ISO/IEC 19941:2017 (공개 미리보기 서문·목차·용어 3.1.1~3.1.3), ISO/IEC 19941-1:2026 (공개 미리보기 머리말·서문·목차), CSCC Interoperability and Portability for Cloud Computing: A Guide v2.0 (2017) | 문서 근거 |
 | 2026-12-10 | [프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)](posts/PE/emerging-tech/2026-12-10-prompt-engineering-components-technique-taxonomy/index.md) | 중급 | The Prompt Report arXiv:2406.06608v6 (2025-02-26) | 문서 근거 |
 | 2026-12-10 | [프로젝트 포트폴리오 관리(PPM) — 사업 선별·우선순위·균형](posts/PE/it-management/2026-12-10-project-portfolio-management-selection-balance/index.md) | 중급 | GovS 002 Project Delivery v2.1 (UK Government, 2025-09), ISO 21504:2022, The Standard for Portfolio Management 4th Edition (PMI, 2017-11), Cooper·Edgett·Kleinschmidt (1997) Research-Technology Management 40(5)·40(6) | 문서 근거 |
 | 2026-12-10 | [프로그램 관리와 편익 관리 — 정의·인도·종료 생애주기](posts/PE/it-management/2026-12-10-program-benefits-management-lifecycle/index.md) | 중급 | The Standard for Program Management 4th Edition (PMI, 2017), The Standard for Program Management 5th Edition (PMI, 2024-03), GovS 002 Project Delivery v2.1 (UK Government, 2025-09), IPA Guide for Effective Benefits Management in Major Projects (2017-10), ISO 21503:2022 | 문서 근거 |
