@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-label="투자부동산 B 창고의 화재를 세 개의 별개 사건으로 나눈다. 20X1년 손상은 제1036호에 따라 손상차손 1,000을 당기손익에 인식한다. 20X2년 보험금은 받을 수 있게 되는 시점에 900을 당기손익에 인식한다(문단 72). 20X2년 새 창고는 문단 20~29에 따라 원가 1,500으로 인식한다. 아래에는 처분 쪽 규칙으로 처분손익은 순처분금액에서 장부금액을 뺀 금액이고(문단 69) 대가는 제1115호 문단 47~72로 산정한다(문단 70)는 내용을 적었다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="480" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">화재 한 건, 사건 셋 — 마바개발 B 창고 (단위: 백만원)</text>
+
+  <rect x="30" y="70" width="180" height="70" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="120" y="100" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">화재 (20X1-11)</text>
+  <text x="120" y="124" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">장부금액 1,200</text>
+
+  <rect x="290" y="60" width="260" height="76" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="420" y="88" font-family="sans-serif" font-size="15" font-weight="bold" fill="#9d0208" text-anchor="middle">① 손상 — 20X1</text>
+  <text x="420" y="114" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">제1036호 · 손상차손 1,000</text>
+
+  <rect x="290" y="156" width="260" height="76" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="420" y="184" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">② 보험금 — 20X2</text>
+  <text x="420" y="210" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">문단 72 · 받을 수 있게 될 때 900</text>
+
+  <rect x="290" y="252" width="260" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="420" y="280" font-family="sans-serif" font-size="15" font-weight="bold" fill="#b45309" text-anchor="middle">③ 새 창고 — 20X2</text>
+  <text x="420" y="306" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">문단 20~29 · 원가 1,500</text>
+
+  <path d="M210 98 L286 98" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M210 118 L286 192" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M210 130 L286 286" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <text x="580" y="92" font-family="sans-serif" font-size="13" fill="#1b1b1b">당기손익 −1,000</text>
+  <text x="580" y="188" font-family="sans-serif" font-size="13" fill="#1b1b1b">당기손익 +900</text>
+  <text x="580" y="284" font-family="sans-serif" font-size="13" fill="#1b1b1b">재무상태표 자산 +1,500</text>
+  <text x="580" y="140" font-family="sans-serif" font-size="13" font-weight="bold" fill="#9d0208">서로 상계하지 않는다 (문단 73)</text>
+
+  <rect x="30" y="360" width="820" height="100" rx="6" fill="#ffffff" stroke="#444" stroke-width="1"/>
+  <text x="440" y="386" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">처분 쪽 규칙 — A 상가</text>
+  <text x="50" y="414" font-family="sans-serif" font-size="13" fill="#1b1b1b">처분손익 = 순처분금액 − 장부금액, 처분한 기간의 당기손익 (문단 69)</text>
+  <text x="50" y="440" font-family="sans-serif" font-size="13" fill="#1b1b1b">대가는 제1115호 문단 47~72로 산정, 2년 뒤 받을 1,800은 할인해 1,543.21 (문단 70)</text>
+</svg>
