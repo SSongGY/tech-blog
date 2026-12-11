@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **977편** · 갱신 2026-12-11
+총 **978편** · 갱신 2026-12-11
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -631,10 +631,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 177편
+## 기출문제 (exam) — 178편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-11 | [기출문제 — 릴레이션 무결성 제약의 유형·사례·구현 방법](posts/PE/exam/2026-12-11-relation-integrity-constraints-types-implementation/index.md) | 중급 | PostgreSQL 18 문서, MySQL 8.4 Reference Manual, SQL Server 2008 문서 (Data Integrity), ISO/IEC 9075-2:2023 | 문서 근거 |
 | 2026-12-11 | [기출문제 — 확장성 해싱(Extendible Hashing): 개념과 구성요소, 충돌회피 기법](posts/PE/exam/2026-12-11-extendible-hashing-split-overflow/index.md) | 중급 | Python 3.13.5, Fagin et al., ACM TODS 4(3) 1979, NIST DADS extendible hashing (2021-08-17 수정), Ramakrishnan·Gehrke DBMS 11장 강의 슬라이드 (2002), PostgreSQL 16 hash index README | 실행 검증 |
 | 2026-12-10 | [기출문제 — 딥페이크의 개념과 핵심 기술, 문제점, 대응방안](posts/PE/exam/2026-12-10-deepfake-technology-harms-countermeasures/index.md) | 중급 | NIST AI 100-4 (2024-11), Regulation (EU) 2024/1689 Article 3(60)·Article 50, Rössler et al., FaceForensics++, ICCV 2019 (arXiv:1901.08971), Goodfellow et al., arXiv:1406.2661 (2014), Ho et al., DDPM, arXiv:2006.11239 (2020), 성폭력처벌법 제14조의2 (2024-10-16 시행), 공직선거법 제82조의8 (2024-01-29 시행) | 문서 근거 |
 | 2026-12-10 | [기출문제 — 데이터 거래를 위한 데이터 가치평가: 재화·가치의 특징, 모델과 절차, 활용방안](posts/PE/exam/2026-12-10-data-valuation-for-data-trading/index.md) | 중급 | 데이터 산업진흥 및 이용촉진에 관한 기본법 제14조 (2022-04-20 시행), OECD Digital Economy Papers No. 345 (2022-12), Moody & Walsh, ECIS 1999, Pei, IEEE TKDE 2021 (arXiv:2009.04462v2), 한국과학기술정보연구원 STAR-Value 데이터가치평가 안내 (2026-12-10 열람) | 문서 근거 |
