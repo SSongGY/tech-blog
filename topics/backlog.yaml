@@ -9779,7 +9779,7 @@ topics:
     angle: "BB84 절차와 도청 검출 원리, ITU-T Y.3800의 QKDN 계층·키 중계·신뢰 노드, 유럽 보안기관이 드는 한계까지"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-147
     title: "평균의 평균은 평균이 아니다 — 묶음 평균을 다시 묶을 때 SUM/COUNT로 계산하기"
     category: Database
@@ -9923,3 +9923,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-149
+    title: "계층을 경로 문자열로 저장하기 — LIKE 접두사로 하위 전체를 한 번에"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, hierarchy, like, index]
+    difficulty: 중급
+    angle: "부모 id 방식과 경로 열거 방식을 나란히 두고 하위 전체 조회를 비교한다. LIKE 접두사가 인덱스를 타는 조건, 구분자를 빼면 1/10 이 1/1 의 하위로 잡히는 함정, 서브트리 이동 시 UPDATE 범위까지"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-063
+    title: "UTF-8 디코더가 거르는 바이트열 — 과잉 길이·서로게이트·범위 초과"
+    category: Language
+    subcategory: python
+    track: general
+    tags: [utf-8, unicode, encoding, rfc3629]
+    difficulty: 중급
+    angle: "RFC 3629 의 바이트 범위 표대로 잘못된 바이트열을 만들어 파이썬 디코더가 무엇을 거르는지, errors=replace 가 U+FFFD 를 몇 개 넣는지 실측한다. SQLite 가 잘못된 UTF-8 을 그대로 저장할 때 length·substr 결과까지"
+    code: python
+    origin: manual
+    status: done

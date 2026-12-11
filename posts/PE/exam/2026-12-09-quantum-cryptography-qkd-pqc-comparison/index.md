@@ -206,6 +206,8 @@ QKD는 물리 채널에서 키 분배의 이론적 안전성을 얻는 대신 **
 문제다.
 
 > 개념 정리: [양자 내성 암호(PQC)와 전환 전략](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
+>
+> 개념 정리: [양자키분배(QKD)와 QKD 네트워크](../../security/2026-12-11-qkd-bb84-qkd-network/index.md)
 
 끝
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#555"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+
+  <!-- 양자 채널 -->
+  <text x="440" y="30" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">양자 채널 — 광자 한 개에 비트 하나</text>
+  <rect x="30" y="50" width="196" height="64" rx="6" fill="#eef4fb" stroke="#3a6ea5" stroke-width="2"/>
+  <text x="128" y="76" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Alice</text>
+  <text x="128" y="98" font-size="13" fill="#333" text-anchor="middle">① 무작위 비트·기저로 전송</text>
+  <rect x="654" y="50" width="196" height="64" rx="6" fill="#eef4fb" stroke="#3a6ea5" stroke-width="2"/>
+  <text x="752" y="76" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Bob</text>
+  <text x="752" y="98" font-size="13" fill="#333" text-anchor="middle">② 무작위 기저로 측정</text>
+  <line x1="226" y1="82" x2="372" y2="82" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="508" y1="82" x2="650" y2="82" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="376" y="52" width="128" height="60" rx="6" fill="#fdeeee" stroke="#9d0208" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="440" y="76" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">Eve (도청)</text>
+  <text x="440" y="98" font-size="13" fill="#9d0208" text-anchor="middle">측정 후 재전송</text>
+  <text x="440" y="136" font-size="13" fill="#9d0208" text-anchor="middle">기저가 틀린 광자는 0/1 이 반반 → 남은 비트의 1/4 이 어긋난다</text>
+  <text x="120" y="140" font-size="13" fill="#555" text-anchor="middle">직교 0°=0, 90°=1</text>
+  <text x="120" y="158" font-size="13" fill="#555" text-anchor="middle">대각 45°=0, 135°=1</text>
+
+  <!-- 고전 채널 -->
+  <rect x="20" y="186" width="840" height="236" rx="8" fill="#fafafa" stroke="#999" stroke-dasharray="4 4"/>
+  <text x="440" y="210" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">인증된 고전 채널 — 엿들을 수는 있어도 바꿀 수는 없다고 가정 (Wegman-Carter 태그)</text>
+
+  <rect x="40" y="236" width="180" height="96" rx="6" fill="#ffffff" stroke="#3a6ea5" stroke-width="2"/>
+  <text x="130" y="262" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">③ 기저 대조</text>
+  <text x="130" y="286" font-size="13" fill="#333" text-anchor="middle">기저만 공개하고</text>
+  <text x="130" y="306" font-size="13" fill="#333" text-anchor="middle">일치한 비트만 남김</text>
+  <text x="130" y="324" font-size="13" fill="#2d6a4f" text-anchor="middle">약 1/2 남음</text>
+
+  <rect x="250" y="236" width="180" height="96" rx="6" fill="#ffffff" stroke="#3a6ea5" stroke-width="2"/>
+  <text x="340" y="262" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">④ 도청 검사</text>
+  <text x="340" y="286" font-size="13" fill="#333" text-anchor="middle">무작위 일부(약 1/3)를</text>
+  <text x="340" y="306" font-size="13" fill="#333" text-anchor="middle">공개 비교해 오류율 Q</text>
+  <text x="340" y="324" font-size="13" fill="#b45309" text-anchor="middle">공개한 비트는 버린다</text>
+
+  <rect x="460" y="236" width="180" height="96" rx="6" fill="#ffffff" stroke="#3a6ea5" stroke-width="2"/>
+  <text x="550" y="262" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">⑤ 판정</text>
+  <text x="550" y="286" font-size="13" fill="#9d0208" text-anchor="middle">Q 가 크면 전부 폐기</text>
+  <text x="550" y="306" font-size="13" fill="#333" text-anchor="middle">작으면 나머지를</text>
+  <text x="550" y="324" font-size="13" fill="#333" text-anchor="middle">키 후보로</text>
+
+  <rect x="670" y="236" width="170" height="96" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="755" y="262" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">⑥ 후처리</text>
+  <text x="755" y="286" font-size="13" fill="#333" text-anchor="middle">오류 정정 → 키 추출</text>
+  <text x="755" y="306" font-size="13" fill="#2d6a4f" text-anchor="middle">키율 1 − 2H(Q)</text>
+  <text x="755" y="324" font-size="13" fill="#2d6a4f" text-anchor="middle">Q &lt; 약 11%</text>
+
+  <line x1="220" y1="284" x2="246" y2="284" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="430" y1="284" x2="456" y2="284" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="640" y1="284" x2="666" y2="284" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="440" y="368" font-size="13" fill="#333" text-anchor="middle">①~⑤ 는 BB84 원 논문의 절차, ⑥ 은 Shor·Preskill(2000)이 보인 오류 정정·키 추출과 키율이다</text>
+  <text x="440" y="392" font-size="13" fill="#333" text-anchor="middle">QKD 가 만드는 것은 대칭키뿐이다. 데이터 암호화는 그 키를 받은 OTP·AES 가 한다</text>
+</svg>
