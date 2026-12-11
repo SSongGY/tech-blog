@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="500" fill="#ffffff"/>
+
+  <text x="140" y="40" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">path 색인 — 문자열 정렬 순서</text>
+  <text x="630" y="40" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">parent_id 로 본 같은 분류</text>
+
+  <!-- 왼쪽: 정렬된 path 값 14칸 -->
+  <g font-size="13" font-family="Consolas, 'D2Coding', monospace">
+    <rect x="40" y="72" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="88" fill="#333">/1/</text>
+    <rect x="40" y="96" width="200" height="22" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="52" y="112" fill="#2d6a4f">/1/2/</text>
+    <rect x="40" y="120" width="200" height="22" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="52" y="136" fill="#2d6a4f">/1/2/3/</text>
+    <rect x="40" y="144" width="200" height="22" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="52" y="160" fill="#2d6a4f">/1/2/4/</text>
+    <rect x="40" y="168" width="200" height="22" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="52" y="184" fill="#2d6a4f">/1/2/5/</text>
+    <rect x="40" y="192" width="200" height="22" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="52" y="208" fill="#2d6a4f">/1/2/5/6/</text>
+    <rect x="40" y="216" width="200" height="22" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="52" y="232" fill="#2d6a4f">/1/2/5/7/</text>
+    <rect x="40" y="240" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="256" fill="#333">/1/8/</text>
+    <rect x="40" y="264" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="280" fill="#333">/1/8/9/</text>
+    <rect x="40" y="288" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="304" fill="#333">/10/</text>
+    <rect x="40" y="312" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="328" fill="#333">/10/11/</text>
+    <rect x="40" y="336" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="352" fill="#333">/10/11/12/</text>
+    <rect x="40" y="360" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="376" fill="#333">/10/13/</text>
+    <rect x="40" y="384" width="200" height="22" fill="#f4f4f4" stroke="#999"/>
+    <text x="52" y="400" fill="#333">/14/</text>
+  </g>
+
+  <!-- 범위 괄호 -->
+  <path d="M 248 98 L 258 98 L 258 236 L 248 236" fill="none" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="266" y="162" font-size="13" fill="#2d6a4f">연속된</text>
+  <text x="266" y="180" font-size="13" fill="#2d6a4f">6행</text>
+  <text x="266" y="304" font-size="13" fill="#b45309">구분자가</text>
+  <text x="266" y="322" font-size="13" fill="#b45309">없으면 걸림</text>
+
+  <!-- 오른쪽: 트리 -->
+  <g stroke="#888" stroke-width="1.5">
+    <line x1="630" y1="104" x2="520" y2="150"/>
+    <line x1="630" y1="104" x2="760" y2="150"/>
+    <line x1="520" y1="184" x2="430" y2="220"/>
+    <line x1="520" y1="184" x2="520" y2="220"/>
+    <line x1="520" y1="184" x2="610" y2="220"/>
+    <line x1="760" y1="184" x2="760" y2="220"/>
+    <line x1="610" y1="254" x2="565" y2="290"/>
+    <line x1="610" y1="254" x2="655" y2="290"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="585" y="70" width="90" height="34" rx="4" fill="#f4f4f4" stroke="#999"/>
+    <text x="630" y="92" fill="#333">1 전자제품</text>
+    <rect x="475" y="150" width="90" height="34" rx="4" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="520" y="172" fill="#2d6a4f">2 컴퓨터</text>
+    <rect x="715" y="150" width="90" height="34" rx="4" fill="#f4f4f4" stroke="#999"/>
+    <text x="760" y="172" fill="#333">8 휴대폰</text>
+    <rect x="385" y="220" width="90" height="34" rx="4" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="430" y="242" fill="#2d6a4f">3 노트북</text>
+    <rect x="477" y="220" width="86" height="34" rx="4" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="520" y="242" fill="#2d6a4f">4 데스크톱</text>
+    <rect x="567" y="220" width="86" height="34" rx="4" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="610" y="242" fill="#2d6a4f">5 주변기기</text>
+    <rect x="715" y="220" width="90" height="34" rx="4" fill="#f4f4f4" stroke="#999"/>
+    <text x="760" y="242" fill="#333">9 케이스</text>
+    <rect x="520" y="290" width="90" height="34" rx="4" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="565" y="312" fill="#2d6a4f">6 키보드</text>
+    <rect x="612" y="290" width="86" height="34" rx="4" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="655" y="312" fill="#2d6a4f">7 마우스</text>
+  </g>
+  <text x="630" y="366" font-size="13" fill="#555" text-anchor="middle">재귀 CTE는 부모마다 parent_id 색인을 한 번씩 찾는다</text>
+  <text x="630" y="386" font-size="13" fill="#555" text-anchor="middle">경로 방식은 색인의 한 구간을 한 번에 읽는다</text>
+
+  <!-- 아래: 재작성 -->
+  <rect x="40" y="428" width="800" height="52" rx="4" fill="#fafafa" stroke="#2d6a4f"/>
+  <text x="440" y="450" font-size="14" fill="#222" text-anchor="middle">path LIKE '/1/2/%'  →  path &gt;= '/1/2/' AND path &lt; '/1/20'</text>
+  <text x="440" y="470" font-size="13" fill="#555" text-anchor="middle">접두사의 마지막 글자 '/'(0x2F)를 다음 글자 '0'(0x30)으로 올린 값이 상한이다</text>
+</svg>

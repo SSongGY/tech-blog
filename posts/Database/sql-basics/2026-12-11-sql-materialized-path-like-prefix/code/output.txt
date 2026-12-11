@@ -1,0 +1,183 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-11-sql-materialized-path-like-prefix
+# 명령      : python materialized_path.py
+# 수행 시각 : 2026-12-11 19:07 (대한민국 표준시)
+# 소요      : 0.1초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[category]  14행
+  컬럼        | 타입    | 제약
+  ------------+---------+---------
+  category_id | INTEGER | PK
+  parent_id   | INTEGER |
+  name        | TEXT    | NOT NULL
+  path        | TEXT    | NOT NULL
+
+  category_id | parent_id | name         | path
+  ------------+-----------+--------------+-----------
+            1 |      NULL | 전자제품     | /1/
+            2 |         1 | 컴퓨터       | /1/2/
+            3 |         2 | 노트북       | /1/2/3/
+            4 |         2 | 데스크톱     | /1/2/4/
+            5 |         2 | 주변기기     | /1/2/5/
+            6 |         5 | 키보드       | /1/2/5/6/
+            7 |         5 | 마우스       | /1/2/5/7/
+            8 |         1 | 휴대폰       | /1/8/
+            9 |         8 | 케이스       | /1/8/9/
+           10 |      NULL | 도서         | /10/
+           11 |        10 | IT           | /10/11/
+           12 |        11 | 데이터베이스 | /10/11/12/
+  … 2행 더 있음
+
+[인덱스]
+  이름                | 대상 표  | 정의
+  --------------------+----------+--------------------------------------------------------
+  idx_category_parent | category | CREATE INDEX idx_category_parent ON category(parent_id)
+
+[1] 컴퓨터(2) 아래 전체 — 재귀 CTE vs LIKE '/1/2/%'
+    재귀 CTE : [2, 3, 4, 5, 6, 7]
+    LIKE     : [2, 3, 4, 5, 6, 7]
+    같은가   : True
+
+[2] 구분자 없이 저장한 경로에서 전자제품(1) 아래를 '1%' 로 찾으면
+    ('category_id', 'path')
+    (1, '1')
+    (2, '1/2')
+    (3, '1/2/3')
+    (4, '1/2/4')
+    (5, '1/2/5')
+    (6, '1/2/5/6')
+    (7, '1/2/5/7')
+    (8, '1/8')
+    (9, '1/8/9')
+    (10, '10')
+    (11, '10/11')
+    (12, '10/11/12')
+    (13, '10/13')
+    (14, '14')
+
+[2-1] 끝에 구분자를 붙인 '1/%' 로 찾으면 (자기 자신은 빠진다)
+    ('category_id', 'path')
+    (2, '1/2')
+    (3, '1/2/3')
+    (4, '1/2/4')
+    (5, '1/2/5')
+    (6, '1/2/5/6')
+    (7, '1/2/5/7')
+    (8, '1/8')
+    (9, '1/8/9')
+
+[2-2] 앞뒤에 구분자를 둔 경로에서 '/1/%' 로 찾으면
+    ('category_id', 'path')
+    (1, '/1/')
+    (2, '/1/2/')
+    (3, '/1/2/3/')
+    (4, '/1/2/4/')
+    (5, '/1/2/5/')
+    (6, '/1/2/5/6/')
+    (7, '/1/2/5/7/')
+    (8, '/1/8/')
+    (9, '/1/8/9/')
+
+[3] 깊이 = 경로 속 '/' 개수 - 1
+    ('category_id', 'name', 'path', 'depth')
+    (1, '전자제품', '/1/', 1)
+    (2, '컴퓨터', '/1/2/', 2)
+    (3, '노트북', '/1/2/3/', 3)
+    (4, '데스크톱', '/1/2/4/', 3)
+    (5, '주변기기', '/1/2/5/', 3)
+    (6, '키보드', '/1/2/5/6/', 4)
+    (7, '마우스', '/1/2/5/7/', 4)
+    (8, '휴대폰', '/1/8/', 2)
+    (9, '케이스', '/1/8/9/', 3)
+
+[3-1] 마우스(7)의 조상 — 내 경로가 조상 경로로 시작한다
+    ('category_id', 'name', 'path')
+    (1, '전자제품', '/1/')
+    (2, '컴퓨터', '/1/2/')
+    (5, '주변기기', '/1/2/5/')
+
+[4] LIKE — 기본 설정, path 의 UNIQUE 색인(BINARY)만 있을 때
+    SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
+    QUERY PLAN
+    `--SCAN big_category USING COVERING INDEX sqlite_autoindex_big_category_1
+
+[4-1] GLOB — 같은 BINARY 색인
+    SELECT category_id FROM big_category WHERE path GLOB '/1/2/*'
+    QUERY PLAN
+    `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
+
+[4-2] 범위 조건 — '/' 다음 글자 '0' 을 상한으로
+    SELECT category_id FROM big_category WHERE path >= '/1/2/' AND path < '/1/20'
+    QUERY PLAN
+    `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
+
+[4-3] PRAGMA case_sensitive_like = ON 뒤의 LIKE
+    SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
+    QUERY PLAN
+    `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
+
+[4-4] path COLLATE NOCASE 색인을 더 만든 뒤의 LIKE
+    SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
+    QUERY PLAN
+    `--SEARCH big_category USING COVERING INDEX idx_big_path_nocase (path>? AND path<?)
+
+[4-5] 같은 상태에서 LIKE + 바인딩 변수
+    SELECT category_id FROM big_category WHERE path LIKE ?
+    QUERY PLAN
+    `--SEARCH big_category USING COVERING INDEX idx_big_path_nocase (path>? AND path<?)
+
+[4-6] 같은 상태에서 GLOB
+    SELECT category_id FROM big_category WHERE path GLOB '/1/2/*'
+    QUERY PLAN
+    `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
+
+[4-7] 재귀 CTE
+    WITH RECURSIVE sub(category_id) AS (
+            SELECT 2
+            UNION ALL
+            SELECT b.category_id FROM big_category b
+            JOIN sub s ON b.parent_id = s.category_id
+        )
+        SELECT category_id FROM sub
+    QUERY PLAN
+    |--CO-ROUTINE sub
+    |  |--SETUP
+    |  |  `--SCAN CONSTANT ROW
+    |  `--RECURSIVE STEP
+    |     |--SCAN s
+    |     `--SEARCH b USING COVERING INDEX idx_big_parent (parent_id=?)
+    `--SCAN sub
+
+[5] 큰 트리(3,906개)에서 노드 2 아래 전체 — 행 수와 VDBE 명령 수
+    LIKE (NOCASE 색인 없음, SCAN) :   781행   17,195
+    LIKE (NOCASE 색인)             :   781행    3,923
+    GLOB                           :   781행    3,141
+    범위 조건                      :   781행    3,141
+    재귀 CTE (parent_id 색인)      :   781행   17,191
+
+[6] 주변기기(5)를 컴퓨터(2) 아래에서 휴대폰(8) 아래로 옮긴다
+    경로를 고친 행 수: 3  (5 자신과 그 아래)
+    5의 경로: /1/2/5/ -> /1/8/5/
+[6-1] 옮긴 뒤 휴대폰(8) 아래 전체
+    ('category_id', 'name', 'path')
+    (8, '휴대폰', '/1/8/')
+    (5, '주변기기', '/1/8/5/')
+    (6, '키보드', '/1/8/5/6/')
+    (7, '마우스', '/1/8/5/7/')
+    (9, '케이스', '/1/8/9/')
+
