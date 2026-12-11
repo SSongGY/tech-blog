@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **981편** · 갱신 2026-12-11
+총 **983편** · 갱신 2026-12-11
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -817,10 +817,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 198편
+## 주식·재무 (finance) — 200편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-11 | [세무상결손금의 이연법인세자산 — 최근 결손 이력이 있을 때의 인식 조건과 재검토](posts/Finance/statements/2026-12-11-tax-loss-carryforward-deferred-tax-asset/index.md) | 중급 | Python 3.13.5, K-IFRS 제1012호 법인세 | 실행 검증 |
+| 2026-12-11 | [기타포괄손익에 붙는 법인세 — 재평가잉여금의 이연법인세부채와 세전·세후 표시](posts/Finance/statements/2026-12-11-oci-income-tax-revaluation-surplus/index.md) | 중급 | Python 3.13.5, K-IFRS 제1012호 법인세, K-IFRS 제1001호 재무제표 표시 | 실행 검증 |
 | 2026-12-10 | [투자부동산의 처분과 제3자 보상 — 처분손익의 대가 산정과 보험금을 손상과 따로 적는 이유](posts/Finance/statements/2026-12-10-investment-property-disposal-compensation/index.md) | 중급 | Python 3.13.5, K-IFRS 제1040호 투자부동산, K-IFRS 제1115호 고객과의 계약에서 생기는 수익, K-IFRS 제1036호 자산손상 | 실행 검증 |
 | 2026-12-10 | [후불조건 구입 — 재고자산·유형자산·투자부동산의 원가를 현금가격상당액으로 적고 차액을 이자비용으로 나누는 방법](posts/Finance/statements/2026-12-10-deferred-payment-purchase-cash-price/index.md) | 중급 | Python 3.13.5, K-IFRS 제1002호 재고자산, K-IFRS 제1016호 유형자산, K-IFRS 제1040호 투자부동산 | 실행 검증 |
 | 2026-12-09 | [매각이 1년을 넘길 때 — 1년 요건의 예외와 처분부대원가 현재가치](posts/Finance/statements/2026-12-09-held-for-sale-beyond-one-year-cost-discount/index.md) | 중급 | Python 3.13.5, 기업회계기준서 제1105호 매각예정비유동자산과 중단영업(2021-04-23 개정) | 실행 검증 |
