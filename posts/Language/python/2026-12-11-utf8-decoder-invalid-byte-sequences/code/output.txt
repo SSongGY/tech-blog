@@ -1,0 +1,91 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Language\python\2026-12-11-utf8-decoder-invalid-byte-sequences
+# 명령      : python utf8_invalid.py
+# 수행 시각 : 2026-12-11 19:18 (대한민국 표준시)
+# 소요      : 0.1초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 선언 환경 : Python 3.13.5, SQLite 3.49.1
+# 종료 코드 : 0
+
+Python 3.13.5 / SQLite 3.49.1
+
+[1] 경계 코드 포인트의 UTF-8 바이트
+    U+007F  1바이트  7F
+    U+0080  2바이트  C2 80
+    U+07FF  2바이트  DF BF
+    U+0800  3바이트  E0 A0 80
+    U+FFFF  3바이트  EF BF BF
+    U+10000  4바이트  F0 90 80 80
+    U+10FFFF  4바이트  F4 8F BF BF
+
+[2] strict 디코딩 — 오류 위치와 이유
+    C0 80        과잉 길이 2바이트 NUL         0~1바이트: invalid start byte
+    C0 AF        과잉 길이 2바이트 '/'         0~1바이트: invalid start byte
+    E0 80 AF     과잉 길이 3바이트 '/'         0~1바이트: invalid continuation byte
+    F0 80 80 AF  과잉 길이 4바이트 '/'         0~1바이트: invalid continuation byte
+    ED A0 80     서로게이트 U+D800           0~1바이트: invalid continuation byte
+    ED BF BF     서로게이트 U+DFFF           0~1바이트: invalid continuation byte
+    F4 90 80 80  범위 초과 U+110000         0~1바이트: invalid continuation byte
+    F5 80 80 80  쓰이지 않는 선두 F5           0~1바이트: invalid start byte
+    FF           쓰이지 않는 바이트 FF          0~1바이트: invalid start byte
+    80           홀로 선 후속 바이트            0~1바이트: invalid start byte
+    E1 80        잘린 3바이트                0~2바이트: unexpected end of data
+
+[2-1] CP949 로 저장된 '가나' (B0 A1 B3 AA) 를 UTF-8 로 읽으면
+    0~1바이트: invalid start byte
+
+[2-2] '61 E2 82 AC 62' 를 ['61 E2', '82 AC 62'] 두 조각으로 읽으면
+    조각마다 decode    1~2바이트: unexpected end of data
+    증분 디코더        ['a', '€b']
+
+[3] 비트 모양만 보는 디코더가 읽은 값
+    C0 80        과잉 길이 2바이트 NUL         U+0000
+    C0 AF        과잉 길이 2바이트 '/'         U+002F
+    E0 80 AF     과잉 길이 3바이트 '/'         U+002F
+    F0 80 80 AF  과잉 길이 4바이트 '/'         U+002F
+    ED A0 80     서로게이트 U+D800           U+D800
+    ED BF BF     서로게이트 U+DFFF           U+DFFF
+    F4 90 80 80  범위 초과 U+110000         U+110000
+
+[4] RFC 3629 보안 절의 예시 — '/../' 를 바이트로 막는 필터
+    입력 바이트          2F C0 AE 2E 2F
+    b'/../' 가 들어 있나  False
+    검사 없는 디코더      '/../'
+    파이썬 replace        '/��./'
+
+[5] errors='replace' 의 U+FFFD 개수 — 유니코드 표준 표와 비교
+    표 3-8 과잉 길이
+        입력   C0 AF E0 80 BF F0 81 82 41
+        표     8 × FFFD + A
+        파이썬 8 × FFFD + A   일치=True
+    표 3-9 서로게이트
+        입력   ED A0 80 ED BF BF ED AF 41
+        표     8 × FFFD + A
+        파이썬 8 × FFFD + A   일치=True
+    표 3-10 기타
+        입력   F4 91 92 93 FF 41 80 BF 42
+        표     5 × FFFD + A + 2 × FFFD + B
+        파이썬 5 × FFFD + A + 2 × FFFD + B   일치=True
+    표 3-11 잘림
+        입력   E1 80 E2 F0 91 92 F1 BF 41
+        표     4 × FFFD + A
+        파이썬 4 × FFFD + A   일치=True
+
+[6] 다른 오류 처리기 — 입력 61 C0 AF 62 ED A0 80 63
+    ignore           'abc'
+    surrogatepass    1~2바이트: invalid start byte
+    surrogatepass    'a\ud800c'  (입력 61 ED A0 80 63)
+    surrogateescape  'a\udcc0\udcafb\udced\udca0\udc80c'
+    다시 인코딩      61 C0 AF 62 ED A0 80 63  원본과 같음=True
+    strict 로 인코딩 1~3글자: surrogates not allowed
+
+[7] SQLite — CAST(X'...' AS TEXT) 로 넣은 값
+    (note_id, typeof, hex, length, hex(substr(body,2,1)), hex(upper))
+    (1, 'text', '61E282AC62', 3, 'E282AC', '41E282AC42')
+    (2, 'text', '61C0AF62', 3, 'C0AF', '41C0AF42')
+    (3, 'text', '61EDA08062', 3, 'EDA080', '41EDA08042')
+    파이썬으로 2번 행 읽기: OperationalError: Could not decode to UTF-8 column 'body' with text 'a��b'
+    text_factory=bytes 로 읽기: b'a\xc0\xafb'

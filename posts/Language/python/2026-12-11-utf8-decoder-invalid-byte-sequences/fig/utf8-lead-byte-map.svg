@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="440" y="34" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">첫 바이트로 본 UTF-8 — 무엇이 오고, 다음 바이트는 어디까지 허용되는가</text>
+  <text x="440" y="58" font-size="13" fill="#555" text-anchor="middle">칸 너비는 값의 개수와 무관하다. 주황 칸은 두 번째 바이트의 허용 범위가 80–BF 보다 좁다</text>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="80" width="66" height="60" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="73" y="104" fill="#2d6a4f">00–7F</text>
+    <text x="73" y="126" fill="#2d6a4f">1바이트</text>
+    <rect x="107" y="80" width="66" height="60" fill="#f0f0f0" stroke="#888"/>
+    <text x="140" y="104" fill="#444">80–BF</text>
+    <text x="140" y="126" fill="#444">후속</text>
+    <rect x="173" y="80" width="66" height="60" fill="#fdeeee" stroke="#9d0208"/>
+    <text x="206" y="104" fill="#9d0208">C0–C1</text>
+    <text x="206" y="126" fill="#9d0208">금지</text>
+    <rect x="240" y="80" width="66" height="60" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="273" y="104" fill="#2d6a4f">C2–DF</text>
+    <text x="273" y="126" fill="#2d6a4f">2바이트</text>
+    <rect x="307" y="80" width="66" height="60" fill="#fdf3e6" stroke="#b45309" stroke-width="2"/>
+    <text x="340" y="104" fill="#b45309">E0</text>
+    <text x="340" y="126" fill="#b45309">3바이트</text>
+    <rect x="373" y="80" width="66" height="60" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="406" y="104" fill="#2d6a4f">E1–EC</text>
+    <text x="406" y="126" fill="#2d6a4f">3바이트</text>
+    <rect x="440" y="80" width="66" height="60" fill="#fdf3e6" stroke="#b45309" stroke-width="2"/>
+    <text x="473" y="104" fill="#b45309">ED</text>
+    <text x="473" y="126" fill="#b45309">3바이트</text>
+    <rect x="507" y="80" width="66" height="60" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="540" y="104" fill="#2d6a4f">EE–EF</text>
+    <text x="540" y="126" fill="#2d6a4f">3바이트</text>
+    <rect x="573" y="80" width="66" height="60" fill="#fdf3e6" stroke="#b45309" stroke-width="2"/>
+    <text x="606" y="104" fill="#b45309">F0</text>
+    <text x="606" y="126" fill="#b45309">4바이트</text>
+    <rect x="640" y="80" width="66" height="60" fill="#e3f1ea" stroke="#2d6a4f"/>
+    <text x="673" y="104" fill="#2d6a4f">F1–F3</text>
+    <text x="673" y="126" fill="#2d6a4f">4바이트</text>
+    <rect x="707" y="80" width="66" height="60" fill="#fdf3e6" stroke="#b45309" stroke-width="2"/>
+    <text x="740" y="104" fill="#b45309">F4</text>
+    <text x="740" y="126" fill="#b45309">4바이트</text>
+    <rect x="773" y="80" width="66" height="60" fill="#fdeeee" stroke="#9d0208"/>
+    <text x="806" y="104" fill="#9d0208" text-anchor="middle">F5–FF</text>
+    <text x="806" y="126" fill="#9d0208" text-anchor="middle">금지</text>
+  </g>
+
+  <g stroke="#b45309" stroke-width="1.5">
+    <line x1="340" y1="140" x2="135" y2="196"/>
+    <line x1="473" y1="140" x2="338" y2="196"/>
+    <line x1="606" y1="140" x2="541" y2="196"/>
+    <line x1="740" y1="140" x2="744" y2="196"/>
+  </g>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="196" width="190" height="80" rx="5" fill="#fffaf2" stroke="#b45309"/>
+    <text x="135" y="220" fill="#222">E0 뒤: A0–BF 만</text>
+    <text x="135" y="242" fill="#9d0208">80–9F 면 과잉 길이</text>
+    <text x="135" y="264" fill="#555">(U+0800 미만)</text>
+    <rect x="243" y="196" width="190" height="80" rx="5" fill="#fffaf2" stroke="#b45309"/>
+    <text x="338" y="220" fill="#222">ED 뒤: 80–9F 만</text>
+    <text x="338" y="242" fill="#9d0208">A0–BF 면 서로게이트</text>
+    <text x="338" y="264" fill="#555">(U+D800–DFFF)</text>
+    <rect x="446" y="196" width="190" height="80" rx="5" fill="#fffaf2" stroke="#b45309"/>
+    <text x="541" y="220" fill="#222">F0 뒤: 90–BF 만</text>
+    <text x="541" y="242" fill="#9d0208">80–8F 면 과잉 길이</text>
+    <text x="541" y="264" fill="#555">(U+10000 미만)</text>
+    <rect x="649" y="196" width="190" height="80" rx="5" fill="#fffaf2" stroke="#b45309"/>
+    <text x="744" y="220" fill="#222" text-anchor="middle">F4 뒤: 80–8F 만</text>
+    <text x="744" y="242" fill="#9d0208" text-anchor="middle">90–BF 면 범위 초과</text>
+    <text x="744" y="264" fill="#555" text-anchor="middle">(U+10FFFF 초과)</text>
+  </g>
+
+  <g font-size="13" fill="#333">
+    <text x="40" y="314">· C0·C1 로 시작하는 2바이트열은 U+007F 이하만 만든다 — 1바이트로 쓸 값을 길게 쓴 과잉 길이다</text>
+    <text x="40" y="338">· F5–F7 은 U+10FFFF 를 넘는 값만 만들고, F8–FF 는 RFC 3629 의 어느 형식에도 없다</text>
+    <text x="40" y="362">· 나머지 칸 뒤의 후속 바이트는 모두 80–BF 다. 허용 범위 밖 바이트를 만나는 자리가 오류 위치가 된다</text>
+  </g>
+</svg>
