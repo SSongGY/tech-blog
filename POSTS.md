@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **978편** · 갱신 2026-12-11
+총 **981편** · 갱신 2026-12-11
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 135편
+## DB문법 (basics) — 136편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-11 | [계층을 경로 문자열로 저장하기 — LIKE 접두사로 하위 전체를 한 번에](posts/Database/sql-basics/2026-12-11-sql-materialized-path-like-prefix/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-10 | [두 날짜 사이 영업일 세기 — 주말과 공휴일 표를 빼는 두 가지 방법](posts/Database/sql-basics/2026-12-10-sql-business-days-between-dates/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-09 | [평균의 평균은 평균이 아니다 — 묶음 평균을 다시 묶을 때 SUM/COUNT로 계산하기](posts/Database/sql-basics/2026-12-09-sql-average-of-averages-weighted/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-08 | [퍼널 전환율 — 단계별 사용자 수를 이벤트 수가 아니라 사람 수로 세기](posts/Database/sql-basics/2026-12-08-sql-funnel-conversion-distinct-users/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -169,10 +170,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 330편
+## 기술사 (pe) — 331편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-11 | [양자키분배(QKD)와 QKD 네트워크](posts/PE/security/2026-12-11-qkd-bb84-qkd-network/index.md) | 중급 | ITU-T Y.3800 (2019-10), Bennett & Brassard BB84 (1984), Shor & Preskill (2000), Python 3.13.5 | 실행 검증 |
 | 2026-12-11 | [멀티클라우드·하이브리드·인터클라우드·연합 클라우드 — ISO/IEC 5140의 다중 CSP 배치 모델](posts/PE/cloud/2026-12-11-multi-csp-deployment-models-iso-iec-5140/index.md) | 중급 | ISO/IEC 5140:2024 (발행본 목차·서문, FDIS 2023 공개 미리보기 §1~§7.3), ITU-T Y.3511 (2014-03), NIST SP 500-332 (2020-02), NIST SP 800-145 (2011-09) | 문서 근거 |
 | 2026-12-11 | [클라우드 상호운용성과 이식성 — ISO/IEC 19941의 5개 상호운용성 층과 데이터·애플리케이션 이식성](posts/PE/cloud/2026-12-11-cloud-interoperability-portability-iso-iec-19941/index.md) | 중급 | ISO/IEC 19941:2017 (공개 미리보기 서문·목차·용어 3.1.1~3.1.3), ISO/IEC 19941-1:2026 (공개 미리보기 머리말·서문·목차), CSCC Interoperability and Portability for Cloud Computing: A Guide v2.0 (2017) | 문서 근거 |
 | 2026-12-10 | [프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)](posts/PE/emerging-tech/2026-12-10-prompt-engineering-components-technique-taxonomy/index.md) | 중급 | The Prompt Report arXiv:2406.06608v6 (2025-02-26) | 문서 근거 |
@@ -527,10 +529,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 99편
+## 일반 (general) — 100편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-11 | [UTF-8 디코더가 거르는 바이트열 — 과잉 길이·서로게이트·범위 초과](posts/Language/python/2026-12-11-utf8-decoder-invalid-byte-sequences/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-10 | [골롬-라이스 부호 — 작은 정수가 몰린 데이터를 파라미터 k 하나로 줄이는 원리](posts/Architecture/datastructure/2026-12-10-golomb-rice-coding-parameter-k/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-09 | [Adler-32 — CRC-32보다 빠른 체크섬이 짧은 데이터에서 약한 이유](posts/Architecture/datastructure/2026-12-09-adler32-weak-on-short-data/index.md) | 중급 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
 | 2026-12-08 | [Snowflake ID — 64비트 시간순 ID의 비트 배치와 시계가 거꾸로 갈 때](posts/Architecture/datastructure/2026-12-08-snowflake-id-bit-layout-clock-backwards/index.md) | 중급 | Python 3.13.5, twitter-archive/snowflake 태그 snowflake-2010 (IdWorker.scala) | 실행 검증 |
