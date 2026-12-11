@@ -9945,3 +9945,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-199
+    title: "기타포괄손익에 붙는 법인세 — 재평가잉여금의 이연법인세부채와 세전·세후 표시"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, deferred-tax, other-comprehensive-income, k-ifrs]
+    difficulty: 중급
+    angle: "제1012호 57·58·61A·62·62A·64와 제1001호 90·91. 재평가차익에 붙는 이연법인세부채를 당기손익이 아닌 기타포괄손익에서 빼는 이유, 법인세비용과 유효세율이 어떻게 달라지는지, 이익잉여금 대체 시 순액"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-200
+    title: "세무상결손금의 이연법인세자산 — 최근 결손 이력이 있을 때의 인식 조건과 재검토"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, deferred-tax, tax-loss, k-ifrs]
+    difficulty: 중급
+    angle: "제1012호 34~37·56. 결손금 이월 공제 기한과 미래 과세소득 전망에 따라 인식 범위가 달라지는 계산, 결손이 이어질 때 감액·흑자 전환 때 추가 인식이 법인세비용을 흔드는 구조"
+    code: python
+    origin: manual
+    status: done

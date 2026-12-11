@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-label="세액은 그 원인이 된 항목을 따라간다. 영업에서 나온 세전이익 500에 붙는 법인세 100은 당기손익의 법인세비용이 된다. 토지 재평가차익 400에 붙는 이연법인세 80은 기타포괄손익에서 빠져 재평가잉여금은 세후 320이 되고, 상대 계정은 재무상태표의 이연법인세부채 80이다. 이 80을 당기손익에 넣으면 법인세비용이 180, 유효세율이 36퍼센트가 된다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+    <marker id="arr-red" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#9d0208"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="480" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">세액은 원인이 된 항목을 따라간다 (가나전자, 세율 20% 가정, 단위: 백만원)</text>
+
+  <text x="130" y="72" font-family="sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="middle">원인</text>
+  <text x="430" y="72" font-family="sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="middle">세액이 가는 곳</text>
+  <text x="735" y="72" font-family="sans-serif" font-size="14" font-weight="bold" fill="#444" text-anchor="middle">상대 계정</text>
+
+  <rect x="30" y="90" width="200" height="80" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="130" y="122" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">영업 세전이익 500</text>
+  <text x="130" y="148" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">당기손익 항목</text>
+
+  <rect x="310" y="90" width="240" height="80" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="430" y="122" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">법인세비용 100</text>
+  <text x="430" y="148" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">당기손익 · 유효세율 20.0%</text>
+
+  <rect x="630" y="90" width="210" height="80" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="735" y="122" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">당기법인세부채</text>
+  <text x="735" y="148" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">올해 낼 세금</text>
+
+  <rect x="30" y="230" width="200" height="80" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="130" y="262" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">토지 재평가차익 400</text>
+  <text x="130" y="288" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">기타포괄손익 항목</text>
+
+  <rect x="310" y="230" width="240" height="80" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="430" y="260" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2d6a4f" text-anchor="middle">기타포괄손익에서 80 차감</text>
+  <text x="430" y="286" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">재평가잉여금 세후 320</text>
+
+  <rect x="630" y="230" width="210" height="80" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="735" y="262" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">이연법인세부채 80</text>
+  <text x="735" y="288" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">처분·상각 때 풀린다</text>
+
+  <rect x="310" y="370" width="240" height="80" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="430" y="400" font-family="sans-serif" font-size="15" font-weight="bold" fill="#9d0208" text-anchor="middle">잘못: 당기손익에 80</text>
+  <text x="430" y="426" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">법인세비용 180 · 유효세율 36.0%</text>
+
+  <path d="M230 130 L306 130" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M550 130 L626 130" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M230 270 L306 270" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M550 270 L626 270" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M200 310 L306 396" stroke="#9d0208" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-red)"/>
+
+  <text x="600" y="400" font-family="sans-serif" font-size="13" fill="#444">제1012호 문단 58·61A:</text>
+  <text x="600" y="422" font-family="sans-serif" font-size="13" fill="#444">당기손익 밖에서 인식한 항목의</text>
+  <text x="600" y="444" font-family="sans-serif" font-size="13" fill="#444">세액은 같은 곳에 인식한다</text>
+</svg>
