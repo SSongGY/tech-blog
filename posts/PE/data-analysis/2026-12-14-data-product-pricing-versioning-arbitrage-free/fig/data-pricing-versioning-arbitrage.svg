@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">데이터 상품 가격 책정 — 버저닝에서 차익거래 검사까지</text>
+
+  <!-- 1. 완전판 -->
+  <rect x="20" y="60" width="180" height="80" rx="8" fill="#f1f5f9" stroke="#555"/>
+  <text x="110" y="92" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">완전판 데이터</text>
+  <text x="110" y="116" font-size="13" text-anchor="middle" fill="#555">가장 완전한 판</text>
+
+  <!-- 2. 버저닝 -->
+  <rect x="240" y="60" width="190" height="80" rx="8" fill="#f1f5f9" stroke="#555"/>
+  <text x="335" y="88" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">버저닝</text>
+  <text x="335" y="110" font-size="13" text-anchor="middle" fill="#555">가치를 빼서 판을 만든다</text>
+  <text x="335" y="128" font-size="13" text-anchor="middle" fill="#555">지연 · 정밀도 · 범위 · 형식</text>
+
+  <!-- 3. 판매 단위 -->
+  <rect x="470" y="60" width="180" height="80" rx="8" fill="#f1f5f9" stroke="#555"/>
+  <text x="560" y="88" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">판매 단위</text>
+  <text x="560" y="110" font-size="13" text-anchor="middle" fill="#555">뷰 · 질의 · 패키지</text>
+  <text x="560" y="128" font-size="13" text-anchor="middle" fill="#555">잡음 섞인 답 · 모델</text>
+
+  <!-- 4. 가격 전략 -->
+  <rect x="690" y="60" width="170" height="80" rx="8" fill="#f1f5f9" stroke="#555"/>
+  <text x="775" y="88" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">가격 전략 6가지</text>
+  <text x="775" y="110" font-size="13" text-anchor="middle" fill="#555">무료 · 사용량 · 패키지</text>
+  <text x="775" y="128" font-size="13" text-anchor="middle" fill="#555">정액 · 2부제 · 프리미엄</text>
+
+  <line x1="200" y1="100" x2="238" y2="100" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="430" y1="100" x2="468" y2="100" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="650" y1="100" x2="688" y2="100" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 5. 가격 함수 -->
+  <rect x="470" y="190" width="390" height="70" rx="8" fill="#ffffff" stroke="#555"/>
+  <text x="665" y="218" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">가격 함수 π(Q)</text>
+  <text x="665" y="242" font-size="13" text-anchor="middle" fill="#555">몇 개 뷰에만 값을 매기고 나머지는 계산으로 정한다</text>
+  <line x1="775" y1="140" x2="775" y2="188" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 6. 차익거래 검사 -->
+  <rect x="470" y="300" width="390" height="100" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.6"/>
+  <text x="665" y="326" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">차익거래 검사 (결정성)</text>
+  <text x="665" y="350" font-size="13" text-anchor="middle" fill="#222">질의 묶음 S 의 답으로 Q 의 답을 만들 수 있으면</text>
+  <text x="665" y="372" font-size="14" text-anchor="middle" fill="#222">π(Q) ≤ Σ π(Qᵢ)</text>
+  <text x="665" y="392" font-size="13" text-anchor="middle" fill="#555">정밀도로 보면 가격이 단조 · 준가법</text>
+  <line x1="665" y1="260" x2="665" y2="298" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 7. 바람직한 성질 -->
+  <rect x="20" y="190" width="410" height="210" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.6"/>
+  <text x="225" y="218" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">가격 모델이 지켜야 할 성질 6가지</text>
+  <text x="50" y="250" font-size="13" fill="#222">① 진실성 — 구매자는 자기 효용만큼만 낸다</text>
+  <text x="50" y="276" font-size="13" fill="#222">② 수익 극대화 — 복제비가 0 이라 실물과 다르다</text>
+  <text x="50" y="302" font-size="13" fill="#222">③ 공정성 — 섀플리 4조건으로 판매자 몫 배분</text>
+  <text x="50" y="328" font-size="13" fill="#b45309">④ 차익거래 불가 — 오른쪽 검사</text>
+  <text x="50" y="354" font-size="13" fill="#222">⑤ 프라이버시 보호 — 구매자 · 제공자 · 제3자</text>
+  <text x="50" y="380" font-size="13" fill="#222">⑥ 계산 효율 — 판매자 수에 대해 다항 시간</text>
+  <line x1="468" y1="350" x2="432" y2="330" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowRed)"/>
+</svg>

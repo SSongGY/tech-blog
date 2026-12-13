@@ -9834,7 +9834,7 @@ topics:
     angle: "Pei(2021) 서베이 기준으로 데이터 상품 가격 전략 6가지와 바람직한 성질(진실성·수익 극대화·공정성·차익거래 불가·프라이버시)을 정리하고 질의 기반 가격의 차익거래 예를 든다"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-349
     title: "Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법"
     category: PE
@@ -9845,7 +9845,7 @@ topics:
     angle: "섀플리 공정성 4조건과 Data Shapley 정의, 몬테카를로 근사, 복제본으로 몫을 키우는 문제를 작은 예제로 직접 계산해 보인다"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-350
     title: "생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임"
     category: PE

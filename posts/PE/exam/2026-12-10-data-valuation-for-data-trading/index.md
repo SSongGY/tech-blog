@@ -238,6 +238,10 @@ Pei 서베이(§5.1)는 데이터 상품의 가격 전략을 **6가지**로 정�
 > 데이터 자산화와 묶어 다룬 답안: [기출문제 — 데이터 가치평가와 데이터 자산화](../2026-10-15-data-valuation-and-assetization/index.md)
 >
 > 개념 정리: [데이터 가치평가 — 수익·원가·시장접근법과 데이터산업법 가치평가 제도](../../data-analysis/2026-10-05-data-valuation-income-cost-market-approach/index.md)
+>
+> 개념 정리: [데이터 상품 가격 책정 — 버저닝·2부제·질의 기반 가격과 차익거래 방지](../../data-analysis/2026-12-14-data-product-pricing-versioning-arbitrage-free/index.md)
+>
+> 개념 정리: [Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법](../../data-analysis/2026-12-14-data-shapley-training-data-valuation/index.md)
 
 끝
 
