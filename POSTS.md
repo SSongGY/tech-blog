@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **985편** · 갱신 2026-12-14
+총 **987편** · 갱신 2026-12-14
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -171,10 +171,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 331편
+## 기술사 (pe) — 333편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-14 | [Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법](posts/PE/data-analysis/2026-12-14-data-shapley-training-data-valuation/index.md) | 중급 | Python 3.13.5, Ghorbani & Zou, ICML 2019 (arXiv:1904.02868v2), Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
+| 2026-12-14 | [데이터 상품 가격 책정 — 버저닝·2부제·질의 기반 가격과 차익거래 방지](posts/PE/data-analysis/2026-12-14-data-product-pricing-versioning-arbitrage-free/index.md) | 중급 | Python 3.13.5, Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
 | 2026-12-11 | [양자키분배(QKD)와 QKD 네트워크](posts/PE/security/2026-12-11-qkd-bb84-qkd-network/index.md) | 중급 | ITU-T Y.3800 (2019-10), Bennett & Brassard BB84 (1984), Shor & Preskill (2000), Python 3.13.5 | 실행 검증 |
 | 2026-12-11 | [멀티클라우드·하이브리드·인터클라우드·연합 클라우드 — ISO/IEC 5140의 다중 CSP 배치 모델](posts/PE/cloud/2026-12-11-multi-csp-deployment-models-iso-iec-5140/index.md) | 중급 | ISO/IEC 5140:2024 (발행본 목차·서문, FDIS 2023 공개 미리보기 §1~§7.3), ITU-T Y.3511 (2014-03), NIST SP 500-332 (2020-02), NIST SP 800-145 (2011-09) | 문서 근거 |
 | 2026-12-11 | [클라우드 상호운용성과 이식성 — ISO/IEC 19941의 5개 상호운용성 층과 데이터·애플리케이션 이식성](posts/PE/cloud/2026-12-11-cloud-interoperability-portability-iso-iec-19941/index.md) | 중급 | ISO/IEC 19941:2017 (공개 미리보기 서문·목차·용어 3.1.1~3.1.3), ISO/IEC 19941-1:2026 (공개 미리보기 머리말·서문·목차), CSCC Interoperability and Portability for Cloud Computing: A Guide v2.0 (2017) | 문서 근거 |
