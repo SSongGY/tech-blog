@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#222222">이항 분포와 포아송 분포의 관계</text>
+
+  <!-- 1. 베르누이 시행 -->
+  <rect x="30" y="70" width="190" height="90" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="125" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#222222">베르누이 시행</text>
+  <text x="125" y="124" text-anchor="middle" font-size="13" fill="#333333">결과 2가지(성공·실패)</text>
+  <text x="125" y="144" text-anchor="middle" font-size="13" fill="#333333">성공 확률 p 고정</text>
+
+  <!-- 2. 이항 분포 -->
+  <rect x="320" y="60" width="220" height="110" rx="8" fill="#e7f5ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="430" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d6a4f">이항 분포 B(n, p)</text>
+  <text x="430" y="114" text-anchor="middle" font-size="13" fill="#333333">n번 중 성공 횟수 X</text>
+  <text x="430" y="134" text-anchor="middle" font-size="13" fill="#333333">범위 0 ~ n (상한 있음)</text>
+  <text x="430" y="154" text-anchor="middle" font-size="13" fill="#333333">평균 np · 분산 np(1−p)</text>
+
+  <!-- 3. 포아송 분포 -->
+  <rect x="640" y="60" width="210" height="110" rx="8" fill="#e7f0fb" stroke="#1d4e89" stroke-width="2"/>
+  <text x="745" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d4e89">포아송 분포 P(λ)</text>
+  <text x="745" y="114" text-anchor="middle" font-size="13" fill="#333333">구간 안 사건 수 X</text>
+  <text x="745" y="134" text-anchor="middle" font-size="13" fill="#333333">범위 0 ~ ∞ (상한 없음)</text>
+  <text x="745" y="154" text-anchor="middle" font-size="13" fill="#333333">평균 λ · 분산 λ</text>
+
+  <!-- 화살표: 베르누이 → 이항 -->
+  <line x1="220" y1="115" x2="316" y2="115" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="268" y="106" text-anchor="middle" font-size="13" fill="#333333">n번 독립 반복</text>
+
+  <!-- 화살표: 이항 → 포아송 -->
+  <line x1="540" y1="115" x2="636" y2="115" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="588" y="98" text-anchor="middle" font-size="13" fill="#b45309">n 크고 p 작게</text>
+  <text x="588" y="138" text-anchor="middle" font-size="13" fill="#b45309">np = λ 유지</text>
+
+  <!-- 근사 조건 상자 -->
+  <rect x="450" y="200" width="290" height="62" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="595" y="225" text-anchor="middle" font-size="13" fill="#7c3a06">근사 경험칙: n ≥ 20 이고 p ≤ 0.05</text>
+  <text x="595" y="247" text-anchor="middle" font-size="13" fill="#7c3a06">n ≥ 100 이면 np ≤ 10 에서 매우 정확</text>
+  <line x1="595" y1="200" x2="595" y2="146" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- IT 적용: 이항 -->
+  <rect x="200" y="300" width="300" height="90" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="350" y="326" text-anchor="middle" font-size="14" font-weight="bold" fill="#2d6a4f">이항 — 시행 수가 정해진 셈</text>
+  <text x="350" y="350" text-anchor="middle" font-size="13" fill="#333333">p 관리도(불량품 수) · 복제본 장애 수</text>
+  <text x="350" y="370" text-anchor="middle" font-size="13" fill="#333333">패킷별 확률 p 표본 추출</text>
+  <line x1="430" y1="170" x2="370" y2="296" stroke="#2d6a4f" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- IT 적용: 포아송 -->
+  <rect x="560" y="300" width="300" height="90" rx="8" fill="#ffffff" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="710" y="326" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4e89">포아송 — 구간이 정해진 셈</text>
+  <text x="710" y="350" text-anchor="middle" font-size="13" fill="#333333">c 관리도(결함 수) · 초당 요청 수</text>
+  <text x="710" y="370" text-anchor="middle" font-size="13" fill="#333333">프레임당 비트 오류 수(근사)</text>
+  <line x1="800" y1="170" x2="760" y2="296" stroke="#1d4e89" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>
