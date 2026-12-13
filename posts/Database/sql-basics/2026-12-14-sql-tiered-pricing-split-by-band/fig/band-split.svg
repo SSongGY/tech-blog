@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+
+  <text x="40" y="36" font-size="17" font-weight="bold" fill="#1f2933">사용량 650을 구간 표에 겹쳐 놓으면 — (하한, 상한] 구간마다 잘라 곱한다</text>
+
+  <!-- 눈금: 0~700 을 x 80~780 에 1:1 -->
+  <line x1="80" y1="150" x2="780" y2="150" stroke="#52606d" stroke-width="1"/>
+  <text x="80" y="170" font-size="13" fill="#52606d" text-anchor="middle">0</text>
+  <text x="280" y="170" font-size="13" fill="#52606d" text-anchor="middle">200</text>
+  <text x="480" y="170" font-size="13" fill="#52606d" text-anchor="middle">400</text>
+  <text x="730" y="170" font-size="13" fill="#52606d" text-anchor="middle">650</text>
+  <line x1="280" y1="64" x2="280" y2="150" stroke="#9aa5b1" stroke-dasharray="4 3"/>
+  <line x1="480" y1="64" x2="480" y2="150" stroke="#9aa5b1" stroke-dasharray="4 3"/>
+
+  <!-- 구간 표 (rate_band) -->
+  <text x="40" y="84" font-size="13" fill="#52606d" text-anchor="end" transform="translate(30 0)">구간</text>
+  <rect x="80" y="66" width="200" height="30" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="180" y="86" font-size="13" fill="#1f2933" text-anchor="middle">1구간 · 단가 100</text>
+  <rect x="280" y="66" width="200" height="30" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="380" y="86" font-size="13" fill="#1f2933" text-anchor="middle">2구간 · 단가 200</text>
+  <rect x="480" y="66" width="300" height="30" fill="#e3f2ea" stroke="#2d6a4f" stroke-dasharray="6 3"/>
+  <text x="630" y="86" font-size="13" fill="#1f2933" text-anchor="middle">3구간 · 단가 300 · 상한 NULL</text>
+
+  <!-- 사용량 막대 -->
+  <text x="40" y="128" font-size="13" fill="#52606d" text-anchor="end" transform="translate(30 0)">650</text>
+  <rect x="80" y="110" width="200" height="28" fill="#2d6a4f"/>
+  <rect x="280" y="110" width="200" height="28" fill="#40916c"/>
+  <rect x="480" y="110" width="250" height="28" fill="#52b788"/>
+  <text x="180" y="129" font-size="13" fill="#ffffff" text-anchor="middle">200</text>
+  <text x="380" y="129" font-size="13" fill="#ffffff" text-anchor="middle">200</text>
+  <text x="605" y="129" font-size="13" fill="#ffffff" text-anchor="middle">250</text>
+
+  <!-- 정답 계산 -->
+  <rect x="80" y="196" width="700" height="72" fill="#f0f7f3" stroke="#2d6a4f"/>
+  <text x="96" y="220" font-size="14" font-weight="bold" fill="#2d6a4f">정답: 구간마다 min(사용량, 상한) − 하한 만큼 곱해 더한다</text>
+  <text x="96" y="248" font-size="13" fill="#1f2933">200×100 + 200×200 + 250×300 = 20,000 + 40,000 + 75,000 = 135,000</text>
+
+  <!-- 오답 -->
+  <rect x="80" y="288" width="700" height="92" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="96" y="312" font-size="14" font-weight="bold" fill="#9d0208">오답: BETWEEN 하한 AND 상한 으로 구간 하나를 찾아 전체에 곱한다</text>
+  <text x="96" y="338" font-size="13" fill="#1f2933">650 BETWEEN 400 AND NULL → NULL(참이 아님) → 고객 행이 조인에서 사라진다</text>
+  <text x="96" y="362" font-size="13" fill="#1f2933">200은 1구간·2구간 둘 다 참 → 행이 두 개, 201은 201×200 = 40,200 (정답 20,200)</text>
+</svg>

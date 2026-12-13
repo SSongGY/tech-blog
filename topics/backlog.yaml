@@ -9834,7 +9834,7 @@ topics:
     angle: "Pei(2021) 서베이 기준으로 데이터 상품 가격 전략 6가지와 바람직한 성질(진실성·수익 극대화·공정성·차익거래 불가·프라이버시)을 정리하고 질의 기반 가격의 차익거래 예를 든다"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-349
     title: "Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법"
     category: PE
@@ -9845,7 +9845,7 @@ topics:
     angle: "섀플리 공정성 4조건과 Data Shapley 정의, 몬테카를로 근사, 복제본으로 몫을 키우는 문제를 작은 예제로 직접 계산해 보인다"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-350
     title: "생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임"
     category: PE
@@ -9922,7 +9922,7 @@ topics:
     angle: "디렉터리 유무, 분할 대상(넘친 버킷 대 라운드 로빈), 오버플로 페이지 처리, 성장 모양을 대비하고 같은 해시값이 몰릴 때 두 기법이 각각 어떻게 무너지는지까지"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: db-149
     title: "계층을 경로 문자열로 저장하기 — LIKE 접두사로 하위 전체를 한 번에"
     category: Database
@@ -9967,3 +9967,36 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: db-150
+    title: "누진 요금 계산 — 구간 표와 조인해 구간마다 나눠 곱하기"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, join, tiered-pricing, basics]
+    difficulty: 입문
+    angle: "사용량을 구간 표와 조인해 구간별 몫을 min·max로 잘라 곱한 뒤 합친다. 해당 구간 하나의 단가를 전체에 곱하는 흔한 오답과 금액이 얼마나 갈리는지, 경계값과 마지막 구간의 NULL 상한까지 실측한다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-064
+    title: "φ 누적 장애 감지기 — 고정 타임아웃 대신 하트비트 간격 분포로 의심 정도를 재기"
+    category: Backend
+    subcategory: monitoring
+    track: general
+    tags: [failure-detector, heartbeat, phi-accrual, distributed]
+    difficulty: 중급
+    angle: "Hayashibara 2004 원 논문의 φ 정의와 Akka 구현식을 파이썬으로 옮겨, 지터가 있는 하트비트에서 고정 타임아웃과 φ 임계값의 오탐·감지 지연을 가짜 시계로 세어 비교한다"
+    code: python
+    origin: manual
+    status: writing
+  - id: pe-353
+    title: "포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "포아송 도착 수와 지수 분포 도착 간격이 같은 과정의 두 얼굴임을 계산으로 보이고, M/M/1 대기행렬과 RFC 2330 포아송 표본 추출로 잇는다"
+    code: none
+    origin: exam
+    status: todo
