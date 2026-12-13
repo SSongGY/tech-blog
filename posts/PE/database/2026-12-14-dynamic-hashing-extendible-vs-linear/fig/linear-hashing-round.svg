@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+
+  <text x="40" y="34" font-size="17" font-weight="bold" fill="#1f2933">선형 해싱 — 라운드 중간 (Level 0, N = 4, Next = 3, 버킷 용량 4)</text>
+
+  <!-- 이번 라운드 시작 때 있던 버킷 0~3 -->
+  <text x="40" y="70" font-size="13" fill="#52606d">라운드 시작 때 있던 버킷 0~3 (h0 = h mod 4 의 범위)</text>
+  <rect x="40" y="82" width="170" height="62" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="125" y="106" font-size="13" fill="#1f2933" text-anchor="middle">버킷 0 (분할됨)</text>
+  <text x="125" y="128" font-size="13" fill="#1f2933" text-anchor="middle">32</text>
+
+  <rect x="230" y="82" width="170" height="62" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="315" y="106" font-size="13" fill="#1f2933" text-anchor="middle">버킷 1 (분할됨)</text>
+  <text x="315" y="128" font-size="13" fill="#1f2933" text-anchor="middle">9 25</text>
+
+  <rect x="420" y="82" width="170" height="62" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="505" y="106" font-size="13" fill="#1f2933" text-anchor="middle">버킷 2 (분할됨)</text>
+  <text x="505" y="128" font-size="13" fill="#1f2933" text-anchor="middle">18 10</text>
+
+  <rect x="610" y="82" width="170" height="62" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+  <text x="695" y="106" font-size="13" fill="#1f2933" text-anchor="middle">버킷 3 (다음 차례)</text>
+  <text x="695" y="128" font-size="13" fill="#1f2933" text-anchor="middle">31 35 7 11</text>
+
+  <!-- Next 포인터 -->
+  <line x1="695" y1="182" x2="695" y2="150" stroke="#b45309" stroke-width="2"/>
+  <polygon points="689,152 701,152 695,144" fill="#b45309"/>
+  <text x="695" y="198" font-size="13" fill="#b45309" text-anchor="middle">Next = 3</text>
+
+  <!-- 오버플로 페이지 -->
+  <rect x="800" y="82" width="60" height="62" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="830" y="106" font-size="13" fill="#9d0208" text-anchor="middle">넘침</text>
+  <text x="830" y="128" font-size="13" fill="#1f2933" text-anchor="middle">43</text>
+  <line x1="780" y1="113" x2="800" y2="113" stroke="#9d0208" stroke-width="1.5"/>
+
+  <!-- 이번 라운드에 생긴 짝 버킷 -->
+  <text x="40" y="238" font-size="13" fill="#52606d">이번 라운드에 분할로 생긴 짝 버킷 4~6 (h1 = h mod 8 로 나눈 결과)</text>
+  <rect x="40" y="250" width="170" height="62" fill="#e3f2ea" stroke="#2d6a4f" stroke-dasharray="6 3"/>
+  <text x="125" y="274" font-size="13" fill="#1f2933" text-anchor="middle">버킷 4 = 0 + 4</text>
+  <text x="125" y="296" font-size="13" fill="#1f2933" text-anchor="middle">44 36</text>
+
+  <rect x="230" y="250" width="170" height="62" fill="#e3f2ea" stroke="#2d6a4f" stroke-dasharray="6 3"/>
+  <text x="315" y="274" font-size="13" fill="#1f2933" text-anchor="middle">버킷 5 = 1 + 4</text>
+  <text x="315" y="296" font-size="13" fill="#1f2933" text-anchor="middle">5 37 29</text>
+
+  <rect x="420" y="250" width="170" height="62" fill="#e3f2ea" stroke="#2d6a4f" stroke-dasharray="6 3"/>
+  <text x="505" y="274" font-size="13" fill="#1f2933" text-anchor="middle">버킷 6 = 2 + 4</text>
+  <text x="505" y="296" font-size="13" fill="#1f2933" text-anchor="middle">14 30 22</text>
+
+  <line x1="125" y1="144" x2="125" y2="250" stroke="#2d6a4f" stroke-dasharray="3 3"/>
+  <line x1="315" y1="144" x2="315" y2="250" stroke="#2d6a4f" stroke-dasharray="3 3"/>
+  <line x1="505" y1="144" x2="505" y2="250" stroke="#2d6a4f" stroke-dasharray="3 3"/>
+
+  <!-- 주소 계산 규칙 -->
+  <rect x="40" y="338" width="820" height="76" fill="#f5f7fa" stroke="#9aa5b1"/>
+  <text x="56" y="362" font-size="14" font-weight="bold" fill="#1f2933">조회: b = h0(k). b &lt; Next 이면 이미 나뉜 버킷이므로 b = h1(k)로 다시 계산한다</text>
+  <text x="56" y="390" font-size="13" fill="#1f2933">삽입: 넣을 버킷이 차 있으면 넘침 페이지에 넣고, 넘친 버킷과 상관없이 Next 버킷을 나눈 뒤 Next + 1.</text>
+  <text x="56" y="408" font-size="13" fill="#1f2933">Next 가 4가 되면 라운드 끝 — Level + 1, Next = 0 (버킷 0~7 이 다음 라운드의 h1 범위)</text>
+</svg>
