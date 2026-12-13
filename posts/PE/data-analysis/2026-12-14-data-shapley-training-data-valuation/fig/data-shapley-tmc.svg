@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Data Shapley — 순열마다 한계 기여를 재고 평균한다</text>
+
+  <!-- 1 -->
+  <rect x="20" y="60" width="170" height="80" rx="8" fill="#f1f5f9" stroke="#555"/>
+  <text x="105" y="92" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">학습 데이터 D</text>
+  <text x="105" y="116" font-size="13" text-anchor="middle" fill="#555">점 n개, 성능 점수 V</text>
+
+  <!-- 2 -->
+  <rect x="230" y="60" width="180" height="80" rx="8" fill="#f1f5f9" stroke="#555"/>
+  <text x="320" y="92" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">무작위 순열 π</text>
+  <text x="320" y="116" font-size="13" text-anchor="middle" fill="#555">점을 넣을 순서</text>
+
+  <!-- 3 -->
+  <rect x="450" y="60" width="200" height="80" rx="8" fill="#f1f5f9" stroke="#555"/>
+  <text x="550" y="88" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">앞에서부터 하나씩 추가</text>
+  <text x="550" y="110" font-size="13" text-anchor="middle" fill="#555">한계 기여</text>
+  <text x="550" y="128" font-size="13" text-anchor="middle" fill="#555">V(S ∪ {i}) − V(S)</text>
+
+  <!-- 4 절단 -->
+  <rect x="682" y="60" width="186" height="80" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.6"/>
+  <text x="775" y="88" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">절단</text>
+  <text x="775" y="110" font-size="13" text-anchor="middle" fill="#222">|V(D) − V(S)| &lt; 허용오차</text>
+  <text x="775" y="128" font-size="13" text-anchor="middle" fill="#222">이면 남은 기여 0</text>
+
+  <line x1="190" y1="100" x2="228" y2="100" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="410" y1="100" x2="448" y2="100" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="650" y1="100" x2="680" y2="100" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 5 평균 -->
+  <rect x="450" y="190" width="410" height="70" rx="8" fill="#ecfdf5" stroke="#2d6a4f" stroke-width="1.6"/>
+  <text x="655" y="218" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">순열 평균 = φᵢ 추정</text>
+  <text x="655" y="242" font-size="13" text-anchor="middle" fill="#222">평균이 수렴할 때까지 순열을 더 뽑는다</text>
+  <line x1="775" y1="140" x2="775" y2="188" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M450,225 L320,225 L320,142" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="330" y="215" font-size="13" fill="#555">다음 순열</text>
+
+  <!-- 6 활용 -->
+  <rect x="450" y="300" width="410" height="100" rx="8" fill="#ffffff" stroke="#555"/>
+  <text x="655" y="326" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">활용</text>
+  <text x="655" y="350" font-size="13" text-anchor="middle" fill="#222">낮은 값부터 검사 → 라벨 오류 · 잡음 탐지</text>
+  <text x="655" y="372" font-size="13" text-anchor="middle" fill="#222">높은 값 제거 → 성능 하락 확인</text>
+  <text x="655" y="392" font-size="13" text-anchor="middle" fill="#9d0208">수익 배분 시 복제본 제거가 먼저</text>
+  <line x1="655" y1="260" x2="655" y2="298" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 7 공리 -->
+  <rect x="20" y="190" width="290" height="210" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.6"/>
+  <text x="165" y="218" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">섀플리 공정성 4조건</text>
+  <text x="40" y="252" font-size="13" fill="#222">① 균형 — Σφᵢ = V(D) − V(∅)</text>
+  <text x="40" y="282" font-size="13" fill="#222">② 대칭성 — 같은 기여, 같은 값</text>
+  <text x="40" y="312" font-size="13" fill="#222">③ 영 원소 — 기여 0 이면 값 0</text>
+  <text x="40" y="342" font-size="13" fill="#222">④ 가법성 — φ(V+W) = φ(V)+φ(W)</text>
+  <text x="40" y="380" font-size="13" fill="#555">넷을 모두 만족하는 배분은 하나뿐</text>
+</svg>
