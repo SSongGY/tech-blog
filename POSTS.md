@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **998편** · 갱신 2026-12-15
+총 **1000편** · 갱신 2026-12-15
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -172,10 +172,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 335편
+## 기술사 (pe) — 337편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-15 | [포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계](posts/PE/data-analysis/2026-12-15-poisson-process-exponential-interarrival/index.md) | 중급 | Python 3.13.5, Gallager, MIT OCW 6.262 Discrete Stochastic Processes (Spring 2011) 강의 노트, RFC 2330 (1998) | 실행 검증 |
+| 2026-12-15 | [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](posts/PE/data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md) | 중급 | Python 3.13.5, Ho, Jain, Abbeel 2020 (arXiv:2006.11239), Xiao, Kreis, Vahdat 2022 (arXiv:2112.07804) | 실행 검증 |
 | 2026-12-14 | [생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임](posts/PE/data-analysis/2026-12-14-gan-minimax-value-function-optimal-discriminator/index.md) | 중급 | Python 3.13.5, Goodfellow et al. 2014 (arXiv:1406.2661), NIPS 2016 Tutorial (arXiv:1701.00160) | 실행 검증 |
 | 2026-12-14 | [동적 해싱 — 확장성 해싱과 선형 해싱](posts/PE/database/2026-12-14-dynamic-hashing-extendible-vs-linear/index.md) | 중급 | Ramakrishnan & Gehrke DBMS 11장 강의 슬라이드 (2002), NIST DADS linear hashing (2006-07-25 수정), PostgreSQL 16 hash index README, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법](posts/PE/data-analysis/2026-12-14-data-shapley-training-data-valuation/index.md) | 중급 | Python 3.13.5, Ghorbani & Zou, ICML 2019 (arXiv:1904.02868v2), Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
