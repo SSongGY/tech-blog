@@ -1,14 +1,15 @@
 # 글 목록
 
-총 **992편** · 갱신 2026-12-14
+총 **995편** · 갱신 2026-12-14
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 137편
+## DB문법 (basics) — 138편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-14 | [누진 요금 계산 — 구간 표와 조인해 구간마다 나눠 곱하기](posts/Database/sql-basics/2026-12-14-sql-tiered-pricing-split-by-band/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
+| 2026-12-14 | [동시에 열려 있던 세션의 최대치 — 시작 +1, 종료 -1 사건으로 풀어 누적 합](posts/Database/sql-basics/2026-12-14-sql-peak-concurrent-sessions-event-sweep/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-11 | [계층을 경로 문자열로 저장하기 — LIKE 접두사로 하위 전체를 한 번에](posts/Database/sql-basics/2026-12-11-sql-materialized-path-like-prefix/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-10 | [두 날짜 사이 영업일 세기 — 주말과 공휴일 표를 빼는 두 가지 방법](posts/Database/sql-basics/2026-12-10-sql-business-days-between-dates/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-09 | [평균의 평균은 평균이 아니다 — 묶음 평균을 다시 묶을 때 SUM/COUNT로 계산하기](posts/Database/sql-basics/2026-12-09-sql-average-of-averages-weighted/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -171,10 +172,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 334편
+## 기술사 (pe) — 335편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-14 | [생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임](posts/PE/data-analysis/2026-12-14-gan-minimax-value-function-optimal-discriminator/index.md) | 중급 | Python 3.13.5, Goodfellow et al. 2014 (arXiv:1406.2661), NIPS 2016 Tutorial (arXiv:1701.00160) | 실행 검증 |
 | 2026-12-14 | [동적 해싱 — 확장성 해싱과 선형 해싱](posts/PE/database/2026-12-14-dynamic-hashing-extendible-vs-linear/index.md) | 중급 | Ramakrishnan & Gehrke DBMS 11장 강의 슬라이드 (2002), NIST DADS linear hashing (2006-07-25 수정), PostgreSQL 16 hash index README, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법](posts/PE/data-analysis/2026-12-14-data-shapley-training-data-valuation/index.md) | 중급 | Python 3.13.5, Ghorbani & Zou, ICML 2019 (arXiv:1904.02868v2), Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
 | 2026-12-14 | [데이터 상품 가격 책정 — 버저닝·2부제·질의 기반 가격과 차익거래 방지](posts/PE/data-analysis/2026-12-14-data-product-pricing-versioning-arbitrage-free/index.md) | 중급 | Python 3.13.5, Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
@@ -533,10 +535,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 101편
+## 일반 (general) — 102편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-14 | [TCP 재전송 타임아웃(RTO) 계산 — SRTT와 RTTVAR로 기다릴 시간을 정하는 법](posts/Backend/network/2026-12-14-tcp-rto-srtt-rttvar-rfc6298/index.md) | 중급 | Python 3.13.5, RFC 6298 (2011-06), RFC 793 (1981-09) | 실행 검증 |
 | 2026-12-14 | [φ 누적 장애 감지기 — 고정 타임아웃 대신 하트비트 간격 분포로 의심 정도를 재기](posts/Backend/monitoring/2026-12-14-phi-accrual-failure-detector/index.md) | 중급 | Python 3.13.5, Hayashibara et al. JAIST IS-RR-2004-010 (2004-05-10), Akka 2.11.1 문서, Apache Cassandra trunk FailureDetector.java (2026-12-14 열람) | 실행 검증 |
 | 2026-12-11 | [UTF-8 디코더가 거르는 바이트열 — 과잉 길이·서로게이트·범위 초과](posts/Language/python/2026-12-11-utf8-decoder-invalid-byte-sequences/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-10 | [골롬-라이스 부호 — 작은 정수가 몰린 데이터를 파라미터 k 하나로 줄이는 원리](posts/Architecture/datastructure/2026-12-10-golomb-rice-coding-parameter-k/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
