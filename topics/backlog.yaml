@@ -9988,7 +9988,7 @@ topics:
     angle: "Hayashibara 2004 원 논문의 φ 정의와 Akka 구현식을 파이썬으로 옮겨, 지터가 있는 하트비트에서 고정 타임아웃과 φ 임계값의 오탐·감지 지연을 가짜 시계로 세어 비교한다"
     code: python
     origin: manual
-    status: writing
+    status: done
   - id: pe-353
     title: "포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계"
     category: PE
