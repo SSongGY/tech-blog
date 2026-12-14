@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+
+  <text x="40" y="36" font-size="17" font-weight="bold" fill="#1f2933">세션 7개를 시간축에 놓고, 시작에서 +1 · 종료에서 −1 하며 왼쪽부터 더한다</text>
+
+  <!-- 시간축: 09:00 = x 100, 1분 = 6px, 10:50 = x 760 -->
+  <!-- 같은 시각에 종료와 시작이 겹치는 자리 -->
+  <line x1="280" y1="58" x2="280" y2="296" stroke="#b45309" stroke-dasharray="4 3"/>
+  <line x1="460" y1="58" x2="460" y2="296" stroke="#b45309" stroke-dasharray="4 3"/>
+  <line x1="580" y1="58" x2="580" y2="296" stroke="#b45309" stroke-dasharray="4 3"/>
+
+  <!-- 세션 막대 -->
+  <text x="90" y="83" font-size="13" fill="#52606d" text-anchor="end">세션 1</text>
+  <rect x="100" y="70" width="180" height="16" fill="#40916c"/>
+  <text x="90" y="105" font-size="13" fill="#52606d" text-anchor="end">세션 2</text>
+  <rect x="160" y="92" width="300" height="16" fill="#40916c"/>
+  <text x="90" y="127" font-size="13" fill="#52606d" text-anchor="end">세션 3</text>
+  <rect x="220" y="114" width="240" height="16" fill="#40916c"/>
+  <text x="90" y="149" font-size="13" fill="#52606d" text-anchor="end">세션 4</text>
+  <rect x="280" y="136" width="300" height="16" fill="#40916c"/>
+  <text x="90" y="171" font-size="13" fill="#52606d" text-anchor="end">세션 5</text>
+  <rect x="460" y="158" width="180" height="16" fill="#40916c"/>
+  <text x="90" y="193" font-size="13" fill="#52606d" text-anchor="end">세션 6</text>
+  <rect x="490" y="180" width="210" height="16" fill="#40916c"/>
+  <text x="90" y="215" font-size="13" fill="#52606d" text-anchor="end">세션 7</text>
+  <rect x="580" y="202" width="180" height="16" fill="#40916c"/>
+
+  <!-- 눈금 -->
+  <line x1="100" y1="230" x2="760" y2="230" stroke="#52606d" stroke-width="1"/>
+  <text x="100" y="248" font-size="13" fill="#52606d" text-anchor="middle">09:00</text>
+  <text x="280" y="248" font-size="13" fill="#b45309" text-anchor="middle">09:30</text>
+  <text x="460" y="248" font-size="13" fill="#b45309" text-anchor="middle">10:00</text>
+  <text x="580" y="248" font-size="13" fill="#b45309" text-anchor="middle">10:20</text>
+  <text x="760" y="248" font-size="13" fill="#52606d" text-anchor="middle">10:50</text>
+
+  <!-- 동시 수 띠 -->
+  <text x="90" y="285" font-size="13" fill="#52606d" text-anchor="end">동시 수</text>
+  <rect x="100" y="264" width="60" height="30" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="130" y="284" font-size="14" fill="#1f2933" text-anchor="middle">1</text>
+  <rect x="160" y="264" width="60" height="30" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="190" y="284" font-size="14" fill="#1f2933" text-anchor="middle">2</text>
+  <rect x="220" y="264" width="60" height="30" fill="#2d6a4f" stroke="#2d6a4f"/>
+  <text x="250" y="284" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="280" y="264" width="180" height="30" fill="#2d6a4f" stroke="#2d6a4f"/>
+  <text x="370" y="284" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="460" y="264" width="30" height="30" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="475" y="284" font-size="14" fill="#1f2933" text-anchor="middle">2</text>
+  <rect x="490" y="264" width="90" height="30" fill="#2d6a4f" stroke="#2d6a4f"/>
+  <text x="535" y="284" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="580" y="264" width="60" height="30" fill="#2d6a4f" stroke="#2d6a4f"/>
+  <text x="610" y="284" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="640" y="264" width="60" height="30" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="670" y="284" font-size="14" fill="#1f2933" text-anchor="middle">2</text>
+  <rect x="700" y="264" width="60" height="30" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="730" y="284" font-size="14" fill="#1f2933" text-anchor="middle">1</text>
+
+  <!-- 같은 시각의 순서 -->
+  <rect x="100" y="318" width="660" height="46" fill="#f0f7f3" stroke="#2d6a4f"/>
+  <text x="116" y="346" font-size="13" fill="#1f2933">종료(−1)를 먼저 센다: 09:30에 3 → 2 → 3. 끝난 자리를 바로 다음 세션이 쓴다. 최대 3</text>
+  <rect x="100" y="374" width="660" height="46" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="116" y="402" font-size="13" fill="#1f2933">시작(+1)을 먼저 센다: 09:30에 3 → 4 → 3. 주황 점선 세 곳에서 4가 찍힌다. 최대 4</text>
+</svg>
