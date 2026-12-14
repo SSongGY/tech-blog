@@ -216,6 +216,8 @@ n이 수만이면 C(n, x)가 부동소수 범위를 넘으므로 로그 감마 �
 
 > 관련 글: [p99가 평균보다 훨씬 나쁜 이유 — 큐잉 이론 최소한](../../../Performance/2026-10-15-p99-queueing-theory-utilization/index.md)
 
+> 개념 정리: [포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계](../../data-analysis/2026-12-15-poisson-process-exponential-interarrival/index.md)
+
 끝
 
 ## 답안 작성 메모

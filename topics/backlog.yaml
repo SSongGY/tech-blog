@@ -9999,7 +9999,7 @@ topics:
     angle: "포아송 도착 수와 지수 분포 도착 간격이 같은 과정의 두 얼굴임을 계산으로 보이고, M/M/1 대기행렬과 RFC 2330 포아송 표본 추출로 잇는다"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: fin-201
     title: "이연법인세의 측정 세율 — 누진세율의 평균세율과 회수 방식에 따라 갈리는 세율"
     category: Finance

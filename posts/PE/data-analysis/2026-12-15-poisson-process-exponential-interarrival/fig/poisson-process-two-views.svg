@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="410" fill="#ffffff"/>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">포아송 과정 — 같은 도착 열을 간격으로 보거나 개수로 본다</text>
+
+  <!-- 위: 간격 -->
+  <text x="440" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">도착 간격 X_i : 서로 독립인 지수 분포(λ), 평균 1/λ</text>
+  <line x1="84" y1="100" x2="146" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="115" y="92" font-size="13" text-anchor="middle" fill="#2d6a4f">X_1</text>
+  <line x1="154" y1="100" x2="226" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="190" y="92" font-size="13" text-anchor="middle" fill="#2d6a4f">X_2</text>
+  <line x1="234" y1="100" x2="326" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="280" y="92" font-size="13" text-anchor="middle" fill="#2d6a4f">X_3</text>
+  <line x1="334" y1="100" x2="416" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="375" y="92" font-size="13" text-anchor="middle" fill="#2d6a4f">X_4</text>
+  <line x1="424" y1="100" x2="556" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="490" y="92" font-size="13" text-anchor="middle" fill="#2d6a4f">X_5</text>
+  <line x1="564" y1="100" x2="716" y2="100" stroke="#2d6a4f" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="640" y="92" font-size="13" text-anchor="middle" fill="#2d6a4f">X_6</text>
+
+  <!-- 시간축 -->
+  <line x1="80" y1="140" x2="820" y2="140" stroke="#555555" stroke-width="1.5" marker-end="url(#axis)"/>
+  <text x="838" y="145" font-size="13" fill="#555555">시간</text>
+  <text x="80" y="164" font-size="13" text-anchor="middle" fill="#555555">0</text>
+
+  <!-- 도착 시각 -->
+  <circle cx="150" cy="140" r="5" fill="#222222"/>
+  <text x="150" y="164" font-size="13" text-anchor="middle" fill="#222222">S_1</text>
+  <circle cx="230" cy="140" r="5" fill="#222222"/>
+  <text x="230" y="164" font-size="13" text-anchor="middle" fill="#222222">S_2</text>
+  <circle cx="330" cy="140" r="5" fill="#222222"/>
+  <text x="330" y="164" font-size="13" text-anchor="middle" fill="#222222">S_3</text>
+  <circle cx="420" cy="140" r="5" fill="#222222"/>
+  <text x="420" y="164" font-size="13" text-anchor="middle" fill="#222222">S_4</text>
+  <circle cx="560" cy="140" r="5" fill="#222222"/>
+  <text x="560" y="164" font-size="13" text-anchor="middle" fill="#222222">S_5</text>
+  <circle cx="720" cy="140" r="5" fill="#222222"/>
+  <text x="720" y="164" font-size="13" text-anchor="middle" fill="#222222">S_6</text>
+
+  <!-- 아래: 개수 -->
+  <path d="M80,180 L80,192 L448,192 L448,180" fill="none" stroke="#b45309" stroke-width="1.5"/>
+  <text x="264" y="212" font-size="13" text-anchor="middle" fill="#b45309">길이 t 인 구간: 도착 4건</text>
+  <path d="M452,180 L452,192 L820,192 L820,180" fill="none" stroke="#b45309" stroke-width="1.5"/>
+  <text x="636" y="212" font-size="13" text-anchor="middle" fill="#b45309">길이 t 인 구간: 도착 2건</text>
+  <text x="440" y="240" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">구간별 도착 수 N : 포아송 분포(λt), 평균 λt, 겹치지 않는 구간끼리 독립</text>
+
+  <text x="440" y="272" font-size="13" text-anchor="middle" fill="#222222">두 관점을 잇는 식: { S_n ≤ t } = { N(t) ≥ n }  —  n번째 도착이 t 이전이면 t까지 n건 이상 왔다</text>
+
+  <!-- 세 정의 -->
+  <rect x="40" y="294" width="250" height="76" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="165" y="320" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">정의 1 — 간격</text>
+  <text x="165" y="344" font-size="13" text-anchor="middle" fill="#222222">간격이 독립이고 같은 지수 분포</text>
+
+  <rect x="315" y="294" width="250" height="76" rx="6" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="440" y="320" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">정의 2 — 개수</text>
+  <text x="440" y="344" font-size="13" text-anchor="middle" fill="#222222">포아송 PMF + 독립·정상 증분</text>
+
+  <rect x="590" y="294" width="250" height="76" rx="6" fill="#f5f5f5" stroke="#888888"/>
+  <text x="715" y="320" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">정의 3 — 미소 구간</text>
+  <text x="715" y="344" font-size="13" text-anchor="middle" fill="#222222">길이 δ 구간에 1건일 확률 λδ</text>
+
+  <text x="440" y="394" font-size="13" text-anchor="middle" fill="#555555">세 정의는 같은 과정을 가리킨다 (Gallager 2.2절)</text>
+</svg>
