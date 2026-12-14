@@ -195,7 +195,7 @@ NIST는 합성 콘텐츠 탐지를 서로 배타적이지 않은 3가지로 나�
 이것이다. 조직의 정보시스템이 가장 먼저 할 일은 **얼굴과 목소리를 더 이상 단독 인증 수단으로
 믿지 않는 것**이다.
 
-> 개념 정리: [AI 생성물 표시와 콘텐츠 출처·이력(C2PA)](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [디지털 포렌식 절차와 증거 무결성](../../security/2026-09-28-digital-forensics-process-evidence-integrity/index.md)
+> 개념 정리: [AI 생성물 표시와 콘텐츠 출처·이력(C2PA)](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [디지털 포렌식 절차와 증거 무결성](../../security/2026-09-28-digital-forensics-process-evidence-integrity/index.md) · [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](../../data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md)
 
 끝
 
