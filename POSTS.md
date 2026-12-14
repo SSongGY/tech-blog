@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **991편** · 갱신 2026-12-14
+총 **992편** · 갱신 2026-12-14
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -639,11 +639,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 179편
+## 기출문제 (exam) — 180편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-14 | [기출문제 — 이항 분포와 포아송 분포의 비교](posts/PE/exam/2026-12-14-binomial-vs-poisson-distribution/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods §1.3.6.6.18·§1.3.6.6.19·§6.3.3 (2012), RFC 2330 (1998-05) | 실행 검증 |
+| 2026-12-14 | [기출문제 — 빅데이터 시각화의 개념과 절차, 방법과 도구](posts/PE/exam/2026-12-14-big-data-visualization-process-methods-tools/index.md) | 중급 | Fry, Computational Information Design, MIT Ph.D. thesis (2004), Shneiderman, The Eyes Have It, CS-TR-3665 (1996-07), Heer & Agrawala, IEEE TVCG 12(5) (2006), Liu·Jiang·Heer, imMens, EuroVis 2013 (CGF 32(3)), Jugel et al., M4, PVLDB 7(10) (2014), D3 7.9.2, Vega-Lite 6.5.0, Apache ECharts 6.1, Datashader 0.19.1 (2026-12-14 확인) | 문서 근거 |
 | 2026-12-11 | [기출문제 — 릴레이션 무결성 제약의 유형·사례·구현 방법](posts/PE/exam/2026-12-11-relation-integrity-constraints-types-implementation/index.md) | 중급 | PostgreSQL 18 문서, MySQL 8.4 Reference Manual, SQL Server 2008 문서 (Data Integrity), ISO/IEC 9075-2:2023 | 문서 근거 |
 | 2026-12-11 | [기출문제 — 확장성 해싱(Extendible Hashing): 개념과 구성요소, 충돌회피 기법](posts/PE/exam/2026-12-11-extendible-hashing-split-overflow/index.md) | 중급 | Python 3.13.5, Fagin et al., ACM TODS 4(3) 1979, NIST DADS extendible hashing (2021-08-17 수정), Ramakrishnan·Gehrke DBMS 11장 강의 슬라이드 (2002), PostgreSQL 16 hash index README | 실행 검증 |
 | 2026-12-10 | [기출문제 — 딥페이크의 개념과 핵심 기술, 문제점, 대응방안](posts/PE/exam/2026-12-10-deepfake-technology-harms-countermeasures/index.md) | 중급 | NIST AI 100-4 (2024-11), Regulation (EU) 2024/1689 Article 3(60)·Article 50, Rössler et al., FaceForensics++, ICCV 2019 (arXiv:1901.08971), Goodfellow et al., arXiv:1406.2661 (2014), Ho et al., DDPM, arXiv:2006.11239 (2020), 성폭력처벌법 제14조의2 (2024-10-16 시행), 공직선거법 제82조의8 (2024-01-29 시행) | 문서 근거 |
