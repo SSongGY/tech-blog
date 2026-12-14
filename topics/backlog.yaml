@@ -10055,3 +10055,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-203
+    title: "사업결합에서 생기는 이연법인세 — 공정가치 조정에 붙는 세금과 영업권"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, deferred-tax, business-combination, goodwill, k-ifrs]
+    difficulty: 심화
+    angle: "K-IFRS 제1012호 문단 15(1)·19·21·21A·21B·26(3)·32A·66~68. 취득일 공정가치 조정에 붙는 이연법인세가 영업권을 바꾸는 계산, 영업권 자체에는 이연법인세부채를 인식하지 않는 이유, 취득자·피취득자 이연법인세자산의 사후 인식이 영업권과 당기손익 중 어디로 가는지를 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-204
+    title: "법인세비용 조정표 읽기 — 회계이익에 적용세율을 곱한 금액에서 법인세비용까지"
+    category: Finance
+    subcategory: disclosure
+    track: finance
+    tags: [finance, disclosure, income-tax, effective-tax-rate, k-ifrs]
+    difficulty: 중급
+    angle: "K-IFRS 제1012호 문단 79·80·81(3)·81(4)·84~86. 법인세비용과 회계이익의 관계 설명 두 형식(금액 조정, 세율 조정), 일시적차이가 조정표에 나타나지 않는 이유, 국내 세율 방식과 관할별 합산 방식, 반복되지 않는 조정 항목을 걸러 읽는 법을 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: writing

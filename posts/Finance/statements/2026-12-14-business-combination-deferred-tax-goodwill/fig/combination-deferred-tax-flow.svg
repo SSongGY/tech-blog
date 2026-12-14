@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" role="img" aria-label="사업결합에서 이연법인세가 영업권으로 이어지는 경로. 취득일에 식별가능 자산과 부채를 공정가치로 인식하면 세무기준액과의 차이가 일시적차이가 되고, 여기에 이연법인세자산과 부채를 인식한다. 이 금액이 식별가능 순자산을 바꾸므로 잔여금액인 영업권이 달라진다. 영업권 자체의 차이 가운데 최초 인식에서 생긴 것에는 이연법인세부채를 인식하지 않고, 그 뒤에 생긴 것에는 인식한다. 결합 뒤에 인식하는 이연법인세자산은 취득자 자신의 것이면 당기손익, 피취득자의 것으로 측정기간 안에 취득일 당시 사실의 새 정보로 인식하면 영업권 감소, 그 밖이면 당기손익으로 간다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="540" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">사업결합의 이연법인세가 영업권으로 이어지는 경로 (제1012호)</text>
+
+  <text x="40" y="66" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">취득일</text>
+
+  <rect x="40" y="78" width="240" height="72" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="160" y="104" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">식별가능 자산·부채</text>
+  <text x="160" y="128" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">공정가치로 인식 (문단 19)</text>
+
+  <rect x="320" y="78" width="240" height="72" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="440" y="104" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">이연법인세자산·부채</text>
+  <text x="440" y="128" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">공정가치 − 세무기준액 (문단 66)</text>
+
+  <rect x="600" y="78" width="240" height="72" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="720" y="104" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">영업권 (잔여금액)</text>
+  <text x="720" y="128" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">이전대가 − 식별가능 순자산</text>
+
+  <path d="M280 114 L316 114" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M560 114 L596 114" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <text x="40" y="196" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">영업권 자체의 가산할 일시적차이</text>
+
+  <rect x="40" y="208" width="380" height="72" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="56" y="234" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">최초 인식에서 생긴 차이</text>
+  <text x="56" y="258" font-family="sans-serif" font-size="13" fill="#1b1b1b">부채를 인식하지 않는다 (문단 15⑴·21·21A)</text>
+
+  <rect x="460" y="208" width="380" height="72" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="476" y="234" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f">그 뒤에 생긴 차이</text>
+  <text x="476" y="258" font-family="sans-serif" font-size="13" fill="#1b1b1b">부채를 인식한다 (문단 21B)</text>
+
+  <path d="M720 150 L720 176 L230 176 L230 204" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M650 176 L650 204" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <text x="40" y="326" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">결합 뒤에 인식하는 이연법인세자산</text>
+
+  <rect x="40" y="338" width="250" height="96" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="56" y="364" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">취득자 자신의 것</text>
+  <text x="56" y="388" font-family="sans-serif" font-size="13" fill="#444">문단 67</text>
+  <text x="56" y="416" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208">→ 당기손익</text>
+
+  <rect x="315" y="338" width="250" height="96" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="331" y="364" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">피취득자의 것, 측정기간 안</text>
+  <text x="331" y="388" font-family="sans-serif" font-size="13" fill="#444">취득일 당시 사실 · 문단 68⑴</text>
+  <text x="331" y="416" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f">→ 영업권 감소</text>
+
+  <rect x="590" y="338" width="250" height="96" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="606" y="364" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">피취득자의 것, 그 밖</text>
+  <text x="606" y="388" font-family="sans-serif" font-size="13" fill="#444">문단 68⑵</text>
+  <text x="606" y="416" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208">→ 당기손익</text>
+
+  <text x="40" y="480" font-family="sans-serif" font-size="13" fill="#444">취득일의 이연법인세는 영업권을 바꾸고, 그 뒤의 변동은 대부분 법인세비용을 바꾼다.</text>
+  <text x="40" y="504" font-family="sans-serif" font-size="13" fill="#444">영업권이 0이 될 때까지 줄인 뒤 남는 효익은 당기손익으로 간다 (문단 68⑴).</text>
+</svg>
