@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="법인세비용 조정표의 구조. 출발점은 회계이익에 적용세율을 곱한 금액이고 도착점은 손익계산서의 법인세비용이다. 그 사이를 조정 항목이 잇는다. 조정표에 나타나는 항목은 비과세수익, 세무상 공제되지 않는 비용, 인식하지 않은 세무상결손금의 효과, 다른 관할의 세율 차이, 세율 변경에 따른 이연법인세 재측정이다. 이연법인세를 인식한 일시적차이는 당기법인세와 이연법인세에서 서로 상쇄되므로 조정표에 나타나지 않는다. 같은 내용을 회계이익으로 나누면 적용세율에서 평균유효세율로 가는 세율 조정이 된다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="520" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">법인세비용 조정표의 구조 (제1012호 문단 81⑶)</text>
+
+  <rect x="40" y="60" width="230" height="76" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="155" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">출발: 회계이익 × 적용세율</text>
+  <text x="155" y="114" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">세율로 보면 적용세율</text>
+
+  <rect x="325" y="60" width="230" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">조정 항목</text>
+  <text x="440" y="114" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">둘이 어긋나는 원인</text>
+
+  <rect x="610" y="60" width="230" height="76" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="725" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">도착: 법인세비용</text>
+  <text x="725" y="114" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">세율로 보면 평균유효세율</text>
+
+  <path d="M270 98 L321 98" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M555 98 L606 98" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M440 136 L440 172" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="40" y="176" width="480" height="212" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="56" y="204" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">조정표에 나타나는 것</text>
+  <text x="56" y="234" font-family="sans-serif" font-size="13" fill="#1b1b1b">· 비과세수익 (−)</text>
+  <text x="56" y="262" font-family="sans-serif" font-size="13" fill="#1b1b1b">· 세무상 공제되지 않는 비용 (+)</text>
+  <text x="56" y="290" font-family="sans-serif" font-size="13" fill="#1b1b1b">· 인식하지 않은 세무상결손금의 발생 (+) · 사용 (−)</text>
+  <text x="56" y="318" font-family="sans-serif" font-size="13" fill="#1b1b1b">· 다른 관할의 세율 차이 (±)</text>
+  <text x="56" y="346" font-family="sans-serif" font-size="13" fill="#1b1b1b">· 세율 변경에 따른 이연법인세 재측정 (±)</text>
+  <text x="56" y="374" font-family="sans-serif" font-size="13" fill="#444">문단 84가 든 요인 4가지 + 문단 80⑷</text>
+
+  <rect x="560" y="176" width="280" height="212" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="576" y="204" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f">조정표에 나타나지 않는 것</text>
+  <text x="576" y="234" font-family="sans-serif" font-size="13" fill="#1b1b1b">· 이연법인세를 인식한 일시적차이</text>
+  <text x="576" y="270" font-family="sans-serif" font-size="13" fill="#444">당기법인세가 줄어든 만큼</text>
+  <text x="576" y="294" font-family="sans-serif" font-size="13" fill="#444">이연법인세비용이 생겨</text>
+  <text x="576" y="318" font-family="sans-serif" font-size="13" fill="#444">법인세비용 안에서 상쇄된다</text>
+
+  <text x="40" y="432" font-family="sans-serif" font-size="13" fill="#444">금액 조정의 각 줄을 회계이익으로 나누면 세율 조정이 된다. 두 형식은 같은 내용이다.</text>
+  <text x="40" y="456" font-family="sans-serif" font-size="13" fill="#444">평균유효세율 = 법인세비용 ÷ 회계이익 (문단 86)</text>
+  <text x="40" y="480" font-family="sans-serif" font-size="13" fill="#444">적용세율은 산출 근거를 함께 공시하고, 전기와 달라졌으면 그 이유를 설명한다 (문단 81⑶·⑷).</text>
+</svg>
