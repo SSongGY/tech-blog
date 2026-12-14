@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **990편** · 갱신 2026-12-14
+총 **991편** · 갱신 2026-12-14
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -533,10 +533,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 100편
+## 일반 (general) — 101편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-14 | [φ 누적 장애 감지기 — 고정 타임아웃 대신 하트비트 간격 분포로 의심 정도를 재기](posts/Backend/monitoring/2026-12-14-phi-accrual-failure-detector/index.md) | 중급 | Python 3.13.5, Hayashibara et al. JAIST IS-RR-2004-010 (2004-05-10), Akka 2.11.1 문서, Apache Cassandra trunk FailureDetector.java (2026-12-14 열람) | 실행 검증 |
 | 2026-12-11 | [UTF-8 디코더가 거르는 바이트열 — 과잉 길이·서로게이트·범위 초과](posts/Language/python/2026-12-11-utf8-decoder-invalid-byte-sequences/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-10 | [골롬-라이스 부호 — 작은 정수가 몰린 데이터를 파라미터 k 하나로 줄이는 원리](posts/Architecture/datastructure/2026-12-10-golomb-rice-coding-parameter-k/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-09 | [Adler-32 — CRC-32보다 빠른 체크섬이 짧은 데이터에서 약한 이유](posts/Architecture/datastructure/2026-12-09-adler32-weak-on-short-data/index.md) | 중급 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
