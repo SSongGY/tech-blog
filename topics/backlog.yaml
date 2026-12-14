@@ -10022,3 +10022,14 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-354
+    title: "빅데이터 시각화의 데이터 축소 — 구간 집계·표본 추출·M4 시계열 집계"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "화면 해상도가 축소 목표가 되는 이유, imMens의 4가지 축소 방법 비교와 데이터 타일, M4가 화소 열당 4개 레코드로 오차 없는 선 그래프를 만드는 원리를 SQLite로 검산"
+    code: none
+    origin: exam
+    status: todo
