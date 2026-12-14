@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-label="종속기업·지점·관계기업·공동약정 투자지분의 일시적차이 인식 판단. 왼쪽은 가산할 일시적차이다. 투자자가 소멸시점을 통제하고 예측가능한 미래에 소멸하지 않을 가능성이 높다는 두 조건을 모두 충족하면 이연법인세부채를 인식하지 않고 일시적차이 총액을 공시한다. 하나라도 아니면 부채를 인식한다. 종속기업과 지점은 배당정책을 통제하므로 조건을 충족할 수 있고, 관계기업은 약정이 없으면 통제하지 못하며, 공동약정은 분배시점 통제 여부를 본다. 오른쪽은 차감할 일시적차이다. 예측가능한 미래에 소멸하고 사용할 과세소득이 생길 가능성이 높다는 두 조건을 모두 충족할 때만 이연법인세자산을 인식한다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="560" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">투자지분의 일시적차이 — 부채는 예외로 빼고, 자산은 조건을 채워야 넣는다</text>
+
+  <rect x="30" y="58" width="390" height="52" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="225" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">가산할 일시적차이</text>
+  <text x="225" y="101" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">미배당이익 · 환율 변동 등 (문단 38)</text>
+
+  <rect x="460" y="58" width="390" height="52" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="655" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">차감할 일시적차이</text>
+  <text x="655" y="101" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">지분법 손실 · 손상 등</text>
+
+  <rect x="30" y="138" width="390" height="80" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="46" y="162" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">두 조건을 모두 충족하는가 (문단 39)</text>
+  <text x="46" y="186" font-family="sans-serif" font-size="13" fill="#1b1b1b">⑴ 투자자가 소멸시점을 통제한다</text>
+  <text x="46" y="208" font-family="sans-serif" font-size="13" fill="#1b1b1b">⑵ 예측가능한 미래에 소멸하지 않을 가능성이 높다</text>
+
+  <rect x="460" y="138" width="390" height="80" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="476" y="162" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">두 조건을 모두 충족하는가 (문단 44)</text>
+  <text x="476" y="186" font-family="sans-serif" font-size="13" fill="#1b1b1b">⑴ 예측가능한 미래에 소멸할 가능성이 높다</text>
+  <text x="476" y="208" font-family="sans-serif" font-size="13" fill="#1b1b1b">⑵ 사용할 과세소득이 생길 가능성이 높다</text>
+
+  <rect x="30" y="250" width="185" height="76" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="122" y="274" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">예 → 부채 인식 안 함</text>
+  <text x="122" y="296" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">일시적차이 총액</text>
+  <text x="122" y="315" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">공시 (문단 81⑹)</text>
+
+  <rect x="235" y="250" width="185" height="76" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="327" y="274" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">아니오 → 부채 인식</text>
+  <text x="327" y="296" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">회수 방식의 세율로</text>
+  <text x="327" y="315" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">측정 (문단 51)</text>
+
+  <rect x="460" y="250" width="185" height="76" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="552" y="274" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">예 → 자산 인식</text>
+  <text x="552" y="296" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">두 조건을 채운</text>
+  <text x="552" y="315" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">범위까지만</text>
+
+  <rect x="665" y="250" width="185" height="76" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="757" y="274" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">아니오 → 인식 안 함</text>
+  <text x="757" y="296" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">판단은 문단 28~31</text>
+  <text x="757" y="315" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">지침을 따른다 (45)</text>
+
+  <rect x="30" y="362" width="820" height="150" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="46" y="388" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">조건 ⑴ 소멸시점 통제를 투자 유형별로 보면</text>
+  <text x="46" y="416" font-family="sans-serif" font-size="13" fill="#1b1b1b">종속기업 · 지점 — 배당정책을 통제하므로 배당받지 않기로 결정하면 충족할 수 있다 (문단 40)</text>
+  <text x="46" y="442" font-family="sans-serif" font-size="13" fill="#1b1b1b">관계기업 — 배당정책을 결정하지 못하므로 배당하지 않는다는 약정이 없으면 부채를 인식한다 (문단 42)</text>
+  <text x="46" y="468" font-family="sans-serif" font-size="13" fill="#1b1b1b">공동약정 — 자기 몫의 분배시점을 통제하고 분배되지 않을 가능성이 높으면 인식하지 않는다 (문단 43)</text>
+  <text x="46" y="494" font-family="sans-serif" font-size="13" fill="#444">미인식 부채 금액 자체의 공시는 요구하지 않고, 계산할 수 있으면 권장한다 (문단 87)</text>
+
+  <path d="M225 110 L225 134" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M655 110 L655 134" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M160 218 L130 246" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M290 218 L320 246" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M590 218 L560 246" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M720 218 L750 246" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+</svg>
