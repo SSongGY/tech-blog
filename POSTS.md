@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **997편** · 갱신 2026-12-15
+총 **998편** · 갱신 2026-12-15
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -642,10 +642,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 180편
+## 기출문제 (exam) — 181편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-15 | [기출문제 — AI 소프트웨어 품질 보증 테스트 기법 (메타모픽 테스트, 뉴런 커버리지 테스트, 안전 반경 최대화 테스트)](posts/PE/exam/2026-12-15-ai-software-testing-metamorphic-neuron-coverage-safe-radius/index.md) | 중급 | ISTQB CT-AI Syllabus v1.0 (2021-10-01), ISO/IEC/IEEE 29119-4:2021, Pei et al., DeepXplore, SOSP 2017 (arXiv:1705.06640v4), Wu et al., Theoretical Computer Science 807 (2020) | 문서 근거 |
 | 2026-12-14 | [기출문제 — 이항 분포와 포아송 분포의 비교](posts/PE/exam/2026-12-14-binomial-vs-poisson-distribution/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods §1.3.6.6.18·§1.3.6.6.19·§6.3.3 (2012), RFC 2330 (1998-05) | 실행 검증 |
 | 2026-12-14 | [기출문제 — 빅데이터 시각화의 개념과 절차, 방법과 도구](posts/PE/exam/2026-12-14-big-data-visualization-process-methods-tools/index.md) | 중급 | Fry, Computational Information Design, MIT Ph.D. thesis (2004), Shneiderman, The Eyes Have It, CS-TR-3665 (1996-07), Heer & Agrawala, IEEE TVCG 12(5) (2006), Liu·Jiang·Heer, imMens, EuroVis 2013 (CGF 32(3)), Jugel et al., M4, PVLDB 7(10) (2014), D3 7.9.2, Vega-Lite 6.5.0, Apache ECharts 6.1, Datashader 0.19.1 (2026-12-14 확인) | 문서 근거 |
 | 2026-12-11 | [기출문제 — 릴레이션 무결성 제약의 유형·사례·구현 방법](posts/PE/exam/2026-12-11-relation-integrity-constraints-types-implementation/index.md) | 중급 | PostgreSQL 18 문서, MySQL 8.4 Reference Manual, SQL Server 2008 문서 (Data Integrity), ISO/IEC 9075-2:2023 | 문서 근거 |
