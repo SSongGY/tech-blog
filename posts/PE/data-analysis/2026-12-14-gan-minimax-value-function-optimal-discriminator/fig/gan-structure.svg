@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#52606d"/>
+    </marker>
+    <marker id="arrow-grad" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff"/>
+
+  <text x="40" y="34" font-size="17" font-weight="bold" fill="#1f2933">GAN의 구성 — 생성자 G와 판별자 D가 같은 가치 함수 V(D, G)를 반대 방향으로 민다</text>
+
+  <!-- 생성 경로 -->
+  <rect x="40" y="96" width="140" height="50" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="110" y="126" font-size="14" fill="#1f2933" text-anchor="middle">잡음 z ~ p_z</text>
+  <line x1="180" y1="121" x2="228" y2="121" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="230" y="96" width="140" height="50" fill="#e3f2ea" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="300" y="126" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">생성자 G</text>
+  <line x1="370" y1="121" x2="418" y2="121" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="420" y="96" width="170" height="50" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="505" y="126" font-size="14" fill="#1f2933" text-anchor="middle">가짜 표본 G(z)</text>
+
+  <!-- 진짜 표본 -->
+  <rect x="420" y="206" width="170" height="50" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="505" y="236" font-size="14" fill="#1f2933" text-anchor="middle">진짜 표본 x ~ p_data</text>
+
+  <!-- 판별자 -->
+  <line x1="590" y1="121" x2="668" y2="164" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="231" x2="668" y2="190" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="670" y="151" width="140" height="50" fill="#e3f2ea" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="740" y="181" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">판별자 D</text>
+  <line x1="740" y1="201" x2="740" y2="244" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="740" y="264" font-size="13" fill="#1f2933" text-anchor="middle">D(·) = 진짜일 확률</text>
+
+  <!-- 기울기 되돌림 -->
+  <path d="M740,151 L740,66 L300,66 L300,94" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-grad)"/>
+  <text x="520" y="58" font-size="13" fill="#b45309" text-anchor="middle">D를 거쳐 되돌아온 기울기로 G를 갱신 (역전파)</text>
+
+  <!-- 두 참가자의 목표 -->
+  <rect x="40" y="290" width="400" height="66" fill="#f0f7f3" stroke="#2d6a4f"/>
+  <text x="56" y="316" font-size="14" font-weight="bold" fill="#2d6a4f">D: V를 올린다 (k번)</text>
+  <text x="56" y="340" font-size="13" fill="#1f2933">log D(x) + log(1 − D(G(z))) 의 평균을 키운다</text>
+  <rect x="460" y="290" width="380" height="66" fill="#f0f7f3" stroke="#2d6a4f"/>
+  <text x="476" y="316" font-size="14" font-weight="bold" fill="#2d6a4f">G: V를 내린다 (1번)</text>
+  <text x="476" y="340" font-size="13" fill="#1f2933">log(1 − D(G(z))) 의 평균을 줄인다</text>
+</svg>

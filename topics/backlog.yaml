@@ -9856,7 +9856,7 @@ topics:
     angle: "Goodfellow 2014 원 논문의 가치 함수와 최적해(D=1/2), 모드 붕괴 같은 학습 불안정, VAE·확산 모델과의 비교"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-351
     title: "확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거"
     category: PE
