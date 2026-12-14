@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#52606d"/>
+    </marker>
+    <marker id="arrow-fail" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+
+  <text x="40" y="36" font-size="17" font-weight="bold" fill="#1f2933">RFC 6298 — RTT 표본 하나가 RTO가 되기까지, 그리고 타이머가 만료됐을 때</text>
+
+  <!-- 윗줄: 표본 → RTTVAR → SRTT -->
+  <rect x="40" y="64" width="210" height="60" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="145" y="89" font-size="14" fill="#1f2933" text-anchor="middle">ACK 도착 → RTT 표본 R′</text>
+  <text x="145" y="110" font-size="13" fill="#52606d" text-anchor="middle">재전송한 세그먼트는 제외 (3절)</text>
+  <line x1="250" y1="94" x2="298" y2="94" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="300" y="64" width="270" height="60" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="435" y="89" font-size="14" fill="#1f2933" text-anchor="middle">RTTVAR ← ¾·RTTVAR + ¼·|SRTT − R′|</text>
+  <text x="435" y="110" font-size="13" fill="#52606d" text-anchor="middle">갱신 전 SRTT로 먼저 계산 (2.3)</text>
+  <line x1="570" y1="94" x2="618" y2="94" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="620" y="64" width="220" height="60" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="730" y="89" font-size="14" fill="#1f2933" text-anchor="middle">SRTT ← ⅞·SRTT + ⅛·R′</text>
+  <text x="730" y="110" font-size="13" fill="#52606d" text-anchor="middle">그 다음에 갱신 (2.3)</text>
+  <line x1="730" y1="124" x2="730" y2="168" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 가운뎃줄: RTO → 하한 → 타이머 (오른쪽에서 왼쪽) -->
+  <rect x="620" y="170" width="220" height="60" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="730" y="195" font-size="14" fill="#1f2933" text-anchor="middle">RTO ← SRTT + max(G, 4·RTTVAR)</text>
+  <text x="730" y="216" font-size="13" fill="#52606d" text-anchor="middle">G는 시계 눈금 (2.3)</text>
+  <line x1="620" y1="200" x2="572" y2="200" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="300" y="170" width="270" height="60" fill="#fdf3e3" stroke="#b45309"/>
+  <text x="435" y="195" font-size="14" fill="#1f2933" text-anchor="middle">1초보다 작으면 1초로 올린다</text>
+  <text x="435" y="216" font-size="13" fill="#52606d" text-anchor="middle">SHOULD (2.4)</text>
+  <line x1="300" y1="200" x2="252" y2="200" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="170" width="210" height="60" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="145" y="195" font-size="14" fill="#1f2933" text-anchor="middle">재전송 타이머를 RTO로</text>
+  <text x="145" y="216" font-size="13" fill="#52606d" text-anchor="middle">새 데이터 ACK마다 재시작 (5.3)</text>
+
+  <!-- 아랫줄: 만료 -->
+  <line x1="145" y1="230" x2="145" y2="288" stroke="#9d0208" stroke-width="1.5" marker-end="url(#arrow-fail)"/>
+  <text x="157" y="264" font-size="13" fill="#9d0208">ACK보다 먼저 만료</text>
+
+  <rect x="40" y="290" width="390" height="60" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="235" y="315" font-size="14" fill="#1f2933" text-anchor="middle">가장 오래된 미확인 세그먼트를 재전송</text>
+  <text x="235" y="336" font-size="13" fill="#52606d" text-anchor="middle">(5.4)</text>
+  <line x1="430" y1="320" x2="468" y2="320" stroke="#9d0208" stroke-width="1.5" marker-end="url(#arrow-fail)"/>
+
+  <rect x="470" y="290" width="370" height="60" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="655" y="315" font-size="14" fill="#1f2933" text-anchor="middle">RTO ← RTO × 2 로 타이머 재시작</text>
+  <text x="655" y="336" font-size="13" fill="#52606d" text-anchor="middle">다음 유효 표본이 RTO를 다시 계산할 때까지 유지 (5.5·5.6)</text>
+
+  <text x="40" y="388" font-size="13" fill="#52606d">첫 측정 전 RTO = 1초 (2.1) · 첫 측정은 SRTT = R, RTTVAR = R/2 (2.2) · 상한을 두려면 60초 이상 (2.5)</text>
+</svg>

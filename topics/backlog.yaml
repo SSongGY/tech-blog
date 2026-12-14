@@ -10054,4 +10054,4 @@ topics:
     angle: "RFC 6298 의 SRTT·RTTVAR 갱신식을 그대로 구현해 RTT 표본열에 돌린다. 지연이 고르면 RTTVAR 가 줄어 RTO 가 SRTT 에 붙는 것, 1초 하한의 효과, 고정 타임아웃·SRTT 배수 방식과의 헛 재전송 횟수 차이, Karn 알고리즘과 지수 백오프를 실측한다"
     code: python
     origin: manual
-    status: writing
+    status: done
