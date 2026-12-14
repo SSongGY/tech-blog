@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-label="이연법인세를 잴 세율을 고르는 순서. 일시적차이에서 출발해 첫째, 소멸할 기간에 적용될 세율을 보고기간말까지 제정되거나 실질적으로 제정된 세법으로 정한다. 둘째, 세율이 과세소득 수준에 따라 다르면 그 기간 과세소득에 기대되는 평균세율을 쓴다. 셋째, 장부금액을 사용으로 회수하는지 매각으로 회수하는지에 맞는 세율과 세무기준액을 쓴다. 재평가한 비상각자산은 매각으로, 공정가치모형 투자부동산은 반증되지 않는 한 매각으로 회수한다고 본다. 넷째, 세율이 바뀌면 잔액을 다시 재고 그 변동은 차이가 생긴 곳에 따라 당기손익이나 기타포괄손익으로 간다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="560" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">이연법인세를 잴 세율을 고르는 순서 (제1012호)</text>
+
+  <rect x="40" y="56" width="400" height="52" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="240" y="80" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b" text-anchor="middle">일시적차이</text>
+  <text x="240" y="99" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">장부금액 − 세무기준액</text>
+
+  <rect x="40" y="136" width="400" height="64" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="56" y="160" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f">① 언제 소멸하는가 (문단 47·48)</text>
+  <text x="56" y="184" font-family="sans-serif" font-size="13" fill="#1b1b1b">그 기간 세율 · 보고기간말 제정 또는 실질적 제정</text>
+
+  <rect x="40" y="228" width="400" height="64" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="56" y="252" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f">② 세율이 소득 구간마다 다른가 (문단 49)</text>
+  <text x="56" y="276" font-family="sans-serif" font-size="13" fill="#1b1b1b">소멸 기간 과세소득에 기대되는 평균세율</text>
+
+  <rect x="40" y="320" width="400" height="64" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="56" y="344" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f">③ 어떻게 회수하는가 (문단 51·51A)</text>
+  <text x="56" y="368" font-family="sans-serif" font-size="13" fill="#1b1b1b">사용·매각 방식과 일관된 세율과 세무기준액</text>
+
+  <rect x="490" y="306" width="360" height="92" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="506" y="330" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">회수 방식을 정해 둔 두 경우</text>
+  <text x="506" y="354" font-family="sans-serif" font-size="13" fill="#1b1b1b">재평가한 비상각자산 → 매각 (문단 51B)</text>
+  <text x="506" y="378" font-family="sans-serif" font-size="13" fill="#1b1b1b">공정가치 투자부동산 → 매각 추정 (51C)</text>
+
+  <rect x="40" y="412" width="400" height="64" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="2"/>
+  <text x="56" y="436" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208">④ 세율이 바뀌면 잔액을 다시 잰다 (문단 60)</text>
+  <text x="56" y="460" font-family="sans-serif" font-size="13" fill="#1b1b1b">변동은 그 차이를 처음 인식한 곳으로 간다</text>
+
+  <rect x="490" y="404" width="170" height="52" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="575" y="428" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">당기손익</text>
+  <text x="575" y="447" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">문단 58·80⑷</text>
+
+  <rect x="680" y="404" width="170" height="52" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="765" y="428" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">기타포괄손익</text>
+  <text x="765" y="447" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">문단 61A·62</text>
+
+  <text x="40" y="520" font-family="sans-serif" font-size="13" fill="#444">할인하지 않는다 (문단 53). 세율은 일시적차이 크기와 무관하게 이연법인세 잔액을 바꾼다.</text>
+
+  <path d="M240 108 L240 132" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M240 200 L240 224" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M240 292 L240 316" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M440 352 L486 352" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M240 384 L240 408" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M440 436 L486 432" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M440 466 L765 466 L765 460" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+</svg>

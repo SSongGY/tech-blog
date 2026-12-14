@@ -10010,7 +10010,7 @@ topics:
     angle: "제1012호 47·49·51·51A·51B·51C·60·80(4). 가상 회사로 누진 구간에서 평균세율, 매각·사용 회수 방식별 세율, 세율 변경 제정 해의 재측정과 당기손익·기타포괄손익 배분을 계산"
     code: python
     origin: manual
-    status: writing
+    status: done
   - id: fin-202
     title: "종속기업·관계기업 투자의 일시적차이 — 미배당이익에 이연법인세부채를 잡지 않는 조건"
     category: Finance
@@ -10021,4 +10021,4 @@ topics:
     angle: "제1012호 38~45·81(6)·87. 가상 지주회사로 종속기업 미배당이익(소멸시점 통제+예측가능한 미래), 관계기업(배당정책 통제 불가), 차감할 일시적차이의 인식 조건, 배당 결정을 바꾼 해의 법인세비용을 계산"
     code: python
     origin: manual
-    status: writing
+    status: done
