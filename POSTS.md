@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **987편** · 갱신 2026-12-14
+총 **990편** · 갱신 2026-12-14
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -171,10 +171,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 333편
+## 기술사 (pe) — 334편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-14 | [동적 해싱 — 확장성 해싱과 선형 해싱](posts/PE/database/2026-12-14-dynamic-hashing-extendible-vs-linear/index.md) | 중급 | Ramakrishnan & Gehrke DBMS 11장 강의 슬라이드 (2002), NIST DADS linear hashing (2006-07-25 수정), PostgreSQL 16 hash index README, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법](posts/PE/data-analysis/2026-12-14-data-shapley-training-data-valuation/index.md) | 중급 | Python 3.13.5, Ghorbani & Zou, ICML 2019 (arXiv:1904.02868v2), Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
 | 2026-12-14 | [데이터 상품 가격 책정 — 버저닝·2부제·질의 기반 가격과 차익거래 방지](posts/PE/data-analysis/2026-12-14-data-product-pricing-versioning-arbitrage-free/index.md) | 중급 | Python 3.13.5, Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
 | 2026-12-11 | [양자키분배(QKD)와 QKD 네트워크](posts/PE/security/2026-12-11-qkd-bb84-qkd-network/index.md) | 중급 | ITU-T Y.3800 (2019-10), Bennett & Brassard BB84 (1984), Shor & Preskill (2000), Python 3.13.5 | 실행 검증 |
@@ -821,10 +822,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 200편
+## 주식·재무 (finance) — 202편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-14 | [종속기업·관계기업 투자의 일시적차이 — 미배당이익에 이연법인세부채를 잡지 않는 조건](posts/Finance/statements/2026-12-14-investment-in-subsidiary-temporary-difference/index.md) | 중급 | Python 3.13.5, K-IFRS 제1012호 법인세 | 실행 검증 |
+| 2026-12-14 | [이연법인세의 측정 세율 — 누진세율의 평균세율과 회수 방식에 따라 갈리는 세율](posts/Finance/statements/2026-12-14-deferred-tax-measurement-rate/index.md) | 중급 | Python 3.13.5, K-IFRS 제1012호 법인세 | 실행 검증 |
 | 2026-12-11 | [세무상결손금의 이연법인세자산 — 최근 결손 이력이 있을 때의 인식 조건과 재검토](posts/Finance/statements/2026-12-11-tax-loss-carryforward-deferred-tax-asset/index.md) | 중급 | Python 3.13.5, K-IFRS 제1012호 법인세 | 실행 검증 |
 | 2026-12-11 | [기타포괄손익에 붙는 법인세 — 재평가잉여금의 이연법인세부채와 세전·세후 표시](posts/Finance/statements/2026-12-11-oci-income-tax-revaluation-surplus/index.md) | 중급 | Python 3.13.5, K-IFRS 제1012호 법인세, K-IFRS 제1001호 재무제표 표시 | 실행 검증 |
 | 2026-12-10 | [투자부동산의 처분과 제3자 보상 — 처분손익의 대가 산정과 보험금을 손상과 따로 적는 이유](posts/Finance/statements/2026-12-10-investment-property-disposal-compensation/index.md) | 중급 | Python 3.13.5, K-IFRS 제1040호 투자부동산, K-IFRS 제1115호 고객과의 계약에서 생기는 수익, K-IFRS 제1036호 자산손상 | 실행 검증 |
