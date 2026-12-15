@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **1001편** · 갱신 2026-12-15
+총 **1004편** · 갱신 2026-12-15
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 138편
+## DB문법 (basics) — 139편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-15 | [상태 변경 이력으로 상태별 머문 시간 구하기 — LEAD로 다음 변경 시각 잡기](posts/Database/sql-basics/2026-12-15-sql-state-duration-lead-next-change/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [누진 요금 계산 — 구간 표와 조인해 구간마다 나눠 곱하기](posts/Database/sql-basics/2026-12-14-sql-tiered-pricing-split-by-band/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [동시에 열려 있던 세션의 최대치 — 시작 +1, 종료 -1 사건으로 풀어 누적 합](posts/Database/sql-basics/2026-12-14-sql-peak-concurrent-sessions-event-sweep/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-11 | [계층을 경로 문자열로 저장하기 — LIKE 접두사로 하위 전체를 한 번에](posts/Database/sql-basics/2026-12-11-sql-materialized-path-like-prefix/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -172,12 +173,13 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 337편
+## 기술사 (pe) — 338편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-15 | [포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계](posts/PE/data-analysis/2026-12-15-poisson-process-exponential-interarrival/index.md) | 중급 | Python 3.13.5, Gallager, MIT OCW 6.262 Discrete Stochastic Processes (Spring 2011) 강의 노트, RFC 2330 (1998) | 실행 검증 |
 | 2026-12-15 | [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](posts/PE/data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md) | 중급 | Python 3.13.5, Ho, Jain, Abbeel 2020 (arXiv:2006.11239), Xiao, Kreis, Vahdat 2022 (arXiv:2112.07804) | 실행 검증 |
+| 2026-12-15 | [빅데이터 시각화의 데이터 축소 — 구간 집계·표본 추출·M4 시계열 집계](posts/PE/data-analysis/2026-12-15-big-data-vis-reduction-binning-m4/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1, Liu·Jiang·Heer, imMens, EuroVis 2013 (CGF 32(3)), Jugel et al., M4, PVLDB 7(10) (2014) | 실행 검증 |
 | 2026-12-14 | [생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임](posts/PE/data-analysis/2026-12-14-gan-minimax-value-function-optimal-discriminator/index.md) | 중급 | Python 3.13.5, Goodfellow et al. 2014 (arXiv:1406.2661), NIPS 2016 Tutorial (arXiv:1701.00160) | 실행 검증 |
 | 2026-12-14 | [동적 해싱 — 확장성 해싱과 선형 해싱](posts/PE/database/2026-12-14-dynamic-hashing-extendible-vs-linear/index.md) | 중급 | Ramakrishnan & Gehrke DBMS 11장 강의 슬라이드 (2002), NIST DADS linear hashing (2006-07-25 수정), PostgreSQL 16 hash index README, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [Data Shapley — 섀플리 값으로 학습 데이터의 기여도를 재는 법](posts/PE/data-analysis/2026-12-14-data-shapley-training-data-valuation/index.md) | 중급 | Python 3.13.5, Ghorbani & Zou, ICML 2019 (arXiv:1904.02868v2), Pei, IEEE TKDE 2021 (arXiv:2009.04462v2) | 실행 검증 |
@@ -537,10 +539,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 102편
+## 일반 (general) — 103편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-15 | [Raft 리더 선출 — 선거 타임아웃의 무작위 폭이 분할 투표를 얼마나 줄이는가](posts/Architecture/distributed/2026-12-15-raft-election-timeout-split-vote/index.md) | 중급 | Python 3.13.5, Ongaro·Ousterhout, In Search of an Understandable Consensus Algorithm (Extended Version), 2014 | 실행 검증 |
 | 2026-12-14 | [TCP 재전송 타임아웃(RTO) 계산 — SRTT와 RTTVAR로 기다릴 시간을 정하는 법](posts/Backend/network/2026-12-14-tcp-rto-srtt-rttvar-rfc6298/index.md) | 중급 | Python 3.13.5, RFC 6298 (2011-06), RFC 793 (1981-09) | 실행 검증 |
 | 2026-12-14 | [φ 누적 장애 감지기 — 고정 타임아웃 대신 하트비트 간격 분포로 의심 정도를 재기](posts/Backend/monitoring/2026-12-14-phi-accrual-failure-detector/index.md) | 중급 | Python 3.13.5, Hayashibara et al. JAIST IS-RR-2004-010 (2004-05-10), Akka 2.11.1 문서, Apache Cassandra trunk FailureDetector.java (2026-12-14 열람) | 실행 검증 |
 | 2026-12-11 | [UTF-8 디코더가 거르는 바이트열 — 과잉 길이·서로게이트·범위 초과](posts/Language/python/2026-12-11-utf8-decoder-invalid-byte-sequences/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
