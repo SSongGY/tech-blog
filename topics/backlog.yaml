@@ -10154,3 +10154,14 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-358
+    title: "시장 규모 추정 TAM-SAM-SOM — 하향식·상향식 추정과 검산"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "세 층을 좁히는 조건, 하향식·상향식 대조, 상향식에 필요한 CRM·과금·로그 데이터, 1차 자료 부재와 출처별 정의 차이"
+    code: none
+    origin: exam
+    status: todo
