@@ -10099,3 +10099,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-357
+    title: "CISA 제로 트러스트 성숙도 모델 2.0 — 5기둥 22기능과 4단계 판정 기준"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "기둥별 기능과 기존·초기·향상·최적 판정 기준을 표로, 1.0 대비 바뀐 점과 국내 가이드라인 2.0 성숙도와의 차이"
+    code: none
+    origin: exam
+    status: todo
