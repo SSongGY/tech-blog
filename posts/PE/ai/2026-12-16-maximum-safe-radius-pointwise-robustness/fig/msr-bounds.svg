@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#fdfdfb"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#44403c"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="32" font-size="15" font-weight="bold" fill="#1b1b1b">최대 안전 반경 — 가장 가까운 적대적 예제까지의 거리를 위·아래에서 조인다</text>
+
+  <!-- 왼쪽: 입력 공간 -->
+  <rect x="40" y="56" width="340" height="300" rx="4" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+  <text x="52" y="316" font-size="13" fill="#57534e">입력 공간 (L∞ 거리)</text>
+
+  <path d="M122,56 L380,314 L380,56 Z" fill="#fbeaea" stroke="none"/>
+  <path d="M122,56 L380,314" fill="none" stroke="#9d0208" stroke-width="2"/>
+  <text x="296" y="110" font-size="13" fill="#9d0208">다른 클래스</text>
+  <text x="296" y="128" font-size="13" fill="#9d0208">(적대적 예제)</text>
+  <text x="52" y="338" font-size="13" fill="#57534e">결정 경계</text>
+  <line x1="114" y1="334" x2="134" y2="334" stroke="#9d0208" stroke-width="2"/>
+
+  <!-- 안전 반경 정사각형 -->
+  <rect x="88" y="146" width="124" height="124" fill="none" stroke="#2d6a4f" stroke-width="2"/>
+  <rect x="116" y="174" width="68" height="68" fill="none" stroke="#2d6a4f" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <circle cx="150" cy="208" r="5" fill="#1b1b1b"/>
+  <text x="140" y="228" font-size="13" fill="#1b1b1b">α</text>
+  <circle cx="212" cy="146" r="5" fill="#9d0208"/>
+  <text x="88" y="138" font-size="13" fill="#2d6a4f">실선 반경 = MSR</text>
+  <text x="62" y="292" font-size="13" fill="#2d6a4f">점선 반경 = 인증된 하계</text>
+
+  <!-- 오른쪽: 수직선 (0 → x=430, 0.06 → x=830) -->
+  <text x="420" y="78" font-size="14" font-weight="bold" fill="#1b1b1b">반경 수직선 (실습 값)</text>
+  <line x1="430" y1="200" x2="850" y2="200" stroke="#44403c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="426" y="224" font-size="13" fill="#57534e">0</text>
+
+  <line x1="583" y1="188" x2="583" y2="212" stroke="#2d6a4f" stroke-width="2.4"/>
+  <text x="566" y="232" font-size="13" fill="#2d6a4f">0.023</text>
+  <text x="546" y="252" font-size="13" fill="#2d6a4f">립시츠 하계</text>
+
+  <line x1="709" y1="182" x2="709" y2="200" stroke="#1b1b1b" stroke-width="2.4"/>
+  <text x="664" y="174" font-size="13" fill="#1b1b1b">MSR 0.0418</text>
+
+  <line x1="711" y1="200" x2="711" y2="214" stroke="#b45309" stroke-width="2.4"/>
+  <text x="680" y="232" font-size="13" fill="#b45309">0.0419</text>
+  <text x="672" y="252" font-size="13" fill="#b45309">공격 상계</text>
+
+  <line x1="763" y1="188" x2="763" y2="212" stroke="#b45309" stroke-width="2.4"/>
+  <text x="764" y="118" font-size="13" fill="#b45309">FMSR 0.05</text>
+  <text x="764" y="136" font-size="13" fill="#b45309">(τ = 0.01)</text>
+  <line x1="763" y1="142" x2="763" y2="186" stroke="#b45309" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <rect x="420" y="292" width="430" height="64" rx="6" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+  <text x="436" y="318" font-size="13" fill="#1b1b1b">상계 = 찾아낸 적대적 예제 하나 (공격·MCTS·FMSR)</text>
+  <text x="436" y="340" font-size="13" fill="#1b1b1b">하계 = 그 안에는 없다는 증명 (립시츠·허용 A*)</text>
+
+  <text x="40" y="396" font-size="13" fill="#1b1b1b">상계만으로는 참값에 얼마나 붙었는지 알 수 없다.</text>
+  <text x="40" y="418" font-size="13" fill="#1b1b1b">하계가 있어야 "이 반경 안의 어떤 변형에도 분류가 그대로"라고 말할 수 있다.</text>
+</svg>
