@@ -10153,4 +10153,4 @@ topics:
     angle: "제1033호 문단 5·24·52~57: 기본 EPS는 조건 충족일부터, 희석 EPS는 보고기간말을 조건기간 만료일로 가정. 목표이익 유지·주가 조건·복합 조건을 가상 회사 3년 경로로 계산"
     code: python
     origin: manual
-    status: todo
+    status: done
