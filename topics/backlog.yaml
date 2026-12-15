@@ -10131,4 +10131,4 @@ topics:
     angle: "Raft 논문 5.2절의 선출 규칙을 가짜 시계 이벤트 시뮬레이션으로 옮기고, 9.3절 실험처럼 타임아웃 폭(0·1·5·25·50·150ms)을 바꿔 가며 분할 투표 횟수와 리더 부재 시간을 센다"
     code: python
     origin: manual
-    status: writing
+    status: done

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="500" fill="#ffffff"/>
+  <text x="30" y="32" font-size="17" font-weight="bold" fill="#1f2933">Raft 선출 — 세 상태와, 타이머 간격이 메시지 지연보다 짧을 때·길 때</text>
+
+  <!-- 상태 -->
+  <rect x="60" y="62" width="170" height="44" rx="6" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="145" y="89" font-size="14" fill="#1f2933" text-anchor="middle">팔로워 Follower</text>
+  <rect x="355" y="62" width="170" height="44" rx="6" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="440" y="89" font-size="14" fill="#1f2933" text-anchor="middle">후보 Candidate</text>
+  <rect x="650" y="62" width="170" height="44" rx="6" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="735" y="89" font-size="14" fill="#1f2933" text-anchor="middle">리더 Leader</text>
+  <line x1="230" y1="76" x2="349" y2="76" stroke="#52606d" stroke-width="1.5"/>
+  <polygon points="349,71 355,76 349,81" fill="#52606d"/>
+  <text x="292" y="68" font-size="13" fill="#1f2933" text-anchor="middle">타임아웃</text>
+  <line x1="355" y1="94" x2="236" y2="94" stroke="#52606d" stroke-width="1.5"/>
+  <polygon points="236,89 230,94 236,99" fill="#52606d"/>
+  <text x="292" y="120" font-size="13" fill="#1f2933" text-anchor="middle">리더·높은 임기 발견</text>
+  <line x1="525" y1="84" x2="644" y2="84" stroke="#2d6a4f" stroke-width="1.5"/>
+  <polygon points="644,79 650,84 644,89" fill="#2d6a4f"/>
+  <text x="587" y="76" font-size="13" fill="#2d6a4f" text-anchor="middle">과반 득표</text>
+  <path d="M 410 106 C 410 140, 470 140, 470 106" fill="none" stroke="#9d0208" stroke-width="1.5"/>
+  <polygon points="465,112 470,106 475,112" fill="#9d0208"/>
+  <text x="482" y="136" font-size="13" fill="#9d0208" text-anchor="start">타임아웃 → 임기+1, 새 선거</text>
+  <path d="M 735 106 C 735 185, 145 185, 145 112" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="140,118 145,110 150,118" fill="#52606d"/>
+  <text x="748" y="130" font-size="13" fill="#52606d" text-anchor="start">높은 임기 발견</text>
+
+  <!-- 패널 A: 분할 투표 -->
+  <text x="30" y="196" font-size="14" font-weight="bold" fill="#9d0208">① 무작위 폭이 좁다 — 둘째 타이머가 첫 후보의 요청보다 먼저 깬다</text>
+  <g font-size="13" fill="#52606d" text-anchor="end">
+    <text x="90" y="224">S1</text><text x="90" y="248">S2</text><text x="90" y="272">S3</text><text x="90" y="296">S4</text>
+  </g>
+  <g stroke="#cbd2d9"><line x1="100" y1="220" x2="620" y2="220"/><line x1="100" y1="244" x2="620" y2="244"/><line x1="100" y1="268" x2="620" y2="268"/><line x1="100" y1="292" x2="620" y2="292"/></g>
+  <circle cx="200" cy="220" r="6" fill="#b45309"/>
+  <circle cx="212" cy="244" r="6" fill="#b45309"/>
+  <line x1="200" y1="220" x2="262" y2="268" stroke="#52606d" stroke-width="1.5"/>
+  <polygon points="257,268 265,270 261,262" fill="#52606d"/>
+  <line x1="212" y1="244" x2="274" y2="292" stroke="#52606d" stroke-width="1.5"/>
+  <polygon points="269,292 277,294 273,286" fill="#52606d"/>
+  <line x1="200" y1="220" x2="250" y2="244" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="300" y="250" font-size="13" fill="#9d0208" text-anchor="start">S2는 이미 자기에게 투표 → 거절</text>
+  <text x="300" y="274" font-size="13" fill="#1f2933" text-anchor="start">S3 → S1에 투표</text>
+  <text x="300" y="298" font-size="13" fill="#1f2933" text-anchor="start">S4 → S2에 투표</text>
+  <rect x="640" y="214" width="210" height="84" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="745" y="244" font-size="13" fill="#9d0208" text-anchor="middle">S1 2표 : S2 2표</text>
+  <text x="745" y="268" font-size="13" fill="#9d0208" text-anchor="middle">과반 3 미달 = 분할 투표</text>
+  <text x="745" y="290" font-size="13" fill="#9d0208" text-anchor="middle">다음 타임아웃까지 리더 없음</text>
+
+  <!-- 패널 B: 한 번에 선출 -->
+  <text x="30" y="340" font-size="14" font-weight="bold" fill="#2d6a4f">② 무작위 폭이 넓다 — 첫 후보의 요청이 다른 타이머보다 먼저 닿는다</text>
+  <g font-size="13" fill="#52606d" text-anchor="end">
+    <text x="90" y="368">S1</text><text x="90" y="392">S2</text><text x="90" y="416">S3</text><text x="90" y="440">S4</text>
+  </g>
+  <g stroke="#cbd2d9"><line x1="100" y1="364" x2="620" y2="364"/><line x1="100" y1="388" x2="620" y2="388"/><line x1="100" y1="412" x2="620" y2="412"/><line x1="100" y1="436" x2="620" y2="436"/></g>
+  <circle cx="200" cy="364" r="6" fill="#b45309"/>
+  <line x1="200" y1="364" x2="248" y2="388" stroke="#2d6a4f" stroke-width="1.5"/>
+  <line x1="200" y1="364" x2="256" y2="412" stroke="#2d6a4f" stroke-width="1.5"/>
+  <line x1="200" y1="364" x2="252" y2="436" stroke="#2d6a4f" stroke-width="1.5"/>
+  <circle cx="420" cy="388" r="6" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="434" y="393" font-size="13" fill="#b45309" text-anchor="start">S2 원래 타이머(다시 건다)</text>
+  <circle cx="310" cy="364" r="7" fill="#2d6a4f"/>
+  <text x="324" y="369" font-size="13" fill="#2d6a4f" text-anchor="start">S1 리더 (4표)</text>
+  <rect x="640" y="358" width="210" height="84" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="745" y="388" font-size="13" fill="#2d6a4f" text-anchor="middle">타이머 간격 &gt; 한 방향 지연</text>
+  <text x="745" y="412" font-size="13" fill="#2d6a4f" text-anchor="middle">→ 첫 선거에서 끝난다</text>
+
+  <text x="30" y="478" font-size="13" fill="#52606d">● 타이머 만료(후보가 됨)   선: RequestVote   가로축: 시간</text>
+</svg>
