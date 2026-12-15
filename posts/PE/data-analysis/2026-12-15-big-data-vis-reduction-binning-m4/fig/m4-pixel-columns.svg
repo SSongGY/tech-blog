@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="460" fill="#ffffff"/>
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1f2933">M4 — 화소 열마다 첫·최소·최대·마지막 4개 레코드만 남긴다</text>
+
+  <!-- 화소 열 두 개 -->
+  <rect x="40" y="70" width="240" height="220" fill="#f5f7fa" stroke="#9aa5b1"/>
+  <rect x="280" y="70" width="240" height="220" fill="#f5f7fa" stroke="#9aa5b1"/>
+  <text x="160" y="62" font-size="13" fill="#52606d" text-anchor="middle">화소 열 i</text>
+  <text x="400" y="62" font-size="13" fill="#52606d" text-anchor="middle">화소 열 i+1</text>
+
+  <!-- 원본 선 -->
+  <polyline points="55,180 80,150 100,200 130,110 160,170 190,250 220,190 265,160 295,175 325,140 355,120 385,210 420,265 450,200 480,150 505,135"
+            fill="none" stroke="#9aa5b1" stroke-width="1.5"/>
+  <!-- 버려지는 점 -->
+  <g fill="#9aa5b1">
+    <circle cx="80" cy="150" r="3"/><circle cx="100" cy="200" r="3"/><circle cx="160" cy="170" r="3"/><circle cx="220" cy="190" r="3"/>
+    <circle cx="325" cy="140" r="3"/><circle cx="385" cy="210" r="3"/><circle cx="450" cy="200" r="3"/><circle cx="480" cy="150" r="3"/>
+  </g>
+  <!-- 남기는 4개 -->
+  <g fill="#2d6a4f">
+    <circle cx="55" cy="180" r="6"/><circle cx="130" cy="110" r="6"/><circle cx="190" cy="250" r="6"/><circle cx="265" cy="160" r="6"/>
+    <circle cx="295" cy="175" r="6"/><circle cx="355" cy="120" r="6"/><circle cx="420" cy="265" r="6"/><circle cx="505" cy="135" r="6"/>
+  </g>
+  <text x="58" y="202" font-size="13" fill="#2d6a4f" text-anchor="start">첫</text>
+  <text x="130" y="98" font-size="13" fill="#2d6a4f" text-anchor="middle">최대</text>
+  <text x="190" y="276" font-size="13" fill="#2d6a4f" text-anchor="middle">최소</text>
+  <text x="246" y="146" font-size="13" fill="#2d6a4f" text-anchor="middle">마지막</text>
+  <text x="300" y="200" font-size="13" fill="#2d6a4f" text-anchor="start">첫</text>
+  <text x="355" y="108" font-size="13" fill="#2d6a4f" text-anchor="middle">최대</text>
+  <text x="420" y="286" font-size="13" fill="#2d6a4f" text-anchor="middle">최소</text>
+  <text x="505" y="122" font-size="13" fill="#2d6a4f" text-anchor="middle">마지막</text>
+  <!-- 열 사이 선 -->
+  <line x1="265" y1="160" x2="295" y2="175" stroke="#b45309" stroke-width="4"/>
+
+  <!-- 설명 -->
+  <rect x="545" y="70" width="305" height="64" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="557" y="94" font-size="13" fill="#1f2933">열 안의 화소는 최소~최대 사이 세로 줄</text>
+  <text x="557" y="118" font-size="13" fill="#1f2933">→ 최소·최대 행이 정한다 (보조정리 1·2)</text>
+  <rect x="545" y="146" width="305" height="64" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="557" y="170" font-size="13" fill="#1f2933">열과 열을 잇는 선은 하나뿐</text>
+  <text x="557" y="194" font-size="13" fill="#1f2933">→ 앞 열 마지막 ↔ 다음 열 첫 행 (정리 1)</text>
+  <rect x="545" y="222" width="305" height="68" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="557" y="246" font-size="13" fill="#1f2933">열마다 4개면 원본과 같은 그림</text>
+  <text x="557" y="270" font-size="13" fill="#1f2933">→ 필요한 행은 많아야 4·w (정리 2)</text>
+
+  <!-- 질의 흐름 -->
+  <rect x="40" y="330" width="230" height="96" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="155" y="358" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="middle">① 묶기</text>
+  <text x="155" y="384" font-size="13" fill="#1f2933" text-anchor="middle">k = round(w·(t−t1)/(t2−t1))</text>
+  <text x="155" y="408" font-size="13" fill="#1f2933" text-anchor="middle">화소 열 = 그룹</text>
+  <rect x="325" y="330" width="230" height="96" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="440" y="358" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="middle">② 집계</text>
+  <text x="440" y="384" font-size="13" fill="#1f2933" text-anchor="middle">min(v), max(v)</text>
+  <text x="440" y="408" font-size="13" fill="#1f2933" text-anchor="middle">min(t), max(t)</text>
+  <rect x="610" y="330" width="240" height="96" fill="#e3f2ea" stroke="#2d6a4f"/>
+  <text x="730" y="358" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="middle">③ 원본과 다시 조인</text>
+  <text x="730" y="384" font-size="13" fill="#1f2933" text-anchor="middle">값·시각이 같은 행을 꺼낸다</text>
+  <text x="730" y="408" font-size="13" fill="#1f2933" text-anchor="middle">O(n), 결과 ≤ 4·w 행</text>
+  <line x1="270" y1="378" x2="319" y2="378" stroke="#52606d" stroke-width="2"/>
+  <polygon points="319,372 325,378 319,384" fill="#52606d"/>
+  <line x1="555" y1="378" x2="604" y2="378" stroke="#52606d" stroke-width="2"/>
+  <polygon points="604,372 610,378 604,384" fill="#52606d"/>
+</svg>
