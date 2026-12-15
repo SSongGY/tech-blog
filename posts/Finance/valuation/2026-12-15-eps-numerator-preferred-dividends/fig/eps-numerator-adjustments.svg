@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="기본주당이익의 분자를 구하는 순서. 지배기업 소유주 귀속 당기순손익에서 자본으로 분류된 우선주의 몫을 세 번 조정한다. 첫째, 당기와 관련된 우선주 배당을 뺀다. 비누적적은 결의된 금액, 누적적은 결의와 무관하게 당기분이다. 둘째, 할증배당우선주의 할인발행차금 상각액을 뺀다. 셋째, 우선주를 재매입하거나 조기 전환을 유도할 때 장부금액이나 원래 조건을 넘는 대가는 빼고, 장부금액보다 적게 준 차이는 더한다. 결과가 보통주 귀속 당기순손익이다. 부채로 분류된 우선주의 배당은 이미 이자비용으로 순손익에서 빠져 있어 다시 빼지 않는다">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="500" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">기본주당이익의 분자 — 자본 분류 우선주의 몫을 빼는 순서 (제1033호 문단 12~18)</text>
+
+  <rect x="40" y="58" width="300" height="60" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="2"/>
+  <text x="190" y="84" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">지배기업 소유주 귀속</text>
+  <text x="190" y="106" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">당기순손익</text>
+
+  <rect x="40" y="152" width="300" height="76" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="56" y="178" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">① − 당기 우선주 배당 (문단 14)</text>
+  <text x="56" y="202" font-family="sans-serif" font-size="13" fill="#1b1b1b">비누적적: 당기분으로 결의된 금액</text>
+  <text x="56" y="222" font-family="sans-serif" font-size="13" fill="#1b1b1b">누적적: 결의와 무관하게 당기분</text>
+
+  <rect x="40" y="262" width="300" height="60" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="56" y="288" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">② − 할인발행차금 상각 (문단 15)</text>
+  <text x="56" y="310" font-family="sans-serif" font-size="13" fill="#1b1b1b">무배당 기간에도 유효이자율로</text>
+
+  <rect x="40" y="356" width="300" height="60" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="56" y="382" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">③ ± 정산 차액 (문단 16~18)</text>
+  <text x="56" y="404" font-family="sans-serif" font-size="13" fill="#1b1b1b">재매입·조기전환 유도 대가와의 차이</text>
+
+  <rect x="40" y="440" width="300" height="44" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="190" y="468" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">= 보통주 귀속 당기순손익</text>
+
+  <path d="M190 118 L190 148" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M190 228 L190 258" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M190 322 L190 352" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M190 416 L190 436" stroke="#444" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="400" y="152" width="440" height="76" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="416" y="178" font-family="sans-serif" font-size="13" fill="#1b1b1b">누적적 우선주의 전기분을 당기에 지급해도 빼지 않는다.</text>
+  <text x="416" y="200" font-family="sans-serif" font-size="13" fill="#1b1b1b">그 몫은 이미 전기 분자에서 빠졌다.</text>
+  <text x="416" y="222" font-family="sans-serif" font-size="13" fill="#444">→ 빼는 기준은 현금 지급이 아니라 귀속 기간</text>
+  <path d="M396 190 L344 190" stroke="#444" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+
+  <rect x="400" y="262" width="440" height="60" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="416" y="288" font-family="sans-serif" font-size="13" fill="#1b1b1b">상각액은 이익잉여금에 가감하고 우선주 배당으로 본다.</text>
+  <text x="416" y="310" font-family="sans-serif" font-size="13" fill="#444">→ 현금이 나가지 않아도 분자가 줄어든다</text>
+  <path d="M396 292 L344 292" stroke="#444" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+
+  <rect x="400" y="356" width="440" height="60" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <text x="416" y="382" font-family="sans-serif" font-size="13" fill="#9d0208">더 줬으면 뺀다 (16·17)</text>
+  <text x="600" y="382" font-family="sans-serif" font-size="13" fill="#2d6a4f">덜 줬으면 더한다 (18)</text>
+  <text x="416" y="404" font-family="sans-serif" font-size="13" fill="#444">→ 우선주 주주와 보통주 주주 사이의 이전</text>
+  <path d="M396 386 L344 386" stroke="#444" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+
+  <rect x="400" y="58" width="440" height="60" rx="6" fill="#ffffff" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="416" y="84" font-family="sans-serif" font-size="13" fill="#1b1b1b">부채로 분류된 우선주의 배당은 이자비용으로</text>
+  <text x="416" y="106" font-family="sans-serif" font-size="13" fill="#1b1b1b">이미 순손익에서 빠졌다. 다시 빼지 않는다 (문단 13).</text>
+</svg>

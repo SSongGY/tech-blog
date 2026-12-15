@@ -10132,3 +10132,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-205
+    title: "기본주당이익의 분자 — 누적적·비누적적 우선주 배당과 우선주 재매입 차액"
+    category: Finance
+    subcategory: valuation
+    track: finance
+    tags: [finance, eps, preferred-share, dividend]
+    difficulty: 중급
+    angle: "제1033호 문단 12~18: 비누적적은 결의분, 누적적은 결의 여부와 무관하게 당기분만 차감, 할증배당우선주 상각, 재매입·조기전환 유도 대가 초과분 차감과 장부금액 초과 가산을 가상 회사로 계산"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-206
+    title: "조건부발행보통주 — 목표이익·주가 조건이 주당이익에 들어가는 시점"
+    category: Finance
+    subcategory: valuation
+    track: finance
+    tags: [finance, eps, diluted-eps, contingent-shares]
+    difficulty: 중급
+    angle: "제1033호 문단 5·24·52~57: 기본 EPS는 조건 충족일부터, 희석 EPS는 보고기간말을 조건기간 만료일로 가정. 목표이익 유지·주가 조건·복합 조건을 가상 회사 3년 경로로 계산"
+    code: python
+    origin: manual
+    status: todo
