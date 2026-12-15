@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1008편** · 갱신 2026-12-16
+총 **1010편** · 갱신 2026-12-16
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -173,10 +173,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 338편
+## 기술사 (pe) — 340편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-16 | [신경망 커버리지 척도 — 뉴런·임계값·부호 변경·값 변경·부호-부호 커버리지](posts/PE/software-engineering/2026-12-16-neural-network-coverage-criteria/index.md) | 중급 | Python 3.13.5, ISTQB CT-AI Syllabus v1.0 (2021-10-01), Pei et al., DeepXplore, SOSP 2017, Sun et al., Testing Deep Neural Networks, arXiv:1803.04792v4 | 실행 검증 |
+| 2026-12-16 | [최대 안전 반경(MSR)과 DNN 점별 강건성 검증](posts/PE/ai/2026-12-16-maximum-safe-radius-pointwise-robustness/index.md) | 중급 | Python 3.13.5, Wu et al., Theoretical Computer Science 807 (2020), arXiv:1807.03571v2 | 실행 검증 |
 | 2026-12-15 | [포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계](posts/PE/data-analysis/2026-12-15-poisson-process-exponential-interarrival/index.md) | 중급 | Python 3.13.5, Gallager, MIT OCW 6.262 Discrete Stochastic Processes (Spring 2011) 강의 노트, RFC 2330 (1998) | 실행 검증 |
 | 2026-12-15 | [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](posts/PE/data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md) | 중급 | Python 3.13.5, Ho, Jain, Abbeel 2020 (arXiv:2006.11239), Xiao, Kreis, Vahdat 2022 (arXiv:2112.07804) | 실행 검증 |
 | 2026-12-15 | [빅데이터 시각화의 데이터 축소 — 구간 집계·표본 추출·M4 시계열 집계](posts/PE/data-analysis/2026-12-15-big-data-vis-reduction-binning-m4/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1, Liu·Jiang·Heer, imMens, EuroVis 2013 (CGF 32(3)), Jugel et al., M4, PVLDB 7(10) (2014) | 실행 검증 |
