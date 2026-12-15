@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="880" height="440" fill="#fbfaf7"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#1f2937">터크만 사다리 — 단계마다 집단 구조와 과업 활동이 함께 오른다</text>
+
+  <!-- 계단: 왼쪽 아래에서 오른쪽 위로, 해산기만 내려온다 -->
+  <g stroke-width="1.6">
+    <rect x="24"  y="250" width="160" height="110" rx="6" fill="#e5e7eb" stroke="#374151"/>
+    <rect x="192" y="200" width="160" height="110" rx="6" fill="#fff7ed" stroke="#b45309"/>
+    <rect x="360" y="150" width="160" height="110" rx="6" fill="#eef5f1" stroke="#2d6a4f"/>
+    <rect x="528" y="100" width="160" height="110" rx="6" fill="#eef5f1" stroke="#2d6a4f"/>
+    <rect x="696" y="200" width="160" height="110" rx="6" fill="#e5e7eb" stroke="#374151" stroke-dasharray="6 4"/>
+  </g>
+
+  <g font-size="14" font-weight="bold" text-anchor="middle">
+    <text x="104" y="274" fill="#111827">① 형성기</text>
+    <text x="272" y="224" fill="#b45309">② 혼돈기</text>
+    <text x="440" y="174" fill="#14532d">③ 규범기</text>
+    <text x="608" y="124" fill="#14532d">④ 성취기</text>
+    <text x="776" y="224" fill="#111827">⑤ 해산기</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#6b7280">
+    <text x="104" y="292">Forming</text>
+    <text x="272" y="242">Storming</text>
+    <text x="440" y="192">Norming</text>
+    <text x="608" y="142">Performing</text>
+    <text x="776" y="242">Adjourning</text>
+  </g>
+
+  <!-- 구조(위)·과업(아래) 한 줄씩 -->
+  <g font-size="13" text-anchor="middle" fill="#374151">
+    <text x="104" y="318">구조: 시험과 의존</text>
+    <text x="104" y="340">과업: 과업 파악</text>
+    <text x="272" y="268">구조: 집단 내 갈등</text>
+    <text x="272" y="290">과업: 감정적 반응</text>
+    <text x="440" y="218">구조: 응집력 형성</text>
+    <text x="440" y="240">과업: 의견 공개 교환</text>
+    <text x="608" y="168">구조: 기능적 역할 관계</text>
+    <text x="608" y="190">과업: 해결책 도출</text>
+    <text x="776" y="268">관계 종료,</text>
+    <text x="776" y="290">과업 완료</text>
+  </g>
+
+  <!-- 단계 사이 화살표 -->
+  <g stroke="#6b7280" stroke-width="1.5" fill="none">
+    <path d="M184 262 L192 250"/>
+    <path d="M352 212 L360 200"/>
+    <path d="M520 162 L528 150"/>
+    <path d="M688 160 L696 210" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- 아래 설명 -->
+  <line x1="20" y1="380" x2="860" y2="380" stroke="#d1d5db" stroke-width="1"/>
+  <text x="20" y="402" font-size="13" fill="#374151">①~④는 Tuckman(1965), ⑤는 Tuckman·Jensen(1977). 칸마다 위 줄은 집단 구조, 아래 줄은 과업 활동 영역이다.</text>
+  <text x="20" y="424" font-size="13" fill="#6b7280">④에서 두 영역이 하나로 모여, 구조 문제에 쓰이던 에너지가 과업으로 옮겨 간다(원 논문 요약 절).</text>
+</svg>
