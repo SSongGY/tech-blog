@@ -10087,7 +10087,7 @@ topics:
     angle: "코드 커버리지가 DNN에서 뜻을 잃는 이유, DeepXplore의 뉴런 커버리지 정의와 ISTQB CT-AI 5가지 척도, 작은 신경망으로 척도별 수치를 직접 계산해 차이를 보인다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-356
     title: "최대 안전 반경(MSR)과 DNN 점별 강건성 검증"
     category: PE
@@ -10098,7 +10098,7 @@ topics:
     angle: "적대적 예제 탐색이 상계만 주는 이유, 립시츠 연속성과 격자 이산화로 하계를 구하는 원리, 검증과 테스트의 보장 수준 차이"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-357
     title: "CISA 제로 트러스트 성숙도 모델 2.0 — 5기둥 22기능과 4단계 판정 기준"
     category: PE
