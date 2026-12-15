@@ -1,0 +1,156 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-15-sql-state-duration-lead-next-change
+# 명령      : python state_duration.py
+# 수행 시각 : 2026-12-15 19:09 (대한민국 표준시)
+# 소요      : 0.2초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 선언 환경 : SQLite 3.49.1, Python 3.13.5
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+기준 시각 AS_OF = 2026-12-08 00:00, 집계 기간 = [2026-12-01 00:00, 2026-12-08 00:00)
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[ticket_status_log]  10행
+  컬럼       | 타입    | 제약
+  -----------+---------+------------
+  ticket_id  | INTEGER | PK NOT NULL
+  status     | TEXT    | NOT NULL
+  changed_at | TEXT    | PK NOT NULL
+
+  ticket_id | status      | changed_at
+  ----------+-------------+-----------------
+          1 | open        | 2026-12-01 09:00
+          1 | in_progress | 2026-12-01 13:00
+          1 | in_progress | 2026-12-02 10:00
+          1 | resolved    | 2026-12-03 09:00
+          2 | open        | 2026-11-29 15:00
+          2 | in_progress | 2026-12-02 09:00
+          2 | open        | 2026-12-04 09:00
+          2 | in_progress | 2026-12-05 09:00
+          3 | open        | 2026-12-06 10:00
+          3 | open        | 2026-12-06 18:00
+
+[1] LEAD 로 다음 변경 시각을 끝으로 붙인다
+      ticket_id | status      | started_at       | ended_at
+      ----------+-------------+------------------+-----------------
+              1 | open        | 2026-12-01 09:00 | 2026-12-01 13:00
+              1 | in_progress | 2026-12-01 13:00 | 2026-12-02 10:00
+              1 | in_progress | 2026-12-02 10:00 | 2026-12-03 09:00
+              1 | resolved    | 2026-12-03 09:00 | NULL
+              2 | open        | 2026-11-29 15:00 | 2026-12-02 09:00
+              2 | in_progress | 2026-12-02 09:00 | 2026-12-04 09:00
+              2 | open        | 2026-12-04 09:00 | 2026-12-05 09:00
+              2 | in_progress | 2026-12-05 09:00 | NULL
+              3 | open        | 2026-12-06 10:00 | 2026-12-06 18:00
+              3 | open        | 2026-12-06 18:00 | NULL
+    (10행)
+
+[1-1] PARTITION BY 를 빼면 — 티켓 경계를 넘어 다음 티켓의 첫 시각이 붙는다
+      ticket_id | status      | started_at       | ended_at
+      ----------+-------------+------------------+-----------------
+              1 | open        | 2026-12-01 09:00 | 2026-12-01 13:00
+              1 | in_progress | 2026-12-01 13:00 | 2026-12-02 10:00
+              1 | in_progress | 2026-12-02 10:00 | 2026-12-03 09:00
+              1 | resolved    | 2026-12-03 09:00 | 2026-11-29 15:00
+              2 | open        | 2026-11-29 15:00 | 2026-12-02 09:00
+              2 | in_progress | 2026-12-02 09:00 | 2026-12-04 09:00
+              2 | open        | 2026-12-04 09:00 | 2026-12-05 09:00
+              2 | in_progress | 2026-12-05 09:00 | 2026-12-06 10:00
+              3 | open        | 2026-12-06 10:00 | 2026-12-06 18:00
+              3 | open        | 2026-12-06 18:00 | NULL
+    (10행)
+
+[2] 상태별 합계 — 끝이 NULL 인 행은 sum() 에서 빠진다
+      ticket_id | status      | rows_in | closed_rows | hours
+      ----------+-------------+---------+-------------+------
+              1 | in_progress |       2 |           2 |  44.0
+              1 | open        |       1 |           1 |   4.0
+              1 | resolved    |       1 |           0 |  NULL
+              2 | in_progress |       2 |           1 |  48.0
+              2 | open        |       2 |           2 |  90.0
+              3 | open        |       2 |           1 |   8.0
+    (6행)
+
+[3] 끝을 기준 시각으로 막는다 — coalesce(LEAD(...), AS_OF)
+      ticket_id | status      | visits | hours
+      ----------+-------------+--------+------
+              1 | in_progress |      2 |  44.0
+              1 | open        |      1 |   4.0
+              1 | resolved    |      1 | 111.0
+              2 | in_progress |      2 | 111.0
+              2 | open        |      2 |  90.0
+              3 | open        |      2 |  38.0
+    (6행)
+
+[4] 같은 상태 연속 기록 — 앞 행과 상태가 같으면 keep_row = 0
+      ticket_id | status      | changed_at       | prev_status | keep_row
+      ----------+-------------+------------------+-------------+---------
+              1 | open        | 2026-12-01 09:00 | NULL        |        1
+              1 | in_progress | 2026-12-01 13:00 | open        |        1
+              1 | in_progress | 2026-12-02 10:00 | in_progress |        0
+              1 | resolved    | 2026-12-03 09:00 | in_progress |        1
+              2 | open        | 2026-11-29 15:00 | NULL        |        1
+              2 | in_progress | 2026-12-02 09:00 | open        |        1
+              2 | open        | 2026-12-04 09:00 | in_progress |        1
+              2 | in_progress | 2026-12-05 09:00 | open        |        1
+              3 | open        | 2026-12-06 10:00 | NULL        |        1
+              3 | open        | 2026-12-06 18:00 | open        |        0
+    (10행)
+
+[4-1] IS NOT 대신 != 로 거르면 — 남는 행 수 (IS NOT 은 8행)
+      ticket_id | status      | changed_at
+      ----------+-------------+-----------------
+              1 | in_progress | 2026-12-01 13:00
+              1 | resolved    | 2026-12-03 09:00
+              2 | in_progress | 2026-12-02 09:00
+              2 | open        | 2026-12-04 09:00
+              2 | in_progress | 2026-12-05 09:00
+    (5행)
+
+[5] 접기 + 기준 시각 + 집계 기간으로 자르기
+      ticket_id | status      | visits | hours
+      ----------+-------------+--------+------
+              1 | in_progress |      1 |  44.0
+              1 | open        |      1 |   4.0
+              1 | resolved    |      1 | 111.0
+              2 | in_progress |      2 | 111.0
+              2 | open        |      2 |  57.0
+              3 | open        |      1 |  38.0
+    (6행)
+
+[6] SQL 결과와 파이썬 반복문 계산 대조
+      ticket_id | status      | visits(SQL) | hours(SQL) | visits(파이썬) | hours(파이썬) | 일치
+      ----------+-------------+-------------+------------+----------------+---------------+-----
+              1 | in_progress |           1 |       44.0 |              1 |          44.0 | True
+              1 | open        |           1 |        4.0 |              1 |           4.0 | True
+              1 | resolved    |           1 |      111.0 |              1 |         111.0 | True
+              2 | in_progress |           2 |      111.0 |              2 |         111.0 | True
+              2 | open        |           2 |       57.0 |              2 |          57.0 | True
+              3 | open        |           1 |       38.0 |              1 |          38.0 | True
+    파이썬 쪽 (티켓, 상태) 조합 6개, SQL 쪽 6개
+
+[7] 실행계획 — [5] 질의
+    QUERY PLAN
+    |--CO-ROUTINE intervals
+    |  |--CO-ROUTINE (subquery-6)
+    |  |  |--CO-ROUTINE marked
+    |  |  |  |--CO-ROUTINE (subquery-7)
+    |  |  |  |  `--SCAN ticket_status_log USING INDEX sqlite_autoindex_ticket_status_log_1
+    |  |  |  `--SCAN (subquery-7)
+    |  |  |--SCAN marked
+    |  |  `--USE TEMP B-TREE FOR ORDER BY
+    |  `--SCAN (subquery-6)
+    |--SCAN intervals
+    `--USE TEMP B-TREE FOR GROUP BY

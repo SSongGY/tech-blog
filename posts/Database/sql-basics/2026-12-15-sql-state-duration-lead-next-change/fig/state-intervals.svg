@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1f2933">변경 시각 → LEAD 로 다음 변경 시각을 붙여 구간을 만든다 (티켓 1·2)</text>
+
+  <!-- 눈금: 11-29 00:00 = x 100, 1시간 = 10/3 px, 12-08 00:00 = x 820 -->
+  <line x1="260" y1="56" x2="260" y2="262" stroke="#b45309" stroke-dasharray="5 3"/>
+  <text x="264" y="70" font-size="13" fill="#b45309" text-anchor="start">집계 기간 시작 12-01 00:00</text>
+  <line x1="820" y1="56" x2="820" y2="262" stroke="#b45309" stroke-dasharray="5 3"/>
+  <text x="816" y="70" font-size="13" fill="#b45309" text-anchor="end">AS_OF = 기간 끝 12-08 00:00</text>
+
+  <!-- 티켓 1 -->
+  <text x="90" y="126" font-size="14" fill="#1f2933" text-anchor="end">티켓 1</text>
+  <rect x="290" y="106" width="13" height="30" fill="#cbd2d9" stroke="#52606d"/>
+  <text x="296" y="98" font-size="13" fill="#1f2933" text-anchor="middle">open 4h</text>
+  <rect x="303" y="106" width="147" height="30" fill="#9fb3c8" stroke="#52606d"/>
+  <text x="376" y="126" font-size="13" fill="#1f2933" text-anchor="middle">in_progress 44h</text>
+  <line x1="373" y1="136" x2="373" y2="145" stroke="#b45309" stroke-width="3"/>
+  <text x="373" y="158" font-size="13" fill="#b45309" text-anchor="middle">같은 상태 재기록 → 접는다</text>
+  <rect x="450" y="106" width="370" height="30" fill="#627d98" stroke="#52606d"/>
+  <text x="635" y="126" font-size="13" fill="#ffffff" text-anchor="middle">resolved 111h — LEAD 가 NULL 이라 AS_OF 로 막음</text>
+
+  <!-- 티켓 2 -->
+  <text x="90" y="206" font-size="14" fill="#1f2933" text-anchor="end">티켓 2</text>
+  <rect x="150" y="186" width="110" height="30" fill="#fbeaea" stroke="#9d0208" stroke-dasharray="4 2"/>
+  <text x="205" y="206" font-size="13" fill="#9d0208" text-anchor="middle">기간 밖 33h</text>
+  <rect x="260" y="186" width="110" height="30" fill="#cbd2d9" stroke="#52606d"/>
+  <text x="315" y="206" font-size="13" fill="#1f2933" text-anchor="middle">open 33h</text>
+  <rect x="370" y="186" width="160" height="30" fill="#9fb3c8" stroke="#52606d"/>
+  <text x="450" y="206" font-size="13" fill="#1f2933" text-anchor="middle">in_progress 48h</text>
+  <rect x="530" y="186" width="80" height="30" fill="#cbd2d9" stroke="#52606d"/>
+  <text x="570" y="206" font-size="13" fill="#1f2933" text-anchor="middle">open 24h</text>
+  <rect x="610" y="186" width="210" height="30" fill="#9fb3c8" stroke="#52606d"/>
+  <text x="715" y="206" font-size="13" fill="#1f2933" text-anchor="middle">in_progress 63h</text>
+  <text x="205" y="236" font-size="13" fill="#9d0208" text-anchor="middle">max(시작, 기간 시작)</text>
+
+  <!-- 시간 축 -->
+  <line x1="100" y1="262" x2="820" y2="262" stroke="#52606d"/>
+  <text x="100" y="282" font-size="13" fill="#52606d" text-anchor="middle">11-29</text>
+  <text x="260" y="282" font-size="13" fill="#52606d" text-anchor="middle">12-01</text>
+  <text x="420" y="282" font-size="13" fill="#52606d" text-anchor="middle">12-03</text>
+  <text x="580" y="282" font-size="13" fill="#52606d" text-anchor="middle">12-05</text>
+  <text x="740" y="282" font-size="13" fill="#52606d" text-anchor="middle">12-07</text>
+
+  <!-- 세 단계 -->
+  <rect x="30" y="302" width="820" height="100" fill="#f5f7fa" stroke="#9aa5b1"/>
+  <text x="46" y="326" font-size="13" fill="#1f2933">① 접기: 앞 행과 상태가 같으면 버린다 — status IS NOT LAG(status) (진입 횟수가 부풀지 않게)</text>
+  <text x="46" y="352" font-size="13" fill="#1f2933">② 구간: 끝 = coalesce(LEAD(changed_at) OVER (PARTITION BY ticket_id ORDER BY changed_at), AS_OF)</text>
+  <text x="46" y="378" font-size="13" fill="#1f2933">③ 자르기: max(시작, 기간 시작) ~ min(끝, 기간 끝), 기간과 겹치지 않는 구간은 버린다</text>
+</svg>
