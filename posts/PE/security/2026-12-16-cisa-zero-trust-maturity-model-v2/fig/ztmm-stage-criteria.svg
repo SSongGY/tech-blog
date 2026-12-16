@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="480" fill="#ffffff"/>
+  <text x="440" y="30" font-size="16" text-anchor="middle" fill="#222">성숙도 단계 판정 기준 — 4개 축 × 4단계</text>
+
+  <!-- 단계 머리 -->
+  <rect x="170" y="52" width="164" height="44" fill="#eceff2" stroke="#6b7785"/>
+  <rect x="342" y="52" width="164" height="44" fill="#e2e8ee" stroke="#6b7785"/>
+  <rect x="514" y="52" width="164" height="44" fill="#d8e1ea" stroke="#6b7785"/>
+  <rect x="686" y="52" width="164" height="44" fill="#e3efe8" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="252" y="79" font-size="14" text-anchor="middle" fill="#222">기존 (Traditional)</text>
+  <text x="424" y="79" font-size="14" text-anchor="middle" fill="#222">초기 (Initial)</text>
+  <text x="596" y="79" font-size="14" text-anchor="middle" fill="#222">향상 (Advanced)</text>
+  <text x="768" y="79" font-size="14" text-anchor="middle" fill="#222">최적 (Optimal)</text>
+
+  <!-- 축 이름 -->
+  <rect x="20" y="106" width="142" height="64" fill="#f4f4f4" stroke="#6b7785"/>
+  <rect x="20" y="178" width="142" height="64" fill="#f4f4f4" stroke="#6b7785"/>
+  <rect x="20" y="250" width="142" height="64" fill="#f4f4f4" stroke="#6b7785"/>
+  <rect x="20" y="322" width="142" height="64" fill="#f4f4f4" stroke="#6b7785"/>
+  <text x="91" y="135" font-size="14" text-anchor="middle" fill="#222">속성·생명주기</text>
+  <text x="91" y="154" font-size="14" text-anchor="middle" fill="#222">지정</text>
+  <text x="91" y="215" font-size="14" text-anchor="middle" fill="#222">최소 권한</text>
+  <text x="91" y="287" font-size="14" text-anchor="middle" fill="#222">정책 집행</text>
+  <text x="91" y="359" font-size="14" text-anchor="middle" fill="#222">가시성</text>
+
+  <!-- 칸 -->
+  <g fill="#ffffff" stroke="#b8c0c8">
+    <rect x="170" y="106" width="164" height="64"/><rect x="342" y="106" width="164" height="64"/>
+    <rect x="514" y="106" width="164" height="64"/><rect x="686" y="106" width="164" height="64"/>
+    <rect x="170" y="178" width="164" height="64"/><rect x="342" y="178" width="164" height="64"/>
+    <rect x="514" y="178" width="164" height="64"/><rect x="686" y="178" width="164" height="64"/>
+    <rect x="170" y="250" width="164" height="64"/><rect x="342" y="250" width="164" height="64"/>
+    <rect x="514" y="250" width="164" height="64"/><rect x="686" y="250" width="164" height="64"/>
+    <rect x="170" y="322" width="164" height="64"/><rect x="342" y="322" width="164" height="64"/>
+    <rect x="514" y="322" width="164" height="64"/><rect x="686" y="322" width="164" height="64"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#222">
+    <text x="252" y="143">수작업</text>
+    <text x="424" y="143">자동화 시작</text>
+    <text x="596" y="134">교차 기둥 조율을</text>
+    <text x="596" y="152">갖춘 자동 통제</text>
+    <text x="768" y="134">완전 자동</text>
+    <text x="768" y="152" text-anchor="middle">적시(JIT) 지정</text>
+
+    <text x="252" y="215">할당 시점에만</text>
+    <text x="424" y="215">할당 뒤 일부 조정</text>
+    <text x="596" y="206">위험·태세 평가로</text>
+    <text x="596" y="224">조정</text>
+    <text x="768" y="206">전사 동적</text>
+    <text x="768" y="224">최소 권한</text>
+
+    <text x="252" y="278">기둥별 사일로</text>
+    <text x="252" y="296">정적 정책</text>
+    <text x="424" y="278">첫 교차 기둥 해법</text>
+    <text x="424" y="296">외부 시스템 연계</text>
+    <text x="596" y="287">기둥 간 통합 집행</text>
+    <text x="768" y="278" text-anchor="middle">교차 기둥 상호운용</text>
+    <text x="768" y="296">지속 감시</text>
+
+    <text x="252" y="350">로그·원격측정</text>
+    <text x="252" y="368">상관 분석 제한</text>
+    <text x="424" y="350">내부 시스템</text>
+    <text x="424" y="368">가시성 집계</text>
+    <text x="596" y="350">중앙 가시성</text>
+    <text x="596" y="368">전사 인식 구축</text>
+    <text x="768" y="350">중앙 가시성</text>
+    <text x="768" y="368" text-anchor="middle">포괄적 상황 인식</text>
+  </g>
+
+  <!-- 진행 화살표 -->
+  <line x1="180" y1="414" x2="836" y2="414" stroke="#2d6a4f" stroke-width="2"/>
+  <polygon points="836,408 850,414 836,420" fill="#2d6a4f"/>
+  <text x="510" y="440" font-size="13" text-anchor="middle" fill="#222">오른쪽으로 갈수록 보호 수준·세부·복잡도가 커지고, 필요한 노력과 얻는 효과가 함께 늘어난다</text>
+  <text x="510" y="462" font-size="13" text-anchor="middle" fill="#222">기둥마다 따로 판정한다 — 신원은 향상, 데이터는 초기인 식으로 섞일 수 있다</text>
+</svg>
