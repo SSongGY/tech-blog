@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+
+  <!-- 루트 -->
+  <rect x="250" y="20" width="380" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="440" y="41" font-size="17" font-weight="bold" text-anchor="middle" fill="#0f172a">머신러닝 성능지표</text>
+  <text x="440" y="64" font-size="13" text-anchor="middle" fill="#334155">예측값과 실제값(또는 데이터 구조)의 차이를 수치화</text>
+
+  <!-- 연결선 -->
+  <path d="M440 72 V96 M150 96 H730 M150 96 V120 M440 96 V120 M730 96 V120" stroke="#334155" stroke-width="1.5" fill="none"/>
+
+  <!-- 분류 -->
+  <rect x="20" y="120" width="260" height="210" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <rect x="20" y="120" width="260" height="36" rx="8" fill="#2d6a4f"/>
+  <text x="150" y="144" font-size="16" font-weight="bold" text-anchor="middle" fill="#ffffff">① 분류 (범주 예측)</text>
+  <text x="34" y="180" font-size="14" font-weight="bold" fill="#0f172a">임계값 하나</text>
+  <text x="34" y="200" font-size="13" fill="#334155">정확도·정밀도·재현율·F1</text>
+  <text x="34" y="228" font-size="14" font-weight="bold" fill="#0f172a">임계값 전체</text>
+  <text x="34" y="248" font-size="13" fill="#334155">ROC-AUC·PR-AUC</text>
+  <text x="34" y="276" font-size="14" font-weight="bold" fill="#0f172a">확률 자체</text>
+  <text x="34" y="296" font-size="13" fill="#334155">로그 손실(Log Loss)</text>
+  <text x="34" y="320" font-size="13" fill="#2d6a4f">기반: 혼동행렬 네 칸</text>
+
+  <!-- 회귀 -->
+  <rect x="310" y="120" width="260" height="210" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="310" y="120" width="260" height="36" rx="8" fill="#1d4ed8"/>
+  <text x="440" y="144" font-size="16" font-weight="bold" text-anchor="middle" fill="#ffffff">② 회귀 (연속값 예측)</text>
+  <text x="324" y="180" font-size="14" font-weight="bold" fill="#0f172a">절대 오차</text>
+  <text x="324" y="200" font-size="13" fill="#334155">MAE</text>
+  <text x="324" y="228" font-size="14" font-weight="bold" fill="#0f172a">제곱 오차</text>
+  <text x="324" y="248" font-size="13" fill="#334155">MSE·RMSE (큰 오차에 가중)</text>
+  <text x="324" y="276" font-size="14" font-weight="bold" fill="#0f172a">상대 척도</text>
+  <text x="324" y="296" font-size="13" fill="#334155">R²(결정계수)·MAPE</text>
+  <text x="324" y="320" font-size="13" fill="#1d4ed8">기반: 오차 e = ŷ − y</text>
+
+  <!-- 군집 -->
+  <rect x="600" y="120" width="260" height="210" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <rect x="600" y="120" width="260" height="36" rx="8" fill="#b45309"/>
+  <text x="730" y="144" font-size="16" font-weight="bold" text-anchor="middle" fill="#ffffff">③ 군집 (레이블 없음)</text>
+  <text x="614" y="180" font-size="14" font-weight="bold" fill="#0f172a">내부 지표 (정답 불필요)</text>
+  <text x="614" y="200" font-size="13" fill="#334155">실루엣·Davies-Bouldin</text>
+  <text x="614" y="222" font-size="13" fill="#334155">Calinski-Harabasz</text>
+  <text x="614" y="250" font-size="14" font-weight="bold" fill="#0f172a">외부 지표 (정답 필요)</text>
+  <text x="614" y="270" font-size="13" fill="#334155">ARI·상호정보량·V-measure</text>
+  <text x="614" y="320" font-size="13" fill="#b45309">기반: 군집 내·군집 간 거리</text>
+
+  <!-- 하단 -->
+  <rect x="20" y="346" width="840" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="440" y="371" font-size="14" text-anchor="middle" fill="#0f172a">선택 기준: 과업 유형 → 오류 비용(FP·FN, 큰 오차) → 데이터 분포(불균형·0 근처 값) → 기준 모델과 비교</text>
+</svg>
