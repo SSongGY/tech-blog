@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="440" y="28" font-size="16" text-anchor="middle" fill="#222">long[] 의 두 칸과 캐시 줄(64바이트) — 칸 거리가 줄을 가른다</text>
+
+  <!-- 줄 머리 -->
+  <text x="248" y="62" font-size="14" text-anchor="middle" fill="#222">캐시 줄 하나 (64바이트 = long 8칸 = int 16칸)</text>
+  <text x="632" y="62" font-size="14" text-anchor="middle" fill="#222">다음 캐시 줄</text>
+
+  <!-- 1행: 거리 1 -->
+  <text x="20" y="108" font-size="14" fill="#222">거리 1</text>
+  <text x="20" y="126" font-size="13" fill="#555">(8바이트)</text>
+  <g stroke="#8a96a3" fill="#f6f7f8">
+    <rect x="104" y="84" width="48" height="44"/><rect x="152" y="84" width="48" height="44"/>
+    <rect x="200" y="84" width="48" height="44"/><rect x="248" y="84" width="48" height="44"/>
+    <rect x="296" y="84" width="48" height="44"/><rect x="344" y="84" width="48" height="44"/>
+    <rect x="392" y="84" width="48" height="44"/><rect x="440" y="84" width="48" height="44"/>
+    <rect x="488" y="84" width="48" height="44"/><rect x="536" y="84" width="48" height="44"/>
+    <rect x="584" y="84" width="48" height="44"/><rect x="632" y="84" width="48" height="44"/>
+    <rect x="680" y="84" width="48" height="44"/><rect x="728" y="84" width="48" height="44"/>
+    <rect x="776" y="84" width="48" height="44"/><rect x="824" y="84" width="48" height="44"/>
+  </g>
+  <rect x="104" y="84" width="48" height="44" fill="#9d0208"/>
+  <rect x="152" y="84" width="48" height="44" fill="#9d0208"/>
+  <text x="128" y="111" font-size="14" text-anchor="middle" fill="#ffffff">A</text>
+  <text x="176" y="111" font-size="14" text-anchor="middle" fill="#ffffff">B</text>
+  <rect x="104" y="84" width="384" height="44" fill="none" stroke="#222" stroke-width="2.5"/>
+  <rect x="488" y="84" width="384" height="44" fill="none" stroke="#222" stroke-width="2.5"/>
+  <text x="104" y="152" font-size="13" fill="#9d0208">같은 줄 — 9회 중 최소 528ms, 중앙 845ms (1스레드 77ms)</text>
+
+  <!-- 2행: 거리 8 -->
+  <text x="20" y="208" font-size="14" fill="#222">거리 8</text>
+  <text x="20" y="226" font-size="13" fill="#555">(64바이트)</text>
+  <g stroke="#8a96a3" fill="#f6f7f8">
+    <rect x="104" y="184" width="48" height="44"/><rect x="152" y="184" width="48" height="44"/>
+    <rect x="200" y="184" width="48" height="44"/><rect x="248" y="184" width="48" height="44"/>
+    <rect x="296" y="184" width="48" height="44"/><rect x="344" y="184" width="48" height="44"/>
+    <rect x="392" y="184" width="48" height="44"/><rect x="440" y="184" width="48" height="44"/>
+    <rect x="488" y="184" width="48" height="44"/><rect x="536" y="184" width="48" height="44"/>
+    <rect x="584" y="184" width="48" height="44"/><rect x="632" y="184" width="48" height="44"/>
+    <rect x="680" y="184" width="48" height="44"/><rect x="728" y="184" width="48" height="44"/>
+    <rect x="776" y="184" width="48" height="44"/><rect x="824" y="184" width="48" height="44"/>
+  </g>
+  <rect x="104" y="184" width="48" height="44" fill="#2d6a4f"/>
+  <rect x="488" y="184" width="48" height="44" fill="#2d6a4f"/>
+  <text x="128" y="211" font-size="14" text-anchor="middle" fill="#ffffff">A</text>
+  <text x="512" y="211" font-size="14" text-anchor="middle" fill="#ffffff">B</text>
+  <rect x="104" y="184" width="384" height="44" fill="none" stroke="#222" stroke-width="2.5"/>
+  <rect x="488" y="184" width="384" height="44" fill="none" stroke="#222" stroke-width="2.5"/>
+  <text x="104" y="252" font-size="13" fill="#b45309">다른 줄 — 최소 120ms, 그러나 중앙 768ms (같은 줄과 비슷)</text>
+
+  <!-- 3행: 128B 이상 요약 -->
+  <text x="20" y="300" font-size="14" fill="#222">거리 16 이상</text>
+  <text x="104" y="300" font-size="13" fill="#222">128바이트·512바이트·4096바이트 — 최소 120ms, 중앙 492~540ms</text>
+  <text x="104" y="322" font-size="13" fill="#222">4KB 떨어뜨려도 중앙값이 1스레드의 7배 — 캐시 줄 공유와 다른 원인이 함께 있다</text>
+
+  <!-- 주석 -->
+  <text x="20" y="362" font-size="13" fill="#555">A·B: 두 스레드가 각자 incrementAndGet 하는 칸. 배열 첫 칸이 줄 경계에 맞는다는 보장은 없다 —</text>
+  <text x="20" y="382" font-size="13" fill="#555">64바이트 이상 떨어진 두 칸은 언제나 다른 줄이고, 그보다 가까우면 대개 같은 줄이다.</text>
+</svg>
