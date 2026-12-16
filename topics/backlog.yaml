@@ -10164,7 +10164,7 @@ topics:
     angle: "세 층을 좁히는 조건, 하향식·상향식 대조, 상향식에 필요한 CRM·과금·로그 데이터, 1차 자료 부재와 출처별 정의 차이"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-359
     title: "회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유"
     category: PE
@@ -10175,7 +10175,7 @@ topics:
     angle: "같은 데이터에서 MAE가 같은 두 모델이 RMSE·R²·MAPE에서 순위가 뒤집히는 사례를 계산으로 보이고, 오차 분포·0 근처 실제값·기준 모델(평균 예측) 관점에서 지표 선택 기준을 정리"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-153
     title: "CURRENT_TIMESTAMP 는 UTC 다 — 기본값으로 찍은 시각을 날짜별로 묶을 때 어긋나는 자리"
     category: Database

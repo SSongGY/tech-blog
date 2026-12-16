@@ -118,6 +118,8 @@ MAE는 둘 다 2다. 한 점에서 12를 틀린 모델 B는 RMSE가 두 배를 �
 >
 > 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
 >
+> 개념 정리: [회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유](../../data-analysis/2026-12-17-regression-metrics-mae-rmse-r2-mape/index.md)
+>
 > 함께 보기: [기출문제 — 혼동행렬로 정확도·정밀도·재현율·F1 계산과 해석](../2026-11-28-confusion-matrix-accuracy-precision-recall-f1/index.md)
 >
 > 함께 보기: [기출문제 — PR 곡선과 ROC 곡선 비교](../2026-12-02-pr-curve-vs-roc-curve/index.md)

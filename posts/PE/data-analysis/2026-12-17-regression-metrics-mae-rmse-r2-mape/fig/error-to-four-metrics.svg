@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2933">오차 하나를 어떻게 모으느냐로 갈리는 회귀 지표 4가지</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52606d"/>
+    </marker>
+  </defs>
+
+  <!-- 출발점 -->
+  <rect x="30" y="170" width="170" height="70" rx="8" fill="#e8f0fe" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="115" y="200" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">점별 오차</text>
+  <text x="115" y="222" text-anchor="middle" font-size="14" fill="#1f2933">e = ŷ − y</text>
+
+  <!-- 모으는 방식 -->
+  <rect x="250" y="55" width="190" height="60" rx="6" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="345" y="80" text-anchor="middle" font-size="14" fill="#1f2933">절댓값 |e|</text>
+  <text x="345" y="100" text-anchor="middle" font-size="13" fill="#52606d">모든 오차를 같은 무게로</text>
+
+  <rect x="250" y="140" width="190" height="60" rx="6" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="345" y="165" text-anchor="middle" font-size="14" fill="#1f2933">제곱 e²</text>
+  <text x="345" y="185" text-anchor="middle" font-size="13" fill="#52606d">큰 오차에 더 큰 무게</text>
+
+  <rect x="250" y="225" width="190" height="60" rx="6" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="345" y="250" text-anchor="middle" font-size="14" fill="#1f2933">기준 모델 대비</text>
+  <text x="345" y="270" text-anchor="middle" font-size="13" fill="#52606d">평균 예측의 제곱합과 견준다</text>
+
+  <rect x="250" y="310" width="190" height="60" rx="6" fill="#f5f7fa" stroke="#52606d"/>
+  <text x="345" y="335" text-anchor="middle" font-size="14" fill="#1f2933">상대 오차 |e| / |y|</text>
+  <text x="345" y="355" text-anchor="middle" font-size="13" fill="#52606d">단위를 지운다</text>
+
+  <line x1="200" y1="205" x2="248" y2="85" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="200" y1="205" x2="248" y2="170" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="200" y1="205" x2="248" y2="255" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="200" y1="205" x2="248" y2="340" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 지표 -->
+  <rect x="490" y="55" width="360" height="60" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="505" y="80" font-size="15" font-weight="bold" fill="#2d6a4f">MAE</text>
+  <text x="505" y="101" font-size="13" fill="#1f2933">평균 → 상수 예측의 최적값은 중앙값</text>
+
+  <rect x="490" y="140" width="360" height="60" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="505" y="165" font-size="15" font-weight="bold" fill="#2d6a4f">MSE → √ → RMSE</text>
+  <text x="505" y="186" font-size="13" fill="#1f2933">평균 → 최적값은 평균, RMSE ≤ √n × MAE</text>
+
+  <rect x="490" y="225" width="360" height="60" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="505" y="250" font-size="15" font-weight="bold" fill="#b45309">R² = 1 − SSres / SStot</text>
+  <text x="505" y="271" font-size="13" fill="#1f2933">평균 예측이 0, 그보다 못하면 음수</text>
+
+  <rect x="490" y="310" width="360" height="60" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="505" y="335" font-size="15" font-weight="bold" fill="#9d0208">MAPE</text>
+  <text x="505" y="356" font-size="13" fill="#1f2933">평균 → y가 0 근처면 폭주, 낮은 예측이 유리</text>
+
+  <line x1="440" y1="85" x2="488" y2="85" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="170" x2="488" y2="170" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="255" x2="488" y2="255" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="340" x2="488" y2="340" stroke="#52606d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="440" y="400" text-anchor="middle" font-size="13" fill="#52606d">초록: 원래 단위로 읽는 지표 · 주황: 기준 모델 대비 비율 · 빨강: 분모 때문에 함정이 있는 지표</text>
+</svg>
