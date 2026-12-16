@@ -10208,4 +10208,4 @@ topics:
     angle: "제1033호 문단 45~47·62·63, 적용지침 A10. 매도콜(자기주식법)과 매도풋(역방향 계산)의 증분주식이 평균주가에 대해 반대로 움직이는 것을 3년 가상 회사로 계산"
     code: python
     origin: manual
-    status: todo
+    status: done

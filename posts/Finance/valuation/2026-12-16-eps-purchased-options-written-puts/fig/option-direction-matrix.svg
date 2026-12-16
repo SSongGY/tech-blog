@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="자기 보통주에 대한 옵션 네 가지의 희석주당이익 처리. 기업이 써 준 콜옵션, 곧 주식매입권은 평균시장가격이 행사가격보다 높을 때 자기주식법으로 증분주식을 넣는다. 기업이 써 준 풋옵션은 행사가격이 평균시장가격보다 높을 때 풋 이행자금을 마련하려고 발행한다고 보는 주식에서 되사들이는 주식을 뺀 차이를 넣는다. 기업이 사 둔 콜옵션과 풋옵션은 반희석이므로 넣지 않는다. 아래 띠는 예제 회사의 3년을 보여 준다. 평균주가 10,000원인 20X1년에는 매도콜과 매도풋이 모두, 14,000원인 20X2년에는 매도콜만, 8,000원인 20X3년에는 매도풋만 들어간다">
+  <rect x="0" y="0" width="880" height="500" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">자기 보통주에 대한 옵션 — 희석 EPS에 넣는 것과 빼는 것 (제1033호)</text>
+
+  <text x="300" y="72" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">콜옵션</text>
+  <text x="640" y="72" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">풋옵션</text>
+
+  <text x="40" y="128" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">기업이 써 줌</text>
+  <text x="40" y="150" font-family="sans-serif" font-size="13" fill="#444">(매도)</text>
+  <text x="40" y="238" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">기업이 사 둠</text>
+  <text x="40" y="260" font-family="sans-serif" font-size="13" fill="#444">(매입)</text>
+
+  <rect x="140" y="88" width="320" height="96" rx="6" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="300" y="114" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">넣는다 (문단 45~47)</text>
+  <text x="300" y="138" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">평균주가 &gt; 행사가격일 때</text>
+  <text x="300" y="162" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">n − n × 행사가격 ÷ 평균주가</text>
+
+  <rect x="480" y="88" width="320" height="96" rx="6" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="640" y="114" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">넣는다 (문단 63)</text>
+  <text x="640" y="138" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">행사가격 &gt; 평균주가일 때</text>
+  <text x="640" y="162" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">n × 행사가격 ÷ 평균주가 − n</text>
+
+  <rect x="140" y="200" width="320" height="76" rx="6" fill="#f3e1e1" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="300" y="228" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">넣지 않는다 (문단 62)</text>
+  <text x="300" y="252" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">행사하면 기업이 주식을 사들인다</text>
+
+  <rect x="480" y="200" width="320" height="76" rx="6" fill="#f3e1e1" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="640" y="228" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9d0208" text-anchor="middle">넣지 않는다 (문단 62)</text>
+  <text x="640" y="252" font-family="sans-serif" font-size="13" fill="#1b1b1b" text-anchor="middle">시장보다 비싸게 팔고 되사면 주식이 준다</text>
+
+  <text x="40" y="324" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">예제 3년 — 순이익·주식수는 같고 평균주가만 바뀐다</text>
+
+  <rect x="40" y="340" width="250" height="132" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="165" y="366" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">20X1 · 평균 10,000원</text>
+  <text x="60" y="394" font-family="sans-serif" font-size="13" fill="#2d6a4f">매도콜 30,000주</text>
+  <text x="60" y="418" font-family="sans-serif" font-size="13" fill="#2d6a4f">매도풋 80,000주</text>
+  <text x="60" y="450" font-family="sans-serif" font-size="13" fill="#1b1b1b">희석 EPS 978.47원</text>
+
+  <rect x="315" y="340" width="250" height="132" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="440" y="366" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">20X2 · 평균 14,000원</text>
+  <text x="335" y="394" font-family="sans-serif" font-size="13" fill="#2d6a4f">매도콜 107,143주</text>
+  <text x="335" y="418" font-family="sans-serif" font-size="13" fill="#9d0208">매도풋 0주 (외가격)</text>
+  <text x="335" y="450" font-family="sans-serif" font-size="13" fill="#1b1b1b">희석 EPS 979.02원</text>
+
+  <rect x="590" y="340" width="250" height="132" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="715" y="366" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">20X3 · 평균 8,000원</text>
+  <text x="610" y="394" font-family="sans-serif" font-size="13" fill="#9d0208">매도콜 0주 (외가격)</text>
+  <text x="610" y="418" font-family="sans-serif" font-size="13" fill="#2d6a4f">매도풋 200,000주</text>
+  <text x="610" y="450" font-family="sans-serif" font-size="13" fill="#1b1b1b">희석 EPS 961.54원</text>
+</svg>
