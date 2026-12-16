@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1015편** · 갱신 2026-12-16
+총 **1017편** · 갱신 2026-12-16
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -843,10 +843,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 206편
+## 주식·재무 (finance) — 208편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-16 | [매입옵션과 매도풋옵션의 희석주당이익 — 사 둔 옵션은 빼고 써 준 풋은 넣는다](posts/Finance/valuation/2026-12-16-eps-purchased-options-written-puts/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
+| 2026-12-16 | [보통주나 현금으로 결제할 수 있는 계약의 희석주당이익 — 결제 선택권이 누구에게 있는가](posts/Finance/valuation/2026-12-16-eps-cash-or-share-settlement-option/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
 | 2026-12-15 | [기본주당이익의 분자 — 누적적·비누적적 우선주 배당과 우선주 재매입 차액](posts/Finance/valuation/2026-12-15-eps-numerator-preferred-dividends/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
 | 2026-12-15 | [조건부발행보통주 — 목표이익·주가 조건이 주당이익에 들어가는 시점](posts/Finance/valuation/2026-12-15-contingently-issuable-shares-eps/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
 | 2026-12-14 | [법인세비용 조정표 읽기 — 회계이익에 적용세율을 곱한 금액에서 법인세비용까지](posts/Finance/disclosure/2026-12-14-tax-expense-reconciliation-effective-rate/index.md) | 중급 | Python 3.13.5, K-IFRS 제1012호 법인세 | 실행 검증 |
