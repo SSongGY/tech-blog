@@ -10187,3 +10187,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-207
+    title: "보통주나 현금으로 결제할 수 있는 계약의 희석주당이익 — 결제 선택권이 누구에게 있는가"
+    category: Finance
+    subcategory: valuation
+    track: finance
+    tags: [finance, eps, diluted-eps, settlement-option]
+    difficulty: 중급
+    angle: "제1033호 문단 58~61. 기업 선택은 주식 결제 가정, 보유자 선택은 더 희석적인 쪽, 문단 59 분자 조정. 같은 채무상품을 3년간 순이익을 바꿔 판정"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-208
+    title: "매입옵션과 매도풋옵션의 희석주당이익 — 사 둔 옵션은 빼고 써 준 풋은 넣는다"
+    category: Finance
+    subcategory: valuation
+    track: finance
+    tags: [finance, eps, diluted-eps, put-option]
+    difficulty: 중급
+    angle: "제1033호 문단 45~47·62·63, 적용지침 A10. 매도콜(자기주식법)과 매도풋(역방향 계산)의 증분주식이 평균주가에 대해 반대로 움직이는 것을 3년 가상 회사로 계산"
+    code: python
+    origin: manual
+    status: todo

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="보통주나 현금으로 결제할 수 있는 계약의 희석주당이익 판정 흐름. 결제 선택권이 기업에 있으면 문단 58에 따라 보통주로 결제된다고 가정하고, 그 가정이 희석성이면 포함하고 반희석이면 제외한다. 선택권이 보유자에게 있으면 문단 60에 따라 주식 결제와 현금 결제 두 후보를 모두 계산해 더 희석적인 쪽을 쓴다. 두 길 모두 주식 결제를 가정할 때는 문단 59에 따라 계약을 지분상품으로 봤다면 없었을 손익, 예를 들어 세후 이자를 분자에 되돌린다">
+  <rect x="0" y="0" width="880" height="500" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">보통주나 현금으로 결제할 수 있는 계약 — 희석 EPS 판정 (제1033호 문단 58~60)</text>
+
+  <rect x="290" y="56" width="300" height="50" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="440" y="79" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">결제 선택권은 누구에게 있는가</text>
+  <text x="440" y="98" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">현금 또는 보통주</text>
+
+  <line x1="380" y1="106" x2="230" y2="146" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="500" y1="106" x2="650" y2="146" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="270" y="130" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">기업</text>
+  <text x="610" y="130" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">보유자</text>
+
+  <rect x="60" y="148" width="340" height="66" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="230" y="174" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">보통주로 결제된다고 가정 (문단 58)</text>
+  <text x="230" y="198" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">과거 결제 관행으로 바꾸는 단서가 없다</text>
+
+  <rect x="480" y="148" width="340" height="66" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="650" y="174" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b" text-anchor="middle">두 후보를 모두 계산 (문단 60)</text>
+  <text x="650" y="198" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">주식 결제 EPS · 현금 결제 EPS</text>
+
+  <line x1="230" y1="214" x2="230" y2="244" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="650" y1="214" x2="650" y2="244" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <rect x="60" y="246" width="340" height="56" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="230" y="270" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">희석성 검사 (문단 41·43)</text>
+  <text x="230" y="290" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">주식 결제 EPS가 기본 EPS보다 낮은가</text>
+
+  <rect x="480" y="246" width="340" height="56" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="650" y="270" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309" text-anchor="middle">더 희석적인 쪽을 쓴다</text>
+  <text x="650" y="290" font-family="sans-serif" font-size="13" fill="#444" text-anchor="middle">둘 중 낮은 EPS</text>
+
+  <rect x="60" y="326" width="160" height="44" rx="4" fill="#e3f1ea" stroke="#2d6a4f"/>
+  <text x="140" y="353" font-family="sans-serif" font-size="13" fill="#2d6a4f" text-anchor="middle">예 → 포함</text>
+  <rect x="240" y="326" width="160" height="44" rx="4" fill="#f3e1e1" stroke="#9d0208"/>
+  <text x="320" y="353" font-family="sans-serif" font-size="13" fill="#9d0208" text-anchor="middle">아니오 → 제외</text>
+  <line x1="160" y1="302" x2="140" y2="326" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="300" y1="302" x2="320" y2="326" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <rect x="480" y="326" width="160" height="44" rx="4" fill="#e3f1ea" stroke="#2d6a4f"/>
+  <text x="560" y="353" font-family="sans-serif" font-size="13" fill="#2d6a4f" text-anchor="middle">주식 결제</text>
+  <rect x="660" y="326" width="160" height="44" rx="4" fill="#f3e1e1" stroke="#9d0208"/>
+  <text x="740" y="353" font-family="sans-serif" font-size="13" fill="#9d0208" text-anchor="middle">현금 결제 (기본과 같음)</text>
+  <line x1="580" y1="302" x2="560" y2="326" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="720" y1="302" x2="740" y2="326" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <rect x="60" y="396" width="760" height="84" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="80" y="422" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">주식 결제를 가정할 때의 분자 조정 (문단 59)</text>
+  <text x="80" y="446" font-family="sans-serif" font-size="13" fill="#444">계약이 부채(또는 자산)로 표시돼 있으면, 계약 전체를 지분상품으로 분류했을 때 없었을 손익을 되돌린다.</text>
+  <text x="80" y="468" font-family="sans-serif" font-size="13" fill="#444">예제: 사채 이자비용 5억원 × (1 − 세율 20%) = 4억원을 분자에 더하고, 분모에 1,000,000주를 더한다.</text>
+</svg>
