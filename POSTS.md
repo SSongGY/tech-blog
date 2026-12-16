@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **1012편** · 갱신 2026-12-16
+총 **1015편** · 갱신 2026-12-16
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 139편
+## DB문법 (basics) — 140편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-16 | [CURRENT_TIMESTAMP 는 UTC 다 — 기본값으로 찍은 시각을 날짜별로 묶을 때 어긋나는 자리](posts/Database/sql-basics/2026-12-16-sqlite-current-timestamp-utc-date-grouping/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-15 | [상태 변경 이력으로 상태별 머문 시간 구하기 — LEAD로 다음 변경 시각 잡기](posts/Database/sql-basics/2026-12-15-sql-state-duration-lead-next-change/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [누진 요금 계산 — 구간 표와 조인해 구간마다 나눠 곱하기](posts/Database/sql-basics/2026-12-14-sql-tiered-pricing-split-by-band/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-14 | [동시에 열려 있던 세션의 최대치 — 시작 +1, 종료 -1 사건으로 풀어 누적 합](posts/Database/sql-basics/2026-12-14-sql-peak-concurrent-sessions-event-sweep/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -173,12 +174,13 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 340편
+## 기술사 (pe) — 341편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-16 | [신경망 커버리지 척도 — 뉴런·임계값·부호 변경·값 변경·부호-부호 커버리지](posts/PE/software-engineering/2026-12-16-neural-network-coverage-criteria/index.md) | 중급 | Python 3.13.5, ISTQB CT-AI Syllabus v1.0 (2021-10-01), Pei et al., DeepXplore, SOSP 2017, Sun et al., Testing Deep Neural Networks, arXiv:1803.04792v4 | 실행 검증 |
 | 2026-12-16 | [최대 안전 반경(MSR)과 DNN 점별 강건성 검증](posts/PE/ai/2026-12-16-maximum-safe-radius-pointwise-robustness/index.md) | 중급 | Python 3.13.5, Wu et al., Theoretical Computer Science 807 (2020), arXiv:1807.03571v2 | 실행 검증 |
+| 2026-12-16 | [CISA 제로 트러스트 성숙도 모델 2.0 — 5기둥 22기능과 4단계 판정 기준](posts/PE/security/2026-12-16-cisa-zero-trust-maturity-model-v2/index.md) | 중급 | CISA Zero Trust Maturity Model Version 2.0 (2023-04), NIST SP 800-207 Zero Trust Architecture (2020-08) | 문서 근거 |
 | 2026-12-15 | [포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계](posts/PE/data-analysis/2026-12-15-poisson-process-exponential-interarrival/index.md) | 중급 | Python 3.13.5, Gallager, MIT OCW 6.262 Discrete Stochastic Processes (Spring 2011) 강의 노트, RFC 2330 (1998) | 실행 검증 |
 | 2026-12-15 | [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](posts/PE/data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md) | 중급 | Python 3.13.5, Ho, Jain, Abbeel 2020 (arXiv:2006.11239), Xiao, Kreis, Vahdat 2022 (arXiv:2112.07804) | 실행 검증 |
 | 2026-12-15 | [빅데이터 시각화의 데이터 축소 — 구간 집계·표본 추출·M4 시계열 집계](posts/PE/data-analysis/2026-12-15-big-data-vis-reduction-binning-m4/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1, Liu·Jiang·Heer, imMens, EuroVis 2013 (CGF 32(3)), Jugel et al., M4, PVLDB 7(10) (2014) | 실행 검증 |
@@ -541,10 +543,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 103편
+## 일반 (general) — 104편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-16 | [CPU 캐시 라인을 의식하면 같은 루프가 몇 배 빨라진다 — 순회 방향과 거짓 공유를 자바로 재 보기](posts/Performance/2026-12-16-cpu-cache-line-traversal-false-sharing/index.md) | 심화 | Java HotSpot 64-Bit Server VM 1.8.0_491, Intel Core i5-13500 (14코어, 20논리 프로세서), Windows 11 | 실행 검증 |
 | 2026-12-15 | [Raft 리더 선출 — 선거 타임아웃의 무작위 폭이 분할 투표를 얼마나 줄이는가](posts/Architecture/distributed/2026-12-15-raft-election-timeout-split-vote/index.md) | 중급 | Python 3.13.5, Ongaro·Ousterhout, In Search of an Understandable Consensus Algorithm (Extended Version), 2014 | 실행 검증 |
 | 2026-12-14 | [TCP 재전송 타임아웃(RTO) 계산 — SRTT와 RTTVAR로 기다릴 시간을 정하는 법](posts/Backend/network/2026-12-14-tcp-rto-srtt-rttvar-rfc6298/index.md) | 중급 | Python 3.13.5, RFC 6298 (2011-06), RFC 793 (1981-09) | 실행 검증 |
 | 2026-12-14 | [φ 누적 장애 감지기 — 고정 타임아웃 대신 하트비트 간격 분포로 의심 정도를 재기](posts/Backend/monitoring/2026-12-14-phi-accrual-failure-detector/index.md) | 중급 | Python 3.13.5, Hayashibara et al. JAIST IS-RR-2004-010 (2004-05-10), Akka 2.11.1 문서, Apache Cassandra trunk FailureDetector.java (2026-12-14 열람) | 실행 검증 |
