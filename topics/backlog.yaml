@@ -246,7 +246,7 @@ topics:
     difficulty: 심화
     angle: "행 우선/열 우선 순회와 false sharing을 실측으로 대조"
     code: c
-    status: todo
+    status: done
   - id: perf-004
     title: "GC 로그에서 실제로 봐야 할 지표"
     category: Performance
@@ -10109,7 +10109,7 @@ topics:
     angle: "기둥별 기능과 기존·초기·향상·최적 판정 기준을 표로, 1.0 대비 바뀐 점과 국내 가이드라인 2.0 성숙도와의 차이"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-152
     title: "상태 변경 이력으로 상태별 머문 시간 구하기 — LEAD로 다음 변경 시각 잡기"
     category: Database
@@ -10176,3 +10176,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-153
+    title: "CURRENT_TIMESTAMP 는 UTC 다 — 기본값으로 찍은 시각을 날짜별로 묶을 때 어긋나는 자리"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, datetime, timezone, basics]
+    difficulty: 입문
+    angle: "DEFAULT CURRENT_TIMESTAMP 로 찍힌 값이 UTC 라서 date() 로 묶으면 한국 시각 0~9시 기록이 전날로 넘어가는 것을 재현한다. '+9 hours' 수정자로 보정하는 법, 보정을 컬럼 쪽에 걸면 인덱스를 못 타고 경계값 쪽에 걸면 타는 차이를 실행계획으로 본다"
+    code: python
+    origin: manual
+    status: done

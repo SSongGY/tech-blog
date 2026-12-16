@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff"/>
+  <text x="440" y="30" font-size="16" text-anchor="middle" fill="#222">같은 8건을 UTC 날짜와 한국 날짜(UTC+9)로 나누면</text>
+
+  <!-- UTC 날짜 띠 -->
+  <text x="16" y="96" font-size="14" fill="#222">UTC 날짜</text>
+  <rect x="110" y="72" width="211" height="38" fill="#eef1f4" stroke="#8a96a3"/>
+  <rect x="321" y="72" width="423" height="38" fill="#e3e8ee" stroke="#8a96a3"/>
+  <rect x="744" y="72" width="106" height="38" fill="#eef1f4" stroke="#8a96a3"/>
+  <text x="215" y="96" font-size="14" text-anchor="middle" fill="#222">11-30 (2건)</text>
+  <text x="532" y="96" font-size="14" text-anchor="middle" fill="#222">12-01 (5건)</text>
+  <text x="797" y="96" font-size="14" text-anchor="middle" fill="#222">12-02 (1건)</text>
+
+  <!-- 날짜 경계선 -->
+  <line x1="321" y1="110" x2="321" y2="250" stroke="#8a96a3" stroke-dasharray="4 4"/>
+  <line x1="744" y1="110" x2="744" y2="250" stroke="#8a96a3" stroke-dasharray="4 4"/>
+  <line x1="163" y1="130" x2="163" y2="270" stroke="#b45309" stroke-dasharray="4 4"/>
+  <line x1="586" y1="130" x2="586" y2="270" stroke="#b45309" stroke-dasharray="4 4"/>
+
+  <!-- 시간 축과 주문 -->
+  <text x="16" y="186" font-size="14" fill="#222">주문 시각</text>
+  <line x1="110" y1="182" x2="850" y2="182" stroke="#555" stroke-width="1.5"/>
+  <circle cx="166" cy="182" r="6" fill="#b45309"/>
+  <circle cx="316" cy="182" r="6" fill="#b45309"/>
+  <circle cx="357" cy="182" r="6" fill="#2d6a4f"/>
+  <circle cx="489" cy="182" r="6" fill="#2d6a4f"/>
+  <circle cx="579" cy="182" r="6" fill="#2d6a4f"/>
+  <circle cx="591" cy="182" r="6" fill="#b45309"/>
+  <circle cx="715" cy="182" r="6" fill="#b45309"/>
+  <circle cx="797" cy="182" r="6" fill="#2d6a4f"/>
+  <text x="166" y="166" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <text x="316" y="210" font-size="14" text-anchor="middle" fill="#222">2</text>
+  <text x="357" y="166" font-size="14" text-anchor="middle" fill="#222">3</text>
+  <text x="489" y="210" font-size="14" text-anchor="middle" fill="#222">4</text>
+  <text x="576" y="166" font-size="14" text-anchor="middle" fill="#222">5</text>
+  <text x="594" y="210" font-size="14" text-anchor="middle" fill="#222">6</text>
+  <text x="715" y="166" font-size="14" text-anchor="middle" fill="#222">7</text>
+  <text x="797" y="210" font-size="14" text-anchor="middle" fill="#222">8</text>
+
+  <!-- 한국 날짜 띠 -->
+  <text x="16" y="294" font-size="14" fill="#222">한국 날짜</text>
+  <rect x="110" y="270" width="53" height="38" fill="#fbf1e6" stroke="#b45309"/>
+  <rect x="163" y="270" width="423" height="38" fill="#f6e3cf" stroke="#b45309"/>
+  <rect x="586" y="270" width="264" height="38" fill="#fbf1e6" stroke="#b45309"/>
+  <text x="136" y="294" font-size="13" text-anchor="middle" fill="#222">11-30</text>
+  <text x="374" y="294" font-size="14" text-anchor="middle" fill="#222">12-01 (5건)</text>
+  <text x="718" y="294" font-size="14" text-anchor="middle" fill="#222">12-02 (3건)</text>
+
+  <!-- 범례 -->
+  <circle cx="120" cy="342" r="6" fill="#b45309"/>
+  <text x="132" y="347" font-size="13" fill="#222">두 날짜가 다른 주문 (1·2번은 UTC 11-30 → 한국 12-01, 6·7번은 UTC 12-01 → 한국 12-02)</text>
+  <circle cx="120" cy="366" r="6" fill="#2d6a4f"/>
+  <text x="132" y="371" font-size="13" fill="#222">두 날짜가 같은 주문 · 점선: 회색은 UTC 자정, 주황은 한국 자정(UTC 15:00)</text>
+</svg>
