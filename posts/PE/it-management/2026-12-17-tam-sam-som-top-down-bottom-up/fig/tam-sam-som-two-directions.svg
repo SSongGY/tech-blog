@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2933">TAM ⊃ SAM ⊃ SOM — 좁히는 조건과 두 추정 방향</text>
+
+  <defs>
+    <marker id="arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <!-- 세 겹 -->
+  <ellipse cx="300" cy="235" rx="250" ry="170" fill="#eef2f7" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="300" y="95" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">TAM 전체 시장</text>
+  <text x="300" y="114" text-anchor="middle" font-size="13" fill="#1f2933">대상 고객 전체 × 고객당 연간 매출</text>
+
+  <ellipse cx="300" cy="260" rx="170" ry="115" fill="#dce6f2" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="300" y="180" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">SAM 서비스 가능 시장</text>
+  <text x="300" y="199" text-anchor="middle" font-size="13" fill="#1f2933">제품 범위·사업 모델·지역·채널</text>
+
+  <ellipse cx="300" cy="295" rx="95" ry="55" fill="#c3d4ea" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="300" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">SOM 획득 가능</text>
+  <text x="300" y="310" text-anchor="middle" font-size="13" fill="#1f2933">경쟁·가격·영업 자원·기간</text>
+
+  <!-- 하향식 -->
+  <rect x="600" y="70" width="250" height="110" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="725" y="96" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">① 하향식 (밖 → 안)</text>
+  <text x="725" y="120" text-anchor="middle" font-size="13" fill="#1f2933">업계 보고서 시장 규모에서 출발</text>
+  <text x="725" y="140" text-anchor="middle" font-size="13" fill="#1f2933">× 서비스 가능 비율</text>
+  <text x="725" y="160" text-anchor="middle" font-size="13" fill="#1f2933">× 획득 가능 비율</text>
+  <line x1="598" y1="125" x2="470" y2="175" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-in)"/>
+
+  <!-- 상향식 -->
+  <rect x="600" y="270" width="250" height="110" rx="8" fill="#ecf5ef" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="725" y="296" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d6a4f">② 상향식 (안 → 밖)</text>
+  <text x="725" y="320" text-anchor="middle" font-size="13" fill="#1f2933">고객 수 × 고객당 매출에서 출발</text>
+  <text x="725" y="340" text-anchor="middle" font-size="13" fill="#1f2933">CRM·과금·이용 로그</text>
+  <text x="725" y="360" text-anchor="middle" font-size="13" fill="#1f2933">공공 통계(사업체 수)</text>
+  <line x1="396" y1="300" x2="596" y2="320" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arrow-out)"/>
+
+  <text x="440" y="428" text-anchor="middle" font-size="13" fill="#52606d">두 방향의 값을 층마다 나눠 배율을 보면 어느 가정이 어긋났는지 찾을 수 있다</text>
+</svg>
