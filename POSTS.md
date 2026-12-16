@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1010편** · 갱신 2026-12-16
+총 **1012편** · 갱신 2026-12-16
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -649,12 +649,14 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 184편
+## 기출문제 (exam) — 186편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-16 | [기출문제 — 터크만 사다리 모델의 팀 발달 단계별 특징](posts/PE/exam/2026-12-16-tuckman-ladder-stage-characteristics/index.md) | 중급 | Tuckman (1965) Psychological Bulletin 63(6), Group Facilitation No. 3 (2001) 재수록본, Tuckman & Jensen (1977) Group & Organization Studies 2(4), PMBOK Guide 7th ed. (2021) | 문서 근거 |
 | 2026-12-16 | [기출문제 — 시장 규모 추정 프레임워크 TAM-SAM-SOM](posts/PE/exam/2026-12-16-tam-sam-som-market-sizing/index.md) | 중급 | Wall Street Prep, Market Sizing (2024-09-17 갱신), Salesforce, TAM, SAM, and SOM (2025-06-25), HubSpot, TAM, SAM & SOM (2026-02-20 갱신), Grand Valley State University Muskegon Innovation Hub (2024-03-01) | 문서 근거 |
+| 2026-12-16 | [기출문제 — 머신러닝 성능지표: 분류·회귀·군집별 지표와 고르는 기준](posts/PE/exam/2026-12-16-ml-performance-metrics-by-task/index.md) | 중급 | Python 3.13.5, scikit-learn 1.10.0 문서 (2026-12-16 열람) | 실행 검증 |
+| 2026-12-16 | [기출문제 — 형상관리의 개념과 기준선: 기능·할당·제품 기준선과 증분 기준선](posts/PE/exam/2026-12-16-configuration-baseline-fbl-abl-pbl/index.md) | 중급 | MIL-HDBK-61B (2020-04-07), ISO/IEC TR 19759:2016 (SWEBOK V3.0) | 문서 근거 |
 | 2026-12-15 | [기출문제 — 경계 기반 보안과 제로 트러스트 성숙도 모델 2.0 비교, 제로 트러스트 아키텍처 도입 시 고려사항](posts/PE/exam/2026-12-15-perimeter-security-vs-zero-trust-maturity-model/index.md) | 중급 | CISA Zero Trust Maturity Model Version 2.0 (2023-04), NIST SP 800-207 Zero Trust Architecture (2020-08) | 문서 근거 |
 | 2026-12-15 | [기출문제 — AI 소프트웨어 품질 보증 테스트 기법 (메타모픽 테스트, 뉴런 커버리지 테스트, 안전 반경 최대화 테스트)](posts/PE/exam/2026-12-15-ai-software-testing-metamorphic-neuron-coverage-safe-radius/index.md) | 중급 | ISTQB CT-AI Syllabus v1.0 (2021-10-01), ISO/IEC/IEEE 29119-4:2021, Pei et al., DeepXplore, SOSP 2017 (arXiv:1705.06640v4), Wu et al., Theoretical Computer Science 807 (2020) | 문서 근거 |
 | 2026-12-14 | [기출문제 — 이항 분포와 포아송 분포의 비교](posts/PE/exam/2026-12-14-binomial-vs-poisson-distribution/index.md) | 중급 | Python 3.13.5, NIST/SEMATECH e-Handbook of Statistical Methods §1.3.6.6.18·§1.3.6.6.19·§6.3.3 (2012), RFC 2330 (1998-05) | 실행 검증 |

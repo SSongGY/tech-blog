@@ -10165,3 +10165,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-359
+    title: "회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "같은 데이터에서 MAE가 같은 두 모델이 RMSE·R²·MAPE에서 순위가 뒤집히는 사례를 계산으로 보이고, 오차 분포·0 근처 실제값·기준 모델(평균 예측) 관점에서 지표 선택 기준을 정리"
+    code: none
+    origin: exam
+    status: todo
