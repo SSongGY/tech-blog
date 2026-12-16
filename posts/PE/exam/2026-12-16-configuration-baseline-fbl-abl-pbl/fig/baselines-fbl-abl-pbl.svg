@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">주요 형상 기준선 3가지와 개발 형상</text>
+
+  <!-- FBL -->
+  <rect x="20" y="60" width="240" height="120" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="140" y="88" font-size="16" font-weight="bold" text-anchor="middle" fill="#2d6a4f">기능 기준선 (FBL)</text>
+  <text x="140" y="114" font-size="13" text-anchor="middle" fill="#334155">시스템·최상위 CI의 성능</text>
+  <text x="140" y="134" font-size="13" text-anchor="middle" fill="#334155">기능·인터페이스 특성 + 검증</text>
+  <text x="140" y="162" font-size="13" text-anchor="middle" fill="#0f172a">문서: FCD (시스템 명세)</text>
+
+  <!-- ABL -->
+  <rect x="320" y="60" width="240" height="120" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="440" y="88" font-size="16" font-weight="bold" text-anchor="middle" fill="#2d6a4f">할당 기준선 (ABL)</text>
+  <text x="440" y="114" font-size="13" text-anchor="middle" fill="#334155">상위에서 하위 CI로 할당된</text>
+  <text x="440" y="134" font-size="13" text-anchor="middle" fill="#334155">기능·인터페이스 특성 + 검증</text>
+  <text x="440" y="162" font-size="13" text-anchor="middle" fill="#0f172a">문서: ACD (개발 명세)</text>
+
+  <!-- PBL -->
+  <rect x="620" y="60" width="240" height="120" rx="8" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="740" y="88" font-size="16" font-weight="bold" text-anchor="middle" fill="#2d6a4f">제품 기준선 (PBL)</text>
+  <text x="740" y="114" font-size="13" text-anchor="middle" fill="#334155">CI의 기능·물리 특성 전부</text>
+  <text x="740" y="134" font-size="13" text-anchor="middle" fill="#334155">+ 생산 인수 시험 요구사항</text>
+  <text x="740" y="162" font-size="13" text-anchor="middle" fill="#0f172a">문서: PCD (설계 문서·소스)</text>
+
+  <!-- 화살표 FBL→ABL→PBL -->
+  <line x1="260" y1="120" x2="316" y2="120" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="288" y="110" font-size="13" text-anchor="middle" fill="#334155">할당</text>
+  <line x1="560" y1="120" x2="616" y2="120" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="588" y="110" font-size="13" text-anchor="middle" fill="#334155">구체화</text>
+
+  <!-- 개발 형상 -->
+  <rect x="320" y="232" width="240" height="64" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="440" y="258" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">개발 형상</text>
+  <text x="440" y="280" font-size="13" text-anchor="middle" fill="#334155">개발사 내부 배포 설계 문서</text>
+  <line x1="440" y1="180" x2="440" y2="228" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="452" y="210" font-size="13" fill="#b45309">설계 근거</text>
+  <path d="M560 264 H740 V184" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#arrow-amber)"/>
+  <text x="650" y="256" font-size="13" text-anchor="middle" fill="#b45309">완성 시점의 판이 편입</text>
+
+  <!-- 하단 규칙 -->
+  <rect x="20" y="314" width="840" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="440" y="335" font-size="14" text-anchor="middle" fill="#0f172a">승인된 변경마다 증분 기준선이 생기고, 그 이력은 형상 상태 기록(CSA)에 남는다</text>
+  <text x="440" y="360" font-size="14" text-anchor="middle" fill="#9d0208">문서가 충돌하면 우선순위는 항상 FCD → ACD → PCD</text>
+</svg>
