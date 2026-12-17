@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1027편** · 갱신 2026-12-18
+총 **1028편** · 갱신 2026-12-18
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -175,10 +175,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 343편
+## 기술사 (pe) — 344편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-18 | [COCO 어노테이션 형식 — 상자·RLE·키포인트 구조](posts/PE/ai/2026-12-18-coco-annotation-format-bbox-rle-keypoints/index.md) | 중급 | Python 3.13.5, COCO 공식 형식 문서 (cocodataset.github.io format-data.htm, 2026-12-18 열람), cocoapi maskApi.c·mask.py (master, 2026-12-18 열람), Lin et al., Microsoft COCO (arXiv 1405.0312) | 실행 검증 |
 | 2026-12-17 | [시장 규모 추정 TAM-SAM-SOM — 하향식·상향식 추정과 검산](posts/PE/it-management/2026-12-17-tam-sam-som-top-down-bottom-up/index.md) | 중급 | Python 3.13.5, Wall Street Prep, Market Sizing (2024-09-17 갱신), Salesforce, TAM, SAM, and SOM (2025-06-25), HubSpot, TAM, SAM & SOM (2026-02-20 갱신), GVSU Muskegon Innovation Hub (2024-03-01) | 실행 검증 |
 | 2026-12-17 | [회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유](posts/PE/data-analysis/2026-12-17-regression-metrics-mae-rmse-r2-mape/index.md) | 중급 | Python 3.13.5, scikit-learn 1.10.0 문서 (2026-12-17 열람) | 실행 검증 |
 | 2026-12-16 | [신경망 커버리지 척도 — 뉴런·임계값·부호 변경·값 변경·부호-부호 커버리지](posts/PE/software-engineering/2026-12-16-neural-network-coverage-criteria/index.md) | 중급 | Python 3.13.5, ISTQB CT-AI Syllabus v1.0 (2021-10-01), Pei et al., DeepXplore, SOSP 2017, Sun et al., Testing Deep Neural Networks, arXiv:1803.04792v4 | 실행 검증 |
