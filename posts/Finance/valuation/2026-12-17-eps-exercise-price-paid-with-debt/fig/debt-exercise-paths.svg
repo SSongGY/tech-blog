@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" role="img" aria-label="행사가격을 채무상품으로 내는 주식매입권의 희석 계산 두 경로. 행사대금을 사채로 내는 경우는 행사되어 사채가 소멸한다고 보고 주식 전부를 분모에 넣고 사채의 세후 이자비용을 분자에 더한다. 행사대금으로 사채를 상환하는 경우는 상환 가정액을 넘는 대금으로 평균시장가격에 주식을 산다고 보고 그 주식을 뺀 나머지를 분모에 넣고 상환한 사채의 세후 이자비용을 분자에 더한다. 예제 20X1년은 증분주식 300,000주 분자 1.296억원에서 희석 EPS 967.85원, 또는 증분주식 230,000주 분자 0.960억원에서 974.38원이다">
+  <rect x="0" y="0" width="880" height="470" fill="#f7f7f4"/>
+
+  <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1b1b1b">행사가격을 채무상품으로 내는 주식매입권 — 분모와 분자가 모두 바뀐다 (제1033호)</text>
+
+  <text x="40" y="78" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">행사대금이 현금일 때 (문단 45~47)</text>
+  <rect x="40" y="90" width="800" height="56" rx="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="60" y="114" font-family="sans-serif" font-size="13" fill="#1b1b1b">분모: 증분주식 = 주식수 − 행사대금 ÷ 평균주가 (30,000주)</text>
+  <text x="60" y="134" font-family="sans-serif" font-size="13" fill="#1b1b1b">분자: 변동 없음 → 희석 EPS 994.04원</text>
+
+  <text x="40" y="188" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1b1b1b">행사대금이 채무상품일 때 (적용지침 A7·A9)</text>
+
+  <rect x="40" y="202" width="390" height="148" rx="6" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="235" y="228" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">A7 · 사채로 낸다</text>
+  <text x="60" y="256" font-family="sans-serif" font-size="13" fill="#1b1b1b">조건: 평균주가 &gt; 행사가격</text>
+  <text x="60" y="280" font-family="sans-serif" font-size="13" fill="#1b1b1b">행사되어 사채가 소멸한다고 본다</text>
+  <text x="60" y="304" font-family="sans-serif" font-size="13" fill="#1b1b1b">분모: 주식 전부 (300,000주)</text>
+  <text x="60" y="328" font-family="sans-serif" font-size="13" fill="#1b1b1b">분자: 사채의 세후 이자 +1.296억원</text>
+
+  <rect x="450" y="202" width="390" height="148" rx="6" fill="#e3f1ea" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="645" y="228" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">A9 · 대금으로 사채를 상환한다</text>
+  <text x="470" y="256" font-family="sans-serif" font-size="13" fill="#1b1b1b">사채는 평균시장가격으로 상환한다고 본다</text>
+  <text x="470" y="280" font-family="sans-serif" font-size="13" fill="#1b1b1b">남는 대금으로 평균주가에 주식을 산다</text>
+  <text x="470" y="304" font-family="sans-serif" font-size="13" fill="#1b1b1b">분모: 300,000 − 70,000 = 230,000주</text>
+  <text x="470" y="328" font-family="sans-serif" font-size="13" fill="#1b1b1b">분자: 상환한 사채의 세후 이자 +0.960억원</text>
+
+  <text x="40" y="394" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">두 경로 모두 마지막에 증분 1주당 금액이 기본 EPS보다 작아야 희석성이다</text>
+  <text x="40" y="420" font-family="sans-serif" font-size="13" fill="#1b1b1b">20X1 (순이익 50억원, 기본 1,000원): A7 432.00원 → 희석 EPS 967.85원 · A9 417.39원 → 974.38원</text>
+  <text x="40" y="444" font-family="sans-serif" font-size="13" fill="#9d0208">20X3 (순이익 10억원, 기본 200원): A7 432.00원 ≥ 200원 → 반희석성이라 뺀다</text>
+</svg>
