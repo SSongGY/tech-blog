@@ -758,6 +758,90 @@ def print_publish_info(meta: dict, platform_name: str) -> None:
     print(f"요약    : {meta.get('description', '')}")
 
 
+# --- 네이버 이관 대장 --------------------------------------------------------
+#
+# 1,019 편을 옮기는 일은 한 번에 끝나지 않는다. 어디까지 올렸는지 적어 두지
+# 않으면 다음에 어디서 이어야 할지 알 수 없고, 같은 글을 두 번 올리게 된다.
+#
+# 대장은 저장소 안에 둔다. 네이버 글 주소는 어차피 공개된 것이라 공개 저장소에
+# 들어가도 문제가 없고, 이 저장소가 곧 글의 원본이므로 같이 움직이는 편이 낫다.
+
+NAVER_LEDGER_PATH = ROOT / "topics" / "naver.yaml"
+
+
+def load_naver_ledger() -> dict:
+    if not NAVER_LEDGER_PATH.exists():
+        return {}
+    data = yaml.safe_load(NAVER_LEDGER_PATH.read_text(encoding="utf-8"))
+    return data.get("posted", {}) if isinstance(data, dict) else {}
+
+
+def save_naver_ledger(posted: dict) -> None:
+    NAVER_LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    body = yaml.safe_dump({"posted": posted}, allow_unicode=True,
+                          sort_keys=True, default_flow_style=False)
+    header = (
+        "# 네이버 블로그로 옮긴 글의 대장. blog.py naver-done 이 적는다.\n"
+        "# 손으로 고치지 않는다 — naver-queue 가 이 파일을 보고 다음 글을 고른다.\n"
+    )
+    NAVER_LEDGER_PATH.write_text(header + body, encoding="utf-8")
+
+
+def post_slug(index_md: Path) -> str:
+    """폴더 이름 앞의 날짜를 떼어 낸 slug. naver <slug> 가 받는 값과 같다."""
+    return re.sub(r"^\d{4}-\d{2}-\d{2}-", "", index_md.parent.name)
+
+
+def cmd_naver_queue(args: argparse.Namespace) -> int:
+    posted = load_naver_ledger()
+    tracked = tracked_posts()
+
+    waiting = []
+    for path in sorted(POSTS_DIR.rglob("index.md")):
+        if tracked is not None:
+            rel = path.relative_to(ROOT).as_posix()
+            if rel not in tracked:
+                continue  # 아직 커밋되지 않은 글은 올릴 때가 아니다
+        slug = post_slug(path)
+        if slug not in posted:
+            waiting.append((path.parent.name, slug, path))
+
+    total = len(waiting) + len(posted)
+    print(f"네이버 이관 — 올림 {len(posted):,}편 / 남음 {len(waiting):,}편 "
+          f"/ 전체 {total:,}편")
+    if not waiting:
+        print("\n남은 글이 없다.")
+        return 0
+
+    print(f"\n다음 {min(args.limit, len(waiting))}편 (오래된 순)\n")
+    for folder, slug, path in waiting[:args.limit]:
+        print(f"  {folder}")
+        print(f"    python scripts/blog.py naver {slug} --copy")
+    print("\n붙여넣어 발행한 뒤 주소를 적어 둔다.")
+    print("  python scripts/blog.py naver-done <slug> --url <네이버 글 주소>")
+    return 0
+
+
+def cmd_naver_done(args: argparse.Namespace) -> int:
+    source = find_post(args.slug)
+    if source is None:
+        print(f"posts/**/*-{args.slug}/index.md 를 찾을 수 없다.")
+        return 1
+
+    posted = load_naver_ledger()
+    slug = post_slug(source)
+    if slug in posted and not args.force:
+        print(f"[주의] 이미 올린 것으로 적혀 있다: {posted[slug].get('url', '(주소 없음)')}")
+        print("       다시 적으려면 --force 를 준다.")
+        return 1
+
+    posted[slug] = {"url": args.url, "posted_at": dt.date.today().isoformat()}
+    save_naver_ledger(posted)
+    print(f"적었다: {slug} → {args.url}")
+    print(f"남은 글은 blog.py naver-queue 로 본다. (올림 {len(posted):,}편)")
+    return 0
+
+
 def cmd_tistory(args: argparse.Namespace) -> int:
     """티스토리 마크다운 에디터에 그대로 붙여넣을 본문을 만든다."""
     source = find_post(args.slug)
@@ -2458,6 +2542,16 @@ def main() -> int:
     p_naver.add_argument("slug")
     p_naver.add_argument("--copy", action="store_true", help="서식까지 클립보드에 담는다")
     p_naver.set_defaults(func=cmd_naver)
+
+    p_nq = sub.add_parser("naver-queue", help="네이버에 아직 안 올린 글과 진행률")
+    p_nq.add_argument("--limit", type=int, default=10, help="보여줄 편수 (기본 10)")
+    p_nq.set_defaults(func=cmd_naver_queue)
+
+    p_nd = sub.add_parser("naver-done", help="네이버에 올린 글을 대장에 적는다")
+    p_nd.add_argument("slug")
+    p_nd.add_argument("--url", required=True, help="발행된 네이버 글 주소")
+    p_nd.add_argument("--force", action="store_true", help="이미 적힌 것을 덮어쓴다")
+    p_nd.set_defaults(func=cmd_naver_done)
 
     p_run = sub.add_parser("run-example", help="글 하나의 예제를 돌려 code/output.txt 에 기록")
     p_run.add_argument("post", help="글 폴더 경로")
