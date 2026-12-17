@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="880" height="340" fill="#fbfaf7"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#1f2937">정적 SQL과 동적 SQL — SQL 문장이 확정되는 시점이 다르다</text>
+
+  <text x="20" y="66" font-size="14" font-weight="bold" fill="#14532d">정적 SQL</text>
+  <g font-size="13" font-weight="bold" text-anchor="middle">
+    <rect x="20" y="80" width="190" height="64" rx="6" fill="#eef5f1" stroke="#2d6a4f" stroke-width="1.4"/>
+    <text x="115" y="108" fill="#14532d">소스에 SQL 문장</text><text x="115" y="128" fill="#14532d">을 그대로 작성</text>
+    <rect x="290" y="80" width="190" height="64" rx="6" fill="#eef5f1" stroke="#2d6a4f" stroke-width="1.4"/>
+    <text x="385" y="108" fill="#14532d">컴파일 시점에</text><text x="385" y="128" fill="#14532d">객체·권한 검증</text>
+    <rect x="560" y="80" width="190" height="64" rx="6" fill="#eef5f1" stroke="#2d6a4f" stroke-width="1.4"/>
+    <text x="655" y="108" fill="#14532d">실행 시 값만</text><text x="655" y="128" fill="#14532d">바인드해 수행</text>
+  </g>
+  <polygon points="250,112 240,107 240,117" fill="#374151"/><line x1="210" y1="112" x2="240" y2="112" stroke="#374151" stroke-width="1.4"/>
+  <polygon points="520,112 510,107 510,117" fill="#374151"/><line x1="480" y1="112" x2="510" y2="112" stroke="#374151" stroke-width="1.4"/>
+
+  <text x="20" y="196" font-size="14" font-weight="bold" fill="#b45309">동적 SQL</text>
+  <g font-size="13" font-weight="bold" text-anchor="middle">
+    <rect x="20" y="210" width="190" height="64" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+    <text x="115" y="238" fill="#b45309">실행 중 문자열로</text><text x="115" y="258" fill="#b45309">SQL 문장을 조립</text>
+    <rect x="290" y="210" width="190" height="64" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+    <text x="385" y="238" fill="#b45309">실행 시점에</text><text x="385" y="258" fill="#b45309">파싱·검증</text>
+    <rect x="560" y="210" width="190" height="64" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+    <text x="655" y="238" fill="#b45309">바인드 변수로</text><text x="655" y="258" fill="#b45309">값을 전달해 수행</text>
+  </g>
+  <polygon points="250,242 240,237 240,247" fill="#374151"/><line x1="210" y1="242" x2="240" y2="242" stroke="#374151" stroke-width="1.4"/>
+  <polygon points="520,242 510,237 510,247" fill="#374151"/><line x1="480" y1="242" x2="510" y2="242" stroke="#374151" stroke-width="1.4"/>
+
+  <text x="770" y="112" font-size="13" fill="#2d6a4f">컴파일 때 오류</text>
+  <text x="770" y="242" font-size="13" fill="#9d0208">실행 때 오류</text>
+  <text x="20" y="318" font-size="13" fill="#374151">식별자(테이블·컬럼명)가 실행 중에 정해지면 동적 SQL, 값만 바뀌면 정적 SQL에 바인드 변수</text>
+</svg>
