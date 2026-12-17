@@ -10219,7 +10219,7 @@ topics:
     angle: "Parnas 1972 KWIC 두 분할을 코드로 구현해 변경 시 수정 범위를 세어 본다"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-361
     title: "COCO 어노테이션 형식 — 상자·RLE·키포인트 구조"
     category: PE
@@ -10231,3 +10231,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-154
+    title: "트랜잭션 안의 DDL — CREATE·ALTER·DROP도 ROLLBACK 되는가"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, transaction, ddl, basics]
+    difficulty: 입문
+    angle: "SQLite에서 BEGIN 안의 CREATE TABLE·ALTER·DROP이 ROLLBACK으로 사라지는 것을 sqlite_master로 확인하고, DDL이 암묵 커밋되는 다른 엔진과의 차이를 매뉴얼 근거로 짚는다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-067
+    title: "파이썬 sqlite3 모듈의 암묵 트랜잭션 — autocommit 설정에 따라 COMMIT 시점이 갈리는 자리"
+    category: Language
+    subcategory: python
+    track: general
+    tags: [python, sqlite3, transaction, autocommit]
+    difficulty: 중급
+    angle: "Python 3.12 autocommit 속성의 세 값과 legacy isolation_level 동작을 같은 INSERT 시퀀스로 돌려, 다른 연결에서 보이는 시점과 in_transaction 값을 비교한다"
+    code: python
+    origin: manual
+    status: writing

@@ -1,0 +1,57 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-17-ddl-in-transaction-rollback
+# 명령      : python ddl_rollback.py
+# 수행 시각 : 2026-12-17 19:05 (대한민국 표준시)
+# 소요      : 0.2초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[product]  2행
+  컬럼       | 타입    | 제약
+  -----------+---------+---------
+  product_id | INTEGER | PK
+  name       | TEXT    | NOT NULL
+  price      | INTEGER | NOT NULL
+
+  product_id | name   | price
+  -----------+--------+------
+           1 | 키보드 | 30000
+           2 | 마우스 | 15000
+
+
+[1] CREATE TABLE 후 ROLLBACK
+  트랜잭션 안   : ['table:memo', 'table:product']
+  ROLLBACK 뒤   : ['table:product']
+
+[2] ALTER TABLE ADD COLUMN 후 ROLLBACK
+  트랜잭션 안   : ['product_id', 'name', 'price', 'stock']
+  ROLLBACK 뒤   : ['product_id', 'name', 'price']
+
+[3] DROP TABLE 후 ROLLBACK
+  트랜잭션 안   : []
+  ROLLBACK 뒤   : ['table:product']
+  행 수         : 2
+
+[4] DDL 과 DML 을 섞어 한 트랜잭션으로 묶은 뒤 ROLLBACK
+  트랜잭션 안   : ['table:price_log', 'table:product'] (90000,)
+  ROLLBACK 뒤   : ['table:product'] (45000,)
+
+[5] COMMIT 하면 DDL 도 남는다
+  COMMIT 뒤     : ['table:memo', 'table:product']
+
+[6] 다른 연결에서 보이는 시점 (파일 DB)
+  쓰는 쪽 COMMIT 전, 읽는 쪽 : []
+  쓰는 쪽 COMMIT 후, 읽는 쪽 : [('t',)]
