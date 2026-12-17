@@ -10230,7 +10230,7 @@ topics:
     angle: "COCO JSON 구조와 RLE 인코딩을 직접 만들어 보며 각 필드의 의미를 정리한다"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-154
     title: "트랜잭션 안의 DDL — CREATE·ALTER·DROP도 ROLLBACK 되는가"
     category: Database
