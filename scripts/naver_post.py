@@ -92,9 +92,15 @@ def cmd_login(args) -> int:
         print(f"로그인이 확인되면 자동으로 이어간다. (최대 {LOGIN_WAIT_SECONDS}초)")
 
         deadline = time.time() + LOGIN_WAIT_SECONDS
-        while time.time() < deadline and not is_logged_in(context):
-            time.sleep(2)
-        if not is_logged_in(context):
+        try:
+            while time.time() < deadline and not is_logged_in(context):
+                time.sleep(2)
+            logged_in = is_logged_in(context)
+        except Exception:
+            # 로그인 전에 창을 닫으면 쿠키를 읽는 순간 연결이 끊겨 있다
+            print("[NG] 로그인이 끝나기 전에 창이 닫혔다. 창을 닫지 말고 로그인한 뒤 기다린다.")
+            return 1
+        if not logged_in:
             print("[NG] 시간 안에 로그인이 확인되지 않았다.")
             context.close()
             return 1
