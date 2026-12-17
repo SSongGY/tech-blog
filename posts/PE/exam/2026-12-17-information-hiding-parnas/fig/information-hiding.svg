@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="880" height="360" fill="#fbfaf7"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#1f2937">정보은닉 — 바뀔 결정을 모듈 안에 가둔다</text>
+
+  <rect x="30" y="110" width="170" height="90" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.4"/>
+  <text x="115" y="148" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">다른 모듈</text>
+  <text x="115" y="172" font-size="13" text-anchor="middle" fill="#374151">(호출하는 쪽)</text>
+
+  <rect x="300" y="110" width="200" height="90" rx="6" fill="#eef5f1" stroke="#2d6a4f" stroke-width="1.6"/>
+  <text x="400" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#14532d">인터페이스 (공개)</text>
+  <text x="400" y="168" font-size="13" text-anchor="middle" fill="#374151">최소한만 드러낸 호출 규약</text>
+  <text x="400" y="188" font-size="13" text-anchor="middle" fill="#374151">예: N번째 줄의 i번째 글자</text>
+
+  <rect x="610" y="110" width="240" height="90" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.6"/>
+  <text x="730" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">숨긴 설계 결정</text>
+  <text x="730" y="168" font-size="13" text-anchor="middle" fill="#374151">저장 형식, 글자 묶음 방식,</text>
+  <text x="730" y="188" font-size="13" text-anchor="middle" fill="#374151">정렬 시점 등 바뀔 수 있는 것</text>
+
+  <g stroke="#2d6a4f" stroke-width="1.8" fill="none">
+    <line x1="200" y1="155" x2="298" y2="155"/>
+    <polygon points="298,155 288,150 288,160" fill="#2d6a4f"/>
+    <line x1="500" y1="155" x2="608" y2="155"/>
+    <polygon points="608,155 598,150 598,160" fill="#2d6a4f"/>
+  </g>
+
+  <line x1="555" y1="80" x2="555" y2="260" stroke="#9d0208" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="565" y="76" font-size="13" font-weight="bold" fill="#9d0208">변경은 이 선을 넘지 않는다</text>
+
+  <text x="30" y="260" font-size="13" fill="#374151">① 호출하는 쪽은 오른쪽 상자의 내용을 모른다</text>
+  <text x="30" y="284" font-size="13" fill="#374151">② 결정이 바뀌면 오른쪽만 고친다</text>
+  <text x="30" y="308" font-size="13" fill="#374151">③ 인터페이스가 많이 드러낼수록 바뀔 때 고칠 곳이 늘어난다</text>
+</svg>

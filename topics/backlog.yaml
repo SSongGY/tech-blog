@@ -10209,3 +10209,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-360
+    title: "정보은닉과 캡슐화 — 바뀔 설계 결정을 숨기는 모듈 분할"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, 소프트웨어공학, 개념정리]
+    difficulty: 중급
+    angle: "Parnas 1972 KWIC 두 분할을 코드로 구현해 변경 시 수정 범위를 세어 본다"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-361
+    title: "COCO 어노테이션 형식 — 상자·RLE·키포인트 구조"
+    category: PE
+    subcategory: ai
+    track: pe
+    tags: [정보관리기술사, 인공지능, 개념정리]
+    difficulty: 중급
+    angle: "COCO JSON 구조와 RLE 인코딩을 직접 만들어 보며 각 필드의 의미를 정리한다"
+    code: none
+    origin: exam
+    status: todo
