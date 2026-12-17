@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1019편** · 갱신 2026-12-17
+총 **1021편** · 갱신 2026-12-17
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -654,10 +654,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 186편
+## 기출문제 (exam) — 188편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-17 | [기출문제 — 객체 간 데이터 보호를 위한 정보은닉](posts/PE/exam/2026-12-17-information-hiding-parnas/index.md) | 중급 | D. L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, CACM 15(12), 1972-12 | 문서 근거 |
+| 2026-12-17 | [기출문제 — 이미지 데이터 어노테이션 유형과 기법](posts/PE/exam/2026-12-17-image-data-annotation-types/index.md) | 중급 | Lin et al., Microsoft COCO (arXiv 1405.0312v3, 2015-02-21), Kirillov et al., Segment Anything (arXiv 2304.02643, 2023-04), pycocotools (cocodataset/cocoapi, 2026-12-17 열람), CVAT 문서 (docs.cvat.ai, 2026-12-17 열람) | 문서 근거 |
 | 2026-12-16 | [기출문제 — 터크만 사다리 모델의 팀 발달 단계별 특징](posts/PE/exam/2026-12-16-tuckman-ladder-stage-characteristics/index.md) | 중급 | Tuckman (1965) Psychological Bulletin 63(6), Group Facilitation No. 3 (2001) 재수록본, Tuckman & Jensen (1977) Group & Organization Studies 2(4), PMBOK Guide 7th ed. (2021) | 문서 근거 |
 | 2026-12-16 | [기출문제 — 시장 규모 추정 프레임워크 TAM-SAM-SOM](posts/PE/exam/2026-12-16-tam-sam-som-market-sizing/index.md) | 중급 | Wall Street Prep, Market Sizing (2024-09-17 갱신), Salesforce, TAM, SAM, and SOM (2025-06-25), HubSpot, TAM, SAM & SOM (2026-02-20 갱신), Grand Valley State University Muskegon Innovation Hub (2024-03-01) | 문서 근거 |
 | 2026-12-16 | [기출문제 — 머신러닝 성능지표: 분류·회귀·군집별 지표와 고르는 기준](posts/PE/exam/2026-12-16-ml-performance-metrics-by-task/index.md) | 중급 | Python 3.13.5, scikit-learn 1.10.0 문서 (2026-12-16 열람) | 실행 검증 |
