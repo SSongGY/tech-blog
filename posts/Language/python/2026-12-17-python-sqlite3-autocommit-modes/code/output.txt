@@ -1,0 +1,35 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Language\python\2026-12-17-python-sqlite3-autocommit-modes
+# 명령      : python autocommit_modes.py
+# 수행 시각 : 2026-12-17 19:06 (대한민국 표준시)
+# 소요      : 0.1초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+Python 3.13.5 / SQLite 3.49.1
+
+[기본값 (legacy, isolation_level='')]  연결 인자: {}
+  연결 직후 in_transaction        : False
+  INSERT 뒤 in_transaction        : True
+  INSERT 뒤 다른 연결에서 보이는 행: 0
+  commit() 뒤 다른 연결에서 보이는 행: 1
+
+[isolation_level=None]  연결 인자: {'isolation_level': None}
+  연결 직후 in_transaction        : False
+  INSERT 뒤 in_transaction        : False
+  INSERT 뒤 다른 연결에서 보이는 행: 1
+  commit() 뒤 다른 연결에서 보이는 행: 1
+
+[autocommit=False]  연결 인자: {'autocommit': False}
+  연결 직후 in_transaction        : True
+  INSERT 뒤 in_transaction        : True
+  INSERT 뒤 다른 연결에서 보이는 행: 0
+  commit() 뒤 다른 연결에서 보이는 행: 1
+
+[autocommit=True]  연결 인자: {'autocommit': True}
+  연결 직후 in_transaction        : False
+  INSERT 뒤 in_transaction        : False
+  INSERT 뒤 다른 연결에서 보이는 행: 1

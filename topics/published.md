@@ -840,3 +840,4 @@
 | 2026-12-17 | pe-359 | PE | 회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유 |
 | 2026-12-17 | pe-358 | PE | 시장 규모 추정 TAM-SAM-SOM — 하향식·상향식 추정과 검산 |
 | 2026-12-17 | db-154 | Database | 트랜잭션 안의 DDL — CREATE·ALTER·DROP도 ROLLBACK 되는가 |
+| 2026-12-17 | gen-067 | Language | 파이썬 sqlite3 모듈의 암묵 트랜잭션 — autocommit 설정에 따라 COMMIT 시점이 갈리는 자리 |

@@ -10252,4 +10252,4 @@ topics:
     angle: "Python 3.12 autocommit 속성의 세 값과 legacy isolation_level 동작을 같은 INSERT 시퀀스로 돌려, 다른 연결에서 보이는 시점과 in_transaction 값을 비교한다"
     code: python
     origin: manual
-    status: writing
+    status: done

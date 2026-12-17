@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="330" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#222">INSERT 한 줄을 실행한 직후, 다른 연결에서 그 행이 보이는가</text>
+
+  <rect x="20" y="48" width="840" height="34" fill="#eeeeee" stroke="#999"/>
+  <text x="34" y="70" font-size="14" font-weight="bold" fill="#222">연결 방식</text>
+  <text x="330" y="70" font-size="14" font-weight="bold" fill="#222">INSERT 뒤 트랜잭션</text>
+  <text x="560" y="70" font-size="14" font-weight="bold" fill="#222">다른 연결에서</text>
+  <text x="720" y="70" font-size="14" font-weight="bold" fill="#222">commit() 필요</text>
+
+  <rect x="20" y="82" width="840" height="46" fill="#ffffff" stroke="#999"/>
+  <text x="34" y="110" font-size="14" fill="#222">기본값 (legacy)</text>
+  <text x="330" y="110" font-size="14" fill="#b45309">열려 있다</text>
+  <text x="560" y="110" font-size="14" fill="#9d0208">0행 (안 보임)</text>
+  <text x="720" y="110" font-size="14" fill="#222">필요</text>
+
+  <rect x="20" y="128" width="840" height="46" fill="#f7f7f7" stroke="#999"/>
+  <text x="34" y="156" font-size="14" fill="#222">isolation_level=None</text>
+  <text x="330" y="156" font-size="14" fill="#2d6a4f">열리지 않는다</text>
+  <text x="560" y="156" font-size="14" fill="#2d6a4f">1행 (보임)</text>
+  <text x="720" y="156" font-size="14" fill="#222">불필요</text>
+
+  <rect x="20" y="174" width="840" height="46" fill="#ffffff" stroke="#999"/>
+  <text x="34" y="202" font-size="14" fill="#222">autocommit=False</text>
+  <text x="330" y="202" font-size="14" fill="#b45309">연결 때부터 열려 있다</text>
+  <text x="560" y="202" font-size="14" fill="#9d0208">0행 (안 보임)</text>
+  <text x="720" y="202" font-size="14" fill="#222">필요</text>
+
+  <rect x="20" y="220" width="840" height="46" fill="#f7f7f7" stroke="#999"/>
+  <text x="34" y="248" font-size="14" fill="#222">autocommit=True</text>
+  <text x="330" y="248" font-size="14" fill="#2d6a4f">열리지 않는다</text>
+  <text x="560" y="248" font-size="14" fill="#2d6a4f">1행 (보임)</text>
+  <text x="720" y="248" font-size="14" fill="#222">불필요</text>
+
+  <text x="20" y="300" font-size="13" fill="#444">Python 3.13.5 / SQLite 3.49.1 실측. 초록은 즉시 확정, 빨강은 commit() 전까지 안 보이는 경로.</text>
+</svg>
