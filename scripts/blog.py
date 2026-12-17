@@ -792,7 +792,8 @@ def post_slug(index_md: Path) -> str:
     return re.sub(r"^\d{4}-\d{2}-\d{2}-", "", index_md.parent.name)
 
 
-def cmd_naver_queue(args: argparse.Namespace) -> int:
+def naver_waiting() -> tuple[list[tuple[str, str, Path]], dict]:
+    """아직 안 올린 글(오래된 순)과 대장. 커밋되지 않은 글은 올릴 때가 아니라 뺀다."""
     posted = load_naver_ledger()
     tracked = tracked_posts()
 
@@ -801,11 +802,36 @@ def cmd_naver_queue(args: argparse.Namespace) -> int:
         if tracked is not None:
             rel = path.relative_to(ROOT).as_posix()
             if rel not in tracked:
-                continue  # 아직 커밋되지 않은 글은 올릴 때가 아니다
+                continue
         slug = post_slug(path)
         if slug not in posted:
             waiting.append((path.parent.name, slug, path))
+    return waiting, posted
 
+
+def cmd_naver_next(args: argparse.Namespace) -> int:
+    """다음 글 하나를 골라 변환하고 클립보드에 담는다. 붙여넣기 직전 상태까지 만든다."""
+    waiting, posted = naver_waiting()
+    if not waiting:
+        print("남은 글이 없다.")
+        return 0
+    if args.skip >= len(waiting):
+        print(f"건너뛸 수 있는 글이 {len(waiting)}편뿐이다.")
+        return 1
+
+    folder, slug, _ = waiting[args.skip]
+    print(f"[{len(posted) + 1:,}번째 / 남음 {len(waiting):,}편] {folder}\n")
+    rc = cmd_naver(argparse.Namespace(slug=slug, copy=not args.no_copy))
+    if rc != 0:
+        return rc
+
+    print("\n에디터에 붙여넣고 발행한 뒤 아래를 실행한다.")
+    print(f"  python scripts/blog.py naver-done {slug} --url <발행된 글 주소>")
+    return 0
+
+
+def cmd_naver_queue(args: argparse.Namespace) -> int:
+    waiting, posted = naver_waiting()
     total = len(waiting) + len(posted)
     print(f"네이버 이관 — 올림 {len(posted):,}편 / 남음 {len(waiting):,}편 "
           f"/ 전체 {total:,}편")
@@ -2546,6 +2572,12 @@ def main() -> int:
     p_nq = sub.add_parser("naver-queue", help="네이버에 아직 안 올린 글과 진행률")
     p_nq.add_argument("--limit", type=int, default=10, help="보여줄 편수 (기본 10)")
     p_nq.set_defaults(func=cmd_naver_queue)
+
+    p_nn = sub.add_parser("naver-next", help="다음 글을 변환하고 클립보드에 담는다")
+    p_nn.add_argument("--skip", type=int, default=0,
+                      help="앞에서 몇 편을 건너뛸지 (안 올릴 글이 있을 때)")
+    p_nn.add_argument("--no-copy", action="store_true", help="클립보드를 건드리지 않는다")
+    p_nn.set_defaults(func=cmd_naver_next)
 
     p_nd = sub.add_parser("naver-done", help="네이버에 올린 글을 대장에 적는다")
     p_nd.add_argument("slug")
