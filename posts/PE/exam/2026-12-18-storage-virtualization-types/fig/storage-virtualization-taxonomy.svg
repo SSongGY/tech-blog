@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="880" height="400" fill="#fbfaf7"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#1f2937">SNIA 스토리지 가상화 분류 — 무엇을, 어디서, 어떻게</text>
+
+  <rect x="340" y="50" width="200" height="44" rx="6" fill="#1f2937"/>
+  <text x="440" y="78" font-size="15" font-weight="bold" text-anchor="middle" fill="#ffffff">스토리지 가상화</text>
+
+  <line x1="440" y1="94" x2="440" y2="112" stroke="#374151" stroke-width="1.4"/>
+  <line x1="150" y1="112" x2="730" y2="112" stroke="#374151" stroke-width="1.4"/>
+  <line x1="150" y1="112" x2="150" y2="130" stroke="#374151" stroke-width="1.4"/>
+  <line x1="440" y1="112" x2="440" y2="130" stroke="#374151" stroke-width="1.4"/>
+  <line x1="730" y1="112" x2="730" y2="130" stroke="#374151" stroke-width="1.4"/>
+
+  <!-- 무엇 -->
+  <rect x="30" y="130" width="240" height="210" rx="8" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+  <text x="150" y="158" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">무엇을 만드는가 (5)</text>
+  <text x="50" y="190" font-size="13" fill="#374151">① 디스크 가상화</text>
+  <text x="50" y="218" font-size="13" fill="#374151">② 블록 가상화</text>
+  <text x="50" y="246" font-size="13" fill="#374151">③ 테이프·드라이브·라이브러리</text>
+  <text x="50" y="274" font-size="13" fill="#374151">④ 파일 시스템 가상화</text>
+  <text x="50" y="302" font-size="13" fill="#374151">⑤ 파일·레코드 가상화</text>
+
+  <!-- 어디서 -->
+  <rect x="320" y="130" width="240" height="210" rx="8" fill="#eef5f1" stroke="#2d6a4f" stroke-width="1.4"/>
+  <text x="440" y="158" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">어디서 하는가 (3)</text>
+  <text x="340" y="190" font-size="13" fill="#374151">① 호스트 기반</text>
+  <text x="356" y="210" font-size="13" fill="#6b7280">논리 볼륨 관리자(LVM)</text>
+  <text x="340" y="240" font-size="13" fill="#374151">② 네트워크 기반</text>
+  <text x="356" y="260" font-size="13" fill="#6b7280">어플라이언스, 지능형 스위치</text>
+  <text x="340" y="290" font-size="13" fill="#374151">③ 스토리지 장치 기반</text>
+  <text x="356" y="310" font-size="13" fill="#6b7280">RAID, LUN 분할·마스킹</text>
+
+  <!-- 어떻게 -->
+  <rect x="610" y="130" width="240" height="210" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+  <text x="730" y="158" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">어떻게 구현하는가 (2)</text>
+  <text x="630" y="190" font-size="13" fill="#374151">① 인밴드</text>
+  <text x="646" y="210" font-size="13" fill="#6b7280">가상화 장치가 데이터 경로 안</text>
+  <text x="646" y="230" font-size="13" fill="#6b7280">호스트 입장에서 플러그앤플레이</text>
+  <text x="630" y="264" font-size="13" fill="#374151">② 아웃오브밴드</text>
+  <text x="646" y="284" font-size="13" fill="#6b7280">데이터 경로와 제어 경로 분리</text>
+  <text x="646" y="304" font-size="13" fill="#6b7280">호스트 에이전트 필요할 수 있음</text>
+
+  <text x="20" y="372" font-size="13" fill="#374151">"어떻게" 구분은 주로 네트워크 기반 가상화에 적용된다</text>
+</svg>
