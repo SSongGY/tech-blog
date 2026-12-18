@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **1030편** · 갱신 2026-12-18
+총 **1033편** · 갱신 2026-12-18
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 141편
+## DB문법 (basics) — 142편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-18 | [패턴 검색 세 가지 — LIKE, GLOB, 그리고 함수가 없는 REGEXP](posts/Database/sql-basics/2026-12-18-sqlite-like-glob-regexp-pattern-search/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-17 | [트랜잭션 안의 DDL — CREATE·ALTER·DROP도 ROLLBACK 되는가](posts/Database/sql-basics/2026-12-17-ddl-in-transaction-rollback/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-16 | [CURRENT_TIMESTAMP 는 UTC 다 — 기본값으로 찍은 시각을 날짜별로 묶을 때 어긋나는 자리](posts/Database/sql-basics/2026-12-16-sqlite-current-timestamp-utc-date-grouping/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-15 | [상태 변경 이력으로 상태별 머문 시간 구하기 — LEAD로 다음 변경 시각 잡기](posts/Database/sql-basics/2026-12-15-sql-state-duration-lead-next-change/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -175,10 +176,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 344편
+## 기술사 (pe) — 345편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-18 | [인터미턴트 컴퓨팅 — 체크포인트와 태스크 기반 실행 모델](posts/PE/system/2026-12-18-intermittent-computing-checkpoint-task-model/index.md) | 중급 | Python 3.13.5, Lucia et al., SNAPL 2017 (LIPIcs vol.71), Maeng·Colin·Lucia, Alpaca (arXiv:1909.06951v1, 2019) | 실행 검증 |
 | 2026-12-18 | [COCO 어노테이션 형식 — 상자·RLE·키포인트 구조](posts/PE/ai/2026-12-18-coco-annotation-format-bbox-rle-keypoints/index.md) | 중급 | Python 3.13.5, COCO 공식 형식 문서 (cocodataset.github.io format-data.htm, 2026-12-18 열람), cocoapi maskApi.c·mask.py (master, 2026-12-18 열람), Lin et al., Microsoft COCO (arXiv 1405.0312) | 실행 검증 |
 | 2026-12-17 | [시장 규모 추정 TAM-SAM-SOM — 하향식·상향식 추정과 검산](posts/PE/it-management/2026-12-17-tam-sam-som-top-down-bottom-up/index.md) | 중급 | Python 3.13.5, Wall Street Prep, Market Sizing (2024-09-17 갱신), Salesforce, TAM, SAM, and SOM (2025-06-25), HubSpot, TAM, SAM & SOM (2026-02-20 갱신), GVSU Muskegon Innovation Hub (2024-03-01) | 실행 검증 |
 | 2026-12-17 | [회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유](posts/PE/data-analysis/2026-12-17-regression-metrics-mae-rmse-r2-mape/index.md) | 중급 | Python 3.13.5, scikit-learn 1.10.0 문서 (2026-12-17 열람) | 실행 검증 |
@@ -547,10 +549,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 105편
+## 일반 (general) — 106편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-18 | [Reed-Solomon 소거 부호 — 어떤 m개를 잃어도 복구되는 행렬의 조건](posts/Architecture/datastructure/2026-12-18-reed-solomon-erasure-code-dispersal-matrix/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-12-17 | [파이썬 sqlite3 모듈의 암묵 트랜잭션 — autocommit 설정에 따라 COMMIT 시점이 갈리는 자리](posts/Language/python/2026-12-17-python-sqlite3-autocommit-modes/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-16 | [CPU 캐시 라인을 의식하면 같은 루프가 몇 배 빨라진다 — 순회 방향과 거짓 공유를 자바로 재 보기](posts/Performance/2026-12-16-cpu-cache-line-traversal-false-sharing/index.md) | 심화 | Java HotSpot 64-Bit Server VM 1.8.0_491, Intel Core i5-13500 (14코어, 20논리 프로세서), Windows 11 | 실행 검증 |
 | 2026-12-15 | [Raft 리더 선출 — 선거 타임아웃의 무작위 폭이 분할 투표를 얼마나 줄이는가](posts/Architecture/distributed/2026-12-15-raft-election-timeout-split-vote/index.md) | 중급 | Python 3.13.5, Ongaro·Ousterhout, In Search of an Understandable Consensus Algorithm (Extended Version), 2014 | 실행 검증 |
