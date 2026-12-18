@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">그룹 안 외화 채권의 외환차이가 가는 곳 (20X1, 환율 1,300 → 1,400원)</text>
+
+  <text x="140" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#444444">그룹 안 채권</text>
+  <text x="440" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#444444">별도재무제표 — 외환차이가 생기는 곳</text>
+  <text x="740" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#444444">연결재무제표</text>
+
+  <!-- 1행: 달러 표시 대여금 -->
+  <rect x="30" y="85" width="220" height="64" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="140" y="112" font-size="14" text-anchor="middle" fill="#222222">달러 표시 장기대여금</text>
+  <text x="140" y="134" font-size="13" text-anchor="middle" fill="#555555">상환 계획 없음 (문단 15)</text>
+  <rect x="320" y="85" width="240" height="64" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="440" y="112" font-size="14" text-anchor="middle" fill="#222222">가나전자 별도</text>
+  <text x="440" y="134" font-size="13" text-anchor="middle" fill="#555555">당기손익 10.00억 (문단 32)</text>
+  <rect x="630" y="85" width="220" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="740" y="112" font-size="14" text-anchor="middle" fill="#2d6a4f">기타포괄손익 10.00억</text>
+  <text x="740" y="134" font-size="13" text-anchor="middle" fill="#2d6a4f">당기손익 0</text>
+  <line x1="250" y1="117" x2="316" y2="117" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="117" x2="626" y2="117" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 2행: 원화 표시 대여금 -->
+  <rect x="30" y="175" width="220" height="64" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="140" y="202" font-size="14" text-anchor="middle" fill="#222222">원화 표시 장기대여금</text>
+  <text x="140" y="224" font-size="13" text-anchor="middle" fill="#555555">상환 계획 없음 (문단 15)</text>
+  <rect x="320" y="175" width="240" height="64" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="440" y="202" font-size="14" text-anchor="middle" fill="#222222">가나USA 별도</text>
+  <text x="440" y="224" font-size="13" text-anchor="middle" fill="#555555">당기손익 714,286 달러 (문단 33)</text>
+  <rect x="630" y="175" width="220" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="740" y="202" font-size="14" text-anchor="middle" fill="#2d6a4f">기타포괄손익 10.00억</text>
+  <text x="740" y="224" font-size="13" text-anchor="middle" fill="#2d6a4f">당기손익 0</text>
+  <line x1="250" y1="207" x2="316" y2="207" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="207" x2="626" y2="207" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 3행: 결제 예정 매출채권 -->
+  <rect x="30" y="265" width="220" height="64" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="140" y="292" font-size="14" text-anchor="middle" fill="#222222">달러 표시 매출채권</text>
+  <text x="140" y="314" font-size="13" text-anchor="middle" fill="#555555">다음 해 결제 예정</text>
+  <rect x="320" y="265" width="240" height="64" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="440" y="292" font-size="14" text-anchor="middle" fill="#222222">가나전자 별도</text>
+  <text x="440" y="314" font-size="13" text-anchor="middle" fill="#555555">당기손익 5.00억 (문단 28)</text>
+  <rect x="630" y="265" width="220" height="64" rx="6" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="740" y="292" font-size="14" text-anchor="middle" fill="#b45309">당기손익 5.00억</text>
+  <text x="740" y="314" font-size="13" text-anchor="middle" fill="#b45309">제거해도 남는다 (문단 45)</text>
+  <line x1="250" y1="297" x2="316" y2="297" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="297" x2="626" y2="297" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 처분 시 재분류 -->
+  <rect x="560" y="380" width="290" height="64" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="705" y="407" font-size="14" text-anchor="middle" fill="#222222">해외사업장을 처분할 때</text>
+  <text x="705" y="429" font-size="13" text-anchor="middle" fill="#555555">누계액을 당기손익으로 재분류 (문단 48)</text>
+  <path d="M 850 117 L 870 117 L 870 412 L 854 412" fill="none" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <path d="M 850 207 L 870 207" fill="none" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <text x="30" y="400" font-size="13" fill="#555555">초록: 순투자의 일부라 연결에서 기타포괄손익</text>
+  <text x="30" y="422" font-size="13" fill="#555555">주황: 순투자가 아니라 연결에서도 당기손익</text>
+</svg>

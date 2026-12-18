@@ -10319,3 +10319,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-211
+    title: "해외사업장 순투자의 일부인 장기대여금 외환차이 — 별도재무제표는 당기손익, 연결재무제표는 기타포괄손익"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, foreign-currency, net-investment, k-ifrs]
+    difficulty: 심화
+    angle: "제1021호 15·15A·32·33·45. 결제 계획이 없는 해외 자회사 대여금의 외환차이가 별도와 연결에서 다른 줄로 가는 모양을 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-212
+    title: "해외사업장의 처분과 부분처분 — 해외사업환산차이 누계액을 재분류하는 몫과 비지배지분에 다시 귀속하는 몫"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, foreign-currency, disposal, k-ifrs]
+    difficulty: 심화
+    angle: "제1021호 48·48A~48D·49. 전부 처분, 지배력 상실, 지배력 유지 부분처분, 관계기업 부분처분, 손상에서 누계액이 어디로 가는지 가상 회사로 계산한다"
+    code: python
+    origin: manual
+    status: writing
