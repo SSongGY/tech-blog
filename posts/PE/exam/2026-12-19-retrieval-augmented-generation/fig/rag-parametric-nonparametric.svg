@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="880" height="400" fill="#fbfaf7"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#1f2937">RAG — 검색기(비매개변수 메모리)와 생성기(매개변수 메모리)의 결합</text>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <!-- 질의 -->
+  <rect x="30" y="150" width="120" height="56" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+  <text x="90" y="174" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">질의 x</text>
+  <text x="90" y="194" font-size="13" text-anchor="middle" fill="#6b7280">사용자 입력</text>
+
+  <!-- 질의 인코더 -->
+  <rect x="200" y="150" width="150" height="56" rx="6" fill="#eef5f1" stroke="#2d6a4f" stroke-width="1.4"/>
+  <text x="275" y="174" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">질의 인코더</text>
+  <text x="275" y="194" font-size="13" text-anchor="middle" fill="#2d6a4f">학습 중 갱신</text>
+
+  <!-- 문서 색인 -->
+  <rect x="200" y="270" width="150" height="70" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+  <text x="275" y="296" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">문서 색인</text>
+  <text x="275" y="316" font-size="13" text-anchor="middle" fill="#b45309">비매개변수 메모리</text>
+  <text x="275" y="333" font-size="13" text-anchor="middle" fill="#b45309">교체로 지식 갱신</text>
+
+  <!-- MIPS -->
+  <rect x="400" y="150" width="150" height="56" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+  <text x="475" y="174" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">상위 k개 검색</text>
+  <text x="475" y="194" font-size="13" text-anchor="middle" fill="#6b7280">최대 내적 탐색(MIPS)</text>
+
+  <!-- 생성기 -->
+  <rect x="600" y="150" width="150" height="56" rx="6" fill="#eef5f1" stroke="#2d6a4f" stroke-width="1.4"/>
+  <text x="675" y="174" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">생성기 (seq2seq)</text>
+  <text x="675" y="194" font-size="13" text-anchor="middle" fill="#2d6a4f">매개변수 메모리</text>
+
+  <!-- 출력 -->
+  <rect x="600" y="270" width="150" height="56" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+  <text x="675" y="294" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2937">답변 y</text>
+  <text x="675" y="314" font-size="13" text-anchor="middle" fill="#6b7280">문서별 확률을 주변화</text>
+
+  <line x1="150" y1="178" x2="196" y2="178" stroke="#374151" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="350" y1="178" x2="396" y2="178" stroke="#374151" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="350" y1="300" x2="470" y2="300" stroke="#374151" stroke-width="1.4"/>
+  <line x1="470" y1="300" x2="470" y2="210" stroke="#374151" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="480" y="260" font-size="13" fill="#6b7280">문서 벡터</text>
+  <line x1="550" y1="178" x2="596" y2="178" stroke="#374151" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="573" y="140" font-size="13" text-anchor="middle" fill="#6b7280">문서 z + 질의 x</text>
+  <line x1="675" y1="206" x2="675" y2="266" stroke="#374151" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <path d="M90,150 C90,90 675,90 675,146" fill="none" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="380" y="84" font-size="13" text-anchor="middle" fill="#6b7280">질의는 생성기 입력에도 그대로 이어 붙인다</text>
+
+  <text x="20" y="380" font-size="13" fill="#374151">원 논문: 문서 인코더와 색인은 고정하고 질의 인코더와 생성기만 미세조정한다</text>
+</svg>
