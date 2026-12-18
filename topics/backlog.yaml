@@ -10351,4 +10351,4 @@ topics:
     angle: "핀 속도×폭=대역폭 계산으로 HBM·GDDR·DDR을 비교하고, 베이스 다이·인터포저·의사 채널이 왜 필요한지 1차 자료(제조사 학회 발표, JEDEC 발표문)로 정리"
     code: none
     origin: exam
-    status: writing
+    status: done
