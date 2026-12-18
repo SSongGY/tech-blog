@@ -10296,7 +10296,7 @@ topics:
     angle: "SNIA 공유 스토리지 모델의 블록 집계 3계층과 가상화 위치별 데이터·제어 경로 차이"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-155
     title: "패턴 검색 세 가지 — LIKE, GLOB, 그리고 함수가 없는 REGEXP"
     category: Database
@@ -10351,4 +10351,4 @@ topics:
     angle: "핀 속도×폭=대역폭 계산으로 HBM·GDDR·DDR을 비교하고, 베이스 다이·인터포저·의사 채널이 왜 필요한지 1차 자료(제조사 학회 발표, JEDEC 발표문)로 정리"
     code: none
     origin: exam
-    status: todo
+    status: writing

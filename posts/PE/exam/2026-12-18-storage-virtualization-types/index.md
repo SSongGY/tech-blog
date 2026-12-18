@@ -73,6 +73,8 @@ verified: true
 
 > 개념 정리: [블록·파일·오브젝트 스토리지 — 접근 모델 3가지와 SAN·NAS·DAS](../../system/2026-10-04-storage-access-models-das-san-nas/index.md)
 
+> 개념 정리: [스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드](../../system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md)
+
 끝
 
 ## 답안 작성 메모
