@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="380" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#222">세 연산자가 처리되는 길 — 무엇이 비교하고, 인덱스를 언제 쓰는가</text>
+
+  <text x="115" y="62" font-size="13" text-anchor="middle" fill="#444">조건</text>
+  <text x="340" y="62" font-size="13" text-anchor="middle" fill="#444">비교하는 함수</text>
+  <text x="570" y="62" font-size="13" text-anchor="middle" fill="#444">인덱스를 쓰는 조건</text>
+  <text x="780" y="62" font-size="13" text-anchor="middle" fill="#444">실행계획</text>
+
+  <rect x="20" y="76" width="190" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="115" y="104" font-size="14" text-anchor="middle" fill="#222">email LIKE 'kim%'</text>
+  <text x="115" y="124" font-size="13" text-anchor="middle" fill="#444">와일드카드 % _</text>
+  <line x1="210" y1="108" x2="240" y2="108" stroke="#666" stroke-width="2"/>
+  <rect x="240" y="76" width="200" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="340" y="104" font-size="14" text-anchor="middle" fill="#222">내장 like()</text>
+  <text x="340" y="124" font-size="13" text-anchor="middle" fill="#444">ASCII만 대소문자 무시</text>
+  <line x1="440" y1="108" x2="470" y2="108" stroke="#666" stroke-width="2"/>
+  <rect x="470" y="76" width="200" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="570" y="104" font-size="13" text-anchor="middle" fill="#222">NOCASE 인덱스</text>
+  <text x="570" y="124" font-size="13" text-anchor="middle" fill="#444">패턴이 와일드카드로 시작 안 함</text>
+  <line x1="670" y1="108" x2="700" y2="108" stroke="#666" stroke-width="2"/>
+  <rect x="700" y="76" width="160" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="780" y="104" font-size="14" text-anchor="middle" fill="#2d6a4f">SEARCH</text>
+  <text x="780" y="124" font-size="13" text-anchor="middle" fill="#2d6a4f">범위 검색</text>
+
+  <rect x="20" y="166" width="190" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="115" y="194" font-size="14" text-anchor="middle" fill="#222">email GLOB 'kim*'</text>
+  <text x="115" y="214" font-size="13" text-anchor="middle" fill="#444">와일드카드 * ? [ ]</text>
+  <line x1="210" y1="198" x2="240" y2="198" stroke="#666" stroke-width="2"/>
+  <rect x="240" y="166" width="200" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="340" y="194" font-size="14" text-anchor="middle" fill="#222">내장 glob()</text>
+  <text x="340" y="214" font-size="13" text-anchor="middle" fill="#444">대소문자 구분</text>
+  <line x1="440" y1="198" x2="470" y2="198" stroke="#666" stroke-width="2"/>
+  <rect x="470" y="166" width="200" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="570" y="194" font-size="13" text-anchor="middle" fill="#222">BINARY 인덱스</text>
+  <text x="570" y="214" font-size="13" text-anchor="middle" fill="#444">패턴이 와일드카드로 시작 안 함</text>
+  <line x1="670" y1="198" x2="700" y2="198" stroke="#666" stroke-width="2"/>
+  <rect x="700" y="166" width="160" height="64" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="780" y="194" font-size="14" text-anchor="middle" fill="#2d6a4f">SEARCH</text>
+  <text x="780" y="214" font-size="13" text-anchor="middle" fill="#2d6a4f">범위 검색</text>
+
+  <rect x="20" y="256" width="190" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="115" y="284" font-size="14" text-anchor="middle" fill="#222">email REGEXP '^kim'</text>
+  <text x="115" y="304" font-size="13" text-anchor="middle" fill="#444">정규식</text>
+  <line x1="210" y1="288" x2="240" y2="288" stroke="#666" stroke-width="2"/>
+  <rect x="240" y="256" width="200" height="64" rx="6" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+  <text x="340" y="284" font-size="14" text-anchor="middle" fill="#222">regexp('^kim', email)</text>
+  <text x="340" y="304" font-size="13" text-anchor="middle" fill="#b45309">기본으로는 없는 함수</text>
+  <line x1="440" y1="288" x2="470" y2="288" stroke="#666" stroke-width="2"/>
+  <rect x="470" y="256" width="200" height="64" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="570" y="284" font-size="13" text-anchor="middle" fill="#222">해당 조건 없음</text>
+  <text x="570" y="304" font-size="13" text-anchor="middle" fill="#444">패턴이 ^로 시작해도 같다</text>
+  <line x1="670" y1="288" x2="700" y2="288" stroke="#666" stroke-width="2"/>
+  <rect x="700" y="256" width="160" height="64" rx="6" fill="#fdecec" stroke="#9d0208" stroke-width="2"/>
+  <text x="780" y="284" font-size="14" text-anchor="middle" fill="#9d0208">SCAN</text>
+  <text x="780" y="304" font-size="13" text-anchor="middle" fill="#9d0208">행마다 함수 호출</text>
+
+  <text x="20" y="356" font-size="13" fill="#444">초록은 인덱스로 범위만 읽는 경로, 빨강은 모든 행을 읽는 경로, 주황은 앱이 직접 붙여야 하는 부분이다.</text>
+</svg>

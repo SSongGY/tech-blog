@@ -10285,7 +10285,7 @@ topics:
     angle: "정전을 건너는 실행에서 휘발성·비휘발성 메모리 불일치가 왜 생기는지, 체크포인트·다중 버전·태스크 모델이 각각 무엇을 보존하는지"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-363
     title: "스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드"
     category: PE
@@ -10297,3 +10297,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-155
+    title: "패턴 검색 세 가지 — LIKE, GLOB, 그리고 함수가 없는 REGEXP"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, like, glob, regexp, basics]
+    difficulty: 입문
+    angle: "SQLite 는 REGEXP 연산자 문법만 있고 함수가 없어 그대로 쓰면 에러가 난다. 파이썬 create_function 으로 붙이고, LIKE·GLOB 와 대소문자·NULL·인덱스 사용이 어떻게 갈리는지 실행계획으로 본다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-068
+    title: "Reed-Solomon 소거 부호 — 어떤 m개를 잃어도 복구되는 행렬의 조건"
+    category: Architecture
+    subcategory: datastructure
+    track: general
+    tags: [reed-solomon, erasure-coding, galois-field, storage]
+    difficulty: 심화
+    angle: "Plank 1997 튜토리얼과 2003 정정 노트를 따라 GF(2^w) 위 RS 부호를 파이썬으로 구현한다. 튜토리얼 행렬이 어떤 장치 조합에서 복구 불가가 되는지 전수 검사로 찾고, 정정 노트의 방데르몽드 변환 행렬은 전부 복구됨을 확인한다. 복제와 저장 비용을 비교한다"
+    code: python
+    origin: manual
+    status: writing
