@@ -10318,4 +10318,4 @@ topics:
     angle: "Plank 1997 튜토리얼과 2003 정정 노트를 따라 GF(2^w) 위 RS 부호를 파이썬으로 구현한다. 튜토리얼 행렬이 어떤 장치 조합에서 복구 불가가 되는지 전수 검사로 찾고, 정정 노트의 방데르몽드 변환 행렬은 전부 복구됨을 확인한다. 복제와 저장 비용을 비교한다"
     code: python
     origin: manual
-    status: writing
+    status: done
