@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1035편** · 갱신 2026-12-19
+총 **1037편** · 갱신 2026-12-19
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -660,10 +660,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 192편
+## 기출문제 (exam) — 194편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-19 | [기출문제 — RAG(검색 증강 생성): 매개변수·비매개변수 메모리의 결합](posts/PE/exam/2026-12-19-retrieval-augmented-generation/index.md) | 중급 | Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS 2020 (arXiv:2005.11401v4, 2021-04-12) | 문서 근거 |
+| 2026-12-19 | [기출문제 — 고대역폭 메모리(HBM): TSV 적층과 넓은 인터페이스, 세대별 변화](posts/PE/exam/2026-12-19-high-bandwidth-memory-tsv-stack/index.md) | 중급 | SK hynix, HBM: Memory Solution for Bandwidth-Hungry Processors, Hot Chips 26 (2014-08), JEDEC JESD238 HBM3 발표 (2022-01-27), JEDEC JESD270-4 HBM4 발표 (2025-04-16) | 문서 근거 |
 | 2026-12-18 | [기출문제 — 스토리지 가상화 유형별 특징](posts/PE/exam/2026-12-18-storage-virtualization-types/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
 | 2026-12-18 | [기출문제 — 정적 SQL과 동적 SQL의 비교](posts/PE/exam/2026-12-18-static-vs-dynamic-sql/index.md) | 중급 | Oracle Database 19c PL/SQL Language Reference, PostgreSQL 16 문서 (PL/pgSQL 43.5.4·43.11.2, PREPARE, ECPG 36.5) | 문서 근거 |
 | 2026-12-18 | [기출문제 — RIP와 OSPF의 비교](posts/PE/exam/2026-12-18-rip-vs-ospf/index.md) | 중급 | RFC 2453 (1998-11, STD 56), RFC 2328 (1998-04, STD 54) | 문서 근거 |
