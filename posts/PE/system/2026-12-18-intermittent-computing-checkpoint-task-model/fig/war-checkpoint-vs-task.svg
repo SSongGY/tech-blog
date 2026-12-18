@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#222">같은 정전, 다른 결과 — NV 변수 carry를 읽고 쓰는 구간(W-A-R)</text>
+
+  <text x="20" y="66" font-size="14" font-weight="bold" fill="#9d0208">체크포인트(휘발성만 저장)</text>
+  <rect x="20" y="80" width="150" height="60" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="95" y="105" font-size="13" text-anchor="middle" fill="#222">체크포인트</text>
+  <text x="95" y="125" font-size="13" text-anchor="middle" fill="#444">레지스터·PC 저장</text>
+  <line x1="170" y1="110" x2="190" y2="110" stroke="#666" stroke-width="2"/>
+  <rect x="190" y="80" width="150" height="60" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="265" y="105" font-size="13" text-anchor="middle" fill="#222">carry 읽기</text>
+  <text x="265" y="125" font-size="13" text-anchor="middle" fill="#444">옛 값 c</text>
+  <line x1="340" y1="110" x2="360" y2="110" stroke="#666" stroke-width="2"/>
+  <rect x="360" y="80" width="150" height="60" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="435" y="105" font-size="13" text-anchor="middle" fill="#222">carry 쓰기(NV)</text>
+  <text x="435" y="125" font-size="13" text-anchor="middle" fill="#444">새 값 c'</text>
+  <line x1="510" y1="110" x2="530" y2="110" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3"/>
+  <rect x="530" y="80" width="150" height="60" rx="6" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+  <text x="605" y="105" font-size="13" text-anchor="middle" fill="#b45309">정전 → 복원</text>
+  <text x="605" y="125" font-size="13" text-anchor="middle" fill="#444">PC만 되돌아감</text>
+  <line x1="680" y1="110" x2="700" y2="110" stroke="#666" stroke-width="2"/>
+  <rect x="700" y="80" width="160" height="60" rx="6" fill="#fdecec" stroke="#9d0208" stroke-width="2"/>
+  <text x="780" y="105" font-size="13" text-anchor="middle" fill="#9d0208">carry 다시 읽기</text>
+  <text x="780" y="125" font-size="13" text-anchor="middle" fill="#9d0208">c'로 재계산 → 틀림</text>
+
+  <text x="20" y="196" font-size="14" font-weight="bold" fill="#2d6a4f">태스크 + 사유화·2단계 커밋</text>
+  <rect x="20" y="210" width="150" height="60" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="95" y="235" font-size="13" text-anchor="middle" fill="#222">태스크 시작</text>
+  <text x="95" y="255" font-size="13" text-anchor="middle" fill="#444">carry → 버퍼 복사</text>
+  <line x1="170" y1="240" x2="190" y2="240" stroke="#666" stroke-width="2"/>
+  <rect x="190" y="210" width="150" height="60" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="265" y="235" font-size="13" text-anchor="middle" fill="#222">버퍼만 읽고 쓰기</text>
+  <text x="265" y="255" font-size="13" text-anchor="middle" fill="#444">원본 carry = c 유지</text>
+  <line x1="340" y1="240" x2="360" y2="240" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3"/>
+  <rect x="360" y="210" width="150" height="60" rx="6" fill="#fff4e5" stroke="#b45309" stroke-width="2"/>
+  <text x="435" y="235" font-size="13" text-anchor="middle" fill="#b45309">정전 → 재시작</text>
+  <text x="435" y="255" font-size="13" text-anchor="middle" fill="#444">태스크 처음부터</text>
+  <line x1="510" y1="240" x2="530" y2="240" stroke="#666" stroke-width="2"/>
+  <rect x="530" y="210" width="150" height="60" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="605" y="235" font-size="13" text-anchor="middle" fill="#222">pre_commit</text>
+  <text x="605" y="255" font-size="13" text-anchor="middle" fill="#444">목록 기록·ready 설정</text>
+  <line x1="680" y1="240" x2="700" y2="240" stroke="#666" stroke-width="2"/>
+  <rect x="700" y="210" width="160" height="60" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="780" y="235" font-size="13" text-anchor="middle" fill="#2d6a4f">commit</text>
+  <text x="780" y="255" font-size="13" text-anchor="middle" fill="#2d6a4f">버퍼 → 원본 복사</text>
+
+  <text x="20" y="310" font-size="13" fill="#444">위: 정전 뒤 다시 실행하는 코드가 이미 바뀐 NV 값을 읽는다. 아래: 원본은 커밋 전까지 그대로라 몇 번 다시 해도 같은 값을 읽는다.</text>
+  <text x="20" y="334" font-size="13" fill="#444">commit 도중 정전이면 ready 표시가 남아 있으므로 부팅 때 commit부터 다시 한다(태스크로 돌아가지 않는다).</text>
+  <text x="20" y="366" font-size="13" fill="#444">주황 점선은 정전이 끼어드는 자리, 빨강은 틀린 결과, 초록은 일관된 결과다.</text>
+</svg>

@@ -10285,7 +10285,7 @@ topics:
     angle: "정전을 건너는 실행에서 휘발성·비휘발성 메모리 불일치가 왜 생기는지, 체크포인트·다중 버전·태스크 모델이 각각 무엇을 보존하는지"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-363
     title: "스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드"
     category: PE
