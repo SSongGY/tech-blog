@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1028편** · 갱신 2026-12-18
+총 **1030편** · 갱신 2026-12-18
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -657,12 +657,14 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 190편
+## 기출문제 (exam) — 192편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-18 | [기출문제 — 스토리지 가상화 유형별 특징](posts/PE/exam/2026-12-18-storage-virtualization-types/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
 | 2026-12-18 | [기출문제 — 정적 SQL과 동적 SQL의 비교](posts/PE/exam/2026-12-18-static-vs-dynamic-sql/index.md) | 중급 | Oracle Database 19c PL/SQL Language Reference, PostgreSQL 16 문서 (PL/pgSQL 43.5.4·43.11.2, PREPARE, ECPG 36.5) | 문서 근거 |
 | 2026-12-18 | [기출문제 — RIP와 OSPF의 비교](posts/PE/exam/2026-12-18-rip-vs-ospf/index.md) | 중급 | RFC 2453 (1998-11, STD 56), RFC 2328 (1998-04, STD 54) | 문서 근거 |
+| 2026-12-18 | [기출문제 — 인터미턴트 컴퓨팅](posts/PE/exam/2026-12-18-intermittent-computing/index.md) | 중급 | Lucia et al., Intermittent Computing: Challenges and Opportunities, SNAPL 2017 (LIPIcs vol.71, 2017-05-05) | 문서 근거 |
 | 2026-12-17 | [기출문제 — 객체 간 데이터 보호를 위한 정보은닉](posts/PE/exam/2026-12-17-information-hiding-parnas/index.md) | 중급 | D. L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, CACM 15(12), 1972-12 | 문서 근거 |
 | 2026-12-17 | [기출문제 — 이미지 데이터 어노테이션 유형과 기법](posts/PE/exam/2026-12-17-image-data-annotation-types/index.md) | 중급 | Lin et al., Microsoft COCO (arXiv 1405.0312v3, 2015-02-21), Kirillov et al., Segment Anything (arXiv 2304.02643, 2023-04), pycocotools (cocodataset/cocoapi, 2026-12-17 열람), CVAT 문서 (docs.cvat.ai, 2026-12-17 열람) | 문서 근거 |
 | 2026-12-16 | [기출문제 — 터크만 사다리 모델의 팀 발달 단계별 특징](posts/PE/exam/2026-12-16-tuckman-ladder-stage-characteristics/index.md) | 중급 | Tuckman (1965) Psychological Bulletin 63(6), Group Facilitation No. 3 (2001) 재수록본, Tuckman & Jensen (1977) Group & Organization Studies 2(4), PMBOK Guide 7th ed. (2021) | 문서 근거 |
