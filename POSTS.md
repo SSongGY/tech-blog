@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1037편** · 갱신 2026-12-19
+총 **1039편** · 갱신 2026-12-19
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -176,10 +176,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 345편
+## 기술사 (pe) — 347편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-19 | [스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드](posts/PE/system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
+| 2026-12-19 | [고대역폭 메모리(HBM) — TSV 적층, 베이스 다이, 채널·의사 채널 구조와 세대별 대역폭](posts/PE/computer-architecture/2026-12-19-hbm-tsv-base-die-channel-bandwidth/index.md) | 중급 | Python 3.13.5, SK hynix Hot Chips 26 발표 (2014-08), JEDEC JESD238 HBM3 발표 (2022-01-27), JEDEC JESD270-4 HBM4 발표 (2025-04-16) | 실행 검증 |
 | 2026-12-18 | [인터미턴트 컴퓨팅 — 체크포인트와 태스크 기반 실행 모델](posts/PE/system/2026-12-18-intermittent-computing-checkpoint-task-model/index.md) | 중급 | Python 3.13.5, Lucia et al., SNAPL 2017 (LIPIcs vol.71), Maeng·Colin·Lucia, Alpaca (arXiv:1909.06951v1, 2019) | 실행 검증 |
 | 2026-12-18 | [COCO 어노테이션 형식 — 상자·RLE·키포인트 구조](posts/PE/ai/2026-12-18-coco-annotation-format-bbox-rle-keypoints/index.md) | 중급 | Python 3.13.5, COCO 공식 형식 문서 (cocodataset.github.io format-data.htm, 2026-12-18 열람), cocoapi maskApi.c·mask.py (master, 2026-12-18 열람), Lin et al., Microsoft COCO (arXiv 1405.0312) | 실행 검증 |
 | 2026-12-17 | [시장 규모 추정 TAM-SAM-SOM — 하향식·상향식 추정과 검산](posts/PE/it-management/2026-12-17-tam-sam-som-top-down-bottom-up/index.md) | 중급 | Python 3.13.5, Wall Street Prep, Market Sizing (2024-09-17 갱신), Salesforce, TAM, SAM, and SOM (2025-06-25), HubSpot, TAM, SAM & SOM (2026-02-20 갱신), GVSU Muskegon Innovation Hub (2024-03-01) | 실행 검증 |
