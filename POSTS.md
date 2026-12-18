@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1033편** · 갱신 2026-12-18
+총 **1035편** · 갱신 2026-12-18
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -857,10 +857,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 210편
+## 주식·재무 (finance) — 212편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-18 | [해외사업장 순투자의 일부인 장기대여금 외환차이 — 별도재무제표는 당기손익, 연결재무제표는 기타포괄손익](posts/Finance/statements/2026-12-18-net-investment-loan-fx-separate-vs-consolidated/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 | 실행 검증 |
+| 2026-12-18 | [해외사업장의 처분과 부분처분 — 해외사업환산차이 누계액을 재분류하는 몫과 비지배지분에 다시 귀속하는 몫](posts/Finance/statements/2026-12-18-foreign-operation-partial-disposal-reclassification/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 | 실행 검증 |
 | 2026-12-17 | [행사가격을 채무상품으로 내는 주식매입권의 희석주당이익 — 채무 이자를 분자에 더한다](posts/Finance/valuation/2026-12-17-eps-exercise-price-paid-with-debt/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
 | 2026-12-17 | [희석주당이익의 기준이익 — 계속영업이익으로 희석 여부를 정하고 같은 주식을 다른 줄에도 넣는다](posts/Finance/valuation/2026-12-17-eps-control-number-continuing-operations/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
 | 2026-12-16 | [매입옵션과 매도풋옵션의 희석주당이익 — 사 둔 옵션은 빼고 써 준 풋은 넣는다](posts/Finance/valuation/2026-12-16-eps-purchased-options-written-puts/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
