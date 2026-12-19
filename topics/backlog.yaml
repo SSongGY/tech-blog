@@ -10385,3 +10385,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-213
+    title: "해외사업장의 기능통화 변경 — 변경일 환율로 전진 환산하고 비화폐성항목의 새 역사적원가를 정한다"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, foreign-currency, functional-currency, k-ifrs]
+    difficulty: 심화
+    angle: "K-IFRS 제1021호 문단 13·35~37·54. 기능통화가 원화에서 달러로 바뀐 종속기업을 가상 숫자로 환산해, 비화폐성항목의 새 역사적원가가 원래 달러 매입가와 달라지는 점과 처음부터 달러였을 경우와의 차이가 남는 점을 계산한다"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-214
+    title: "해외사업장 취득으로 생긴 영업권과 공정가치 조정액 — 해외사업장의 자산으로 보고 마감환율로 다시 환산한다"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, foreign-currency, goodwill, k-ifrs]
+    difficulty: 심화
+    angle: "K-IFRS 제1021호 문단 47·39·48. 가상 회사의 미국 종속기업 취득에서 생긴 영업권과 건물 공정가치 조정액을 외화로 두고 매년 마감환율로 환산해, 원화로 고정했을 때와 기타포괄손익·비지배지분 배분이 어떻게 갈리는지 계산한다"
+    code: python
+    origin: manual
+    status: todo

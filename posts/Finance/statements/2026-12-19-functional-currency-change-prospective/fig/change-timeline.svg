@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 시간축 -->
+  <line x1="30" y1="60" x2="850" y2="60" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="160" y="44" font-size="14" text-anchor="middle" fill="#222222">2026-06-30 까지</text>
+  <text x="440" y="44" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">2026-07-01 변경일 (환율 1,350)</text>
+  <text x="720" y="44" font-size="14" text-anchor="middle" fill="#222222">2026-12-31 (마감 1,400)</text>
+  <line x1="440" y1="52" x2="440" y2="68" stroke="#b45309" stroke-width="3"/>
+
+  <!-- 왼쪽: 원화 기능통화 -->
+  <rect x="20" y="90" width="270" height="150" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="155" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">기능통화 원화</text>
+  <text x="155" y="142" font-size="13" text-anchor="middle" fill="#333333">토지·재고: 산 날 환율에 고정</text>
+  <text x="155" y="166" font-size="13" text-anchor="middle" fill="#333333">달러 예금·차입금: 마감환율</text>
+  <text x="155" y="190" font-size="13" text-anchor="middle" fill="#333333">→ 외환차이는 당기손익</text>
+  <text x="155" y="214" font-size="13" text-anchor="middle" fill="#333333">원화 차입금: 외화 아님</text>
+
+  <!-- 가운데: 변경일 -->
+  <rect x="320" y="90" width="240" height="150" rx="6" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="440" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">모든 항목을 변경일 환율로</text>
+  <text x="440" y="142" font-size="13" text-anchor="middle" fill="#b45309">원화 장부금액 ÷ 1,350</text>
+  <text x="440" y="166" font-size="13" text-anchor="middle" fill="#b45309">비화폐성: 새 역사적원가</text>
+  <text x="440" y="190" font-size="13" text-anchor="middle" fill="#b45309">88.50억 = 6.5556m × 1,350</text>
+  <text x="440" y="214" font-size="13" text-anchor="middle" fill="#b45309">변경일 손익 0 (문단 37)</text>
+
+  <!-- 오른쪽: 달러 기능통화 -->
+  <rect x="590" y="90" width="270" height="150" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="725" y="116" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">기능통화 달러</text>
+  <text x="725" y="142" font-size="13" text-anchor="middle" fill="#2d6a4f">원화 차입금: 외화 화폐성항목</text>
+  <text x="725" y="166" font-size="13" text-anchor="middle" fill="#2d6a4f">→ 외환이익 0.0529m</text>
+  <text x="725" y="190" font-size="13" text-anchor="middle" fill="#2d6a4f">연결 환산차이 3.51억</text>
+  <text x="725" y="214" font-size="13" text-anchor="middle" fill="#2d6a4f">(기타포괄손익, 문단 39)</text>
+
+  <path d="M 290 165 L 316 165" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 560 165 L 586 165" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 아래: 토지 비교 -->
+  <rect x="120" y="280" width="300" height="96" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="270" y="306" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">전진적용 (기준서)</text>
+  <text x="270" y="332" font-size="13" text-anchor="middle" fill="#2d6a4f">토지 110.00억 ÷ 1,350 = 8.1481m</text>
+  <text x="270" y="356" font-size="13" text-anchor="middle" fill="#2d6a4f">기말 연결 114.07억</text>
+
+  <rect x="460" y="280" width="300" height="96" rx="6" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="610" y="306" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">처음부터 달러였다면 (소급)</text>
+  <text x="610" y="332" font-size="13" text-anchor="middle" fill="#9d0208">토지 매입가 10.0000m</text>
+  <text x="610" y="356" font-size="13" text-anchor="middle" fill="#9d0208">기말 연결 140.00억 (차이 25.93억)</text>
+
+  <path d="M 440 240 L 440 260 L 270 260 L 270 276" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 440 260 L 610 260 L 610 276" fill="none" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+</svg>
