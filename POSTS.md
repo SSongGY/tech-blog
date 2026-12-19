@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1045편** · 갱신 2026-12-20
+총 **1046편** · 갱신 2026-12-20
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -665,10 +665,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 195편
+## 기출문제 (exam) — 196편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-20 | [기출문제 — 다크패턴의 세부 유형과 대응방안](posts/PE/exam/2026-12-20-dark-patterns-types-countermeasures/index.md) | 중급 | 전자상거래법 제13조 제6항·제21조의2 (2025-02-14 시행), 공정위 다크패턴 모니터링 및 시정사례 보도참고자료 (2025-09-30), 공정위 다크패턴 방지를 위한 온라인 인터페이스 운영 가이드라인 보도참고자료 (2026-10-06), FTC Staff Report Bringing Dark Patterns to Light (2022-09), Regulation (EU) 2022/2065 Article 25, Mathur et al., Dark Patterns at Scale, CSCW 2019 (arXiv:1907.07032) | 문서 근거 |
 | 2026-12-19 | [기출문제 — RAG(검색 증강 생성): 매개변수·비매개변수 메모리의 결합](posts/PE/exam/2026-12-19-retrieval-augmented-generation/index.md) | 중급 | Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS 2020 (arXiv:2005.11401v4, 2021-04-12) | 문서 근거 |
 | 2026-12-19 | [기출문제 — 공공부문 SaaS 이용 가이드라인: 위험 관리 원칙, 보안성 검토, 서비스 수준 협약](posts/PE/exam/2026-12-19-public-saas-guideline-security-review-sla/index.md) | 중급 | 공공부문 SaaS 이용 가이드라인(과학기술정보통신부·한국지능정보사회진흥원, 2024.2), 국가 정보보안 기본지침 제14조·제15조·제41조(2023.1.31. 개정, 가이드라인 인용본), 클라우드컴퓨팅서비스 품질·성능 기준 제4조(가이드라인 인용본) | 문서 근거 |
 | 2026-12-19 | [기출문제 — 고대역폭 메모리(HBM): TSV 적층과 넓은 인터페이스, 세대별 변화](posts/PE/exam/2026-12-19-high-bandwidth-memory-tsv-stack/index.md) | 중급 | SK hynix, HBM: Memory Solution for Bandwidth-Hungry Processors, Hot Chips 26 (2014-08), JEDEC JESD238 HBM3 발표 (2022-01-27), JEDEC JESD270-4 HBM4 발표 (2025-04-16) | 문서 근거 |
