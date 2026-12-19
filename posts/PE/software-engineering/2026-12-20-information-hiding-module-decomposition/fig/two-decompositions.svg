@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+
+  <!-- 분할 1 -->
+  <text x="220" y="40" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">분할 1 — 처리 단계 기준</text>
+  <text x="220" y="64" font-size="13" text-anchor="middle" fill="#555555">모듈 = 처리 단계 하나</text>
+
+  <rect x="30" y="90" width="90" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="75" y="123" font-size="14" text-anchor="middle" fill="#222222">입력</text>
+  <rect x="135" y="90" width="90" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="180" y="123" font-size="14" text-anchor="middle" fill="#222222">순환 이동</text>
+  <rect x="240" y="90" width="90" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="285" y="123" font-size="14" text-anchor="middle" fill="#222222">정렬</text>
+  <rect x="345" y="90" width="80" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="385" y="123" font-size="14" text-anchor="middle" fill="#222222">출력</text>
+
+  <line x1="120" y1="118" x2="134" y2="118" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <line x1="225" y1="118" x2="239" y2="118" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <line x1="330" y1="118" x2="344" y2="118" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+  <line x1="75" y1="146" x2="75" y2="250" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="180" y1="146" x2="180" y2="250" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="285" y1="146" x2="285" y2="250" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="385" y1="146" x2="385" y2="250" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <rect x="40" y="250" width="380" height="60" rx="6" fill="#fdecec" stroke="#9d0208" stroke-width="2"/>
+  <text x="230" y="275" font-size="14" text-anchor="middle" fill="#222222">공유 배열 (chars · line_start · shifts · sorted)</text>
+  <text x="230" y="298" font-size="13" text-anchor="middle" fill="#9d0208">저장 형식이 모든 모듈에 드러난다</text>
+  <text x="230" y="335" font-size="13" text-anchor="middle" fill="#9d0208">점선: 네 모듈이 이 배열을 직접 읽고 쓴다</text>
+
+  <text x="230" y="385" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">변경 ③ 줄 저장 형식 → 모듈 4개 수정</text>
+
+  <line x1="440" y1="20" x2="440" y2="400" stroke="#cccccc" stroke-width="1"/>
+
+  <!-- 분할 2 -->
+  <text x="660" y="40" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">분할 2 — 정보은닉 기준</text>
+  <text x="660" y="64" font-size="13" text-anchor="middle" fill="#555555">모듈 = 숨긴 설계 결정 하나</text>
+
+  <rect x="540" y="90" width="130" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="605" y="112" font-size="14" text-anchor="middle" fill="#222222">정렬</text>
+  <text x="605" y="134" font-size="13" text-anchor="middle" fill="#555555">숨김: 정렬 시점·방법</text>
+  <rect x="730" y="90" width="130" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="795" y="112" font-size="14" text-anchor="middle" fill="#222222">출력</text>
+  <text x="795" y="134" font-size="13" text-anchor="middle" fill="#555555">숨김: 출력 형식</text>
+
+  <rect x="460" y="190" width="130" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="525" y="212" font-size="14" text-anchor="middle" fill="#222222">입력</text>
+  <text x="525" y="234" font-size="13" text-anchor="middle" fill="#555555">숨김: 입력 형식</text>
+  <rect x="640" y="190" width="170" height="56" rx="6" fill="#f4f4f4" stroke="#555555"/>
+  <text x="725" y="212" font-size="14" text-anchor="middle" fill="#222222">순환 이동</text>
+  <text x="725" y="234" font-size="13" text-anchor="middle" fill="#555555">숨김: 이동을 저장하는가</text>
+
+  <rect x="560" y="290" width="170" height="56" rx="6" fill="#e7f3ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="645" y="312" font-size="14" text-anchor="middle" fill="#222222">줄 저장</text>
+  <text x="645" y="334" font-size="13" text-anchor="middle" fill="#2d6a4f">숨김: 줄 저장 형식</text>
+
+  <line x1="730" y1="118" x2="671" y2="118" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="700" y="110" font-size="13" text-anchor="middle" fill="#2d6a4f">ith(i)</text>
+  <line x1="605" y1="146" x2="699" y2="189" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="795" y1="146" x2="771" y2="189" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="735" y="176" font-size="13" text-anchor="middle" fill="#2d6a4f">word(i,w)</text>
+  <line x1="525" y1="246" x2="609" y2="289" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="530" y="275" font-size="13" text-anchor="middle" fill="#2d6a4f">add_line</text>
+  <line x1="725" y1="246" x2="691" y2="289" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="740" y="275" font-size="13" text-anchor="start" fill="#2d6a4f">word(r,w)</text>
+
+  <text x="660" y="385" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">변경 ③ 줄 저장 형식 → 모듈 1개 수정</text>
+
+  <text x="440" y="418" font-size="13" text-anchor="middle" fill="#555555">회색: 처리 순서 · 초록: 부르는 모듈 → 불리는 모듈(함수 이름) · 주 제어 모듈은 생략</text>
+</svg>

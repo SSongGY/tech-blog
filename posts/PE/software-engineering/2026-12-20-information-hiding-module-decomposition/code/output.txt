@@ -1,0 +1,51 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\PE\software-engineering\2026-12-20-information-hiding-module-decomposition
+# 명령      : python measure.py
+# 수행 시각 : 2026-12-20 04:11 (대한민국 표준시)
+# 소요      : 0.2초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+[환경] Python 3.13.5
+[입력] 줄 3개
+    Clouds are white
+    Pittsburgh is a city
+    Modules hide design decisions
+
+[기준 출력] 순환 이동 11개, 두 분할이 같다
+    a city Pittsburgh is
+    are white Clouds
+    city Pittsburgh is a
+    Clouds are white
+    decisions Modules hide design
+    design decisions Modules hide
+    hide design decisions Modules
+    is a city Pittsburgh
+    Modules hide design decisions
+    Pittsburgh is a city
+    white Clouds are
+
+[수정 범위] 분할 1 모듈 5개 · 분할 2 모듈 6개
+    변경            분할    고친 모듈                                         수   +줄   -줄  출력
+    ① 입력 형식     m1    input_mod                                     1    4    6  기준과 같음
+    ① 입력 형식     m2    input_mod                                     1    4    3  기준과 같음
+    ③ 줄 저장 형식   m1    alphabetizer, circular_shift, input_mod, output  4   19   52  기준과 같음
+    ③ 줄 저장 형식   m2    line_storage                                  1    7   16  기준과 같음
+    ④ 순환 이동을 저장 m1    alphabetizer, circular_shift, output          3    8   40  기준과 같음
+    ④ 순환 이동을 저장 m2    circular_shift                                1   10   15  기준과 같음
+    ⑤ 필요할 때 정렬  m1    alphabetizer, output                          2   18   12  기준과 같음
+    ⑤ 필요할 때 정렬  m2    alphabetizer                                  1   11    6  기준과 같음
+
+[필요성 확인] 분할 1에서 고친 모듈 중 하나만 옛 것으로 두면
+    ③ 줄 저장 형식 · alphabetizer 만 그대로 → 예외 KeyError: 'chars'
+    ③ 줄 저장 형식 · circular_shift 만 그대로 → 예외 KeyError: 'chars'
+    ③ 줄 저장 형식 · input_mod 만 그대로 → 예외 KeyError: 'lines'
+    ③ 줄 저장 형식 · output 만 그대로 → 예외 KeyError: 'chars'
+    ④ 순환 이동을 저장 · alphabetizer 만 그대로 → 예외 TypeError: slice indices must be integers or None or have an __index__ method
+    ④ 순환 이동을 저장 · circular_shift 만 그대로 → 예외 AttributeError: 'int' object has no attribute 'lower'
+    ④ 순환 이동을 저장 · output 만 그대로 → 예외 TypeError: slice indices must be integers or None or have an __index__ method
+    ⑤ 필요할 때 정렬 · alphabetizer 만 그대로 → 예외 KeyError: 'ith'
+    ⑤ 필요할 때 정렬 · output 만 그대로 → 예외 KeyError: 'sorted'

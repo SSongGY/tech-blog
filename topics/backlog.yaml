@@ -10219,7 +10219,7 @@ topics:
     angle: "Parnas 1972 KWIC 두 분할을 코드로 구현해 변경 시 수정 범위를 세어 본다"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-361
     title: "COCO 어노테이션 형식 — 상자·RLE·키포인트 구조"
     category: PE
