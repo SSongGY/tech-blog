@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1039편** · 갱신 2026-12-19
+총 **1040편** · 갱신 2026-12-19
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -662,11 +662,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 194편
+## 기출문제 (exam) — 195편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-19 | [기출문제 — RAG(검색 증강 생성): 매개변수·비매개변수 메모리의 결합](posts/PE/exam/2026-12-19-retrieval-augmented-generation/index.md) | 중급 | Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS 2020 (arXiv:2005.11401v4, 2021-04-12) | 문서 근거 |
+| 2026-12-19 | [기출문제 — 공공부문 SaaS 이용 가이드라인: 위험 관리 원칙, 보안성 검토, 서비스 수준 협약](posts/PE/exam/2026-12-19-public-saas-guideline-security-review-sla/index.md) | 중급 | 공공부문 SaaS 이용 가이드라인(과학기술정보통신부·한국지능정보사회진흥원, 2024.2), 국가 정보보안 기본지침 제14조·제15조·제41조(2023.1.31. 개정, 가이드라인 인용본), 클라우드컴퓨팅서비스 품질·성능 기준 제4조(가이드라인 인용본) | 문서 근거 |
 | 2026-12-19 | [기출문제 — 고대역폭 메모리(HBM): TSV 적층과 넓은 인터페이스, 세대별 변화](posts/PE/exam/2026-12-19-high-bandwidth-memory-tsv-stack/index.md) | 중급 | SK hynix, HBM: Memory Solution for Bandwidth-Hungry Processors, Hot Chips 26 (2014-08), JEDEC JESD238 HBM3 발표 (2022-01-27), JEDEC JESD270-4 HBM4 발표 (2025-04-16) | 문서 근거 |
 | 2026-12-18 | [기출문제 — 스토리지 가상화 유형별 특징](posts/PE/exam/2026-12-18-storage-virtualization-types/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
 | 2026-12-18 | [기출문제 — 정적 SQL과 동적 SQL의 비교](posts/PE/exam/2026-12-18-static-vs-dynamic-sql/index.md) | 중급 | Oracle Database 19c PL/SQL Language Reference, PostgreSQL 16 문서 (PL/pgSQL 43.5.4·43.11.2, PREPARE, ECPG 36.5) | 문서 근거 |
