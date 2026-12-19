@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **1040편** · 갱신 2026-12-19
+총 **1043편** · 갱신 2026-12-19
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 142편
+## DB문법 (basics) — 143편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-19 | [여러 컬럼 조합의 고유 개수 세기 — COUNT(DISTINCT a, b)가 막힐 때](posts/Database/sql-basics/2026-12-19-sql-count-distinct-multiple-columns/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-18 | [패턴 검색 세 가지 — LIKE, GLOB, 그리고 함수가 없는 REGEXP](posts/Database/sql-basics/2026-12-18-sqlite-like-glob-regexp-pattern-search/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-17 | [트랜잭션 안의 DDL — CREATE·ALTER·DROP도 ROLLBACK 되는가](posts/Database/sql-basics/2026-12-17-ddl-in-transaction-rollback/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-16 | [CURRENT_TIMESTAMP 는 UTC 다 — 기본값으로 찍은 시각을 날짜별로 묶을 때 어긋나는 자리](posts/Database/sql-basics/2026-12-16-sqlite-current-timestamp-utc-date-grouping/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -176,12 +177,13 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 347편
+## 기술사 (pe) — 348편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-19 | [스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드](posts/PE/system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
 | 2026-12-19 | [고대역폭 메모리(HBM) — TSV 적층, 베이스 다이, 채널·의사 채널 구조와 세대별 대역폭](posts/PE/computer-architecture/2026-12-19-hbm-tsv-base-die-channel-bandwidth/index.md) | 중급 | Python 3.13.5, SK hynix Hot Chips 26 발표 (2014-08), JEDEC JESD238 HBM3 발표 (2022-01-27), JEDEC JESD270-4 HBM4 발표 (2025-04-16) | 실행 검증 |
+| 2026-12-19 | [클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인](posts/PE/security/2026-12-19-csap-cloud-security-certification-grades/index.md) | 중급 | 과학기술정보통신부 보도자료 (2022-12-29, 2024-02-06, 2026-04-20), 공공부문 SaaS 이용 가이드라인 (2024.2), KISA CSAP 제도소개 (2026-12-19 열람) | 문서 근거 |
 | 2026-12-18 | [인터미턴트 컴퓨팅 — 체크포인트와 태스크 기반 실행 모델](posts/PE/system/2026-12-18-intermittent-computing-checkpoint-task-model/index.md) | 중급 | Python 3.13.5, Lucia et al., SNAPL 2017 (LIPIcs vol.71), Maeng·Colin·Lucia, Alpaca (arXiv:1909.06951v1, 2019) | 실행 검증 |
 | 2026-12-18 | [COCO 어노테이션 형식 — 상자·RLE·키포인트 구조](posts/PE/ai/2026-12-18-coco-annotation-format-bbox-rle-keypoints/index.md) | 중급 | Python 3.13.5, COCO 공식 형식 문서 (cocodataset.github.io format-data.htm, 2026-12-18 열람), cocoapi maskApi.c·mask.py (master, 2026-12-18 열람), Lin et al., Microsoft COCO (arXiv 1405.0312) | 실행 검증 |
 | 2026-12-17 | [시장 규모 추정 TAM-SAM-SOM — 하향식·상향식 추정과 검산](posts/PE/it-management/2026-12-17-tam-sam-som-top-down-bottom-up/index.md) | 중급 | Python 3.13.5, Wall Street Prep, Market Sizing (2024-09-17 갱신), Salesforce, TAM, SAM, and SOM (2025-06-25), HubSpot, TAM, SAM & SOM (2026-02-20 갱신), GVSU Muskegon Innovation Hub (2024-03-01) | 실행 검증 |
@@ -551,10 +553,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 106편
+## 일반 (general) — 107편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-19 | [Elias-Fano 부호화 — 정렬된 정수열을 원소당 2+log(u/n) 비트로](posts/Architecture/datastructure/2026-12-19-elias-fano-monotone-sequence-encoding/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-12-18 | [Reed-Solomon 소거 부호 — 어떤 m개를 잃어도 복구되는 행렬의 조건](posts/Architecture/datastructure/2026-12-18-reed-solomon-erasure-code-dispersal-matrix/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-12-17 | [파이썬 sqlite3 모듈의 암묵 트랜잭션 — autocommit 설정에 따라 COMMIT 시점이 갈리는 자리](posts/Language/python/2026-12-17-python-sqlite3-autocommit-modes/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-12-16 | [CPU 캐시 라인을 의식하면 같은 루프가 몇 배 빨라진다 — 순회 방향과 거짓 공유를 자바로 재 보기](posts/Performance/2026-12-16-cpu-cache-line-traversal-false-sharing/index.md) | 심화 | Java HotSpot 64-Bit Server VM 1.8.0_491, Intel Core i5-13500 (14코어, 20논리 프로세서), Windows 11 | 실행 검증 |
