@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1046편** · 갱신 2026-12-20
+총 **1047편** · 갱신 2026-12-20
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -177,10 +177,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 348편
+## 기술사 (pe) — 349편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-20 | [정보은닉과 캡슐화 — 바뀔 설계 결정을 숨기는 모듈 분할](posts/PE/software-engineering/2026-12-20-information-hiding-module-decomposition/index.md) | 중급 | Python 3.13.5, IEEE Std 610.12-1990, Parnas, CACM 15(12), 1972-12 | 실행 검증 |
 | 2026-12-19 | [스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드](posts/PE/system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
 | 2026-12-19 | [고대역폭 메모리(HBM) — TSV 적층, 베이스 다이, 채널·의사 채널 구조와 세대별 대역폭](posts/PE/computer-architecture/2026-12-19-hbm-tsv-base-die-channel-bandwidth/index.md) | 중급 | Python 3.13.5, SK hynix Hot Chips 26 발표 (2014-08), JEDEC JESD238 HBM3 발표 (2022-01-27), JEDEC JESD270-4 HBM4 발표 (2025-04-16) | 실행 검증 |
 | 2026-12-19 | [클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인](posts/PE/security/2026-12-19-csap-cloud-security-certification-grades/index.md) | 중급 | 과학기술정보통신부 보도자료 (2022-12-29, 2024-02-06, 2026-04-20), 공공부문 SaaS 이용 가이드라인 (2024.2), KISA CSAP 제도소개 (2026-12-19 열람) | 문서 근거 |
