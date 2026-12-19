@@ -10362,4 +10362,26 @@ topics:
     angle: "시스템 중요도에 따른 상·중·하 등급, 등급별 영역 분리 방식, 보안인증과 보안성 검토 면제 범위의 관계를 고시 원문 기준으로"
     code: none
     origin: exam
-    status: todo
+    status: done
+  - id: db-156
+    title: "여러 컬럼 조합의 고유 개수 세기 — COUNT(DISTINCT a, b)가 막힐 때"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, distinct, count, "null", basics]
+    difficulty: 입문
+    angle: "두 컬럼 조합의 고유 개수를 DISTINCT 부질의·GROUP BY·문자열 이어 붙이기 세 방법으로 세고, 구분자 충돌과 NULL 에서 세 방법의 답이 갈리는 자리를 재현한다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-069
+    title: "Elias-Fano 부호화 — 정렬된 정수열을 원소당 2+log(u/n) 비트로"
+    category: Architecture
+    subcategory: datastructure
+    track: general
+    tags: [elias-fano, compression, succinct, posting-list]
+    difficulty: 심화
+    angle: "상위·하위 비트로 나눠 담는 구조를 직접 구현해 공간이 상한식과 맞는지, 무작위 접근과 다음 이상 값 찾기가 압축 상태에서 어떻게 되는지, 차분 varint 와 크기를 비교한다"
+    code: python
+    origin: manual
+    status: done

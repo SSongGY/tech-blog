@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#222">같은 세 행을 두 방식으로 셀 때 — 비교하는 키가 다르다</text>
+
+  <text x="20" y="62" font-size="14" font-weight="bold" fill="#2d6a4f">① 조합 그대로 비교 — SELECT DISTINCT a, b / GROUP BY a, b</text>
+  <rect x="20" y="74" width="170" height="30" rx="4" fill="#f4f4f4" stroke="#666"/>
+  <text x="105" y="94" font-size="14" text-anchor="middle" fill="#222">('A1', '23')</text>
+  <rect x="20" y="112" width="170" height="30" rx="4" fill="#f4f4f4" stroke="#666"/>
+  <text x="105" y="132" font-size="14" text-anchor="middle" fill="#222">('A12', '3')</text>
+  <rect x="20" y="150" width="170" height="30" rx="4" fill="#f4f4f4" stroke="#666"/>
+  <text x="105" y="170" font-size="14" text-anchor="middle" fill="#222">('A1', NULL)</text>
+  <line x1="190" y1="127" x2="250" y2="127" stroke="#666" stroke-width="2"/>
+  <rect x="250" y="74" width="230" height="30" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="365" y="94" font-size="14" text-anchor="middle" fill="#222">키 (A1, 23)</text>
+  <rect x="250" y="112" width="230" height="30" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="365" y="132" font-size="14" text-anchor="middle" fill="#222">키 (A12, 3)</text>
+  <rect x="250" y="150" width="230" height="30" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="365" y="170" font-size="14" text-anchor="middle" fill="#222">키 (A1, NULL)</text>
+  <line x1="480" y1="127" x2="540" y2="127" stroke="#666" stroke-width="2"/>
+  <rect x="540" y="97" width="320" height="60" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="700" y="122" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">3개로 센다</text>
+  <text x="700" y="143" font-size="13" text-anchor="middle" fill="#444">NULL끼리는 같은 값으로 묶는다</text>
+
+  <text x="20" y="222" font-size="14" font-weight="bold" fill="#9d0208">② 한 문자열로 이어 붙여 비교 — COUNT(DISTINCT a || b)</text>
+  <rect x="20" y="234" width="170" height="30" rx="4" fill="#f4f4f4" stroke="#666"/>
+  <text x="105" y="254" font-size="14" text-anchor="middle" fill="#222">('A1', '23')</text>
+  <rect x="20" y="272" width="170" height="30" rx="4" fill="#f4f4f4" stroke="#666"/>
+  <text x="105" y="292" font-size="14" text-anchor="middle" fill="#222">('A12', '3')</text>
+  <rect x="20" y="310" width="170" height="30" rx="4" fill="#f4f4f4" stroke="#666"/>
+  <text x="105" y="330" font-size="14" text-anchor="middle" fill="#222">('A1', NULL)</text>
+  <line x1="190" y1="287" x2="250" y2="287" stroke="#666" stroke-width="2"/>
+  <rect x="250" y="234" width="230" height="30" rx="4" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="365" y="254" font-size="14" text-anchor="middle" fill="#222">키 'A123'</text>
+  <rect x="250" y="272" width="230" height="30" rx="4" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="365" y="292" font-size="14" text-anchor="middle" fill="#b45309">키 'A123' (앞과 겹침)</text>
+  <rect x="250" y="310" width="230" height="30" rx="4" fill="#fdecec" stroke="#9d0208"/>
+  <text x="365" y="330" font-size="14" text-anchor="middle" fill="#9d0208">NULL (COUNT가 건너뜀)</text>
+  <line x1="480" y1="287" x2="540" y2="287" stroke="#666" stroke-width="2"/>
+  <rect x="540" y="257" width="320" height="60" rx="6" fill="#fdecec" stroke="#9d0208" stroke-width="2"/>
+  <text x="700" y="282" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">1개로 센다</text>
+  <text x="700" y="303" font-size="13" text-anchor="middle" fill="#444">겹친 키 1개와 NULL 키 1개를 잃는다</text>
+
+  <text x="20" y="378" font-size="13" fill="#444">값은 실습 예제의 visit 표에서 가져왔다. 구분자를 넣어도 데이터 안에 구분자가 있으면 같은 일이 생긴다.</text>
+</svg>

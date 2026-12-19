@@ -1,0 +1,115 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-19-sql-count-distinct-multiple-columns
+# 명령      : python count_distinct_pairs.py
+# 수행 시각 : 2026-12-19 19:08 (대한민국 표준시)
+# 소요      : 0.1초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[visit]  13행
+  컬럼          | 타입    | 제약
+  --------------+---------+---------
+  visit_id      | INTEGER | PK
+  store_code    | TEXT    | NOT NULL
+  customer_code | TEXT    |
+
+  visit_id | store_code | customer_code
+  ---------+------------+--------------
+         1 | A1         | C01
+         2 | A1         | C01
+         3 | A1         | C02
+         4 | B2         | C01
+         5 | B2         | C03
+         6 | B2         | C03
+         7 | A1         | 23
+         8 | A12        | 3
+         9 | K|1        | 2
+        10 | K          | 1|2
+        11 | A1         | NULL
+        12 | A1         | NULL
+        13 | B2         | NULL
+
+
+== 인자 두 개짜리 COUNT(DISTINCT) ==
+SELECT COUNT(DISTINCT store_code, customer_code) FROM visit
+  에러: OperationalError: wrong number of arguments to function COUNT()
+SELECT COUNT(DISTINCT (store_code, customer_code)) FROM visit
+  에러: OperationalError: row value misused
+
+== 같은 질문, 다섯 가지 답 ==
+ 10  [1] DISTINCT 부질의
+ 10  [2] GROUP BY 부질의
+  7  [3] 구분자 없이 ||
+  7  [4] 구분자 '|' 를 넣어 ||
+ 10  [5] json_array 로 묶기
+
+== 실제 조합 목록 (DISTINCT) ==
+   ('A1', None)
+   ('A1', '23')
+   ('A1', 'C01')
+   ('A1', 'C02')
+   ('A12', '3')
+   ('B2', None)
+   ('B2', 'C01')
+   ('B2', 'C03')
+   ('K', '1|2')
+   ('K|1', '2')
+
+== 이어 붙인 키가 겹친 것 ==
+  구분자 없음 : ('A123', 2)
+  구분자 '|'  : ('K|1|2', 2)
+
+== NULL 이 든 행에서 각 식의 값 ==
+   ('A1', None, None, '["A1",null]')
+
+== 정수 1 과 실수 1.0 — DISTINCT 와 json_array 가 갈린다 ==
+  행      : [(7, 1, 'integer'), (7, 1.0, 'real')]
+  DISTINCT: 1
+  json    : 2
+  키 값   : [('[7,1]',), ('[7,1.0]',)]
+
+== 실행계획: 인덱스 없음 ==
+QUERY PLAN
+|--CO-ROUTINE (subquery-1)
+|  |--SCAN visit
+|  `--USE TEMP B-TREE FOR DISTINCT
+`--SCAN (subquery-1)
+
+QUERY PLAN
+|--USE TEMP B-TREE FOR count(DISTINCT)
+`--SCAN visit
+
+== 실행계획: (store_code, customer_code) 인덱스 ==
+QUERY PLAN
+|--CO-ROUTINE (subquery-1)
+|  `--SCAN visit USING COVERING INDEX idx_visit_store_customer
+`--SCAN (subquery-1)
+
+QUERY PLAN
+|--CO-ROUTINE (subquery-1)
+|  `--SCAN visit USING COVERING INDEX idx_visit_store_customer
+`--SCAN (subquery-1)
+
+QUERY PLAN
+|--USE TEMP B-TREE FOR count(DISTINCT)
+`--SCAN visit
+
+== 매장별 고객 수는 컬럼이 하나라 그대로 된다 ==
+   ('A1', 3, 6)
+   ('A12', 1, 1)
+   ('B2', 2, 4)
+   ('K', 1, 1)
+   ('K|1', 1, 1)
