@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="450" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#222">민간 클라우드가 공공기관에 들어가기까지 — 인증, 도입요건 확인, 보안성 검토</text>
+
+  <text x="20" y="62" font-size="14" font-weight="bold" fill="#2d6a4f">현행 (2023.1.31 고시·지침 개정 이후)</text>
+  <rect x="20" y="76" width="150" height="88" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="95" y="114" font-size="14" text-anchor="middle" fill="#222">클라우드 사업자</text>
+  <text x="95" y="134" font-size="13" text-anchor="middle" fill="#444">서비스 제공</text>
+  <line x1="170" y1="120" x2="208" y2="120" stroke="#666" stroke-width="2"/>
+  <polygon points="208,114 218,120 208,126" fill="#666"/>
+  <rect x="218" y="76" width="200" height="88" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="318" y="102" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">① 보안인증 (CSAP)</text>
+  <text x="318" y="124" font-size="13" text-anchor="middle" fill="#444">과기정통부 고시 기준</text>
+  <text x="318" y="144" font-size="13" text-anchor="middle" fill="#444">상·중·하 중 하만 고시 반영</text>
+  <line x1="418" y1="120" x2="446" y2="120" stroke="#666" stroke-width="2"/>
+  <polygon points="446,114 456,120 446,126" fill="#666"/>
+  <rect x="456" y="76" width="190" height="88" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="551" y="102" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">② 도입요건 확인</text>
+  <text x="551" y="124" font-size="13" text-anchor="middle" fill="#444">국가정보원</text>
+  <text x="551" y="144" font-size="13" text-anchor="middle" fill="#444">확인된 서비스를 게시</text>
+  <line x1="646" y1="120" x2="674" y2="120" stroke="#666" stroke-width="2"/>
+  <polygon points="674,114 684,120 674,126" fill="#666"/>
+  <rect x="684" y="76" width="176" height="88" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="772" y="102" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">③ 보안성 검토</text>
+  <text x="772" y="124" font-size="13" text-anchor="middle" fill="#444">이용기관이 의뢰</text>
+  <text x="772" y="144" font-size="13" text-anchor="middle" fill="#444">사업 공고 전</text>
+  <text x="218" y="192" font-size="13" fill="#2d6a4f">②를 거쳐 게시된 SaaS는 ③에서 내부 구성·기술 검토가 면제되고,</text>
+  <text x="218" y="212" font-size="13" fill="#2d6a4f">이용기관의 이용환경·이용대상 보안대책의 적절성만 검토한다</text>
+
+  <line x1="20" y1="238" x2="860" y2="238" stroke="#ccc" stroke-width="1"/>
+  <text x="20" y="268" font-size="14" font-weight="bold" fill="#b45309">개편 발표 (2026.4.20) — 지침 개정, 1년 유예 뒤 2027년 하반기 본격 시행 예정</text>
+  <rect x="20" y="318" width="150" height="70" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="95" y="349" font-size="14" text-anchor="middle" fill="#222">클라우드 사업자</text>
+  <text x="95" y="369" font-size="13" text-anchor="middle" fill="#444">서비스 제공</text>
+  <line x1="170" y1="340" x2="208" y2="312" stroke="#666" stroke-width="2"/>
+  <line x1="170" y1="368" x2="208" y2="392" stroke="#666" stroke-width="2"/>
+  <rect x="218" y="284" width="300" height="56" rx="6" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+  <text x="368" y="307" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">공공 시장 — 국정원 단일 검증</text>
+  <text x="368" y="327" font-size="13" text-anchor="middle" fill="#444">민관 검증심의위원회가 결과 심의</text>
+  <rect x="218" y="364" width="300" height="56" rx="6" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+  <text x="368" y="387" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">민간 범용 영역 — ISMS로 통합</text>
+  <text x="368" y="407" font-size="13" text-anchor="middle" fill="#444">클라우드 분야 자율 보안인증</text>
+  <text x="540" y="316" font-size="13" fill="#444">①·②의 이중 절차를 하나로 합친다</text>
+  <text x="540" y="340" font-size="13" fill="#444">시행 전 받은 CSAP는 유효기간을 그대로 인정</text>
+  <text x="20" y="440" font-size="13" fill="#444">위쪽은 현행 지침·가이드라인 원문, 아래쪽은 발표 내용이다. 개편 뒤 등급 체계는 발표문에 없다.</text>
+</svg>

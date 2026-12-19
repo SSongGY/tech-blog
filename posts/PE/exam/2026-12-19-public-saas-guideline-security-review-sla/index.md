@@ -227,6 +227,8 @@ SLA는 가용률·응답시간을 누가 어디서 재는지가 합의되어야 
 >
 > 개념 정리: [SLA·SLO·SLI와 서비스수준관리(SLM) — 재는 것, 목표, 그리고 계약](../../it-management/2026-10-19-sla-slo-sli-service-level-management/index.md)
 
+> 개념 정리: [클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인](../../security/2026-12-19-csap-cloud-security-certification-grades/index.md)
+
 끝
 
 ---
