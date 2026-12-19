@@ -10352,3 +10352,14 @@ topics:
     code: none
     origin: exam
     status: done
+  - id: pe-365
+    title: "클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "시스템 중요도에 따른 상·중·하 등급, 등급별 영역 분리 방식, 보안인증과 보안성 검토 면제 범위의 관계를 고시 원문 기준으로"
+    code: none
+    origin: exam
+    status: todo
