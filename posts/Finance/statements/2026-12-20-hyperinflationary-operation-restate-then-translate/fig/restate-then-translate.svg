@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+
+  <!-- 출발: 역사적원가 장부 -->
+  <rect x="20" y="40" width="220" height="130" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="130" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">가나HC 장부 (역사적원가)</text>
+  <text x="130" y="92" font-size="13" text-anchor="middle" fill="#333333">토지 1,000 (지수 100에 취득)</text>
+  <text x="130" y="116" font-size="13" text-anchor="middle" fill="#333333">현금 500 · 차입금 -800</text>
+  <text x="130" y="140" font-size="13" text-anchor="middle" fill="#333333">단위: 백만 HC</text>
+
+  <!-- 1단계: 재작성 -->
+  <rect x="300" y="40" width="270" height="130" rx="6" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="435" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">① 제1029호로 재작성 (43)</text>
+  <text x="435" y="92" font-size="13" text-anchor="middle" fill="#b45309">비화폐성 × 지수 변동 (문단 15)</text>
+  <text x="435" y="116" font-size="13" text-anchor="middle" fill="#b45309">토지 1,000 × 400/100 = 4,000</text>
+  <text x="435" y="140" font-size="13" text-anchor="middle" fill="#b45309">화폐성은 그대로 (문단 12)</text>
+
+  <!-- 2단계: 마감환율 -->
+  <rect x="630" y="40" width="230" height="130" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="745" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">② 모든 금액을 마감환율로</text>
+  <text x="745" y="92" font-size="13" text-anchor="middle" fill="#2d6a4f">수익·비용 포함 (42⑴)</text>
+  <text x="745" y="116" font-size="13" text-anchor="middle" fill="#2d6a4f">토지 4,000 × 2.2원</text>
+  <text x="745" y="140" font-size="13" text-anchor="middle" fill="#2d6a4f">= 88.00억</text>
+
+  <path d="M 240 105 L 296 105" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 570 105 L 626 105" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 재작성 없이 -->
+  <path d="M 130 170 L 130 250 L 626 250" fill="none" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+  <text x="150" y="274" font-size="13" fill="#9d0208">재작성 없이 마감환율만 (택하지 않은 길)</text>
+  <rect x="630" y="210" width="230" height="80" rx="6" fill="#fbeaea" stroke="#9d0208"/>
+  <text x="745" y="238" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">토지 1,000 × 2.2원</text>
+  <text x="745" y="264" font-size="13" text-anchor="middle" fill="#9d0208">= 22.00억 (취득 때 80.00억)</text>
+
+  <!-- 순화폐성 손익 -->
+  <rect x="300" y="300" width="270" height="104" rx="6" fill="#fdf3e7" stroke="#b45309"/>
+  <text x="435" y="326" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">순화폐성포지션 손익 (28)</text>
+  <text x="435" y="352" font-size="13" text-anchor="middle" fill="#b45309">순화폐성부채 300 × (400/250 − 1)</text>
+  <text x="435" y="376" font-size="13" text-anchor="middle" fill="#b45309">= 이득 180, 당기손익</text>
+  <path d="M 540 170 L 540 296" fill="none" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 비교표시 -->
+  <rect x="630" y="310" width="230" height="94" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="745" y="336" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">비교표시 2025 (42⑵)</text>
+  <text x="745" y="362" font-size="13" text-anchor="middle" fill="#333333">원화는 초인플레이션 아님</text>
+  <text x="745" y="386" font-size="13" text-anchor="middle" fill="#333333">전기 보고액 80.00억 그대로</text>
+</svg>
