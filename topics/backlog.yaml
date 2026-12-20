@@ -10450,4 +10450,4 @@ topics:
     angle: "세 방식을 표준 라이브러리로 구현하고 한 자리 오류와 인접 전치를 모든 경우로 만들어 놓치는 비율을 센다. Luhn이 09와 90 전치만 놓치는 이유, ISBN-13 가중치 1·3이 차이 5인 전치를 놓치는 이유, mod 11이 전부 잡는 이유를 계산으로 보인다"
     code: python
     origin: manual
-    status: writing
+    status: done
