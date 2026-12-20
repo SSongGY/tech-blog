@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#222">IT BSC — 한 카드 안의 인과 사슬(왼쪽)과 카드끼리의 캐스케이드(오른쪽)</text>
+
+  <!-- 왼쪽: 4관점 인과 사슬 (아래에서 위로) -->
+  <text x="20" y="62" font-size="14" font-weight="bold" fill="#444">① 표준 IT BSC 4관점 — 아래가 위의 동인</text>
+
+  <rect x="40" y="78" width="360" height="56" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="220" y="101" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">사업 기여 (Business Contribution)</text>
+  <text x="220" y="122" font-size="13" text-anchor="middle" fill="#444">경영진은 IT 부서를 어떻게 보는가</text>
+
+  <rect x="40" y="168" width="360" height="56" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="220" y="191" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">사용자 지향 (User Orientation)</text>
+  <text x="220" y="212" font-size="13" text-anchor="middle" fill="#444">사용자는 IT 부서를 어떻게 보는가</text>
+
+  <rect x="40" y="258" width="360" height="56" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="220" y="281" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">운영 우수성 (Operational Excellence)</text>
+  <text x="220" y="302" font-size="13" text-anchor="middle" fill="#444">IT 프로세스는 효과적·효율적인가</text>
+
+  <rect x="40" y="348" width="360" height="56" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="220" y="371" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">미래 지향 (Future Orientation)</text>
+  <text x="220" y="392" font-size="13" text-anchor="middle" fill="#444">미래 요구에 대비돼 있는가</text>
+
+  <line x1="220" y1="348" x2="220" y2="316" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="220" y1="258" x2="220" y2="226" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="220" y1="168" x2="220" y2="136" stroke="#2d6a4f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="232" y="337" font-size="13" fill="#2d6a4f">인력 전문성 → 개발 품질</text>
+  <text x="232" y="247" font-size="13" fill="#2d6a4f">개발 품질 → 사용자 기대 충족</text>
+  <text x="232" y="157" font-size="13" fill="#2d6a4f">사용자 기대 → 사업 지원</text>
+
+  <!-- 오른쪽: 캐스케이드 -->
+  <text x="470" y="62" font-size="14" font-weight="bold" fill="#444">② 카드 캐스케이드 — 아래 카드가 위 카드를 지원</text>
+
+  <rect x="560" y="78" width="220" height="48" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="670" y="107" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">사업 BSC</text>
+
+  <rect x="560" y="188" width="220" height="48" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="670" y="217" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">IT 전략 BSC</text>
+
+  <rect x="470" y="300" width="180" height="48" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="560" y="329" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">IT 개발 BSC</text>
+
+  <rect x="690" y="300" width="180" height="48" rx="6" fill="#f4f4f4" stroke="#666"/>
+  <text x="780" y="329" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">IT 운영 BSC</text>
+
+  <line x1="670" y1="188" x2="670" y2="128" stroke="#555" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <line x1="560" y1="300" x2="640" y2="238" stroke="#555" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <line x1="780" y1="300" x2="700" y2="238" stroke="#555" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="682" y="162" font-size="13" fill="#444">사업 기여 관점으로 연결</text>
+  <text x="560" y="376" font-size="13" text-anchor="middle" fill="#444">시스템 개발 프로세스</text>
+  <text x="780" y="376" font-size="13" text-anchor="middle" fill="#444">시스템 운영 프로세스</text>
+
+  <text x="20" y="430" font-size="13" fill="#444">질문은 Van Grembergen(2000) 그림 1, 인과 예는 그림 2, 캐스케이드는 그림 3을 옮겼다.</text>
+</svg>
