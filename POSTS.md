@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1051편** · 갱신 2026-12-20
+총 **1053편** · 갱신 2026-12-20
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -871,10 +871,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 214편
+## 주식·재무 (finance) — 216편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-20 | [통화를 교환할 수 없을 때의 환율 — 목적별로 교환가능성을 평가하고 현물환율을 추정한다](posts/Finance/statements/2026-12-20-lack-of-exchangeability-spot-rate-estimate/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 (2023-12 교환가능성 결여 개정, 2025-01-01 시행) | 실행 검증 |
+| 2026-12-20 | [초인플레이션 경제의 해외사업장 환산 — 일반물가지수로 재작성한 뒤 모든 금액을 마감환율로](posts/Finance/statements/2026-12-20-hyperinflationary-operation-restate-then-translate/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과, K-IFRS 제1029호 초인플레이션 경제에서의 재무보고 | 실행 검증 |
 | 2026-12-19 | [해외사업장 취득으로 생긴 영업권과 공정가치 조정액 — 해외사업장의 자산으로 보고 마감환율로 다시 환산한다](posts/Finance/statements/2026-12-19-goodwill-fair-value-adjustment-closing-rate/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 | 실행 검증 |
 | 2026-12-19 | [해외사업장의 기능통화 변경 — 변경일 환율로 전진 환산하고 비화폐성항목의 새 역사적원가를 정한다](posts/Finance/statements/2026-12-19-functional-currency-change-prospective/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 | 실행 검증 |
 | 2026-12-18 | [해외사업장 순투자의 일부인 장기대여금 외환차이 — 별도재무제표는 당기손익, 연결재무제표는 기타포괄손익](posts/Finance/statements/2026-12-18-net-investment-loan-fx-separate-vs-consolidated/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 | 실행 검증 |
