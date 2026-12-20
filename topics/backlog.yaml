@@ -10451,3 +10451,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-215
+    title: "통화를 교환할 수 없을 때의 환율 — 목적별로 교환가능성을 평가하고 현물환율을 추정한다"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, foreign-currency, exchangeability, k-ifrs]
+    difficulty: 심화
+    angle: "제1021호 8·8A·8B·19A·57A·60L·A2~A20. 같은 날 수입대금 목적과 순투자 목적의 교환가능성이 갈리는 가상 종속기업, 공식환율·병행시장 환율·첫 번째 후속환율 세 후보로 환산한 순자산과 환산차이"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-216
+    title: "초인플레이션 경제의 해외사업장 환산 — 일반물가지수로 재작성한 뒤 모든 금액을 마감환율로"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, foreign-currency, hyperinflation, k-ifrs]
+    difficulty: 심화
+    angle: "제1021호 42·43과 제1029호 3·11~15·19·26~28·34·38. 재작성 없이 환산하면 토지가 줄어드는 가상 종속기업, 순화폐성부채의 구매력 이득, 비교표시 금액을 다시 쓰지 않는 42(2)"
+    code: python
+    origin: manual
+    status: writing
