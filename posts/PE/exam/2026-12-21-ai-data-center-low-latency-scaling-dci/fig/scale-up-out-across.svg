@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="460" fill="#ffffff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2933">AI 데이터센터 네트워크의 세 단 — 스케일업 · 스케일아웃 · 스케일어크로스</text>
+
+  <!-- DC A -->
+  <rect x="30" y="56" width="340" height="340" rx="10" fill="#f4f7f5" stroke="#6b7280" stroke-dasharray="6 4"/>
+  <text x="200" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">데이터센터 A</text>
+
+  <rect x="60" y="300" width="280" height="70" rx="8" fill="#e6f2ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="200" y="328" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d6a4f">① 스케일업 영역 (랙)</text>
+  <text x="200" y="352" text-anchor="middle" font-size="13" fill="#1f2933">GPU ↔ NVLink/NVSwitch · UALink</text>
+
+  <rect x="60" y="180" width="280" height="80" rx="8" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="200" y="208" text-anchor="middle" font-size="15" font-weight="bold" fill="#3b5bdb">② 스케일아웃 패브릭</text>
+  <text x="200" y="230" text-anchor="middle" font-size="13" fill="#1f2933">리프·스파인(Clos), 레일 최적화</text>
+  <text x="200" y="249" text-anchor="middle" font-size="13" fill="#1f2933">RDMA(InfiniBand·RoCEv2·UET)</text>
+
+  <rect x="60" y="96" width="280" height="56" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="200" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">DCI 게이트웨이</text>
+  <text x="200" y="140" text-anchor="middle" font-size="13" fill="#1f2933">EVPN GW · 코히어런트 광</text>
+
+  <line x1="200" y1="300" x2="200" y2="262" stroke="#374151" stroke-width="2"/>
+  <line x1="200" y1="180" x2="200" y2="154" stroke="#374151" stroke-width="2"/>
+
+  <!-- DC B -->
+  <rect x="510" y="56" width="340" height="340" rx="10" fill="#f4f7f5" stroke="#6b7280" stroke-dasharray="6 4"/>
+  <text x="680" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">데이터센터 B</text>
+
+  <rect x="540" y="300" width="280" height="70" rx="8" fill="#e6f2ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="680" y="328" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d6a4f">① 스케일업 영역 (랙)</text>
+  <text x="680" y="352" text-anchor="middle" font-size="13" fill="#1f2933">텐서 병렬을 이 안에 둔다</text>
+
+  <rect x="540" y="180" width="280" height="80" rx="8" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="680" y="208" text-anchor="middle" font-size="15" font-weight="bold" fill="#3b5bdb">② 스케일아웃 패브릭</text>
+  <text x="680" y="230" text-anchor="middle" font-size="13" fill="#1f2933">혼잡 제어 · 다중 경로 분산</text>
+  <text x="680" y="249" text-anchor="middle" font-size="13" fill="#1f2933">스위치 내 집계(SHARP)</text>
+
+  <rect x="540" y="96" width="280" height="56" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="680" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">DCI 게이트웨이</text>
+  <text x="680" y="140" text-anchor="middle" font-size="13" fill="#1f2933">거리 인지 혼잡 제어</text>
+
+  <line x1="680" y1="300" x2="680" y2="262" stroke="#374151" stroke-width="2"/>
+  <line x1="680" y1="180" x2="680" y2="154" stroke="#374151" stroke-width="2"/>
+
+  <!-- DCI link -->
+  <line x1="340" y1="124" x2="540" y2="124" stroke="#b45309" stroke-width="4"/>
+  <text x="440" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">③ 스케일어크로스</text>
+  <text x="440" y="148" text-anchor="middle" font-size="13" fill="#1f2933">DWDM 400ZR ≤120km</text>
+  <text x="440" y="166" text-anchor="middle" font-size="13" fill="#1f2933">광섬유 1km ≈ 5µs</text>
+
+  <!-- legend -->
+  <text x="440" y="422" text-anchor="middle" font-size="13" fill="#374151">아래로 갈수록 범위는 좁고 대역폭은 크다 — 통신이 잦은 병렬일수록 아래 단에 둔다</text>
+  <text x="440" y="444" text-anchor="middle" font-size="13" fill="#374151">① 텐서 병렬 · ② 파이프라인·데이터 병렬 · ③ 데이터 병렬(데이터센터 사이)</text>
+</svg>

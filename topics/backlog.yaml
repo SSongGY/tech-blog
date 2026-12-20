@@ -10473,3 +10473,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-368
+    title: "Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA"
+    category: PE
+    subcategory: network
+    track: pe
+    tags: [정보관리기술사, network, 개념정리]
+    difficulty: 중급
+    angle: "RoCEv2의 PFC 무손실 전제와 대비해 UEC 1.0의 4개 하위 계층, 패킷 스프레잉, NSCC·RCCC, 패킷 트리밍을 정리"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-369
+    title: "DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이"
+    category: PE
+    subcategory: network
+    track: pe
+    tags: [정보관리기술사, network, 개념정리]
+    difficulty: 중급
+    angle: "광 전송(OIF 400ZR)과 오버레이 제어(RFC 8365·9014 게이트웨이 방식, I-ES, UMR) 두 계층으로 DCI를 정리하고 재해 복구용과 AI 학습용 요구 차이를 비교"
+    code: none
+    origin: exam
+    status: todo
