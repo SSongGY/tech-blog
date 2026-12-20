@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1054편** · 갱신 2026-12-21
+총 **1056편** · 갱신 2026-12-21
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -178,10 +178,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 350편
+## 기술사 (pe) — 352편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-21 | [Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA](posts/PE/network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md) | 심화 | UE Specification 1.0 (2025-06-11), Hoefler et al., Ultra Ethernet's Design Principles and Architectural Innovations (arXiv 2508.08906v1, 2025-08-12) | 문서 근거 |
+| 2026-12-21 | [ISO/IEC 38503 IT 거버넌스 평가 — 참조 모델과 평가 3단계](posts/PE/it-management/2026-12-21-iso-iec-38503-it-governance-assessment/index.md) | 중급 | ISO/IEC 38503:2022 (제1판, 2022-01), ISO/IEC FDIS 38503:2021, ISO/IEC DIS 38503:2021 (투표 2021-02-05~04-30) | 문서 근거 |
 | 2026-12-20 | [IT 균형성과표(IT BSC) — 4관점과 스코어카드 캐스케이드](posts/PE/it-management/2026-12-20-it-balanced-scorecard/index.md) | 중급 | Van Grembergen, The Balanced Scorecard and IT Governance (Information Systems Control Journal 2000 Vol.2), ISACA Journal 2021 Vol.3 (Routsis) | 문서 근거 |
 | 2026-12-20 | [정보은닉과 캡슐화 — 바뀔 설계 결정을 숨기는 모듈 분할](posts/PE/software-engineering/2026-12-20-information-hiding-module-decomposition/index.md) | 중급 | Python 3.13.5, IEEE Std 610.12-1990, Parnas, CACM 15(12), 1972-12 | 실행 검증 |
 | 2026-12-19 | [스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드](posts/PE/system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
