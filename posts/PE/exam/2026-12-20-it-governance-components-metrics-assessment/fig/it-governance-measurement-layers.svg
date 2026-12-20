@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+
+  <text x="40" y="26" font-size="15" font-weight="bold" fill="#111827">IT 거버넌스 효과 측정 — 두 층의 측정</text>
+  <text x="40" y="58" font-size="13" fill="#4b5563">거버넌스체의 활동 (ISO/IEC 38500:2024 모델)</text>
+
+  <!-- 거버넌스 활동 4개 -->
+  <rect x="40" y="70" width="185" height="52" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="132.5" y="101" font-size="14" text-anchor="middle" fill="#111827">이해관계자 참여</text>
+
+  <rect x="245" y="70" width="185" height="52" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="337.5" y="101" font-size="14" text-anchor="middle" fill="#111827">평가</text>
+
+  <rect x="450" y="70" width="185" height="52" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="542.5" y="101" font-size="14" text-anchor="middle" fill="#111827">지시</text>
+
+  <rect x="655" y="70" width="185" height="52" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="747.5" y="101" font-size="14" text-anchor="middle" fill="#111827">감시</text>
+
+  <line x1="225" y1="96" x2="243" y2="96" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="430" y1="96" x2="448" y2="96" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="635" y1="96" x2="653" y2="96" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 감시 → 평가 되먹임 -->
+  <path d="M747,70 C747,40 337,40 337,66" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="542" y="40" font-size="13" text-anchor="middle" fill="#374151">감시 결과를 다음 평가에 반영</text>
+
+  <!-- 지시 → 관리 -->
+  <line x1="542.5" y1="122" x2="542.5" y2="188" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="552" y="160" font-size="13" fill="#374151">전략·정책 전달</text>
+
+  <rect x="450" y="190" width="185" height="52" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="542.5" y="213" font-size="14" text-anchor="middle" fill="#111827">관리 (경영진)</text>
+  <text x="542.5" y="232" font-size="13" text-anchor="middle" fill="#4b5563">계획 · 구축 · 운영</text>
+
+  <!-- 관리 → 지표 -->
+  <line x1="542.5" y1="242" x2="542.5" y2="298" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 성과 지표 -->
+  <rect x="450" y="300" width="390" height="60" rx="6" fill="#ecf5ef" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="645" y="325" font-size="14" text-anchor="middle" fill="#2d6a4f" font-weight="bold">성과 측정 지표</text>
+  <text x="645" y="346" font-size="13" text-anchor="middle" fill="#1f2937">IT BSC 4관점 · COBIT 기업·정렬 목표 지표</text>
+
+  <!-- 지표 → 감시 -->
+  <line x1="790" y1="300" x2="790" y2="125" stroke="#2d6a4f" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="782" y="270" font-size="13" text-anchor="end" fill="#2d6a4f">① 관리 성과를 보고</text>
+
+  <!-- 거버넌스 평가 -->
+  <rect x="40" y="300" width="370" height="60" rx="6" fill="#fdf3e7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="225" y="325" font-size="14" text-anchor="middle" fill="#b45309" font-weight="bold">거버넌스 평가 (ISO/IEC 38503)</text>
+  <text x="225" y="346" font-size="13" text-anchor="middle" fill="#1f2937">계획 → 수행 → 보고 · 성숙도 판정</text>
+
+  <line x1="300" y1="300" x2="300" y2="125" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-amber)"/>
+  <text x="312" y="200" font-size="13" fill="#b45309">② 거버넌스체</text>
+  <text x="312" y="218" font-size="13" fill="#b45309">자체를 잰다</text>
+
+  <text x="40" y="398" font-size="13" fill="#374151">①은 관리가 낸 결과를, ②는 거버넌스 체계가 제대로 작동하는지를 측정한다.</text>
+</svg>
