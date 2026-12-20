@@ -10428,7 +10428,7 @@ topics:
     angle: "38500:2024 원칙·모델·프레임워크를 근거로 거버넌스체 자체를 평가하는 방법, 역할 6·참조 모델 4·계획-수행-보고, 유익한 결과와 성공 증거"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: db-157
     title: "매출이 없는 날도 0으로 — 달력 CTE로 빈 날짜를 채우고 이동 평균 바로잡기"
     category: Database
@@ -10483,7 +10483,7 @@ topics:
     angle: "RoCEv2의 PFC 무손실 전제와 대비해 UEC 1.0의 4개 하위 계층, 패킷 스프레잉, NSCC·RCCC, 패킷 트리밍을 정리"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-369
     title: "DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이"
     category: PE

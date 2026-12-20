@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <!-- 근거 -->
+  <rect x="250" y="20" width="380" height="40" rx="6" fill="#eef2f7" stroke="#555555"/>
+  <text x="440" y="45" font-size="14" text-anchor="middle" fill="#222222">근거: ISO/IEC 38500 · TS 38501 · TR 38502</text>
+  <line x1="440" y1="60" x2="440" y2="88" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 참조 모델 4 -->
+  <rect x="20" y="92" width="840" height="122" rx="8" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="34" y="113" font-size="14" font-weight="bold" fill="#2d6a4f">참조 모델 — 요소 4개 (§6.2)</text>
+
+  <rect x="40" y="126" width="180" height="70" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="130" y="155" font-size="14" text-anchor="middle" fill="#222222">① 실천 영역</text>
+  <text x="130" y="176" font-size="13" text-anchor="middle" fill="#555555">무엇을 평가하나</text>
+
+  <rect x="245" y="126" width="180" height="70" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="335" y="155" font-size="14" text-anchor="middle" fill="#222222">② 특성</text>
+  <text x="335" y="176" font-size="13" text-anchor="middle" fill="#555555">좋은 실천·결과 (표 A.1~A.7)</text>
+
+  <rect x="450" y="126" width="180" height="70" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="540" y="155" font-size="14" text-anchor="middle" fill="#222222">③ 측정 모델</text>
+  <text x="540" y="176" font-size="13" text-anchor="middle" fill="#555555">어떻게 재나</text>
+
+  <rect x="655" y="126" width="185" height="70" rx="6" fill="#e8f3ee" stroke="#2d6a4f"/>
+  <text x="747" y="155" font-size="14" text-anchor="middle" fill="#222222">④ 평가 프레임워크</text>
+  <text x="747" y="176" font-size="13" text-anchor="middle" fill="#555555">기준 + 증거</text>
+
+  <line x1="220" y1="161" x2="243" y2="161" stroke="#2d6a4f" stroke-width="1.6" marker-end="url(#arrG)"/>
+  <line x1="425" y1="161" x2="448" y2="161" stroke="#2d6a4f" stroke-width="1.6" marker-end="url(#arrG)"/>
+  <line x1="630" y1="161" x2="653" y2="161" stroke="#2d6a4f" stroke-width="1.6" marker-end="url(#arrG)"/>
+
+  <!-- 평가 방식 -->
+  <rect x="20" y="250" width="200" height="110" rx="6" fill="#fff7ed" stroke="#b45309"/>
+  <text x="120" y="274" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">평가 방식 3가지 (§5.2)</text>
+  <text x="120" y="298" font-size="13" text-anchor="middle" fill="#222222">거버넌스체 자체 평가</text>
+  <text x="120" y="320" font-size="13" text-anchor="middle" fill="#222222">내부 촉진 평가</text>
+  <text x="120" y="342" font-size="13" text-anchor="middle" fill="#222222">외부 촉진 평가</text>
+
+  <!-- 평가 활동 3단계 -->
+  <text x="250" y="246" font-size="14" font-weight="bold" text-anchor="start" fill="#222222">평가 활동 — 3단계 (§7)</text>
+  <rect x="250" y="260" width="150" height="60" rx="6" fill="#f3f4f6" stroke="#555555"/>
+  <text x="325" y="295" font-size="14" text-anchor="middle" fill="#222222">1 계획</text>
+  <rect x="430" y="260" width="200" height="60" rx="6" fill="#f3f4f6" stroke="#555555"/>
+  <text x="530" y="285" font-size="14" text-anchor="middle" fill="#222222">2 수행</text>
+  <text x="530" y="306" font-size="13" text-anchor="middle" fill="#555555">데이터 수집 → 평가 실시</text>
+  <rect x="660" y="260" width="150" height="60" rx="6" fill="#f3f4f6" stroke="#555555"/>
+  <text x="735" y="295" font-size="14" text-anchor="middle" fill="#222222">3 보고</text>
+
+  <line x1="220" y1="290" x2="248" y2="290" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="400" y1="290" x2="428" y2="290" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="630" y1="290" x2="658" y2="290" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="530" y1="214" x2="530" y2="258" stroke="#2d6a4f" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrG)"/>
+
+  <!-- 개선 -->
+  <rect x="560" y="360" width="250" height="50" rx="6" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="685" y="383" font-size="14" text-anchor="middle" fill="#222222">거버넌스체가 개선 위치·방법 결정</text>
+  <text x="685" y="401" font-size="13" text-anchor="middle" fill="#555555">역량·성숙도 판정 (§6.4)</text>
+  <line x1="735" y1="320" x2="735" y2="358" stroke="#2d6a4f" stroke-width="1.6" marker-end="url(#arrG)"/>
+
+  <text x="250" y="390" font-size="13" fill="#555555">평가 대상: 경영진의 지원 + 거버넌스체 자신의</text>
+  <text x="250" y="408" font-size="13" fill="#555555">평가·지시·감시 (서문)</text>
+</svg>

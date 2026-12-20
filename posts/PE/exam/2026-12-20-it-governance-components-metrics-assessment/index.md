@@ -216,6 +216,8 @@ IT BSC 4관점과 COBIT 목표 지표로 잰다.
 >
 > 개념 정리: [IT 균형성과표(IT BSC) — 4관점과 스코어카드 캐스케이드](../../it-management/2026-12-20-it-balanced-scorecard/index.md)
 >
+> 개념 정리: [ISO/IEC 38503 IT 거버넌스 평가 — 참조 모델과 평가 3단계](../../it-management/2026-12-21-iso-iec-38503-it-governance-assessment/index.md)
+>
 > 관련 답안: [기출문제 — AI 거버넌스: 거버넌스체의 평가·지시·감시와 정책 영역 6가지](../2026-11-08-ai-governance-iso-iec-38507/index.md)
 
 끝
