@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <text x="20" y="30" font-size="16" font-weight="bold" fill="#222">12-13 의 ROWS BETWEEN 6 PRECEDING 프레임 — 앞 6행은 앞 6일이 아니다</text>
+
+  <!-- 날짜 머리 -->
+  <g font-size="13" fill="#444" text-anchor="middle">
+    <text x="67" y="62">01</text><text x="125" y="62">02</text><text x="183" y="62">03</text><text x="241" y="62">04</text>
+    <text x="299" y="62">05</text><text x="357" y="62">06</text><text x="415" y="62">07</text><text x="473" y="62">08</text>
+    <text x="531" y="62">09</text><text x="589" y="62">10</text><text x="647" y="62">11</text><text x="705" y="62">12</text>
+    <text x="763" y="62">13</text><text x="821" y="62">14</text>
+  </g>
+
+  <!-- ① 빈 날이 빠진 채 -->
+  <text x="20" y="96" font-size="14" font-weight="bold" fill="#9d0208">① GROUP BY 만 한 결과 (8행) — 판매 없는 날은 행이 없다</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="40" y="108" width="54" height="34" rx="4" fill="#fdecec" stroke="#9d0208"/><text x="67" y="130" fill="#222">120</text>
+    <rect x="98" y="108" width="54" height="34" rx="4" fill="#fdecec" stroke="#9d0208"/><text x="125" y="130" fill="#222">80</text>
+    <rect x="156" y="108" width="54" height="34" rx="4" fill="#ffffff" stroke="#bbb" stroke-dasharray="4 3"/><text x="183" y="130" fill="#999">행 없음</text>
+    <rect x="214" y="108" width="54" height="34" rx="4" fill="#ffffff" stroke="#bbb" stroke-dasharray="4 3"/><text x="241" y="130" fill="#999">행 없음</text>
+    <rect x="272" y="108" width="54" height="34" rx="4" fill="#fdecec" stroke="#9d0208"/><text x="299" y="130" fill="#222">100</text>
+    <rect x="330" y="108" width="54" height="34" rx="4" fill="#fdecec" stroke="#9d0208"/><text x="357" y="130" fill="#222">90</text>
+    <rect x="388" y="108" width="54" height="34" rx="4" fill="#fdecec" stroke="#9d0208"/><text x="415" y="130" fill="#222">30</text>
+    <rect x="446" y="108" width="54" height="34" rx="4" fill="#ffffff" stroke="#bbb" stroke-dasharray="4 3"/><text x="473" y="130" fill="#999">행 없음</text>
+    <rect x="504" y="108" width="54" height="34" rx="4" fill="#ffffff" stroke="#bbb" stroke-dasharray="4 3"/><text x="531" y="130" fill="#999">행 없음</text>
+    <rect x="562" y="108" width="54" height="34" rx="4" fill="#ffffff" stroke="#bbb" stroke-dasharray="4 3"/><text x="589" y="130" fill="#999">행 없음</text>
+    <rect x="620" y="108" width="54" height="34" rx="4" fill="#fdecec" stroke="#9d0208"/><text x="647" y="130" fill="#222">70</text>
+    <rect x="678" y="108" width="54" height="34" rx="4" fill="#ffffff" stroke="#bbb" stroke-dasharray="4 3"/><text x="705" y="130" fill="#999">행 없음</text>
+    <rect x="736" y="108" width="54" height="34" rx="4" fill="#fdecec" stroke="#9d0208" stroke-width="2.5"/><text x="763" y="130" fill="#222">50</text>
+    <rect x="794" y="108" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="821" y="130" fill="#222">110</text>
+  </g>
+  <path d="M40 152 V160 H790 V152" fill="none" stroke="#9d0208" stroke-width="2"/>
+  <text x="415" y="182" font-size="14" text-anchor="middle" fill="#9d0208">프레임 7행이 12-01 ~ 12-13, 13일에 걸친다 → 합 540 ÷ 7 = 평균 77.1</text>
+
+  <!-- ② 달력으로 채운 뒤 -->
+  <text x="20" y="228" font-size="14" font-weight="bold" fill="#2d6a4f">② 달력 CTE + LEFT JOIN 결과 (14행) — 빈 날이 0 인 행으로 있다</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="40" y="240" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="67" y="262" fill="#222">120</text>
+    <rect x="98" y="240" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="125" y="262" fill="#222">80</text>
+    <rect x="156" y="240" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="183" y="262" fill="#222">0</text>
+    <rect x="214" y="240" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="241" y="262" fill="#222">0</text>
+    <rect x="272" y="240" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="299" y="262" fill="#222">100</text>
+    <rect x="330" y="240" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="357" y="262" fill="#222">90</text>
+    <rect x="388" y="240" width="54" height="34" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/><text x="415" y="262" fill="#222">30</text>
+    <rect x="446" y="240" width="54" height="34" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/><text x="473" y="262" fill="#222">0</text>
+    <rect x="504" y="240" width="54" height="34" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/><text x="531" y="262" fill="#222">0</text>
+    <rect x="562" y="240" width="54" height="34" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/><text x="589" y="262" fill="#222">0</text>
+    <rect x="620" y="240" width="54" height="34" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/><text x="647" y="262" fill="#222">70</text>
+    <rect x="678" y="240" width="54" height="34" rx="4" fill="#e8f3ee" stroke="#2d6a4f"/><text x="705" y="262" fill="#222">0</text>
+    <rect x="736" y="240" width="54" height="34" rx="4" fill="#e8f3ee" stroke="#2d6a4f" stroke-width="2.5"/><text x="763" y="262" fill="#222">50</text>
+    <rect x="794" y="240" width="54" height="34" rx="4" fill="#f4f4f4" stroke="#666"/><text x="821" y="262" fill="#222">110</text>
+  </g>
+  <path d="M388 284 V292 H790 V284" fill="none" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="589" y="314" font-size="14" text-anchor="middle" fill="#2d6a4f">프레임 7행 = 12-07 ~ 12-13, 7일 → 합 150 ÷ 7 = 평균 21.4</text>
+
+  <text x="20" y="356" font-size="13" fill="#444">ROWS 프레임은 날짜 값이 아니라 행의 개수로 범위를 정한다. 굵은 테두리가 현재 행(12-13)이다.</text>
+  <text x="20" y="378" font-size="13" fill="#444">값은 실습 예제 [3]·[5] 출력과 같다.</text>
+</svg>

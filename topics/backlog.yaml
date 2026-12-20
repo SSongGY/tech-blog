@@ -10417,7 +10417,7 @@ topics:
     angle: "Van Grembergen의 사업 기여·사용자 지향·운영 우수성·미래 지향 4관점, 결과 지표와 성과 동인의 인과, 사업 BSC와 IT 전략·개발·운영 BSC 연결"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-367
     title: "ISO/IEC 38503 IT 거버넌스 평가 — 참조 모델과 평가 3단계"
     category: PE
@@ -10429,3 +10429,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-157
+    title: "매출이 없는 날도 0으로 — 달력 CTE로 빈 날짜를 채우고 이동 평균 바로잡기"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, date, recursive-cte, window-function, basics]
+    difficulty: 입문
+    angle: "판매가 없는 날이 결과에서 사라지는 것을 재현하고, 재귀 CTE로 달력을 펼쳐 LEFT JOIN으로 0을 채운다. 빈 날이 빠진 채 ROWS 6 PRECEDING으로 낸 7일 이동 평균이 7일보다 긴 구간을 더하는 것을 확인하고 RANGE 프레임과 비교한다"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-070
+    title: "검사 숫자는 어떤 오타를 잡는가 — Luhn·ISBN-13·ISBN-10을 모든 오류로 세어 보기"
+    category: Architecture
+    subcategory: algorithm
+    track: general
+    tags: [check-digit, luhn, isbn, error-detection]
+    difficulty: 중급
+    angle: "세 방식을 표준 라이브러리로 구현하고 한 자리 오류와 인접 전치를 모든 경우로 만들어 놓치는 비율을 센다. Luhn이 09와 90 전치만 놓치는 이유, ISBN-13 가중치 1·3이 차이 5인 전치를 놓치는 이유, mod 11이 전부 잡는 이유를 계산으로 보인다"
+    code: python
+    origin: manual
+    status: writing
