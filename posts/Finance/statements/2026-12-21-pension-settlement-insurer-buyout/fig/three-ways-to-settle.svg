@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">퇴직자 연금 의무를 정리하는 세 방식 — 다라물산, 억원</text>
+
+  <!-- 출발점 -->
+  <rect x="290" y="50" width="300" height="70" rx="8" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+  <text x="440" y="78" font-size="14" text-anchor="middle" fill="#222222">확정급여채무 163.08 · 사외적립자산 150.00</text>
+  <text x="440" y="102" font-size="13" text-anchor="middle" fill="#555555">정산일 현재 가정으로 다시 잰 값 (문단 99)</text>
+
+  <line x1="380" y1="122" x2="150" y2="168" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="440" y1="122" x2="440" y2="168" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="500" y1="122" x2="730" y2="168" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 방식 -->
+  <rect x="30" y="172" width="240" height="96" rx="8" fill="#ffffff" stroke="#495057" stroke-width="1.5"/>
+  <text x="150" y="198" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">바이아웃</text>
+  <text x="150" y="222" font-size="13" text-anchor="middle" fill="#333333">보험료 173.68로 의무 이전</text>
+  <text x="150" y="244" font-size="13" text-anchor="middle" fill="#333333">회사의 의무가 끝난다</text>
+
+  <rect x="320" y="172" width="240" height="96" rx="8" fill="#ffffff" stroke="#495057" stroke-width="1.5"/>
+  <text x="440" y="198" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">바이인</text>
+  <text x="440" y="222" font-size="13" text-anchor="middle" fill="#333333">같은 보험료로 보험계약 보유</text>
+  <text x="440" y="244" font-size="13" text-anchor="middle" fill="#333333">보험사가 못 주면 회사가 준다</text>
+
+  <rect x="610" y="172" width="240" height="96" rx="8" fill="#ffffff" stroke="#495057" stroke-width="1.5"/>
+  <text x="730" y="198" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">규약대로 일시금</text>
+  <text x="730" y="222" font-size="13" text-anchor="middle" fill="#333333">60명이 선택권 행사, 89.73 지급</text>
+  <text x="730" y="244" font-size="13" text-anchor="middle" fill="#333333">규약에 있던 지급이다</text>
+
+  <line x1="150" y1="270" x2="150" y2="304" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="440" y1="270" x2="440" y2="304" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="730" y1="270" x2="730" y2="304" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 결과 -->
+  <rect x="30" y="308" width="240" height="96" rx="8" fill="#fdecea" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="150" y="334" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">정산손실 −10.59</text>
+  <text x="150" y="358" font-size="13" text-anchor="middle" fill="#9d0208">당기손익 (문단 109·110)</text>
+  <text x="150" y="382" font-size="13" text-anchor="middle" fill="#555555">남는 채무 0</text>
+
+  <rect x="320" y="308" width="240" height="96" rx="8" fill="#fff4e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="440" y="334" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45309">재측정손실 −10.59</text>
+  <text x="440" y="358" font-size="13" text-anchor="middle" fill="#b45309">기타포괄손익 (문단 112·115)</text>
+  <text x="440" y="382" font-size="13" text-anchor="middle" fill="#555555">남는 채무 163.08</text>
+
+  <rect x="610" y="308" width="240" height="96" rx="8" fill="#e9f5ef" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="730" y="334" font-size="14" font-weight="bold" text-anchor="middle" fill="#2d6a4f">보험수리적이익 +8.12</text>
+  <text x="730" y="358" font-size="13" text-anchor="middle" fill="#2d6a4f">기타포괄손익 (문단 128)</text>
+  <text x="730" y="382" font-size="13" text-anchor="middle" fill="#555555">남는 채무 65.23</text>
+
+  <text x="440" y="428" font-size="13" text-anchor="middle" fill="#555555">같은 보험료 차이 10.59가 의무가 끝났는지에 따라 당기손익과 기타포괄손익으로 갈린다</text>
+</svg>
