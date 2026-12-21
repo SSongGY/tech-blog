@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="520" fill="#ffffff"/>
+  <text x="440" y="32" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">격리 수준을 한 칸 올리게 만드는 사례</text>
+
+  <defs>
+    <marker id="up" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9d0208"/>
+    </marker>
+  </defs>
+
+  <!-- 수준 박스: 아래에서 위로 -->
+  <rect x="40" y="60" width="330" height="70" rx="6" fill="#e9f5ee" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="205" y="90" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">SERIALIZABLE</text>
+  <text x="205" y="114" font-size="13" text-anchor="middle" fill="#374151">맞는 업무: 여러 행에 걸친 제약(중복 예약 금지)</text>
+
+  <rect x="40" y="170" width="330" height="70" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+  <text x="205" y="200" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">REPEATABLE READ</text>
+  <text x="205" y="224" font-size="13" text-anchor="middle" fill="#374151">맞는 업무: 같은 행을 여러 번 읽는 정산</text>
+
+  <rect x="40" y="280" width="330" height="70" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+  <text x="205" y="310" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">READ COMMITTED</text>
+  <text x="205" y="334" font-size="13" text-anchor="middle" fill="#374151">맞는 업무: 단건 조회·단건 갱신 OLTP</text>
+
+  <rect x="40" y="390" width="330" height="70" rx="6" fill="#fdf3e7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="205" y="420" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">READ UNCOMMITTED</text>
+  <text x="205" y="444" font-size="13" text-anchor="middle" fill="#374151">맞는 업무: 근사치로 충분한 모니터링</text>
+
+  <!-- 올라가는 화살표 -->
+  <line x1="205" y1="388" x2="205" y2="354" stroke="#9d0208" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="205" y1="278" x2="205" y2="244" stroke="#9d0208" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="205" y1="168" x2="205" y2="134" stroke="#9d0208" stroke-width="2" marker-end="url(#up)"/>
+
+  <!-- 화살표 사례 설명 -->
+  <text x="400" y="368" font-size="14" font-weight="bold" fill="#9d0208">사례 1 · 더티 리드</text>
+  <text x="400" y="388" font-size="13" fill="#374151">철회된 결제 금액이 매출 집계에 들어간다</text>
+
+  <text x="400" y="258" font-size="14" font-weight="bold" fill="#9d0208">사례 2 · 반복 불가능 읽기</text>
+  <text x="400" y="278" font-size="13" fill="#374151">정산 중 같은 계좌를 다시 읽자 잔액이 바뀌어 있다</text>
+
+  <text x="400" y="148" font-size="14" font-weight="bold" fill="#9d0208">사례 3 · 팬텀 / 쓰기 스큐</text>
+  <text x="400" y="168" font-size="13" fill="#374151">두 요청이 "빈 시간대"를 확인하고 동시에 예약한다</text>
+
+  <text x="440" y="492" font-size="13" text-anchor="middle" fill="#4b5563">위로 갈수록 막는 이상 현상이 늘고, 대기·재시도 비용이 커진다</text>
+</svg>

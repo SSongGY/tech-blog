@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1062편** · 갱신 2026-12-21
+총 **1062편** · 갱신 2026-12-22
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -1199,6 +1199,7 @@
 - [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](posts/Database/sqlite/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
 - [Tibero 7 트랜잭션 격리 수준 — 지원 범위와 설정](posts/Database/tibero/2026-09-30-tibero7-transaction-isolation/index.md) — Tibero 7
 - [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](posts/PE/database/2026-09-23-acid-and-isolation-levels/index.md) — PostgreSQL 16 문서, Berenson et al., SIGMOD 1995
+- [기출문제 — 트랜잭션 격리 수준 4가지를 업무 사례로 설명하기](posts/PE/exam/2026-12-22-transaction-isolation-levels-case-studies/index.md) — Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, PostgreSQL 16 문서 13.2 Transaction Isolation (2026-12-22 확인), MySQL 8.4 Reference Manual 17.7.2.1 (2026-12-22 확인)
 
 **`union-compound-select`**
 
