@@ -196,6 +196,10 @@ SCI = ((E × I) + M) per R
 > 관련 글: [지배구조보고서와 ESG 공시 — 무엇을 어떻게 비교하는가](../../../Finance/disclosure/2026-10-21-governance-report-and-esg-disclosure/index.md)
 >
 > 개념 정리: [데이터센터 효율 지표 — PUE·WUE와 ISO/IEC 30134 시리즈](../../system/2026-10-08-data-center-pue-wue-iso-iec-30134/index.md)
+>
+> 개념 정리: [온실가스 배출 산정 Scope 1·2·3 — GHG Protocol과 IFRS S2](../../it-management/2026-12-22-ghg-scope-1-2-3-accounting/index.md)
+>
+> 개념 정리: [소프트웨어 탄소 집약도(SCI) — ISO/IEC 21031과 그린 소프트웨어](../../system/2026-12-22-software-carbon-intensity-sci/index.md)
 
 끝
 

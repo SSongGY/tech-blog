@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">GHG Protocol의 Scope 1·2·3 — 가치사슬 위의 위치</text>
+
+  <!-- 상류 Scope 3 -->
+  <rect x="20" y="60" width="230" height="230" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="135" y="86" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">상류 Scope 3 (범주 1~8)</text>
+  <text x="135" y="108" font-size="13" text-anchor="middle" fill="#b45309">사거나 얻은 재화·서비스</text>
+  <text x="36" y="136" font-size="13" fill="#333333">1 구매 재화·서비스</text>
+  <text x="36" y="156" font-size="13" fill="#333333">2 자본재</text>
+  <text x="36" y="176" font-size="13" fill="#333333">3 연료·에너지 관련 활동</text>
+  <text x="36" y="196" font-size="13" fill="#333333">4 상류 운송·유통</text>
+  <text x="36" y="216" font-size="13" fill="#333333">5 사업장 폐기물</text>
+  <text x="36" y="236" font-size="13" fill="#333333">6 출장 · 7 직원 통근</text>
+  <text x="36" y="256" font-size="13" fill="#333333">8 상류 임차 자산</text>
+
+  <!-- 보고 기업 -->
+  <rect x="290" y="60" width="300" height="230" rx="10" fill="#f3f3f8" stroke="#333366" stroke-width="2"/>
+  <text x="440" y="86" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">보고 기업 (조직 경계 안)</text>
+
+  <rect x="310" y="102" width="260" height="78" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="440" y="128" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">Scope 1 — 직접 배출</text>
+  <text x="440" y="149" font-size="13" text-anchor="middle" fill="#333333">소유·통제하는 배출원</text>
+  <text x="440" y="168" font-size="13" text-anchor="middle" fill="#333333">고정·이동 연소 · 공정 · 탈루</text>
+
+  <rect x="310" y="194" width="260" height="78" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="440" y="220" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">Scope 2 — 에너지 간접 배출</text>
+  <text x="440" y="241" font-size="13" text-anchor="middle" fill="#333333">사거나 들여온 전기 등의 생산 배출</text>
+  <text x="440" y="260" font-size="13" text-anchor="middle" fill="#333333">위치 기반 · 시장 기반 두 값</text>
+
+  <!-- 하류 Scope 3 -->
+  <rect x="630" y="60" width="230" height="230" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="745" y="86" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">하류 Scope 3 (범주 9~15)</text>
+  <text x="745" y="108" font-size="13" text-anchor="middle" fill="#b45309">판 재화·서비스</text>
+  <text x="646" y="136" font-size="13" fill="#333333">9 하류 운송·유통</text>
+  <text x="646" y="156" font-size="13" fill="#333333">10 판매 제품 가공</text>
+  <text x="646" y="176" font-size="13" fill="#333333">11 판매 제품 사용</text>
+  <text x="646" y="196" font-size="13" fill="#333333">12 판매 제품 폐기</text>
+  <text x="646" y="216" font-size="13" fill="#333333">13 하류 임대 자산</text>
+  <text x="646" y="236" font-size="13" fill="#333333">14 프랜차이즈</text>
+  <text x="646" y="256" font-size="13" fill="#333333">15 투자</text>
+
+  <line x1="250" y1="175" x2="288" y2="175" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="590" y1="175" x2="628" y2="175" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 산정식 -->
+  <rect x="140" y="320" width="600" height="120" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+  <text x="440" y="348" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">산정 — 활동량 × 배출계수 = tCO2e</text>
+  <text x="440" y="374" font-size="13" text-anchor="middle" fill="#2d6a4f">Scope 1·2: 계량기·연료 구매·전력 사용량 (회사 안의 데이터)</text>
+  <text x="440" y="398" font-size="13" text-anchor="middle" fill="#b45309">Scope 3: 협력사 데이터 → 없으면 물량·금액 × 산업 평균 계수</text>
+  <text x="440" y="422" font-size="13" text-anchor="middle" fill="#9d0208">원천이 회사 밖으로 갈수록 추정 비중과 불확실성이 커진다</text>
+
+  <line x1="440" y1="290" x2="440" y2="318" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+</svg>
