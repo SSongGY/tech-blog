@@ -154,6 +154,8 @@ DCI 구간인지 가려내지 못하면 수만 개 가속기가 가장 느린 �
 >
 > 개념 정리: [Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA](../../network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md)
 >
+> 개념 정리: [DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이](../../network/2026-12-21-data-center-interconnect-400zr-evpn-gateway/index.md)
+>
 > 관련 답안: [기출문제 — AI 데이터센터, 기존 데이터센터와 무엇이 다른가](../2026-10-08-ai-data-center-vs-traditional/index.md) · [기출문제 — AI 슈퍼컴퓨팅 플랫폼](../2026-09-30-ai-supercomputing-platform/index.md)
 
 끝
