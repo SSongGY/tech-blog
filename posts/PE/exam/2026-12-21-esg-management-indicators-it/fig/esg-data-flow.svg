@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="460" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">ESG 목표 달성을 지원하는 IT — 수집 · 산정 · 활용 3단</text>
+
+  <!-- 단 제목 -->
+  <text x="120" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#555555">① 수집</text>
+  <text x="440" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#555555">② 산정·관리</text>
+  <text x="760" y="66" font-size="14" font-weight="bold" text-anchor="middle" fill="#555555">③ 활용</text>
+
+  <!-- 수집 -->
+  <rect x="20" y="82" width="200" height="74" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="120" y="110" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">현장 계측</text>
+  <text x="120" y="130" font-size="13" text-anchor="middle" fill="#333333">IoT 센서 · 스마트 미터</text>
+  <text x="120" y="147" font-size="13" text-anchor="middle" fill="#2d6a4f">E: 에너지·연료 → Scope 1·2</text>
+
+  <rect x="20" y="182" width="200" height="74" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="120" y="210" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">업무 시스템</text>
+  <text x="120" y="230" font-size="13" text-anchor="middle" fill="#333333">ERP · HR · 구매 · 이사회</text>
+  <text x="120" y="247" font-size="13" text-anchor="middle" fill="#2d6a4f">S·G: 인력·안전·의사결정</text>
+
+  <rect x="20" y="282" width="200" height="74" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="120" y="310" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">공급망 데이터</text>
+  <text x="120" y="330" font-size="13" text-anchor="middle" fill="#333333">협력사 포털 · 제품 단위</text>
+  <text x="120" y="347" font-size="13" text-anchor="middle" fill="#b45309">Scope 3 (15개 범주)</text>
+
+  <!-- 산정 -->
+  <rect x="300" y="132" width="280" height="174" rx="10" fill="#f3f3f8" stroke="#333366" stroke-width="2"/>
+  <text x="440" y="164" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">ESG 데이터 플랫폼</text>
+  <text x="440" y="194" font-size="13" text-anchor="middle" fill="#333333">활동량 × 배출계수 = tCO2e</text>
+  <text x="440" y="216" font-size="13" text-anchor="middle" fill="#333333">GHG Protocol 기준 Scope 분류</text>
+  <text x="440" y="238" font-size="13" text-anchor="middle" fill="#333333">원천·산정식·버전 이력 보관</text>
+  <text x="440" y="260" font-size="13" text-anchor="middle" fill="#333333">(감사 추적 = 제3자 검증 대비)</text>
+  <text x="440" y="288" font-size="13" text-anchor="middle" fill="#9d0208">원천 없는 수기 입력 = 그린워싱 위험</text>
+
+  <!-- 활용 -->
+  <rect x="660" y="102" width="200" height="74" rx="8" fill="#eef1f8" stroke="#333366" stroke-width="1.5"/>
+  <text x="760" y="130" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">공시</text>
+  <text x="760" y="150" font-size="13" text-anchor="middle" fill="#333333">IFRS S2 · KSSB</text>
+  <text x="760" y="167" font-size="13" text-anchor="middle" fill="#333333">XBRL 택소노미 태깅</text>
+
+  <rect x="660" y="262" width="200" height="74" rx="8" fill="#eef1f8" stroke="#333366" stroke-width="1.5"/>
+  <text x="760" y="290" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">경영 의사결정</text>
+  <text x="760" y="310" font-size="13" text-anchor="middle" fill="#333333">목표 대비 대시보드</text>
+  <text x="760" y="327" font-size="13" text-anchor="middle" fill="#333333">감축 시나리오 분석</text>
+
+  <!-- IT 자체 -->
+  <rect x="300" y="372" width="280" height="66" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="440" y="398" font-size="14" font-weight="bold" text-anchor="middle" fill="#222222">IT 자체 감축 (그린 IT)</text>
+  <text x="440" y="420" font-size="13" text-anchor="middle" fill="#333333">데이터센터 PUE · 소프트웨어 SCI</text>
+
+  <!-- 화살표: 수집 → 플랫폼 -->
+  <line x1="220" y1="119" x2="298" y2="170" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="220" y1="219" x2="298" y2="219" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="220" y1="319" x2="298" y2="270" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <!-- 플랫폼 → 활용 -->
+  <line x1="580" y1="180" x2="658" y2="142" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="580" y1="260" x2="658" y2="296" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <!-- IT 자체 → 플랫폼 (Scope 2·3 로 들어간다) -->
+  <line x1="440" y1="372" x2="440" y2="308" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="452" y="346" font-size="13" fill="#b45309">IT 배출도 Scope 2·3</text>
+  <!-- 의사결정 → 수집 (목표 재설정, 되먹임) -->
+  <path d="M760,336 L760,452 L120,452 L120,358" fill="none" stroke="#2d6a4f" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrg)"/>
+  <text x="130" y="444" font-size="13" fill="#2d6a4f">목표·감축 조치 되먹임</text>
+</svg>

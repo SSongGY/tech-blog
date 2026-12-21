@@ -10495,3 +10495,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-370
+    title: "온실가스 배출 산정 Scope 1·2·3 — GHG Protocol과 IFRS S2"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "Scope 구분 기준, Scope 3 15개 범주, 활동량×배출계수 산정과 데이터 원천, 위치 기반·시장 기반 Scope 2"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-371
+    title: "소프트웨어 탄소 집약도(SCI) — ISO/IEC 21031과 그린 소프트웨어"
+    category: PE
+    subcategory: system
+    track: pe
+    tags: [정보관리기술사, system, 개념정리]
+    difficulty: 중급
+    angle: "SCI 산식의 E·I·M·R, 비율 지표인 이유, 상쇄 불인정, 탄소 인지 스케줄링"
+    code: none
+    origin: exam
+    status: todo
