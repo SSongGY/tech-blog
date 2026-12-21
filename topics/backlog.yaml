@@ -10539,3 +10539,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: fin-217
+    title: "확정급여제도 개정·축소의 과거근무원가 — 개정 전후 채무 차이를 그 해 비용으로 인식한다"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, pension, past-service-cost, k-ifrs]
+    difficulty: 심화
+    angle: "제1019호 문단 99~108: 개정·축소 전후 재측정, 이연 없이 즉시 인식, 음의 과거근무원가, 순액 처리, 과거근무원가에서 빼는 네 항목"
+    code: python
+    origin: manual
+    status: done
+  - id: fin-218
+    title: "확정급여제도의 정산 — 보험사 일괄 이전은 정산손익, 규약대로 준 일시금은 보험수리적손익"
+    category: Finance
+    subcategory: statements
+    track: finance
+    tags: [finance, statements, pension, settlement, k-ifrs]
+    difficulty: 심화
+    angle: "제1019호 문단 8·100·101·101A·109~112: 정산가격과 정산대상 채무의 차이, 정산이 아닌 지급, 보험자가 못 주면 기업이 지는 의무, 개정 후 정산 순서"
+    code: python
+    origin: manual
+    status: done
