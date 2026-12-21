@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1056편** · 갱신 2026-12-21
+총 **1057편** · 갱신 2026-12-21
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -671,10 +671,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 198편
+## 기출문제 (exam) — 199편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-21 | [기출문제 — ESG 경영의 정의·목표, 주요 지표, 목표 달성을 지원하는 정보기술](posts/PE/exam/2026-12-21-esg-management-indicators-it/index.md) | 중급 | IFRS S1·S2 (ISSB, 2023-06 발행, 2024-01-01 시행), IFRS S2 GHG 배출 공시 개정 (2025-12, 2027-01-01 시행), GHG Protocol Corporate Standard (2004 개정판), Scope 3 Standard (2011), K-ESG 가이드라인 v1.0 (산업통상자원부, 2021-12-01), IFRS Sustainability Disclosure Taxonomy 2024 (2024-04-30), GSF SCI Specification 1.1.0 · ISO/IEC 21031:2024, ISO/IEC 30134-2:2026 | 문서 근거 |
 | 2026-12-21 | [기출문제 — 대규모 AI 서비스용 데이터센터의 저지연·확장 기술과 DCI](posts/PE/exam/2026-12-21-ai-data-center-low-latency-scaling-dci/index.md) | 심화 | NVIDIA DGX SuperPOD Reference Architecture H100 · GB200 (2025-11 갱신), UEC Specification 1.0 (2025-06-11), UALink 200G 1.0 Specification (2025-04-08), OIF-400ZR-03.0 (2024-10-08), RFC 9014 (2021-05), Gangidi et al., RDMA over Ethernet for Distributed AI Training at Meta Scale, SIGCOMM 2024, Gemini Team, Gemini: A Family of Highly Capable Multimodal Models (arXiv 2312.11805, 2023-12) | 문서 근거 |
 | 2026-12-20 | [기출문제 — IT 거버넌스의 구성요소, 효과 측정 지표와 측정 방법론](posts/PE/exam/2026-12-20-it-governance-components-metrics-assessment/index.md) | 중급 | ISO/IEC 38500:2024 (제3판, 2024-02), ISO/IEC 38500:2015 (제2판, 2015-02-15), ISO/IEC 38503:2022 (제1판, 2022-01), COBIT 2019, ITGI Board Briefing on IT Governance 2nd ed. (2003), Van Grembergen, The Balanced Scorecard and IT Governance (2000) | 문서 근거 |
 | 2026-12-20 | [기출문제 — 다크패턴의 세부 유형과 대응방안](posts/PE/exam/2026-12-20-dark-patterns-types-countermeasures/index.md) | 중급 | 전자상거래법 제13조 제6항·제21조의2 (2025-02-14 시행), 공정위 다크패턴 모니터링 및 시정사례 보도참고자료 (2025-09-30), 공정위 다크패턴 방지를 위한 온라인 인터페이스 운영 가이드라인 보도참고자료 (2026-10-06), FTC Staff Report Bringing Dark Patterns to Light (2022-09), Regulation (EU) 2022/2065 Article 25, Mathur et al., Dark Patterns at Scale, CSCW 2019 (arXiv:1907.07032) | 문서 근거 |
