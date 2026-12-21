@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">입력 "aaa!" 에서 실패를 확정하기까지 시도하는 분할</text>
+
+  <!-- 왼쪽: 중첩 수량자 -->
+  <rect x="30" y="56" width="440" height="300" rx="8" fill="#fdf0f0" stroke="#9d0208"/>
+  <text x="250" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#9d0208">(a+)+$ — 바깥 + 와 안쪽 + 가 경계를 나눠 갖는다</text>
+  <g font-size="14" fill="#222" font-family="Consolas,'Malgun Gothic',monospace">
+    <text x="60" y="126">① [aaa]</text>
+    <text x="60" y="166">② [aa][a]</text>
+    <text x="60" y="206">③ [a][aa]</text>
+    <text x="60" y="246">④ [a][a][a]</text>
+  </g>
+  <g font-size="13" fill="#9d0208">
+    <text x="250" y="126">→ 다음 글자 '!' 에서 $ 실패</text>
+    <text x="250" y="166">→ $ 실패</text>
+    <text x="250" y="206">→ $ 실패</text>
+    <text x="250" y="246">→ $ 실패</text>
+  </g>
+  <text x="60" y="290" font-size="13" fill="#222">a 가 n 개면 자를 자리 n−1 칸 → 2^(n−1) 가지</text>
+  <text x="60" y="314" font-size="13" fill="#222">전부 실패해야 끝나므로 a 하나가 늘 때마다 일이 두 배</text>
+  <text x="60" y="338" font-size="13" fill="#9d0208">n = 28 에서 6.7초 (파이썬 3.13.5 re.match)</text>
+
+  <!-- 오른쪽: 원자 그룹 -->
+  <rect x="500" y="56" width="350" height="300" rx="8" fill="#eef7f1" stroke="#2d6a4f"/>
+  <text x="675" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d6a4f">(?>a+)+$ · (a++)+$</text>
+  <g font-size="14" fill="#222" font-family="Consolas,'Malgun Gothic',monospace">
+    <text x="530" y="126">① [aaa]</text>
+  </g>
+  <text x="640" y="126" font-size="13" fill="#2d6a4f">→ $ 실패</text>
+  <text x="530" y="166" font-size="13" fill="#222">그룹을 빠져나오면 되돌아갈</text>
+  <text x="530" y="188" font-size="13" fill="#222">지점을 버린다 → ②~④ 를 시도하지 않는다</text>
+  <text x="530" y="290" font-size="13" fill="#222">a 가 n 개여도 분할은 1 가지</text>
+  <text x="530" y="314" font-size="13" fill="#222">일의 양이 입력 길이에 비례</text>
+  <text x="530" y="338" font-size="13" fill="#2d6a4f">n = 4,000,000 에서 0.0008초</text>
+
+  <text x="440" y="388" text-anchor="middle" font-size="13" fill="#555">두 패턴이 일치로 판정하는 문자열은 같다 — 다른 것은 실패까지 가는 길의 수다</text>
+</svg>
