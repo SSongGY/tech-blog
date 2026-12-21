@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1063편** · 갱신 2026-12-22
+총 **1065편** · 갱신 2026-12-22
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -179,10 +179,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 353편
+## 기술사 (pe) — 355편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-22 | [소프트웨어 탄소 집약도(SCI) — ISO/IEC 21031과 그린 소프트웨어](posts/PE/system/2026-12-22-software-carbon-intensity-sci/index.md) | 중급 | GSF Software Carbon Intensity Specification 1.1.0, ISO/IEC 21031:2024 (2024-03) | 문서 근거 |
+| 2026-12-22 | [온실가스 배출 산정 Scope 1·2·3 — GHG Protocol과 IFRS S2](posts/PE/it-management/2026-12-22-ghg-scope-1-2-3-accounting/index.md) | 중급 | GHG Protocol Corporate Standard (2004 개정판), GHG Protocol Scope 2 Guidance (2015), GHG Protocol Scope 3 Standard (2011), Technical Guidance for Calculating Scope 3 Emissions v1.0, IFRS S2 (ISSB, 2023-06) | 문서 근거 |
 | 2026-12-21 | [Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA](posts/PE/network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md) | 심화 | UE Specification 1.0 (2025-06-11), Hoefler et al., Ultra Ethernet's Design Principles and Architectural Innovations (arXiv 2508.08906v1, 2025-08-12) | 문서 근거 |
 | 2026-12-21 | [ISO/IEC 38503 IT 거버넌스 평가 — 참조 모델과 평가 3단계](posts/PE/it-management/2026-12-21-iso-iec-38503-it-governance-assessment/index.md) | 중급 | ISO/IEC 38503:2022 (제1판, 2022-01), ISO/IEC FDIS 38503:2021, ISO/IEC DIS 38503:2021 (투표 2021-02-05~04-30) | 문서 근거 |
 | 2026-12-21 | [DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이](posts/PE/network/2026-12-21-data-center-interconnect-400zr-evpn-gateway/index.md) | 중급 | OIF-400ZR-01.0 (2020-03-10), OIF-400ZR-03.0, RFC 9014 (2021-05), RFC 8365 (2018-03), RFC 7432 (2015-02) | 문서 근거 |
