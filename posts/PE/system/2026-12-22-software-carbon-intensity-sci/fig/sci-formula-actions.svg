@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">SCI = ((E × I) + M) per R — 항목과 줄이는 행동 3가지</text>
+
+  <!-- 줄이는 행동 -->
+  <text x="120" y="68" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d6a4f">에너지 효율</text>
+  <text x="330" y="68" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d6a4f">탄소 인지 (시간·지역 이동)</text>
+  <text x="560" y="68" font-size="13" font-weight="bold" text-anchor="middle" fill="#2d6a4f">하드웨어 효율</text>
+  <line x1="120" y1="76" x2="120" y2="98" stroke="#2d6a4f" stroke-width="1.6" marker-end="url(#arrg)"/>
+  <line x1="330" y1="76" x2="330" y2="98" stroke="#2d6a4f" stroke-width="1.6" marker-end="url(#arrg)"/>
+  <line x1="560" y1="76" x2="560" y2="98" stroke="#2d6a4f" stroke-width="1.6" marker-end="url(#arrg)"/>
+
+  <!-- E -->
+  <rect x="30" y="100" width="180" height="84" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="120" y="128" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">E 에너지</text>
+  <text x="120" y="150" font-size="13" text-anchor="middle" fill="#333333">소프트웨어가 쓴 전력 (kWh)</text>
+  <text x="120" y="170" font-size="13" text-anchor="middle" fill="#333333">예약·할당분 전부</text>
+
+  <text x="225" y="148" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">×</text>
+
+  <!-- I -->
+  <rect x="240" y="100" width="180" height="84" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="330" y="128" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">I 탄소 집약도</text>
+  <text x="330" y="150" font-size="13" text-anchor="middle" fill="#333333">지역 전력망 gCO2e/kWh</text>
+  <text x="330" y="170" font-size="13" text-anchor="middle" fill="#333333">한계 또는 평균값</text>
+
+  <!-- M -->
+  <rect x="470" y="100" width="180" height="84" rx="8" fill="#eef4f1" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="560" y="128" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">M 내재 배출</text>
+  <text x="560" y="150" font-size="13" text-anchor="middle" fill="#333333">TE × 시간 몫 × 자원 몫</text>
+  <text x="560" y="170" font-size="13" text-anchor="middle" fill="#333333">하드웨어 제조분 배분</text>
+
+  <!-- 제외 -->
+  <rect x="690" y="100" width="170" height="84" rx="8" fill="#fdecec" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="775" y="128" font-size="15" font-weight="bold" text-anchor="middle" fill="#9d0208">반영 안 함</text>
+  <text x="775" y="150" font-size="13" text-anchor="middle" fill="#333333">탄소 상쇄 · REC</text>
+  <text x="775" y="170" font-size="13" text-anchor="middle" fill="#333333">PPA 등 시장 기반 수단</text>
+
+  <!-- O -->
+  <rect x="135" y="230" width="200" height="66" rx="8" fill="#f3f3f8" stroke="#333366" stroke-width="1.5"/>
+  <text x="235" y="258" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">O 운영 배출</text>
+  <text x="235" y="280" font-size="13" text-anchor="middle" fill="#333333">O = E × I</text>
+  <line x1="120" y1="184" x2="200" y2="228" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="330" y1="184" x2="270" y2="228" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- R -->
+  <rect x="660" y="230" width="200" height="66" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="760" y="258" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">R 기능 단위</text>
+  <text x="760" y="280" font-size="13" text-anchor="middle" fill="#333333">API 호출 · 사용자 · 학습 1회</text>
+
+  <!-- SCI -->
+  <rect x="300" y="340" width="280" height="76" rx="10" fill="#f3f3f8" stroke="#333366" stroke-width="2"/>
+  <text x="440" y="370" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">SCI = (O + M) per R</text>
+  <text x="440" y="396" font-size="13" text-anchor="middle" fill="#333333">총량이 아닌 비율 (gCO2e / 기능 단위)</text>
+
+  <line x1="235" y1="296" x2="360" y2="338" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="560" y1="184" x2="470" y2="338" stroke="#333333" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="760" y1="296" x2="582" y2="370" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="705" y="345" font-size="13" fill="#b45309">나눈다</text>
+</svg>
