@@ -1,0 +1,131 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\sql-basics\2026-12-21-sql-find-missing-numbers-gap-ranges
+# 명령      : python missing_numbers.py
+# 수행 시각 : 2026-12-21 19:07 (대한민국 표준시)
+# 소요      : 7.9초
+# 실행 환경 : Python 3.13.5 / Windows 11
+#             SQLite 3.49.1 (파이썬 내장)
+# 종료 코드 : 0
+
+================================================================
+환경
+================================================================
+  SQLite  3.49.1  (파이썬 sqlite3 모듈 내장)
+  Python  3.13.5
+  OS      Windows 11
+
+================================================================
+스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
+================================================================
+[invoice]  11행
+  컬럼       | 타입    | 제약
+  -----------+---------+---------
+  invoice_id | INTEGER | PK
+  invoice_no | INTEGER | NOT NULL
+  amount     | INTEGER | NOT NULL
+
+  invoice_id | invoice_no | amount
+  -----------+------------+-------
+           1 |          3 |   1200
+           2 |          4 |    800
+           3 |          5 |   1500
+           4 |          9 |    700
+           5 |         10 |   2300
+           6 |         11 |    900
+           7 |         12 |   1100
+           8 |         14 |    600
+           9 |         15 |   1800
+          10 |         16 |    400
+          11 |         17 |   1300
+
+== 1) 두 방식이 같은 틈을 내는가 (발급 범위 1~20) ==
+  [NOT EXISTS(n+1) 방식]
+    gap_start | gap_end
+    ----------+--------
+            6 |       8
+           13 |      13
+  [LEAD 방식]
+    gap_start | gap_end
+    ----------+--------
+            6 |       8
+           13 |      13
+  두 결과가 같은가: True
+
+== 2) 양 끝의 틈 ==
+  표에 있는 가장 작은 번호, 가장 큰 번호: (3, 17)
+  [LEAD + 경계 행(0, 21)]
+    gap_start | gap_end
+    ----------+--------
+            1 |       2
+            6 |       8
+           13 |      13
+           18 |      20
+
+== 3) 전체 수열에서 빼기 ==
+  [재귀 CTE 1~20 EXCEPT 발급 번호]
+  빠진 번호: [1, 2, 6, 7, 8, 13, 18, 19, 20] → 9 개
+  [번호 - 행 번호 로 묶어 범위로]
+    gap_start | gap_end | missing_count
+    ----------+---------+--------------
+            1 |       2 |             2
+            6 |       8 |             3
+           13 |      13 |             1
+           18 |      20 |             3
+  LEAD + 경계 행 결과와 같은 범위인가: True
+
+== 4) 번호가 'INV-0009' 같은 TEXT 라면 ==
+  [앞 세 행]
+    invoice_code | as_number
+    -------------+----------
+    INV-0003     |         0
+    INV-0004     |         0
+    INV-0005     |         0
+  [그대로 LEAD 차이를 구하면]
+  찾은 틈: 0 개  (에러 없음)
+  [숫자 부분을 잘라 정수로 바꾼 뒤]
+    gap_start | gap_end
+    ----------+--------
+            6 |       8
+           13 |      13
+
+== 5) 번호가 듬성듬성할 때 (1,000건, 1~1,000,000 사이에 1,000 간격) ==
+    method             | gap_rows | vdbe_steps
+    -------------------+----------+-----------
+    LEAD + 경계 행     |     1000 |      57134
+    재귀 CTE 범위 묶기 |     1000 |   70973064
+
+== 6) 실행계획 ==
+  [NOT EXISTS(n+1)]
+  QUERY PLAN
+  |--SEARCH i USING COVERING INDEX sqlite_autoindex_invoice_1 (invoice_no<?)
+  |--SCALAR SUBQUERY 3
+  |  `--SEARCH invoice USING COVERING INDEX sqlite_autoindex_invoice_1
+  |--CORRELATED SCALAR SUBQUERY 2
+  |  `--SEARCH x USING COVERING INDEX sqlite_autoindex_invoice_1 (invoice_no=?)
+  |--CORRELATED SCALAR SUBQUERY 1
+  |  `--SEARCH n USING COVERING INDEX sqlite_autoindex_invoice_1 (invoice_no>?)
+  `--USE TEMP B-TREE FOR ORDER BY
+  [LEAD]
+  QUERY PLAN
+  |--CO-ROUTINE (subquery-1)
+  |  |--CO-ROUTINE (subquery-3)
+  |  |  `--SCAN invoice USING COVERING INDEX sqlite_autoindex_invoice_1
+  |  `--SCAN (subquery-3)
+  |--SCAN (subquery-1)
+  `--USE TEMP B-TREE FOR ORDER BY
+  [재귀 CTE EXCEPT]
+  QUERY PLAN
+  `--MERGE (EXCEPT)
+     |--LEFT
+     |  |--CO-ROUTINE seq
+     |  |  |--SETUP
+     |  |  |  `--SCAN CONSTANT ROW
+     |  |  `--RECURSIVE STEP
+     |  |     `--SCAN seq
+     |  |--SCAN seq
+     |  `--USE TEMP B-TREE FOR ORDER BY
+     `--RIGHT
+        `--SCAN invoice USING COVERING INDEX sqlite_autoindex_invoice_1
+

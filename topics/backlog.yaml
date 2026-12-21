@@ -10494,7 +10494,7 @@ topics:
     angle: "광 전송(OIF 400ZR)과 오버레이 제어(RFC 8365·9014 게이트웨이 방식, I-ES, UMR) 두 계층으로 DCI를 정리하고 재해 복구용과 AI 학습용 요구 차이를 비교"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-370
     title: "온실가스 배출 산정 Scope 1·2·3 — GHG Protocol과 IFRS S2"
     category: PE
@@ -10517,3 +10517,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-158
+    title: "빠진 번호 찾기 — 일련번호의 틈을 범위로 뽑는 세 가지 방법"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, window-function, gaps-and-islands, basics]
+    difficulty: 입문
+    angle: "끊긴 일련번호를 NOT EXISTS(n+1), LEAD 차이, 재귀 CTE 전체 수열 EXCEPT 세 방식으로 찾아 결과와 실행계획을 비교한다. 첫 번호 앞·마지막 번호 뒤의 틈을 놓치는 자리와 문자 접두사가 붙은 번호에서 틀리는 자리까지"
+    code: python
+    origin: manual
+    status: done
+  - id: gen-071
+    title: "정규식 역추적 폭발(ReDoS) — (a+)+ 가 글자 하나에 두 배씩 느려지는 이유와 소유 수량자"
+    category: Backend
+    subcategory: backend
+    track: general
+    tags: [regex, redos, backtracking, python, security]
+    difficulty: 중급
+    angle: "파이썬 re 로 중첩 수량자 패턴의 실패 시간을 입력 길이별로 재 지수 증가를 확인하고, 파이썬 3.11 의 원자 그룹·소유 수량자와 패턴 재작성으로 같은 입력이 선형으로 끝나는 것을 비교한다"
+    code: python
+    origin: manual
+    status: done
