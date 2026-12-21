@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **1057편** · 갱신 2026-12-21
+총 **1060편** · 갱신 2026-12-21
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 144편
+## DB문법 (basics) — 145편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-21 | [빠진 번호 찾기 — 일련번호의 틈을 범위로 뽑는 세 가지 방법](posts/Database/sql-basics/2026-12-21-sql-find-missing-numbers-gap-ranges/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-20 | [매출이 없는 날도 0으로 — 달력 CTE로 빈 날짜를 채우고 이동 평균 바로잡기](posts/Database/sql-basics/2026-12-20-gap-filling-calendar-moving-average/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-19 | [여러 컬럼 조합의 고유 개수 세기 — COUNT(DISTINCT a, b)가 막힐 때](posts/Database/sql-basics/2026-12-19-sql-count-distinct-multiple-columns/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-18 | [패턴 검색 세 가지 — LIKE, GLOB, 그리고 함수가 없는 REGEXP](posts/Database/sql-basics/2026-12-18-sqlite-like-glob-regexp-pattern-search/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -178,12 +179,13 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 352편
+## 기술사 (pe) — 353편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-21 | [Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA](posts/PE/network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md) | 심화 | UE Specification 1.0 (2025-06-11), Hoefler et al., Ultra Ethernet's Design Principles and Architectural Innovations (arXiv 2508.08906v1, 2025-08-12) | 문서 근거 |
 | 2026-12-21 | [ISO/IEC 38503 IT 거버넌스 평가 — 참조 모델과 평가 3단계](posts/PE/it-management/2026-12-21-iso-iec-38503-it-governance-assessment/index.md) | 중급 | ISO/IEC 38503:2022 (제1판, 2022-01), ISO/IEC FDIS 38503:2021, ISO/IEC DIS 38503:2021 (투표 2021-02-05~04-30) | 문서 근거 |
+| 2026-12-21 | [DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이](posts/PE/network/2026-12-21-data-center-interconnect-400zr-evpn-gateway/index.md) | 중급 | OIF-400ZR-01.0 (2020-03-10), OIF-400ZR-03.0, RFC 9014 (2021-05), RFC 8365 (2018-03), RFC 7432 (2015-02) | 문서 근거 |
 | 2026-12-20 | [IT 균형성과표(IT BSC) — 4관점과 스코어카드 캐스케이드](posts/PE/it-management/2026-12-20-it-balanced-scorecard/index.md) | 중급 | Van Grembergen, The Balanced Scorecard and IT Governance (Information Systems Control Journal 2000 Vol.2), ISACA Journal 2021 Vol.3 (Routsis) | 문서 근거 |
 | 2026-12-20 | [정보은닉과 캡슐화 — 바뀔 설계 결정을 숨기는 모듈 분할](posts/PE/software-engineering/2026-12-20-information-hiding-module-decomposition/index.md) | 중급 | Python 3.13.5, IEEE Std 610.12-1990, Parnas, CACM 15(12), 1972-12 | 실행 검증 |
 | 2026-12-19 | [스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드](posts/PE/system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md) | 중급 | SNIA Education, Storage Virtualization I: What, Why, Where and How? (2010) | 문서 근거 |
@@ -558,10 +560,11 @@
 | 2026-09-22 | [awk — 로그를 표로 집계하기](posts/Linux/command/2026-09-22-awk-log-aggregation/index.md) | 중급 | GNU Awk 5.4.0, bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-09-21 | [TLS 핸드셰이크에서 실제로 오가는 것](posts/Infra/tls/2026-09-21-tls-handshake-openssl/index.md) | 중급 | OpenSSL 3.5.6 (2026-04-07), Git Bash on Windows 11, Python 3.13.5 | 실행 검증 |
 
-## 일반 (general) — 108편
+## 일반 (general) — 109편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-21 | [정규식 역추적 폭발(ReDoS) — (a+)+ 가 글자 하나에 두 배씩 느려지는 이유와 소유 수량자](posts/Backend/backend/2026-12-21-regex-catastrophic-backtracking-redos/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-12-20 | [검사 숫자는 어떤 오타를 잡는가 — Luhn·ISBN-13·ISSN을 모든 오류로 세어 보기](posts/Architecture/algorithm/2026-12-20-check-digit-error-detection/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-12-19 | [Elias-Fano 부호화 — 정렬된 정수열을 원소당 2+log(u/n) 비트로](posts/Architecture/datastructure/2026-12-19-elias-fano-monotone-sequence-encoding/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-12-18 | [Reed-Solomon 소거 부호 — 어떤 m개를 잃어도 복구되는 행렬의 조건](posts/Architecture/datastructure/2026-12-18-reed-solomon-erasure-code-dispersal-matrix/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
@@ -1140,6 +1143,11 @@
 
 - [Count-Min Sketch — 고정 메모리로 빈도를 세고 과대 추정의 상한을 보장하는 법](posts/Architecture/datastructure/2026-11-08-count-min-sketch-frequency-error-bound/index.md) — Python 3.13.5, Windows 11
 - [Misra-Gries와 Space-Saving — 칸 m개로 상위 빈도 항목 찾기와 오차 상한](posts/Architecture/datastructure/2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) — Python 3.13.5, Windows 11
+
+**`gaps-and-islands`**
+
+- [연속 구간 찾기 — 날짜에서 행 번호를 빼서 연속 출석을 묶는 법](posts/Database/sql-basics/2026-11-07-sql-gaps-and-islands-consecutive-days/index.md) — SQLite 3.49.1, Python 3.13.5
+- [빠진 번호 찾기 — 일련번호의 틈을 범위로 뽑는 세 가지 방법](posts/Database/sql-basics/2026-12-21-sql-find-missing-numbers-gap-ranges/index.md) — SQLite 3.49.1, Python 3.13.5
 
 **`group-by`**
 
