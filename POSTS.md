@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1060편** · 갱신 2026-12-21
+총 **1062편** · 갱신 2026-12-21
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -878,10 +878,12 @@
 | 2026-09-21 | [기출문제 — ATAM(Architecture Trade-off Analysis Method)](posts/PE/exam/2026-09-21-atam/index.md) | 중급 | CMU/SEI-2000-TR-004 (2000.8), Evaluating Software Architectures (2002) | 문서 근거 |
 | 2026-09-21 | [기출문제 — AI 기반 업무 프로세스 재설계(BPR) 도입 효과](posts/PE/exam/2026-09-21-ai-driven-bpr/index.md) | 중급 | Hammer & Champy, Reengineering the Corporation (1993), IEEE 1849-2023 (XES), ISO/IEC 22989:2022, ISO/IEC 42001:2023, NIST AI RMF 1.0 (2023) | 문서 근거 |
 
-## 주식·재무 (finance) — 216편
+## 주식·재무 (finance) — 218편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-21 | [확정급여제도의 정산 — 보험사 일괄 이전은 정산손익, 규약대로 준 일시금은 보험수리적손익](posts/Finance/statements/2026-12-21-pension-settlement-insurer-buyout/index.md) | 심화 | Python 3.13.5, K-IFRS 제1019호 종업원급여 (문단 8·99~101A·109~115·128·141) | 실행 검증 |
+| 2026-12-21 | [확정급여제도 개정·축소의 과거근무원가 — 개정 전후 채무 차이를 그 해 비용으로 인식한다](posts/Finance/statements/2026-12-21-pension-past-service-cost-amendment-curtailment/index.md) | 심화 | Python 3.13.5, K-IFRS 제1019호 종업원급여 (문단 99~108) | 실행 검증 |
 | 2026-12-20 | [통화를 교환할 수 없을 때의 환율 — 목적별로 교환가능성을 평가하고 현물환율을 추정한다](posts/Finance/statements/2026-12-20-lack-of-exchangeability-spot-rate-estimate/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 (2023-12 교환가능성 결여 개정, 2025-01-01 시행) | 실행 검증 |
 | 2026-12-20 | [초인플레이션 경제의 해외사업장 환산 — 일반물가지수로 재작성한 뒤 모든 금액을 마감환율로](posts/Finance/statements/2026-12-20-hyperinflationary-operation-restate-then-translate/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과, K-IFRS 제1029호 초인플레이션 경제에서의 재무보고 | 실행 검증 |
 | 2026-12-19 | [해외사업장 취득으로 생긴 영업권과 공정가치 조정액 — 해외사업장의 자산으로 보고 마감환율로 다시 환산한다](posts/Finance/statements/2026-12-19-goodwill-fair-value-adjustment-closing-rate/index.md) | 심화 | Python 3.13.5, K-IFRS 제1021호 환율변동효과 | 실행 검증 |
