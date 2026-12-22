@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 다크 팩토리(Dark Factory)"
+title: "기출문제 — 다크 팩토리(Dark Factory)의 정의와 무인 운영의 성립 전제"
 date: 2026-09-21
 categories: [PE]
 subcategory: exam
@@ -44,7 +44,7 @@ verified: true
 > **출처**: [IEC 62264-1 / ISA-95 기능 계층 Level 0–4](https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard) · [ISO 23247-1:2021 Digital twin framework for manufacturing](https://www.iso.org/standard/75066.html) · [ISO 10218-1:2025 Robotics — Safety requirements](https://www.iso.org/standard/73933.html) — 계층은 1차 표준, 무인 운전 구간의 구분은 (2차 자료 기반)
 
 IEC 62264-1의 기능 계층으로 보면 다크 팩토리는 **Level 0~2를 무인으로 운영하는 것**이다.
-Level 3(MES)과 Level 4(ERP)는 여전히 사람이 다루되 자리를 현장 밖으로 옮긴다.
+Level 3(MES, 제조 실행 시스템)과 Level 4(ERP, 전사적 자원 관리)는 여전히 사람이 다루되 자리를 현장 밖으로 옮긴다.
 성립 전제는 **3가지**다.
 
 | 전제 | 내용 | 근거 |
@@ -70,7 +70,7 @@ Level 3(MES)과 Level 4(ERP)는 여전히 사람이 다루되 자리를 현장 �
   손실이 야간 내내 누적된다. 예지정비와 원격 감시가 먼저 서야 무인이 성립한다.
 - **안전과 보안이 한 묶음이 된다.** 현장에 사람이 없다는 말은 물리적 비상 정지를
   누를 사람도 없다는 뜻이다. 제어망 침해가 곧 설비 사고로 이어지므로
-  기능 안전과 OT 보안을 분리해 다루면 안 된다.
+  기능 안전과 OT(Operational Technology, 설비를 감시·제어하는 운영 기술) 보안을 분리해 다루면 안 된다.
 - **적용 범위를 공정 단위로 끊는다.** 공장 전체를 한 번에 무인화하는 대신
   변동이 작은 공정부터 무인으로 돌리고 넓히는 접근이 현실적이다.
 

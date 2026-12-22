@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — WBS 작성 방법"
+title: "기출문제 — WBS(작업 분할 구조)의 작성 절차와 규칙"
 date: 2026-09-28
 categories: [PE]
 subcategory: exam
