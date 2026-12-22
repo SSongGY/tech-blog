@@ -247,7 +247,7 @@
    제목 줄과 블록이 붙어 상자 하나로 보인다. 복사 버튼은 없다 */
 #article-view .contents_style p.dd-term-title {
   margin: 1.2em 0 0 !important;
-  padding: 5px 14px;
+  padding: 5px 14px !important;
   border-radius: 6px 6px 0 0;
   background: #343a43;
   color: #c3cad3;
@@ -269,6 +269,7 @@
 }
 
 #article-view .contents_style pre.dd-term code {
+  border: 0 !important;
   background: #1f242b !important;
   color: #dbe1e8 !important;
 }
