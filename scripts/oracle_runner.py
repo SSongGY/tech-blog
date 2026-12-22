@@ -258,8 +258,11 @@ def run_example(code_dir: Path, command: str, *, timeout: int = 900) -> OracleRu
         _set_password(target, password)
         # -S 를 쓰지 않는다. silent 모드는 배너뿐 아니라 문장 echo 까지 막아서
         # SET ECHO ON 을 켜도 성공한 문장이 기록에 남지 않는다.
+        # ECHO 는 여기서 켠다. 예제마다 적게 하면 빠뜨린 글만 기록에 쿼리가 없다.
+        # CONNECT 뒤에 두어 접속 문장 자체는 찍히지 않게 한다.
         script = (
             f'CONNECT {target.schema}/"{password}"@{target.service}\n'
+            "SET ECHO ON\n"
             f"@{REMOTE_STAGE}/{name}\n"
         )
         done = _sqlplus(target, script, as_sysdba=False, silent=False, timeout=timeout)

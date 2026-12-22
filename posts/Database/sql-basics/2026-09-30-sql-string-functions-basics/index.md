@@ -5,10 +5,10 @@ categories: [Database]
 subcategory: sql-basics
 track: basics
 tags: [sql, basics, beginner, string-function, index]
-description: "SUBSTR·INSTR·LENGTH로 자르고, ||·CONCAT·CONCAT_WS로 잇고, REPLACE·TRIM·LOWER로 바꾼다. SQLite 3.49.1에서 NULL을 만난 ||, 탭을 남기는 TRIM, 한글을 못 바꾸는 LOWER를 확인하고, WHERE 절 컬럼에 함수를 씌우면 인덱스를 처음부터 끝까지 읽는다는 것을 실행계획과 VM 명령 수로 본다."
+description: "SUBSTR·INSTR·LENGTH로 자르고, ||·CONCAT·CONCAT_WS로 잇고, REPLACE·TRIM·LOWER로 바꾼다. SQLite 3.55.0에서 NULL을 만난 ||, 탭을 남기는 TRIM, 한글을 못 바꾸는 LOWER를 확인하고, WHERE 절 컬럼에 함수를 씌우면 인덱스를 처음부터 끝까지 읽는다는 것을 실행계획과 VM 명령 수로 본다."
 difficulty: 입문
 feature: string-functions
-environment: ["SQLite 3.49.1", "Python 3.13.5", "Windows 11"]
+environment: ["SQLite 3.55.0", "Windows 11"]
 verification: executed
 verified: true
 topic_id: bas-023
@@ -19,8 +19,8 @@ topic_id: bas-023
 회원 표에서 한국 상품을 산 사람만 뽑으라는 요청을 받았다. 상품 코드가 `KOR-1001`처럼 생겼으니
 앞 세 글자를 잘라 `'KOR'`과 비교하면 되겠다 싶어 `WHERE SUBSTR(product_code, 1, 3) = 'KOR'`을 쓴다.
 결과는 맞게 나온다. 그런데 이 조건은 상품 코드에 인덱스가 있어도 회원 2,005명의 코드를 전부 꺼내
-하나씩 잘라 본다. 같은 결과를 범위 조건으로 쓰면 SQLite 가상 머신이 수행하는 명령이 8,035개에서
-23개로 줄어든다. 문자열 함수는 결과만 보고 쓰면 이 차이가 드러나지 않는다.
+하나씩 잘라 본다. 같은 결과를 범위 조건으로 쓰면 SQLite 가상 머신이 수행하는 명령이 8,034개에서
+18개로 줄어든다. 문자열 함수는 결과만 보고 쓰면 이 차이가 드러나지 않는다.
 
 ## 개념
 
@@ -64,34 +64,102 @@ topic_id: bas-023
 
 ## 실습 예제
 
-메모리 SQLite에 회원 5명을 넣었다. 2번의 메모 앞에는 탭 문자가 있고, 3번은 메모가 NULL,
-4번은 상품 코드가 소문자다. 전체 소스: [`code/string_functions.py`](code/string_functions.py),
+SQL 파일 하나를 `sqlite3` 명령줄 도구에 넣어 돌렸다. 아래 화면은 도구가 찍은 그대로이고,
+수행한 문장이 먼저, 그 결과가 바로 아래에 나온다. 전체 소스: [`code/string_functions.sql`](code/string_functions.sql),
 실행 기록: [`code/output.txt`](code/output.txt)
 
+```bash
+sqlite3 -echo -table -nullvalue NULL < string_functions.sql 2>&1
+```
+
+메모리 DB에 회원 5명을 넣었다. 2번의 메모는 탭 문자로 시작하고(`CHAR(9) || '신규'`로 넣었다),
+3번은 메모가 NULL, 4번은 상품 코드가 소문자다. 표로 찍으면 탭은 빈칸으로 보인다.
+
 ```text
-  id | member_name | email                 | product_code | memo
-  ---+-------------+-----------------------+--------------+--------
-   1 | 김도윤      | Doyun.Kim@Example.com | KOR-1001     |   VIP
-   2 | 이서준      | seojun@example.com    | KOR-1002     | 	신규
-   3 | 박하은      | HAEUN@example.COM     | USA-2001     | NULL
-   4 | 최유나      | yuna@example.com      | kor-1003     | 재구매
-   5 | Émile       | emile@example.fr      | FRA-3001     | 해외
+.schema member
+CREATE TABLE member (
+    id            INTEGER PRIMARY KEY,
+    member_name   TEXT NOT NULL,
+    email         TEXT NOT NULL,
+    product_code  TEXT NOT NULL,
+    memo          TEXT
+);
+CREATE INDEX ix_member_product_code ON member (product_code);
+CREATE INDEX ix_member_email ON member (email);
+SELECT * FROM member;
++----+-------------+-----------------------+--------------+--------------+
+| id | member_name |         email         | product_code |     memo     |
++----+-------------+-----------------------+--------------+--------------+
+|  1 | 김도윤      | Doyun.Kim@Example.com | KOR-1001     |   VIP        |
+|  2 | 이서준      | seojun@example.com    | KOR-1002     |         신규 |
+|  3 | 박하은      | HAEUN@example.COM     | USA-2001     | NULL         |
+|  4 | 최유나      | yuna@example.com      | kor-1003     | 재구매       |
+|  5 | Émile       | emile@example.fr      | FRA-3001     | 해외         |
++----+-------------+-----------------------+--------------+--------------+
 ```
 
 ### 자르기
 
 ```text
-[1-B 음수 시작 위치 — 뒤에서부터 센다]
-  ('KOR-1001', '1001', '10')
-[1-C 이메일에서 @ 앞뒤 나누기]
-  ('Doyun.Kim@Example.com', 10, 'Doyun.Kim', 'Example.com')
-  ('seojun@example.com', 7, 'seojun', 'example.com')
-[1-D LENGTH — 글자 수인가 바이트 수인가]
-  ('김도윤', 3, 9)
-  ('Émile', 5, 6)
+-- 1-A 상품 코드 앞 3자리와 하이픈 뒤
+SELECT product_code,
+       SUBSTR(product_code, 1, 3) AS country,
+       SUBSTR(product_code, 5)    AS serial
+FROM member ORDER BY id;
++--------------+---------+--------+
+| product_code | country | serial |
++--------------+---------+--------+
+| KOR-1001     | KOR     | 1001   |
+| KOR-1002     | KOR     | 1002   |
+| USA-2001     | USA     | 2001   |
+| kor-1003     | kor     | 1003   |
+| FRA-3001     | FRA     | 3001   |
++--------------+---------+--------+
+
+-- 1-B 음수 시작 위치 — 뒤에서부터 센다
+SELECT product_code,
+       SUBSTR(product_code, -4)    AS from_minus_4,
+       SUBSTR(product_code, -4, 2) AS from_minus_4_len_2
+FROM member WHERE id <= 2;
++--------------+--------------+--------------------+
+| product_code | from_minus_4 | from_minus_4_len_2 |
++--------------+--------------+--------------------+
+| KOR-1001     | 1001         | 10                 |
+| KOR-1002     | 1002         | 10                 |
++--------------+--------------+--------------------+
 ```
 
-`SUBSTR(x, -4)`는 뒤에서 네 번째 글자부터 끝까지다. 1-C는 `INSTR`로 `@`의 위치를 찾고, 그 앞은
+1-A에서 `SUBSTR(x, 1, 3)`은 첫 글자부터 세 글자, `SUBSTR(x, 5)`는 다섯 번째 글자부터 끝까지다.
+길이를 빼면 끝까지 자른다. 1-B의 `SUBSTR(x, -4)`는 뒤에서 네 번째 글자부터 끝까지다.
+
+```text
+-- 1-C 이메일에서 @ 앞뒤 나누기
+SELECT email,
+       INSTR(email, '@')                       AS at_pos,
+       SUBSTR(email, 1, INSTR(email, '@') - 1) AS local_part,
+       SUBSTR(email, INSTR(email, '@') + 1)    AS domain
+FROM member WHERE id <= 2;
++-----------------------+--------+------------+-------------+
+|         email         | at_pos | local_part |   domain    |
++-----------------------+--------+------------+-------------+
+| Doyun.Kim@Example.com |     10 | Doyun.Kim  | Example.com |
+| seojun@example.com    |      7 | seojun     | example.com |
++-----------------------+--------+------------+-------------+
+
+-- 1-D LENGTH — 글자 수인가 바이트 수인가
+SELECT member_name,
+       LENGTH(member_name)               AS chars,
+       LENGTH(CAST(member_name AS BLOB)) AS utf8_bytes
+FROM member WHERE id IN (1, 5);
++-------------+-------+------------+
+| member_name | chars | utf8_bytes |
++-------------+-------+------------+
+| 김도윤      |     3 |          9 |
+| Émile       |     5 |          6 |
++-------------+-------+------------+
+```
+
+1-C는 `INSTR`로 `@`의 위치를 찾고, 그 앞은
 `위치 - 1`글자, 뒤는 `위치 + 1`부터 잘랐다. 길이가 제각각인 값을 자를 때 쓰는 모양이다.
 1-D에서 `LENGTH`는 한글 이름을 3으로 셌다. 바이트가 아니라 글자를 센다. 같은 값을 `BLOB`으로
 바꿔 세면 UTF-8 바이트 수인 9가 나온다. 컬럼 크기를 바이트로 제한하는 다른 DB로 옮길 때 이 차이가 드러난다.
@@ -99,64 +167,229 @@ topic_id: bas-023
 ### 붙이기 — NULL을 만났을 때 셋이 다르다
 
 ```text
-[2-A || 로 이름과 메모 잇기]
-  (3, None)
-[2-B CONCAT 으로 같은 일]
-  (3, '박하은 / ')
-[2-C CONCAT_WS — 구분자를 한 번만 쓰고 NULL 은 건너뛴다]
-  (3, '박하은 / USA-2001')
+-- 2-A || 로 이름과 메모 잇기
+SELECT id, member_name || ' / ' || memo AS joined
+FROM member WHERE id IN (3, 4);
++----+-----------------+
+| id |     joined      |
++----+-----------------+
+|  3 | NULL            |
+|  4 | 최유나 / 재구매 |
++----+-----------------+
+
+-- 2-B CONCAT 으로 같은 일
+SELECT id, CONCAT(member_name, ' / ', memo) AS joined
+FROM member WHERE id IN (3, 4);
++----+-----------------+
+| id |     joined      |
++----+-----------------+
+|  3 | 박하은 /        |
+|  4 | 최유나 / 재구매 |
++----+-----------------+
+
+-- 2-C CONCAT_WS — 구분자를 한 번만 쓰고 NULL 은 건너뛴다
+SELECT id, CONCAT_WS(' / ', member_name, memo, product_code) AS joined
+FROM member WHERE id IN (3, 4);
++----+----------------------------+
+| id |           joined           |
++----+----------------------------+
+|  3 | 박하은 / USA-2001          |
+|  4 | 최유나 / 재구매 / kor-1003 |
++----+----------------------------+
 ```
 
-메모가 NULL인 3번 회원만 뽑았다. `||`는 한쪽이 NULL이면 결과 전체가 NULL이 되어 이름까지 사라졌다.
+메모가 NULL인 3번과 메모가 있는 4번을 같이 뽑았다. 4번은 어느 방법으로든 그대로 이어지고,
+갈리는 것은 3번이다. `||`는 한쪽이 NULL이면 결과 전체가 NULL이 되어 이름까지 사라졌다.
 `CONCAT`은 NULL을 빈 문자열로 치고 이었으므로 구분자 `' / '`가 꼬리에 남았다. `CONCAT_WS`는 NULL 인자를
 아예 건너뛰어 구분자도 넣지 않았다. 빈 칸이 섞인 값을 이어 붙일 때는 `CONCAT_WS`가 가장 손이 덜 간다.
 
 ### 바꾸기 — 기본값이 생각보다 좁다
 
 ```text
-[3-A REPLACE — 대소문자를 구분한다]
-  ('Doyun.Kim@Example.com', 'Doyun.Kim@Example.com')
-  ('seojun@example.com', 'seojun@example.net')
-  ('HAEUN@example.COM', 'HAEUN@example.COM')
-[3-B TRIM — 기본은 공백만 지운다]
-  (1, '[  VIP  ]', '[VIP]', '[VIP]')
-  (2, '[\t신규]', '[\t신규]', '[신규]')
-[3-C UPPER/LOWER — ASCII 밖의 글자는 그대로]
-  ('Émile', 'ÉMILE', 'Émile', 'emile@example.fr')
+-- 3-A REPLACE — 대소문자를 구분한다
+SELECT email, REPLACE(email, 'example.com', 'example.net') AS moved
+FROM member WHERE id <= 3;
++-----------------------+-----------------------+
+|         email         |         moved         |
++-----------------------+-----------------------+
+| Doyun.Kim@Example.com | Doyun.Kim@Example.com |
+| seojun@example.com    | seojun@example.net    |
+| HAEUN@example.COM     | HAEUN@example.COM     |
++-----------------------+-----------------------+
+
+-- 3-B TRIM — 기본은 공백만 지운다. 앞뒤 공백이 보이도록 값을 따옴표로 감싸 찍는다
+.mode qbox
+SELECT id,
+       memo,
+       TRIM(memo)                   AS trimmed,
+       TRIM(memo, ' ' || CHAR(9))   AS trimmed_with_tab
+FROM member WHERE id IN (1, 2);
+╭────┬──────────────────────┬──────────────────────┬──────────────────╮
+│ id │         memo         │       trimmed        │ trimmed_with_tab │
+╞════╪══════════════════════╪══════════════════════╪══════════════════╡
+│  1 │ '  VIP  '            │ 'VIP'                │ 'VIP'            │
+│  2 │ unistr('\u0009신규') │ unistr('\u0009신규') │ '신규'           │
+╰────┴──────────────────────┴──────────────────────┴──────────────────╯
+.mode table
+
+-- 3-C UPPER/LOWER — ASCII 밖의 글자는 그대로
+SELECT member_name,
+       UPPER(member_name) AS upper_name,
+       LOWER(member_name) AS lower_name,
+       LOWER(email)       AS lower_email
+FROM member WHERE id = 5;
++-------------+------------+------------+------------------+
+| member_name | upper_name | lower_name |   lower_email    |
++-------------+------------+------------+------------------+
+| Émile       | ÉMILE      | Émile      | emile@example.fr |
++-------------+------------+------------+------------------+
 ```
 
 `REPLACE`는 `Example.com`과 `example.COM`을 바꾸지 않았다. 글자를 정확히 같은지로 비교하기 때문이다.
-`TRIM(memo)`는 1번의 공백은 지웠지만 2번 앞의 탭(`\t`)은 남겼다. 기본으로 지우는 글자는 공백 하나뿐이고,
+3-B는 공백이 보이도록 `.mode qbox`로 바꿔 찍었다. 이 모드는 글자 값을 따옴표로 감싸고, 탭처럼 화면에
+안 보이는 글자가 들어 있으면 `unistr('\u0009신규')`처럼 찍는다. `\u0009`가 탭이다.
+`TRIM(memo)`는 1번의 공백은 지웠지만 2번 앞의 탭은 남겼다. 기본으로 지우는 글자는 공백 하나뿐이고,
 탭도 지우려면 두 번째 인자에 지울 글자를 넘긴다. `LOWER('Émile')`은 `É`를 그대로 뒀다. SQLite 기본
 `LOWER`·`UPPER`는 ASCII 글자만 바꾸고, 다른 글자까지 바꾸려면 ICU 확장을 올려야 한다고 문서가 적는다.
 
 ### WHERE 절에 함수를 쓰면 — 예상과 달랐던 결과
 
-JPN- 코드 회원 2,000명을 더 넣고 `ANALYZE`로 통계를 만든 뒤 여섯 가지 조건의 실행계획과 VM 명령 수를 쟀다.
+JPN- 코드 회원 2,000명을 더 넣고 `ANALYZE`로 통계를 만들었다. 그다음 도구의 설정 두 개를 켰다.
+`.eqp on`은 문장마다 실행계획을 결과 앞에, `.stats vmstep`은 SQLite 가상 머신이 수행한 명령 수를
+결과 뒤에 찍는다. 이 상태로 일곱 가지 조건을 돌렸다.
 
 ```text
-[4-A 컬럼에 SUBSTR 을 씌운 조건]  결과 2행 · VM 명령 8,035개
-  `--SCAN member USING COVERING INDEX ix_member_product_code
-[4-B LIKE 'KOR%']  결과 3행 · VM 명령 8,035개
-  `--SCAN member USING COVERING INDEX ix_member_product_code
-[4-C 범위 조건으로 바꿔 쓴 접두 검색]  결과 2행 · VM 명령 23개
-  `--SEARCH member USING COVERING INDEX ix_member_product_code (product_code>? AND product_code<?)
-[4-D GLOB 'KOR*']  결과 2행 · VM 명령 24개
-  `--SEARCH member USING COVERING INDEX ix_member_product_code (product_code>? AND product_code<?)
-[4-E 컬럼에 LOWER 를 씌운 이메일 검색]  결과 1행 · VM 명령 8,031개
-  `--SCAN member USING COVERING INDEX ix_member_email
-[4-F 식 인덱스 LOWER(email) 을 만든 뒤 같은 질의]  결과 1행 · VM 명령 16개
-  `--SEARCH member USING COVERING INDEX ix_member_lower_email (<expr>=?)
-[4-G 식 인덱스는 그대로 두고 UPPER 로 찾으면]  결과 1행 · VM 명령 8,031개
-  `--SCAN member USING COVERING INDEX ix_member_email
+-- 4. WHERE 절의 함수와 인덱스 — JPN- 코드 회원 2,000명을 더 넣고 통계를 만든다
+WITH RECURSIVE seq(i) AS (
+    SELECT 0 UNION ALL SELECT i + 1 FROM seq WHERE i < 1999
+)
+INSERT INTO member
+SELECT 100 + i, '회원' || i, 'user' || i || '@example.com',
+       PRINTF('JPN-%04d', i), NULL
+FROM seq;
+ANALYZE;
+SELECT COUNT(*) AS row_count FROM member;
++-----------+
+| row_count |
++-----------+
+|      2005 |
++-----------+
+
+-- 여기부터 문장마다 실행계획과 가상 머신이 수행한 명령 수를 같이 찍는다
+.eqp on
+.stats vmstep
 ```
 
-(실행계획은 `EXPLAIN QUERY PLAN` 결과를 `sqlite3` CLI 모양의 트리로 그린 것이다. 각 케이스의 `QUERY PLAN` 머리줄은 줄였다.)
+먼저 컬럼에 함수를 씌운 조건과 `LIKE`다.
+
+```text
+-- 4-A 컬럼에 SUBSTR 을 씌운 조건
+SELECT id FROM member WHERE SUBSTR(product_code, 1, 3) = 'KOR';
+QUERY PLAN
+`--SCAN member USING COVERING INDEX ix_member_product_code
++----+
+| id |
++----+
+|  1 |
+|  2 |
++----+
+VM-steps: 8034
+
+-- 4-B LIKE 'KOR%'
+SELECT id FROM member WHERE product_code LIKE 'KOR%';
+QUERY PLAN
+`--SCAN member USING COVERING INDEX ix_member_product_code
++----+
+| id |
++----+
+|  1 |
+|  2 |
+|  4 |
++----+
+VM-steps: 8034
+```
 
 `LIKE 'KOR%'`이 인덱스를 범위로 탈 것이라 예상했지만 4-B는 `SUBSTR`과 똑같이 `SCAN`이었고, 결과도
-한 행 많은 3행이었다. 소문자 `kor-1003`까지 맞았기 때문이다. 결과 행 수가 다르니 4-B는 4-A의 대체가
-아니다. 대소문자를 가려 찾으려면 4-C처럼 범위로 쓰거나 4-D의 `GLOB`을 쓴다. 대소문자를 가리지 않고
-찾아야 하면 4-E·4-F처럼 `LOWER(email)` 식 자체에 인덱스를 만든다. 명령 수가 8,031개에서 16개가 됐다.
+한 행 많은 3행이었다. 소문자 `kor-1003`인 4번까지 맞았기 때문이다. 결과 행 수가 다르니 4-B는 4-A의
+대체가 아니다. 같은 조건을 범위와 `GLOB`으로 쓰면 이렇게 된다.
+
+```text
+-- 4-C 범위 조건으로 바꿔 쓴 접두 검색
+SELECT id FROM member WHERE product_code >= 'KOR' AND product_code < 'KOS';
+QUERY PLAN
+`--SEARCH member USING COVERING INDEX ix_member_product_code (product_code>? AND product_code<?)
++----+
+| id |
++----+
+|  1 |
+|  2 |
++----+
+VM-steps: 18
+
+-- 4-D GLOB 'KOR*'
+SELECT id FROM member WHERE product_code GLOB 'KOR*';
+QUERY PLAN
+`--SEARCH member USING COVERING INDEX ix_member_product_code (product_code>? AND product_code<?)
++----+
+| id |
++----+
+|  1 |
+|  2 |
++----+
+VM-steps: 23
+```
+
+둘 다 `SEARCH`로 바뀌었고 4-A와 같은 두 행을 돌려준다. 명령 수는 8,034개에서 18개와 23개가 됐다.
+대소문자를 가려 찾으려면 4-C처럼 범위로 쓰거나 4-D의 `GLOB`을 쓴다. 대소문자를 가리지 않고
+찾아야 하는 경우가 남는다. 이메일이 그렇다.
+
+```text
+-- 4-E 컬럼에 LOWER 를 씌운 이메일 검색
+SELECT id FROM member WHERE LOWER(email) = 'haeun@example.com';
+QUERY PLAN
+`--SCAN member USING COVERING INDEX ix_member_email
++----+
+| id |
++----+
+|  3 |
++----+
+VM-steps: 8030
+
+-- 4-F 식 인덱스 LOWER(email) 을 만든 뒤 같은 질의
+.eqp off
+.stats off
+CREATE INDEX ix_member_lower_email ON member (LOWER(email));
+.eqp on
+.stats vmstep
+SELECT id FROM member WHERE LOWER(email) = 'haeun@example.com';
+QUERY PLAN
+`--SEARCH member USING COVERING INDEX ix_member_lower_email (<expr>=?)
++----+
+| id |
++----+
+|  3 |
++----+
+VM-steps: 14
+
+-- 4-G 식 인덱스는 그대로 두고 UPPER 로 찾으면
+SELECT id FROM member WHERE UPPER(email) = 'HAEUN@EXAMPLE.COM';
+QUERY PLAN
+`--SCAN member USING COVERING INDEX ix_member_email
++----+
+| id |
++----+
+|  3 |
++----+
+VM-steps: 8030
+```
+
+4-E·4-F처럼 `LOWER(email)` 식 자체에 인덱스를 만들면 같은 질의가 `SEARCH`로 바뀐다. 명령 수가
+8,030개에서 14개가 됐다. 인덱스를 만드는 문장에는 실행계획과 명령 수가 필요 없어 그 앞뒤로 설정을
+껐다 켰다. 4-G는 같은 회원을 `UPPER`로 찾은 것인데, 인덱스가 있어도 다시 `SCAN`이다.
+
+이 글을 처음 쓸 때는 파이썬 내장 SQLite 3.49.1에서 진행 콜백(progress handler)이 불린 횟수로 세었고,
+그때는 같은 일곱 문장이 8,035 · 8,035 · 23 · 24 · 8,031 · 16 · 8,031개였다. 판과 세는 방법이 달라
+몇 개씩 차이가 나지만, `SCAN`과 `SEARCH`의 갈림과 두 묶음의 자릿수 차이는 같다.
 
 ## 실무에서 주의할 점
 

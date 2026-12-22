@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/Joungkyun/font-d2coding@1.3.2/d2coding.css');
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap');
 
 /* ===== Daily Devnote 본문 손질 =====================================
    티스토리 Book Club 스킨의 CSS 맨 위에 붙여 쓴다. 원본은 저장소의
@@ -98,12 +99,31 @@
   border-radius: 6px;
 }
 
-/* 코드 강조 플러그인이 글꼴을 따로 정하므로 !important 로 이긴다 */
+/* 코드 강조 플러그인이 글꼴을 따로 정하므로 !important 로 이긴다.
+   영문·기호는 Inconsolata, 한글은 D2Coding 으로 나눠 쓴다. D2Coding 과 나눔고딕코딩은
+   세로줄 | 을 끊긴 막대(¦)로 그려서 SQL 의 || 연산자와 표 구분선이 다른 글자처럼 보인다.
+   Inconsolata 의 글자 폭이 D2Coding 한글 폭의 정확히 절반이라 섞어도 칸이 맞는다
+   (100px 에서 50 : 100 으로 쟀다). 다른 영문 글꼴로 바꾸면 이 비율부터 확인한다.
+   D2Coding 웹폰트의 이름은 'D2 coding' 이다 */
 #article-view .contents_style pre,
 #article-view .contents_style pre code {
-  font-family: 'D2Coding', 'Nanum Gothic Coding', Consolas, 'Courier New', monospace !important;
+  font-family: 'Inconsolata', 'D2Coding', 'D2 coding', Consolas, 'Courier New', monospace !important;
   font-size: 14px !important;
   line-height: 1.6 !important;
+}
+
+/* 코드 블록은 줄을 접지 않는다. 스킨은 긴 줄을 다음 줄로 넘기는데(pre-wrap), 그러면
+   도구가 한 줄로 찍은 실행계획이 두 줄로 보이고, 좁은 화면에서는 결과 표의 칸이
+   전부 어긋난다. 넘치는 줄은 블록 안에서 가로로 민다 */
+#article-view .contents_style pre,
+#article-view .contents_style pre code {
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+#article-view .contents_style pre code {
+  overflow-x: auto;
 }
 
 /* 문장 안의 코드 */
@@ -114,7 +134,7 @@
   border-radius: 4px;
   background: #f1f3f5;
   color: #24292f;
-  font-family: 'D2Coding', 'Nanum Gothic Coding', Consolas, monospace;
+  font-family: 'Inconsolata', 'D2Coding', 'D2 coding', Consolas, monospace;
   font-size: 0.9em;
 }
 
@@ -138,6 +158,464 @@
 #article-view .contents_style th {
   background: #f3f5f7;
   font-weight: 700;
+}
+
+/* ----- 아래는 tistory-custom.js 가 만들어 붙이는 것들의 모양이다 ----- */
+
+/* 목차 — 본문 맨 위. 소제목으로 바로 건너뛴다 */
+#article-view .contents_style .dd-toc {
+  margin: 0 0 2.2em;
+  padding: 0.9em 1.3em;
+  border: 1px solid #e3e6ea;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+
+#article-view .contents_style .dd-toc summary {
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #333;
+}
+
+#article-view .contents_style .dd-toc ul {
+  margin: 0.7em 0 0.1em;
+  padding: 0;
+  list-style: none;
+}
+
+#article-view .contents_style .dd-toc li {
+  margin: 0;
+  padding: 0.12em 0;
+  font-size: 0.93em;
+  line-height: 1.65;
+  list-style: none;
+}
+
+#article-view .contents_style .dd-toc .dd-toc-h3 {
+  padding-left: 1.3em;
+  font-size: 0.89em;
+}
+
+#article-view .contents_style .dd-toc a {
+  color: #444;
+  text-decoration: none;
+}
+
+#article-view .contents_style .dd-toc a:hover {
+  color: #1f6feb;
+  text-decoration: underline;
+}
+
+/* 목차로 건너뛰었을 때 제목이 화면 맨 위에 붙지 않게 */
+#article-view .contents_style h2,
+#article-view .contents_style h3 {
+  scroll-margin-top: 24px;
+}
+
+/* 코드 복사 버튼 — 여백은 감싼 상자가 갖고, 버튼은 마우스를 올렸을 때만 보인다 */
+#article-view .contents_style .dd-code {
+  position: relative;
+  margin: 1.2em 0 1.5em;
+}
+
+#article-view .contents_style .dd-code pre {
+  margin: 0 !important;
+}
+
+#article-view .contents_style .dd-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 10px;
+  border: 1px solid #d0d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: #555;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+#article-view .contents_style .dd-code:hover .dd-copy,
+#article-view .contents_style .dd-copy:focus {
+  opacity: 1;
+}
+
+/* 마우스가 없는 기기에서는 올려 볼 수 없으니 늘 보인다 */
+@media (hover: none) {
+  #article-view .contents_style .dd-copy {
+    opacity: 0.85;
+  }
+}
+
+/* 넓은 표 — 좁은 화면에서 글 전체가 아니라 표 안에서만 가로로 밀린다 */
+#article-view .contents_style .dd-table {
+  margin: 1.3em 0 1.6em;
+  overflow-x: auto;
+}
+
+#article-view .contents_style .dd-table table {
+  margin: 0;
+}
+
+/* ----- 왼쪽 카테고리 트리 ------------------------------------------
+   사이드바를 왼쪽에 두는 것은 스킨 설정(사이드바 위치)이 한다. 여기서는 분류
+   목록의 모양과, 본문을 내려도 사이드바가 따라오게 하는 것만 맡는다.
+
+   치수는 문서형 사이트들이 공통으로 쓰는 값을 따랐다 (Docusaurus·VitePress 를
+   직접 재 봤다): 한 줄 높이 32px, 안쪽 여백 6px 안팎, 모서리 4~6px, 하위 항목은
+   들여쓰고 왼쪽에 가는 줄, 현재 위치는 포인트 색 글씨와 옅은 배경.
+   'dd-' 클래스는 tistory-custom.js 가 붙인다. */
+
+/* 본문과 따로 스크롤 — 767px 이하에서는 스킨이 사이드바를 서랍으로 바꾸므로 건드리지 않는다 */
+@media screen and (min-width: 768px) {
+  #aside.sidebar {
+    position: sticky;
+    /* 스킨이 위에 80px 을 비워 두는데, 붙은 뒤에는 절반만 남긴다 */
+    top: -40px;
+    max-height: calc(100vh + 40px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  /* 스크롤 막대는 마우스를 올렸을 때만 보인다 */
+  #aside.sidebar:hover {
+    scrollbar-color: #d5d9de transparent;
+  }
+}
+
+#aside .dd-tree {
+  margin-bottom: 40px;
+}
+
+/* '분류 전체보기' — 트리의 머리말로 쓴다 */
+#aside .dd-tree a.link_tit {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0 10px;
+  color: #8a9099;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#aside .dd-tree a.link_tit:hover,
+#aside .dd-tree a.link_tit.dd-active {
+  color: #2d6a4f;
+}
+
+#aside .dd-tree .category_list {
+  padding-top: 0;
+}
+
+#aside .dd-tree .category_list > li {
+  margin: 0 0 2px;
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+#aside .dd-tree .dd-tree-row {
+  display: flex;
+  align-items: center;
+}
+
+#aside .dd-tree a.link_item,
+#aside .dd-tree a.link_sub_item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #333;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+#aside .dd-tree a.link_item:hover,
+#aside .dd-tree a.link_sub_item:hover {
+  background: #f3f5f7;
+  color: #111;
+}
+
+#aside .dd-tree a.dd-active,
+#aside .dd-tree a.dd-active:hover {
+  background: #eef5f1;
+  color: #2d6a4f;
+  font-weight: 700;
+}
+
+/* 하위 분류 — 들여쓰고 왼쪽에 가는 줄 */
+#aside .dd-tree .category_list > li > ul {
+  margin: 2px 0 8px 14px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid #e3e6ea;
+  overflow: visible;
+}
+
+#aside .dd-tree .category_list > li > ul > li {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* 스킨이 하위 항목마다 그리는 짧은 세로줄은 위의 한 줄로 대신한다 */
+#aside .dd-tree .category_list > li > ul > li::before {
+  content: none;
+}
+
+#aside .dd-tree a.link_sub_item {
+  color: #555;
+}
+
+#aside .dd-tree .dd-closed > ul {
+  display: none;
+}
+
+/* 접고 펴는 화살표 — 펼쳤을 때 아래, 접었을 때 오른쪽을 가리킨다 */
+#aside .dd-tree .dd-tree-toggle {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8a9099;
+  cursor: pointer;
+}
+
+#aside .dd-tree .dd-tree-toggle:hover {
+  background: #f3f5f7;
+  color: #333;
+}
+
+#aside .dd-tree .dd-tree-toggle::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px auto 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+#aside .dd-tree .dd-closed > .dd-tree-row .dd-tree-toggle::before {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+
+/* 글 수 — 블로그 설정에서 켜면 이름 오른쪽 끝에 작게 */
+#aside .dd-tree .c_cnt {
+  margin-left: auto;
+  padding-left: 8px;
+  color: #9aa0a6;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ----- 글 목록 — 한 줄에 글 하나 ------------------------------------
+   스킨 기본은 썸네일 카드 세 칸인데, 이 블로그 글에는 대표 이미지가 없어 회색
+   빈 상자만 나오고 제목이 한 줄에서 잘린다. 기술 블로그들이 쓰는 모양으로 바꾼다
+   (toss.tech, techblog.woowahan.com 의 목록을 봤다): 한 줄에 글 하나, 굵은 제목
+   두 줄까지, 회색 요약 두 줄, 작은 날짜, 글 사이에 가는 줄.
+   스킨의 '리스트 타입' 설정이 무엇이든 같은 모양이 나오게 #content 로 덮는다. */
+
+#content .post-item {
+  float: none;
+  clear: both;
+  width: auto;
+  margin: 0;
+  padding: 26px 0 24px;
+  border-bottom: 1px solid #eceef1;
+}
+
+#content .post-item a {
+  display: block;
+  overflow: hidden;
+}
+
+/* 대표 이미지가 없으면 자리를 만들지 않고, 있으면 오른쪽에 작게 */
+#content .post-item .thum {
+  display: none;
+}
+
+#content .post-item .thum:has(img) {
+  display: block;
+  float: right;
+  width: 148px;
+  height: 100px;
+  margin: 2px 0 0 28px;
+  padding-bottom: 0;
+  border-radius: 8px;
+}
+
+#content .post-item .thum img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+}
+
+#content .post-item .title {
+  display: -webkit-box;
+  max-width: none;
+  margin: 0 0 8px;
+  padding-top: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #1f2328;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+#content .post-item a:hover .title,
+#content .post-item a:focus .title {
+  color: #2d6a4f;
+  text-decoration: none;
+}
+
+#content .post-item .excerpt {
+  max-width: none;
+  margin: 0 0 12px;
+  -webkit-line-clamp: 2;
+  color: #6b7280;
+  font-size: 14.5px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+#content .post-item .meta {
+  color: #9aa0a6;
+  font-size: 12.5px;
+}
+
+@media screen and (max-width: 767px) {
+  #content .post-item {
+    padding: 20px 0 18px;
+  }
+
+  #content .post-item .title {
+    font-size: 17.5px;
+  }
+
+  #content .post-item .thum:has(img) {
+    width: 96px;
+    height: 68px;
+    margin-left: 16px;
+  }
+}
+
+/* ----- 글 머리 — 회색 띠 대신 본문 열 안의 제목 ------------------------
+   스킨은 제목을 화면 폭 전체의 340px 띠에 흰 글씨로 올린다. 대표 이미지를 깔려고
+   만든 자리인데 이미지가 없으니 회색 면만 남는다. 띠를 없애고 제목을 본문 열
+   맨 위에 둔다. 왼쪽 트리와 제목이 같은 높이에서 시작한다.
+
+   선택자 앞의 body 는 빼면 안 된다. 이 블록은 스킨 CSS 맨 위에 들어가므로,
+   스킨의 '#tt-body-page .post-cover' 와 무게가 같으면 뒤에 나오는 스킨 쪽이 이긴다. */
+
+body#tt-body-page #container {
+  padding-top: 0;
+}
+
+body#tt-body-page .post-cover {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  /* 좌우 20px 은 본문(.entry-content)의 안쪽 여백과 같은 값이다. 제목과 본문 왼쪽 끝을 맞춘다 */
+  margin: 0 20px 36px;
+  padding: 0 0 26px;
+  border-bottom: 1px solid #e6e9ec;
+  /* 대표 이미지가 생겨도 어두운 글씨가 묻히지 않게 배경을 비운다 */
+  background: none !important;
+}
+
+body#tt-body-page .post-cover::before {
+  content: none;
+}
+
+body#tt-body-page .post-cover .inner {
+  display: block;
+  padding: 0;
+}
+
+body#tt-body-page .post-cover .category {
+  max-width: none;
+  margin: 0 0 12px;
+  color: #2d6a4f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body#tt-body-page .post-cover .inner > h1 {
+  display: block;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  color: #1f2328;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.38;
+  word-break: keep-all;
+}
+
+body#tt-body-page .post-cover a {
+  color: inherit;
+}
+
+body#tt-body-page .post-cover .meta,
+body#tt-body-page .post-cover .meta a {
+  max-width: none;
+  margin: 18px 0 0;
+  color: #8a9099;
+  font-size: 13.5px;
+}
+
+body#tt-body-page .post-cover .meta span::before {
+  background-color: #c4c9cf;
+}
+
+/* 글 주인에게만 보이는 수정 메뉴 아이콘 — 흰색이라 흰 바탕에서 안 보인다 */
+body#tt-body-page .post-cover .my_edit svg {
+  filter: invert(0.5);
+}
+
+@media screen and (max-width: 767px) {
+  body#tt-body-page .post-cover .inner > h1 {
+    font-size: 24px;
+  }
+}
+
+/* ----- 읽기 진행 막대 — 글 화면 맨 위, 본문을 읽은 만큼 찬다 ----------- */
+
+.dd-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 600;
+  width: 100%;
+  height: 3px;
+  background: #2d6a4f;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
 /* ===== Daily Devnote 끝 ===== */

@@ -42,6 +42,17 @@ PUBLISHED_PATH = ROOT / "topics" / "published.md"
 POSTS_DIR = ROOT / "posts"
 DIST_DIR = ROOT / "dist" / "tistory"
 
+# 저장소에만 두고 쓰는 도구 — tools/<이름>/ 아래의 실행 파일 (gitignore).
+# 시스템 PATH 를 건드리지 않고 blog.py 가 돌리는 명령에서만 보이게 한다.
+# 회차는 예제를 blog.py run-example 로 돌리므로 이것으로 충분하다.
+# 무엇을 어디서 받았는지는 CLAUDE.md §3 에 적는다. tools/ 는 통째로 gitignore 라
+# 그 안에 문서를 둬도 저장소에 올라가지 않는다.
+LOCAL_TOOLS_DIR = ROOT / "tools"
+if LOCAL_TOOLS_DIR.is_dir():
+    _local_tool_dirs = [str(p) for p in sorted(LOCAL_TOOLS_DIR.iterdir()) if p.is_dir()]
+    if _local_tool_dirs:
+        os.environ["PATH"] = os.pathsep.join(_local_tool_dirs + [os.environ.get("PATH", "")])
+
 FIGURE_IMAGE = re.compile(r"!\[([^\]]*)\]\((fig/[^)]+)\)")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 
@@ -1839,6 +1850,7 @@ def run_oracle_example(post_dir: Path, code_dir: Path, command: str) -> int:
     기록에 맞춘다' 검사가 글마다 다르게 걸린다.
     """
     import oracle_runner  # 설정이 없는 환경에서도 blog.py 가 떠야 하므로 여기서 들인다
+    import query_trace
 
     try:
         target = oracle_runner.load_target()
@@ -1880,10 +1892,13 @@ def run_oracle_example(post_dir: Path, code_dir: Path, command: str) -> int:
     lines_out += [
         f"# 올린 파일 : {', '.join(result.uploaded)}",
         f"# 종료 코드 : {result.returncode}",
+        "# 수행 쿼리 : '>> ' 로 시작하는 줄",
         "", "",
     ]
+    # echo 를 그대로 두면 PROMPT 와 SET 까지 두 번씩 찍힌다. 쿼리만 남긴다.
+    body = query_trace.weave(*query_trace.split_echo(result.output))
     (code_dir / OUTPUT_NAME).write_text(
-        "\n".join(lines_out) + result.output.rstrip() + "\n", encoding="utf-8"
+        "\n".join(lines_out) + body.rstrip() + "\n", encoding="utf-8"
     )
 
     print(f"  종료 코드 {result.returncode} · {result.output.count(chr(10))}줄 "
@@ -1928,7 +1943,9 @@ def cmd_run_example(args: argparse.Namespace) -> int:
         timeout=RUN_TIMEOUT_SECONDS,
         env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
     )
-    body = completed.stdout + (
+    # 첫 줄에 실제로 친 명령을 둔다. 본문에 옮겼을 때 터미널에서 돌린 화면 그대로가 된다.
+    # 프롬프트를 흉내 내는 것이 아니라, 이 줄의 명령을 돌려 그 아래가 나왔다는 기록이다.
+    body = f"$ {command}\n" + completed.stdout + (
         f"\n--- stderr ---\n{completed.stderr}" if completed.stderr.strip() else ""
     )
 
@@ -1950,10 +1967,21 @@ def cmd_run_example(args: argparse.Namespace) -> int:
     # 그 글이 SQLite 를 쓰는 것처럼 보인다.
     if executable.startswith("python"):
         lines_out.append(f"#             SQLite {sqlite3.sqlite_version} (파이썬 내장)")
+    elif executable == "sqlite3":
+        # 명령줄 도구는 파이썬 내장과 판이 다르다. 글의 environment 는 이 값을 따른다.
+        cli_version = tool_version("sqlite3").split()[0]
+        lines_out.append(f"#             SQLite {cli_version} (sqlite3 명령줄 도구)")
     # 프론트매터가 선언한 버전과 실제로 돌린 환경이 어긋나면 글이 틀린 것이다 (§5).
     if declared:
         lines_out.append(f"# 선언 환경 : {', '.join(str(v) for v in declared)}")
-    lines_out += [f"# 종료 코드 : {completed.returncode}", "", ""]
+    lines_out.append(f"# 종료 코드 : {completed.returncode}")
+    if executable.startswith("python"):
+        merged = trace_queries(code_dir, command, body)
+        if merged and merged.how != "none":
+            import query_trace
+            lines_out.append(query_trace.NOTE)
+            body = merged.body
+    lines_out += ["", ""]
     header = "\n".join(lines_out)
     (code_dir / OUTPUT_NAME).write_text(header + body, encoding="utf-8")
 
@@ -1962,6 +1990,76 @@ def cmd_run_example(args: argparse.Namespace) -> int:
     if completed.returncode != 0:
         print("  종료 코드가 0이 아니다. 예제가 의도한 실패인지 확인한다.")
     return 0
+
+
+def trace_queries(code_dir: Path, command: str, plain: str):
+    """예제를 추적하며 한 번 더 돌려 결과 앞에 쿼리를 끼운다. SQLite 를 안 쓰면 None."""
+    import query_trace
+
+    if not query_trace.uses_sqlite(code_dir):
+        return None
+    try:
+        traced = query_trace.run_traced(command, code_dir, RUN_TIMEOUT_SECONDS)
+    except subprocess.SubprocessError as error:
+        print(f"  [주의] 쿼리를 추적하지 못했다: {error}")
+        return None
+    return query_trace.merge(plain, *query_trace.split_trace(traced, plain))
+
+
+def cmd_fill_queries(args: argparse.Namespace) -> int:
+    """이미 있는 기록에 수행한 쿼리를 채운다. 결과와 측정값은 바꾸지 않는다."""
+    import query_trace
+    from concurrent.futures import ThreadPoolExecutor
+
+    targets = [Path(p) for p in args.post] or [
+        p.parent.parent for p in sorted(POSTS_DIR.rglob(f"code/{OUTPUT_NAME}"))
+    ]
+
+    def work(post_dir: Path) -> tuple[Path, str, list]:
+        code_dir = post_dir / "code"
+        record = code_dir / OUTPUT_NAME
+        if not record.exists():
+            return post_dir, "기록 없음", []
+        text = record.read_text(encoding="utf-8")
+        header, plain = query_trace.split_record(text)
+        if query_trace.NOTE in header:
+            return post_dir, "이미 있음", []
+        command = example_command(code_dir) or ""
+        oracle = command.startswith("sqlplus")
+        if not oracle and not (command.startswith("python")
+                               and query_trace.uses_sqlite(code_dir)):
+            return post_dir, "대상 아님", []
+        if oracle:
+            if args.jobs > 1:
+                return post_dir, "Oracle 은 --jobs 1 로", []
+            if re.search(r"^SQL> \w", plain.replace("SQL> Connected", ""), re.MULTILINE):
+                return post_dir, "이미 있음", []
+            import oracle_runner
+            try:
+                echoed = oracle_runner.run_example(code_dir, command).output
+            except (oracle_runner.OracleRunError, subprocess.SubprocessError) as error:
+                return post_dir, f"실패: {error}", []
+            merged = query_trace.merge(plain, *query_trace.split_echo(echoed))
+        else:
+            merged = trace_queries(code_dir, command, plain)
+        if merged is None:
+            return post_dir, "실패: 추적하지 못했다", []
+        if merged.how != "none" and not args.dry_run:
+            record.write_text(f"{header}\n{query_trace.NOTE}\n{merged.body}", encoding="utf-8")
+        return post_dir, merged.how, merged.differs
+
+    counts: dict[str, int] = {}
+    # 원격 인스턴스는 하나이고 계정을 함께 쓰므로 Oracle 이 섞이면 차례로 돌린다
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for post_dir, how, differs in pool.map(work, targets):
+            counts[how.split(":")[0]] = counts.get(how.split(":")[0], 0) + 1
+            if how in ("대상 아님", "이미 있음") and not args.post:
+                continue
+            print(f"[{how}] {post_dir}")
+            for before, after in differs[:4]:
+                print(f"    기록: {before.strip()[:110]}\n    추적: {after.strip()[:110]}")
+    print("\n" + " · ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    return 1 if counts.get("실패") else 0
 
 
 # --- dbshow 배포 ------------------------------------------------------------
@@ -2778,6 +2876,12 @@ def main() -> int:
     p_run.add_argument("post", help="글 폴더 경로")
     p_run.add_argument("--command", help="README에서 못 읽을 때 직접 지정")
     p_run.set_defaults(func=cmd_run_example)
+
+    p_fill = sub.add_parser("fill-queries", help="있는 기록에 수행한 쿼리를 채운다 (결과는 그대로)")
+    p_fill.add_argument("post", nargs="*", help="글 폴더 (생략하면 전부)")
+    p_fill.add_argument("--dry-run", action="store_true", help="쓰지 않고 결과만 본다")
+    p_fill.add_argument("--jobs", type=int, default=1, help="동시에 돌릴 예제 수 (Oracle 은 1)")
+    p_fill.set_defaults(func=cmd_fill_queries)
 
     p_dbshow = sub.add_parser("sync-dbshow", help="references/dbshow.py 를 글 폴더에 복사·갱신")
     p_dbshow.add_argument("post", nargs="*", help="새로 넣을 글 폴더 (생략하면 기존 사본만 갱신)")

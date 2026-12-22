@@ -114,6 +114,14 @@ python scripts/blog.py new fin-001 balance-sheet-basics
 python scripts/blog.py run-example posts/Finance/<분야>/<날짜>-<slug>/
 ```
 
+**계산표는 `dbshow.py`의 `print_rows`로 찍는다.** f-string 폭 지정(`{값:>10}`)은
+한글을 한 칸으로 세어 열이 어긋난다. `sync-dbshow`로 글 폴더에 복사해 쓴다
+(CLAUDE.md §3).
+
+```bash
+python scripts/blog.py sync-dbshow posts/Finance/<분야>/<날짜>-<slug>/
+```
+
 **보이고 싶은 대비를 숫자로 설계한다.** 부채만 다른 두 회사, 이익은 같은데
 현금흐름이 갈리는 두 회사처럼. 이게 가상 회사를 쓰는 진짜 이유다.
 
