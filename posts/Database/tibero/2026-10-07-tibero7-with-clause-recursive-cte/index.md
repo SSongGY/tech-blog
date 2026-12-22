@@ -18,7 +18,7 @@ topic_id: tb-015
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`cte`)
-> - [CTE — WITH 절로 질의에 이름 붙이기](../../sql-basics/2026-10-07-cte-with-clause/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [CTE — 두 번 쓰는 중간 결과에 WITH 절로 이름 붙이는 방법](../../sql-basics/2026-10-07-cte-with-clause/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [임시 테이블과 CTE — 어느 쪽을 쓸까](../../sql-basics/2026-10-14-temp-table-vs-cte/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
@@ -164,8 +164,8 @@ FIRST` 한 줄이다. `CONNECT BY`에는 너비 우선이 없다. 다른 엔진�
 
 ## 다른 환경에서는
 
-같은 기능(`cte`)을 SQLite 3.49.1에서 실제로 돌린 글이 [CTE — WITH 절로 질의에 이름 붙이기](../../sql-basics/2026-10-07-cte-with-clause/index.md)와
-[재귀 CTE — 조직도를 한 질의로 펴는 법](../../sql-basics/2026-10-07-recursive-cte-hierarchy/index.md)이다.
+같은 기능(`cte`)을 SQLite 3.49.1에서 실제로 돌린 글이 [CTE — 두 번 쓰는 중간 결과에 WITH 절로 이름 붙이는 방법](../../sql-basics/2026-10-07-cte-with-clause/index.md)와
+[재귀 CTE — 몇 단계인지 모르는 조직도를 한 질의로 조회하는 법](../../sql-basics/2026-10-07-recursive-cte-hierarchy/index.md)이다.
 
 | 항목 | Tibero 7.2.6 매뉴얼 | SQLite 3.49.1 |
 |---|---|---|

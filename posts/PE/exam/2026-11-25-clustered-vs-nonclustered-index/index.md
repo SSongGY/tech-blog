@@ -162,13 +162,13 @@ PostgreSQL의 인덱스 전용 스캔은 행 가시성 정보가 힙에만 있�
 클러스터드 키를 짧고 안정적으로 잡는 것이 테이블 전체 인덱스 설계의 출발점이다. 제품마다 기본 구조가
 다르므로(InnoDB는 항상 클러스터드, PostgreSQL은 항상 힙) 설계 전에 대상 DBMS의 저장 방식부터 확인한다.
 
-> 개념 정리: [인덱스 구조 비교 — B+트리, 해시, 비트맵](../../database/2026-10-26-index-structure-comparison/index.md)
+> 개념 정리: [인덱스 구조 비교 — B+트리, 해시, 비트맵은 각각 어떤 조회에 맞는가](../../database/2026-10-26-index-structure-comparison/index.md)
 >
-> 개념 정리: [클러스터드 인덱스와 인덱스 구성 테이블(IOT)](../../database/2026-11-25-clustered-index-and-index-organized-table/index.md)
+> 개념 정리: [클러스터드 인덱스와 인덱스 구성 테이블(IOT) — 행을 인덱스 안에 두는 구조와 보조 인덱스](../../database/2026-11-25-clustered-index-and-index-organized-table/index.md)
 >
-> 관련 글: [커버링 인덱스 — 테이블을 안 보고 끝내기](../../../Database/sql-basics/2026-10-14-covering-index-no-table-lookup/index.md)
+> 관련 글: [커버링 인덱스 — 표를 찾아가지 않고 인덱스만 읽어 빨라지는 이유](../../../Database/sql-basics/2026-10-14-covering-index-no-table-lookup/index.md)
 >
-> 관련 글: [UUID v4와 v7을 기본키로 넣으면 — 무작위 키가 B-Tree에 남기는 흔적](../../../Database/sqlite/2026-11-06-uuid-v4-v7-primary-key-btree/index.md)
+> 관련 글: [UUID v4와 v7을 기본키로 쓸 때의 차이 — 인덱스 공간과 커밋당 쓰는 페이지 수](../../../Database/sqlite/2026-11-06-uuid-v4-v7-primary-key-btree/index.md)
 
 끝
 

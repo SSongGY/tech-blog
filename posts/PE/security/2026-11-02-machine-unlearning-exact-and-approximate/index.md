@@ -179,9 +179,9 @@ ImageNet에서 요청 39건을 처리할 때 상위 5개 정확도가 19.45%p �
 - 차분 프라이버시는 인증 삭제의 **충분조건이지 필요조건이 아니다**
 - 맞바꾸는 축은 하나다: **보장이 강할수록 준비와 계산이 비싸다**
 
-> 기출 답안: [기출문제 — 모델 전도 공격](../../exam/2026-10-27-model-inversion-attack/index.md)
+> 기출 답안: [기출문제 — 모델 전도 공격이 복원하는 것과 대응 방안](../../exam/2026-10-27-model-inversion-attack/index.md)
 
-> 관련 개념: [차분 프라이버시 — 프라이버시 손실 매개변수 ε과 누적 손실](../2026-10-03-differential-privacy-epsilon-composition/index.md) · [멤버십 추론 공격과 학습 데이터 암기](../2026-10-13-membership-inference-memorization/index.md) · [적대적 머신러닝 공격 분류](../2026-10-13-adversarial-ml-attack-taxonomy/index.md)
+> 관련 개념: [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../2026-10-03-differential-privacy-epsilon-composition/index.md) · [멤버십 추론 공격과 학습 데이터 암기](../2026-10-13-membership-inference-memorization/index.md) · [적대적 머신러닝 공격 분류](../2026-10-13-adversarial-ml-attack-taxonomy/index.md)
 
 ## 참고 자료
 

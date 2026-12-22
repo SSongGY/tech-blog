@@ -137,7 +137,7 @@ RAG는 이 가운데 사전 적재 쪽 구현 하나이고, 컨텍스트 엔지�
 
 > 기출 답안: [기출문제 — 프롬프트 엔지니어링과 하네스 엔지니어링 비교](../../exam/2026-09-28-prompt-vs-harness-engineering/index.md)
 >
-> 관련 개념: [하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조](../2026-09-28-harness-engineering-guides-sensors/index.md)
+> 관련 개념: [하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치](../2026-09-28-harness-engineering-guides-sensors/index.md)
 
 ## 정리
 

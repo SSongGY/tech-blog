@@ -148,15 +148,15 @@ UEC 1.0(2025-06-11)은 이 문제를 규격으로 옮긴 것이다. 송신마다
 DCI 구간인지 가려내지 못하면 수만 개 가속기가 가장 느린 링크 하나를 기다린다. 개방 규격(UEC·UALink)이
 정착하면 벤더 종속을 줄일 수 있으나, 2025년 규격이라 장비 상호운용성은 도입 시점에 확인해야 한다.
 
-> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink·InfiniBand·RoCE](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
+> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink와 InfiniBand·RoCE가 나눠 맡는 연결 구간](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
 >
-> 개념 정리: [네트워크 가상화 — VLAN, VXLAN, 오버레이](../../network/2026-10-28-network-virtualization-vlan-vxlan/index.md)
+> 개념 정리: [네트워크 가상화 — VLAN의 한계 3가지와 VXLAN 오버레이가 이를 푸는 방식](../../network/2026-10-28-network-virtualization-vlan-vxlan/index.md)
 >
-> 개념 정리: [Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA](../../network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md)
+> 개념 정리: [Ultra Ethernet Transport(UET) — AI 학습망에서 패킷 손실을 허용하고 여러 경로로 나눠 보내는 이유](../../network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md)
 >
-> 개념 정리: [DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이](../../network/2026-12-21-data-center-interconnect-400zr-evpn-gateway/index.md)
+> 개념 정리: [DCI(Data Center Interconnect) — 떨어진 데이터센터를 400ZR 광 전송과 EVPN 게이트웨이로 잇는 방법](../../network/2026-12-21-data-center-interconnect-400zr-evpn-gateway/index.md)
 >
-> 관련 답안: [기출문제 — AI 데이터센터, 기존 데이터센터와 무엇이 다른가](../2026-10-08-ai-data-center-vs-traditional/index.md) · [기출문제 — AI 슈퍼컴퓨팅 플랫폼](../2026-09-30-ai-supercomputing-platform/index.md)
+> 관련 답안: [기출문제 — AI 데이터센터, 기존 데이터센터와 무엇이 다른가](../2026-10-08-ai-data-center-vs-traditional/index.md) · [기출문제 — AI 슈퍼컴퓨팅 플랫폼의 구성요소와 전통적 슈퍼컴퓨터·클라우드와의 차이](../2026-09-30-ai-supercomputing-platform/index.md)
 
 끝
 

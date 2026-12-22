@@ -150,9 +150,9 @@ Chandola 외는 맥락 아웃라이어를 **특정 맥락에서는 이상이지�
 - **검출 방식 2가지** — 점 이상 탐지로 환원(맥락 찾기 → 점 기법), 데이터 구조 모델링(기대값 예측 → 차이)
 - **설계의 쟁점** — 맥락이 모자라면 놓치거나 오탐이 쏟아지고, 넘치면 표본이 줄어 오탐이 는다
 
-> 기출 답안: [기출문제 — 아웃라이어의 개념, 노이즈와의 차이, 전역·맥락·군집 유형](../../exam/2026-11-27-outlier-noise-global-contextual-collective/index.md)
+> 기출 답안: [기출문제 — 아웃라이어(이상치)의 개념, 노이즈와의 차이, 전역·맥락·군집 유형](../../exam/2026-11-27-outlier-noise-global-contextual-collective/index.md)
 >
-> 관련 글: [강건 통계량 — 중앙값, MAD, 절사평균의 붕괴점](../2026-10-23-robust-statistics-breakdown-point/index.md)
+> 관련 글: [강건 통계량의 붕괴점 — 중앙값·MAD·절사평균이 이상치를 견디는 한계](../2026-10-23-robust-statistics-breakdown-point/index.md)
 
 ## 참고 자료
 

@@ -152,4 +152,4 @@ SQLite는 정렬할 때 `NULL`을 가장 작은 값으로 다룬다. 종료 사�
 - [SQLite SELECT — Compound Select Statements](https://www.sqlite.org/lang_select.html#compound_select_statements) — `UNION ALL`
 - [SQLite SELECT — The ORDER BY clause](https://www.sqlite.org/lang_select.html#the_order_by_clause) — 정렬할 때 `NULL`을 가장 작은 값으로 다룬다
 - [SQLite — Progress Handler Callbacks](https://www.sqlite.org/c3ref/progress_handler.html) — 명령 수를 세는 데 쓴 콜백
-- 같은 저장소: [SUM() OVER의 프레임 — ROWS와 RANGE](../2026-10-06-sum-over-frame-rows-range/index.md), [겹치는 구간 합치기](../2026-11-29-sql-merge-overlapping-intervals/index.md), [UNION과 UNION ALL](../2026-09-28-union-vs-union-all/index.md)
+- 같은 저장소: [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md), [겹치는 구간 합치기](../2026-11-29-sql-merge-overlapping-intervals/index.md), [UNION과 UNION ALL](../2026-09-28-union-vs-union-all/index.md)

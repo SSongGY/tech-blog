@@ -171,9 +171,9 @@ DB 밖에서 검사한다. 화면 입력 검증처럼 **사용자에게 빨리 �
 "제약이 걸려 있는데 이상한 데이터가 있다"는 문제가 생겼을 때 어느 계층의 누락인지를
 바로 좁힐 수 있다.
 
-> 개념 정리: [무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의](../../database/2026-11-02-integrity-constraints-four-kinds/index.md)
+> 개념 정리: [무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의가 각각 막는 값](../../database/2026-11-02-integrity-constraints-four-kinds/index.md)
 >
-> 기출 답안: [기출문제 — 정보모델링의 참조 무결성](../2026-10-26-referential-integrity-information-modeling/index.md)
+> 기출 답안: [기출문제 — 정보모델링의 참조 무결성: 구성요소 5가지와 위반 시 참조 동작](../2026-10-26-referential-integrity-information-modeling/index.md)
 
 끝
 

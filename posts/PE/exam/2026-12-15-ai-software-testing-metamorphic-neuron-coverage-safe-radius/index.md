@@ -231,15 +231,15 @@ AI 소프트웨어의 품질 보증은 기대 결과·코드 커버리지·경�
 맡으므로 하나로 나머지를 대신할 수 없고, 위험도에 맞춰 조합해 테스트 전략으로 묶어야
 한다.
 
-> 개념 정리: [메타모픽 테스트와 테스트 오라클 문제](../../software-engineering/2026-10-03-metamorphic-testing-test-oracle-problem/index.md)
+> 개념 정리: [메타모픽 테스트와 테스트 오라클 문제 — 정답을 모를 때 결과를 판정하는 방법](../../software-engineering/2026-10-03-metamorphic-testing-test-oracle-problem/index.md)
 >
 > 관련 답안: [AI 시스템 신뢰성과 메타모픽 테스트](../2026-10-03-metamorphic-testing-ai-systems/index.md)
 >
 > 개념 정리: [적대적 머신러닝 공격 분류](../../security/2026-10-13-adversarial-ml-attack-taxonomy/index.md)
 >
-> 개념 정리: [신경망 커버리지 척도 — 뉴런·임계값·부호 변경·값 변경·부호-부호 커버리지](../../software-engineering/2026-12-16-neural-network-coverage-criteria/index.md)
+> 개념 정리: [신경망 커버리지 척도 5가지 — AI 모델을 충분히 테스트했는지 무엇으로 재는가](../../software-engineering/2026-12-16-neural-network-coverage-criteria/index.md)
 >
-> 개념 정리: [최대 안전 반경(MSR)과 DNN 점별 강건성 검증](../../ai/2026-12-16-maximum-safe-radius-pointwise-robustness/index.md)
+> 개념 정리: [최대 안전 반경(MSR) — 입력이 얼마나 바뀌어도 신경망의 분류가 유지되는지 검증하는 방법](../../ai/2026-12-16-maximum-safe-radius-pointwise-robustness/index.md)
 
 끝
 

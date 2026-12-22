@@ -256,7 +256,7 @@ pMSE는 Snoke 등(2018)이 합성데이터의 **일반 유용성** 지표로 정
 
 > 개념 정리: [합성데이터 — 유용성과 안전성의 상충, 구별·연결·추론 위험도](../../data-analysis/2026-10-03-synthetic-data-utility-privacy-tradeoff/index.md)
 >
-> 개념 정리: [차분 프라이버시(Differential Privacy) — 프라이버시 손실 매개변수 ε과 누적 손실](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
+> 개념 정리: [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
 
 > 개념 정리: [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](../../data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md)
 

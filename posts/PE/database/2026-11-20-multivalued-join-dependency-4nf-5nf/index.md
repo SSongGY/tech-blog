@@ -16,7 +16,7 @@ topic_id: pe-287
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`normalization`)
-> - [정규화 1NF부터 BCNF까지](../2026-09-23-normalization-1nf-to-bcnf/index.md) — Python 3.13.5, SQLite 3.49.1, Windows 11
+> - [정규화 1NF부터 BCNF까지 — 단계마다 어떤 함수 종속을 없애는가](../2026-09-23-normalization-1nf-to-bcnf/index.md) — Python 3.13.5, SQLite 3.49.1, Windows 11
 <!-- related:end -->
 
 ## 들어가며
@@ -179,7 +179,7 @@ D 가 전부 d0 이라 상보 규칙으로 `A →→ D` 와 같은 `A →→ BC`
 - **검산**: 두 MVD 정의는 96만 회 일치, 규칙 6개는 반례 0, X →→ YZ ⇏ X →→ Y 는 반례 있음
 - **5NF 예**: 어느 둘로 나눠도 가짜 행 1개, 셋으로 나누면 정확히 복원
 
-> 기출 답안: [기출문제 — 제4정규형(4NF)](../../exam/2026-11-19-fourth-normal-form-multivalued-dependency/index.md) · 앞 단계: [정규화 1NF부터 BCNF까지](../2026-09-23-normalization-1nf-to-bcnf/index.md)
+> 기출 답안: [기출문제 — 제4정규형(4NF)의 정의와 BCNF에도 남는 중복을 없애는 분해 방법](../../exam/2026-11-19-fourth-normal-form-multivalued-dependency/index.md) · 앞 단계: [정규화 1NF부터 BCNF까지 — 단계마다 어떤 함수 종속을 없애는가](../2026-09-23-normalization-1nf-to-bcnf/index.md)
 
 ## 참고 자료
 

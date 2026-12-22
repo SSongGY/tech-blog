@@ -244,4 +244,4 @@ SQLite가 질의 중에 임시 인덱스(`AUTOMATIC COVERING INDEX`)를 만들�
 - [SQLite — Window Functions: Frame Specifications](https://www.sqlite.org/windowfunctions.html#frame_specifications) — `ROWS`와 `RANGE` 프레임의 차이, 프레임을 생략했을 때의 기본값(`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`)과 동점 행 처리
 - [SQLite — Built-in Scalar SQL Functions](https://www.sqlite.org/lang_corefunc.html#max_scalar) — 인자가 둘 이상인 `max(X,Y,...)`·`min(X,Y,...)`가 스칼라 함수로 동작한다
 - [SQLite — The Query Optimizer Overview: Automatic Indexes](https://www.sqlite.org/optoverview.html#autoindex) — 질의 중에 임시 인덱스를 만드는 조건
-- 같은 저장소: [겹치는 예약 구간을 하나로 합치기 — LAG 대신 누적 MAX로 끊는 자리 찾기](../2026-11-29-sql-merge-overlapping-intervals/index.md)(구간 겹침을 다른 방향에서 다룬 글), [재고자산 평가 — 선입선출과 가중평균이 이익을 가르는 자리](../../../Finance/statements/2026-10-12-inventory-cost-formula-fifo-average/index.md)(회계에서 본 선입선출)
+- 같은 저장소: [겹치는 예약 시간을 하나로 합치기 — 바로 앞 행의 끝과 비교하면 틀리는 이유](../2026-11-29-sql-merge-overlapping-intervals/index.md)(구간 겹침을 다른 방향에서 다룬 글), [재고자산 평가 — 선입선출과 가중평균에서 이익이 달라지는 이유](../../../Finance/statements/2026-10-12-inventory-cost-formula-fifo-average/index.md)(회계에서 본 선입선출)

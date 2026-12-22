@@ -237,8 +237,8 @@ verified: true
 **동의 화면·필터·로그·신고 워크플로라는 구현물로 내릴 것**이다. 자율 지침의 실효성은
 결국 시스템에 얼마나 내려갔는지로 판가름난다.
 
-> 개념 정리: [인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
-> 개념 정리: [AI 생성물 표시와 콘텐츠 출처·이력(C2PA)](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md)
+> 개념 정리: [인공지능 기본법과 EU AI법 비교 — 위험을 나누는 방식과 의무를 지는 주체](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
+> 개념 정리: [AI 생성물 표시 방법 — 워터마크·메타데이터·C2PA가 각각 끊기는 지점](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md)
 
 끝
 

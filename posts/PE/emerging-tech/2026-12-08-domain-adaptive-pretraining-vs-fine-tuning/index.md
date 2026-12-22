@@ -132,7 +132,7 @@ post-training을 지도 미세조정·거부 샘플링·DPO(Direct Preference Op
 최신성이 중요한 도메인은 주기적인 모델 업데이트가 필요하다는 고려사항(§3.2.3, 53쪽)과 체크리스트 3.4의
 모델 버전 관리 항목(61쪽)을 함께 준비한다.
 
-> 기출 답안: [공공기관 거대 언어 모델 도입 — 5가지 고려사항과 5가지 아키텍처](../../exam/2026-12-07-public-sector-llm-adoption-considerations-architectures/index.md) ·
+> 기출 답안: [기출문제 — 공공기관 거대 언어 모델(LLM) 도입 고려사항과 아키텍처 5가지](../../exam/2026-12-07-public-sector-llm-adoption-considerations-architectures/index.md) ·
 > [파인튜닝과 RAG, RLHF와 RAFT 학습 파이프라인 비교](../../exam/2026-10-13-finetuning-rag-rlhf-vs-raft/index.md)
 
 ## 정리
@@ -150,4 +150,4 @@ post-training을 지도 미세조정·거부 샘플링·DPO(Direct Preference Op
 - [공공부문 초거대 AI 도입·활용 가이드라인 2.0 (한국지능정보사회진흥원 자료실, 2025-04-16 게시)](https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99953&bcIdx=27985&parentSeq=27985) — 관련용어(3쪽), §1.1 학습 과정(7~8쪽), §3.2.2 유의사항(51쪽), §3.2.3 데이터 학습 방식·표 16(52~54쪽), 체크리스트 3.4(61쪽)
 - [Llama Team, AI @ Meta, The Llama 3 Herd of Models (arXiv:2407.21783)](https://arxiv.org/abs/2407.21783) — §2 개발 2단계(pre-training·post-training), §3.1.3 어닐링 데이터
 - [Kirkpatrick et al., Overcoming catastrophic forgetting in neural networks, PNAS 2017 (arXiv:1612.00796)](https://arxiv.org/abs/1612.00796) — 순차 학습에서의 파국적 망각
-- 같은 저장소: [매개변수 효율적 미세조정(PEFT)](../2026-10-13-peft-lora-adapter-prompt-tuning/index.md), [대규모 언어 모델(LLM)의 구조와 한계](../2026-10-14-llm-architecture-limits/index.md)
+- 같은 저장소: [매개변수 효율적 미세조정(PEFT)](../2026-10-13-peft-lora-adapter-prompt-tuning/index.md), [대규모 언어 모델(LLM)의 구조와 한계 — 비용과 환각이 생기는 지점](../2026-10-14-llm-architecture-limits/index.md)

@@ -211,11 +211,11 @@ LLM 서빙과 벡터 검색은 연산이 아니라 **메모리에서 먼저 막�
 
 > 관련 답안: [기출문제 — 어휘 검색과 의미 검색을 결합한 하이브리드 검색](../2026-09-22-hybrid-search-lexical-vector/index.md)
 
-> 개념 정리: [근사 최근접 이웃 탐색과 HNSW 색인 — 정확한 답을 포기하고 얻는 것](../../database/2026-09-22-approximate-nearest-neighbor-hnsw/index.md)
+> 개념 정리: [근사 최근접 이웃 탐색과 HNSW 색인 — 고차원 벡터에서 정확한 탐색 대신 근사를 쓰는 이유](../../database/2026-09-22-approximate-nearest-neighbor-hnsw/index.md)
 
 > 개념 정리: [벡터 양자화와 율-왜곡 이론 — 비트를 줄이면 무엇을 잃는가](../../data-analysis/2026-10-19-vector-quantization-rate-distortion/index.md)
 
-> 개념 정리: [KV 캐시 — 트랜스포머 추론의 메모리 병목](../../emerging-tech/2026-10-19-kv-cache-transformer-inference/index.md)
+> 개념 정리: [KV 캐시 — 트랜스포머 추론에서 문맥이 길수록 메모리가 느는 이유](../../emerging-tech/2026-10-19-kv-cache-transformer-inference/index.md)
 
 > 개념 정리: [존슨-린덴스트라우스 보조정리와 랜덤 투영 — 차원을 줄여도 거리가 남는 이유](../../data-analysis/2026-10-19-johnson-lindenstrauss-random-projection/index.md)
 

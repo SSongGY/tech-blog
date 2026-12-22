@@ -164,7 +164,7 @@ ln n이기 때문이다. 반대로 ε을 0.5에서 0.1로 줄이면 같은 n에�
 - 고려사항 5가지: p가 커야 이득, n은 질의 포함, 하한은 보수적이라 실측 병행,
   순위는 보장 안 됨, 희소 분포 우선 검토
 
-> 기출 답안: [기출문제 — 터보퀀트와 벡터 양자화](../../exam/2026-10-14-turboquant-vector-quantization/index.md)
+> 기출 답안: [기출문제 — 터보퀀트(TurboQuant), 벡터를 더 적은 비트로 저장하는 양자화 기법](../../exam/2026-10-14-turboquant-vector-quantization/index.md)
 
 ## 참고 자료
 

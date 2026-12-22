@@ -155,7 +155,7 @@ FODA 는 기존 요구 소통 수단인 **자료 흐름도의 한계**에서 출
 - 분석 절차 **5단계** — 수집·식별·분류·정의·검증
 - 자동차 예: 원시 128 → 구조 규칙 8 → requires 6
 
-> 함께 보기: [소프트웨어 제품계열 공학 — 도메인 공학과 애플리케이션 공학](../2026-11-24-software-product-line-engineering/index.md)
+> 함께 보기: [소프트웨어 제품계열 공학 — 도메인 공학과 애플리케이션 공학을 나누는 이유](../2026-11-24-software-product-line-engineering/index.md)
 >
 > 기출 답안: [기출문제 — 소프트웨어 제품계열(Product Line) 방법론의 개념·특징, 활용 기술과 고려사항](../../exam/2026-11-24-software-product-line-methodology/index.md)
 

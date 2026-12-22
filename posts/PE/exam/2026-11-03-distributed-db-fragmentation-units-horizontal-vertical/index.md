@@ -272,8 +272,8 @@ R = R₁ ⋈ R₂ ⋈ … ⋈ Rₙ
 분산 질의 비용을 비교할 수 있기 때문이다. **분할만 설계하고 할당을 뒤로 미루면 단위를
 고른 근거 자체가 비는 설계**가 된다.
 
-> 개념 정리: [분산 데이터베이스 — 투명성 6가지](../../database/2026-09-23-distributed-database-transparency/index.md)
-> 개념 정리: [속성 친화도 행렬과 결합 에너지 알고리즘 — 수직분할 설계](../../database/2026-11-05-vertical-partitioning-affinity-bond-energy/index.md)
+> 개념 정리: [분산 데이터베이스의 투명성 6가지 — 응용에게 무엇을 숨기는가](../../database/2026-09-23-distributed-database-transparency/index.md)
+> 개념 정리: [속성 친화도 행렬과 결합 에너지 알고리즘 — 테이블을 열 단위로 나눌 때 함께 둘 열을 정하는 방법](../../database/2026-11-05-vertical-partitioning-affinity-bond-energy/index.md)
 
 끝
 

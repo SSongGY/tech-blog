@@ -17,7 +17,7 @@ topic_id: db-009
 > **같은 기능을 다른 환경에서 다룬 글** (`null-semantics`)
 > - [COALESCE와 NULLIF — NULL을 다루는 두 함수](../sql-basics/2026-09-28-coalesce-nullif-null-handling/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [COUNT(*)와 COUNT(컬럼)이 다른 값을 내는 이유](../sql-basics/2026-10-02-count-star-vs-column-null/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [NULL 비교 — = NULL이 안 되는 이유](../sql-basics/2026-10-02-null-comparison-three-valued-logic/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [NULL 비교 — WHERE 컬럼 = NULL이 한 행도 찾지 못하는 이유](../sql-basics/2026-10-02-null-comparison-three-valued-logic/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며
@@ -174,7 +174,7 @@ Oracle 칸이 가장 크게 갈린다. 단일 컬럼 B-tree 인덱스에는 NULL
   반대로 `IS NULL`을 찾는 질의가 있으면 부분 인덱스로는 그 질의가 표를 훑게 된다(5-E).
 - **정렬 기본값에 기대지 않는다.** 오름차순에서 NULL이 SQLite는 앞, PostgreSQL은 뒤다. 페이지 경계가 이 위치로
   정해지는 목록이면 `NULLS FIRST`·`NULLS LAST`를 직접 적는다. SQLite는 3.30.0부터 이 문법을 받는다.
-  정렬 위치만 따로 다룬 글은 [ORDER BY — 다중 정렬과 NULL이 놓이는 자리](../sql-basics/2026-09-21-order-by-null-placement/index.md)다.
+  정렬 위치만 따로 다룬 글은 [ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리](../sql-basics/2026-09-21-order-by-null-placement/index.md)다.
 - **엔진을 옮길 때 `IS NULL` 질의의 실행계획을 다시 본다.** 같은 인덱스 정의라도 Oracle에서는 NULL 행이 인덱스에 없다.
 
 ## 정리

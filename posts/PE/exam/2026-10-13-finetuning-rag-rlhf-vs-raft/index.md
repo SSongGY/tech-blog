@@ -146,11 +146,11 @@ SFT·RAFT·LoRA 같은 지도학습 기반 적응을 우선 검토한다.
 
 > 관련 답안: [기출문제 — Advanced RAG와 Modular RAG 비교](../2026-10-08-advanced-rag-vs-modular-rag/index.md)
 
-> 개념 정리: [Modular RAG — 모듈·연산자 3계층과 흐름 패턴](../../emerging-tech/2026-10-09-modular-rag-operators-flow-patterns/index.md)
+> 개념 정리: [Modular RAG — 질문 종류마다 검색과 생성의 경로를 다르게 짜는 구조](../../emerging-tech/2026-10-09-modular-rag-operators-flow-patterns/index.md)
 
-> 개념 정리: [RLHF — 사람 피드백 강화학습의 SFT·보상 모델·PPO 3단계](../../emerging-tech/2026-10-13-rlhf-sft-reward-model-ppo/index.md)
+> 개념 정리: [RLHF(사람 피드백 강화학습) — 사람의 선호를 모델에 학습시키는 SFT·보상 모델·PPO 3단계](../../emerging-tech/2026-10-13-rlhf-sft-reward-model-ppo/index.md)
 
-> 개념 정리: [매개변수 효율적 미세조정(PEFT) — LoRA·어댑터·프롬프트 튜닝](../../emerging-tech/2026-10-13-peft-lora-adapter-prompt-tuning/index.md)
+> 개념 정리: [매개변수 효율적 미세조정(PEFT) — LoRA·어댑터·프롬프트 튜닝은 모델의 어디를 얼마나 학습하는가](../../emerging-tech/2026-10-13-peft-lora-adapter-prompt-tuning/index.md)
 
 끝
 

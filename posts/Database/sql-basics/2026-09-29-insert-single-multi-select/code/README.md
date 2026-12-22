@@ -1,4 +1,4 @@
-# 예제 코드 — INSERT — 단건, 다건, SELECT로 넣기
+# 예제 코드 — INSERT — 한 건, 여러 건, SELECT 결과로 넣는 방법
 
 메모리 DB에 회원 표 `member`와 가입 신청을 모아 둔 `signup_staging`을 만든다.
 두 표는 이름·이메일 컬럼의 **순서가 반대**다. 단건·다건 INSERT와 에러 두 가지를 본 뒤,

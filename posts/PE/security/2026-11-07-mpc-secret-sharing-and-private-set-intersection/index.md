@@ -131,9 +131,9 @@ NIST PEC 페이지는 PSI 변형으로 교집합 **크기만** 내는 것(PSO ca
 - **PSI** — 디피–헬먼 이중 마스킹: H(x)^ab = H(x)^ba.
 - **암기 단서** — "**덧셈은 혼자, 곱셈은 함께, 결과는 샌다.**"
 
-> 기출 답안: [기출문제 — 개인정보 보호 강화기술(PET): 정의·분류와 동형암호·차분 프라이버시·합성데이터 비교](../../exam/2026-11-07-privacy-enhancing-technologies-he-dp-synthetic/index.md)
+> 기출 답안: [기출문제 — 개인정보 보호 강화기술(PET)의 정의와 분류, 동형암호·차분 프라이버시·합성데이터 비교](../../exam/2026-11-07-privacy-enhancing-technologies-he-dp-synthetic/index.md)
 >
-> 함께 읽기: [동형암호 — 부분·준·완전 동형과 BGV·BFV·CKKS, 잡음과 부트스트래핑](../2026-11-07-homomorphic-encryption-bgv-bfv-ckks-bootstrapping/index.md)
+> 함께 읽기: [동형암호의 3분류와 BGV·BFV·CKKS — 연산 횟수가 제한되는 이유와 부트스트래핑](../2026-11-07-homomorphic-encryption-bgv-bfv-ckks-bootstrapping/index.md)
 
 ## 참고 자료
 

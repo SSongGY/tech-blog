@@ -117,7 +117,7 @@ topic_id: pe-032
 - **감시 및 통제는 시스템으로 받쳐야 한다.** 12개 통제 프로세스는 계획 대비 실적 데이터를 전제로 한다. 진척·원가·결함 데이터가
   WBS 코드로 모이지 않으면 통제 프로세스는 회의록만 남는다.
 
-> 기출 답안: [기출문제 — WBS 작성 방법](../../exam/2026-09-28-wbs-construction/index.md) · [기출문제 — PMC와 PMO](../../exam/2026-09-21-pmc-pmo/index.md)
+> 기출 답안: [기출문제 — WBS(작업 분할 구조)의 작성 절차와 규칙](../../exam/2026-09-28-wbs-construction/index.md) · [기출문제 — PMC와 PMO 비교, 사업관리를 외부에 맡기는 두 방식](../../exam/2026-09-21-pmc-pmo/index.md)
 >
 > 관련 개념: [WBS와 범위 기준선](../2026-09-29-wbs-scope-baseline-control-account/index.md)
 

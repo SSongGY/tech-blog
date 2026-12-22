@@ -169,7 +169,7 @@ EWIF는 전력 1kWh 생산에 드는 물로, 백서가 든 미국 평균은 1.8L
 
 > 기출 답안: [기출문제 — AI 데이터센터, 기존 데이터센터와 무엇이 다른가](../../exam/2026-10-08-ai-data-center-vs-traditional/index.md)
 >
-> 함께 볼 개념: [데이터센터 액체 냉각 — 콜드플레이트·액침과 ASHRAE 시설수 온도 등급](../2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
+> 함께 볼 개념: [데이터센터 액체 냉각 방식과 ASHRAE 시설수 온도 등급](../2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
 
 ## 정리
 

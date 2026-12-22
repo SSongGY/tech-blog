@@ -117,7 +117,7 @@ COCO 항목은 **필드 5가지**(식별자, `bbox`, `segmentation`, `area`·`is
 - RLE는 **열 우선, 첫 값은 0의 개수, 넓이는 홀수 번째 합**이다.
 - 키포인트는 **`v`가 0·1·2**이고 `num_keypoints`는 `v>0`의 개수다.
 
-> 기출 답안: [기출문제 — 이미지 데이터 어노테이션 유형과 기법](../../exam/2026-12-17-image-data-annotation-types/index.md)
+> 기출 답안: [기출문제 — 이미지 데이터 어노테이션(정답 라벨 붙이기)의 유형과 기법](../../exam/2026-12-17-image-data-annotation-types/index.md)
 
 ## 참고 자료
 

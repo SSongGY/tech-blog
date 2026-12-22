@@ -213,9 +213,9 @@ AI 디지털교과서는 교과서라는 이름을 달았지만 실체는 **공�
 
 > 관련 답안: [기출문제 — 개인정보보호를 위한 가명처리 기법](../2026-10-11-pseudonymization-techniques/index.md)
 >
-> 개념 정리: [멀티테넌트 SaaS의 테넌트 격리 모델과 요청-테넌트 매핑](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)
+> 개념 정리: [멀티테넌트 SaaS — 고객 간 격리 모델과 요청이 어느 고객의 것인지 가려내는 방법](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)
 >
-> 개념 정리: [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI의 분담](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)
+> 개념 정리: [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI가 각각 맡는 일](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)
 >
 > 개념 정리: [지능형 튜터링 시스템(ITS)과 적응형 학습 — 학습자 모델·지식 추적](../../ai/2026-12-09-intelligent-tutoring-system-knowledge-tracing/index.md)
 

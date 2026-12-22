@@ -273,7 +273,7 @@ topic_id: pe-190
 - 역외 사본 설계는 **5단계**: 등급 분류 → 근거 선택 → 고지·공개 → 보호조치·계약 →
   이원 설계. 결론은 **전부 보내거나 전부 두는 선택이 아니라 집합마다 가를 곳이 다르다**는 것
 
-> 기출 답안: [기출문제 — 데이터센터 입지 선정과 재해 대응](../../exam/2026-10-22-idc-site-selection-and-disaster-response/index.md)
+> 기출 답안: [기출문제 — 재난·전쟁에 대비한 데이터센터 위치 선정과 대응전략](../../exam/2026-10-22-idc-site-selection-and-disaster-response/index.md)
 
 ## 참고 자료
 

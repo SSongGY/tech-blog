@@ -15,7 +15,7 @@ topic_id: db-012
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`optimizer-hint`)
-> - [Tibero 7 옵티마이저 힌트 — 문법과 적용 확인](../tibero/2026-09-29-tibero7-optimizer-hints/index.md) — Tibero 7
+> - [Tibero 7 옵티마이저 힌트 — 쓰는 문법과 적용됐는지 확인하는 방법](../tibero/2026-09-29-tibero7-optimizer-hints/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
@@ -103,7 +103,7 @@ SQLite 문서는 `INDEXED BY`를 **성능 조정 수단이 아니라** 스키마
 
 힌트(1-b)와 `ANALYZE`(1-c)의 결과가 같다. 힌트가 고친 것은 **낡은 통계라는 원인이 아니라 증상**이다. 힌트를 붙이면 이 질의는
 빨라지지만 같은 통계를 보는 다른 질의는 그대로 느리고, 통계가 낡았다는 사실은 아무도 모르게 된다. 통계가 왜 틀어지는지는
-[옵티마이저가 틀린 계획을 고르는 이유 — 낡은 통계](../2026-09-30-optimizer-cost-stale-statistics/index.md)에서 다뤘다.
+[실행계획의 비용(cost)은 무엇을 세는 숫자인가](../2026-09-30-optimizer-cost-stale-statistics/index.md)에서 다뤘다.
 
 ### 확인 2 — 데이터가 바뀌어도 맞는가
 
@@ -173,7 +173,7 @@ TEXT 친화도가 숫자 5를 `'5'`로 바꿔 비교하지만, `+code = 5`는 �
 
 ## 다른 환경에서는
 
-같은 기능(`optimizer-hint`)을 Tibero 7.2.6 매뉴얼 기준으로 정리한 글이 [Tibero 7 옵티마이저 힌트 — 문법과 적용 확인](../tibero/2026-09-29-tibero7-optimizer-hints/index.md)이다.
+같은 기능(`optimizer-hint`)을 Tibero 7.2.6 매뉴얼 기준으로 정리한 글이 [Tibero 7 옵티마이저 힌트 — 쓰는 문법과 적용됐는지 확인하는 방법](../tibero/2026-09-29-tibero7-optimizer-hints/index.md)이다.
 세 확인이 Tibero에서는 어떻게 나타나는지를 매뉴얼 범위에서 적는다. Tibero 칸은 **실행 검증 없음**이다.
 
 | 확인 | SQLite 3.49.1 (실행 확인) | Tibero 7.2.6 (매뉴얼) |

@@ -153,7 +153,7 @@ DDT의 값이 전부 짝수인 것도 눈여겨볼 만하다. 입력 x와 x⊕Δ
 - **설계 대응 2축**: S-box 최댓값을 낮추고, 활성 S-box 수를 늘린다
 - 암기 단서: "**차선 · 선기 · 표 둘 · 식 둘**" — 차분은 선택, 선형은 기지, 표는 DDT·LAT, 식은 c/p와 1/ε²
 
-> 기출 답안: [기출문제 — 암호문 공격: 암호문 단독·기지 평문·선택 평문·선택 암호문](../../exam/2026-11-08-cryptanalysis-attack-models/index.md)
+> 기출 답안: [기출문제 — 암호문 공격의 4가지 모델: 암호문 단독·기지 평문·선택 평문·선택 암호문](../../exam/2026-11-08-cryptanalysis-attack-models/index.md)
 >
 > 함께 보기: [암호 안전성 정의 — IND-CPA·IND-CCA1·IND-CCA2와 의미론적 안전성](../2026-11-08-ind-cpa-cca-security-notions/index.md)
 

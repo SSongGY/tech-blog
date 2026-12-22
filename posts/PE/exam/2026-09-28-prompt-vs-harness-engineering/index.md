@@ -84,9 +84,9 @@ verified: true
   풀리지는 않으며, 지연·비용은 모델을 바꾸는 편이 쉬울 수 있다고 적는다. 성공 기준과 평가
   방법이 먼저 있어야 한다는 점은 두 기법에 공통이다.
 
-> 개념 정리: [하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
+> 개념 정리: [하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
 >
-> 개념 정리: [컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술](../../emerging-tech/2026-09-29-context-engineering-token-curation/index.md)
+> 개념 정리: [컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법](../../emerging-tech/2026-09-29-context-engineering-token-curation/index.md)
 
 끝
 

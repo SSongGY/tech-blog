@@ -161,7 +161,7 @@ The Prompt Report는 **프롬프트 엔지니어링**을 **사용하는 프롬�
 
 > 관련 답안: [기출문제 — 프롬프트 엔지니어링의 기술 요소와 활용 방안](../../exam/2026-12-08-prompt-engineering-elements-applications/index.md)
 >
-> 관련 개념: [컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술](../2026-09-29-context-engineering-token-curation/index.md), [ReAct — 추론과 행동을 번갈아 생성하는 LLM 에이전트 패턴](../2026-12-09-react-reasoning-acting-agent-pattern/index.md)
+> 관련 개념: [컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법](../2026-09-29-context-engineering-token-curation/index.md), [ReAct — 추론과 행동을 번갈아 생성하는 LLM 에이전트 패턴](../2026-12-09-react-reasoning-acting-agent-pattern/index.md)
 
 ## 참고 자료
 

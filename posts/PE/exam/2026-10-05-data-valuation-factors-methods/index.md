@@ -214,11 +214,11 @@ OECD는 수익 기반 평가가 데이터의 재사용성 때문에 미래 수�
 평가자의 판단이 아니라 데이터 카탈로그(보유 데이터의 목록과 설명을 모아 둔 시스템)·계보·품질 진단·동의 관리가 남긴 **기록**으로
 제시할 수 있을 때, 데이터 가치평가는 제3자가 다시 따라가 확인할 수 있는 결과가 된다.
 
-> 개념 정리: [ISO/IEC 5259 — 분석·머신러닝용 데이터 품질 표준 시리즈](../../data-analysis/2026-09-30-iso-iec-5259-data-quality-series/index.md)
+> 개념 정리: [ISO/IEC 5259 — 분석·머신러닝용 데이터 품질 표준 6개 문서의 역할과 품질 특성](../../data-analysis/2026-09-30-iso-iec-5259-data-quality-series/index.md)
 
 > 개념 정리: [데이터 가치평가 — 수익·원가·시장접근법과 데이터산업법 가치평가 제도](../../data-analysis/2026-10-05-data-valuation-income-cost-market-approach/index.md)
 
-> 개념 정리: [현금흐름할인(DCF) — 미래의 돈을 오늘 값으로](../../../Finance/valuation/2026-10-03-dcf-discount-rate-sensitivity/index.md)
+> 개념 정리: [현금흐름할인(DCF) — 할인율 1%p에 기업가치가 크게 달라지는 이유](../../../Finance/valuation/2026-10-03-dcf-discount-rate-sensitivity/index.md)
 
 끝
 

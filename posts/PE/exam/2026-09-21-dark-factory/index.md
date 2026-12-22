@@ -74,7 +74,7 @@ Level 3(MES, 제조 실행 시스템)과 Level 4(ERP, 전사적 자원 관리)�
 - **적용 범위를 공정 단위로 끊는다.** 공장 전체를 한 번에 무인화하는 대신
   변동이 작은 공정부터 무인으로 돌리고 넓히는 접근이 현실적이다.
 
-> 개념 정리: [다크 팩토리 — 무인화가 성립하기 위한 전제](../../emerging-tech/2026-09-21-dark-factory-prerequisites/index.md)
+> 개념 정리: [다크 팩토리 — 사람 없이 돌아가는 공장이 되려면 무엇이 갖춰져야 하는가](../../emerging-tech/2026-09-21-dark-factory-prerequisites/index.md)
 
 끝
 

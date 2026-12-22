@@ -138,4 +138,4 @@ OWASP의 PPE 페이지와 예제 2개(GitHub Actions 워크플로 변조, Jenkin
 - [OWASP CICD-SEC-5: Insufficient PBAC](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-05-Insufficient-PBAC)
 - [OWASP CICD-SEC-6: Insufficient Credential Hygiene](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-06-Insufficient-Credential-Hygiene)
 - [OWASP CICD-SEC-10: Insufficient Logging and Visibility](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-10-Insufficient-Logging-And-Visibility)
-- 같은 저장소: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../2026-11-21-devsecops-cicd-supply-chain-security/index.md), [SAST·DAST·SCA·퍼즈 테스트의 탐지 범위](../2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md), [공급망 보안과 제로트러스트 아키텍처](../../exam/2026-11-30-supply-chain-security-zero-trust-architecture/index.md)
+- 같은 저장소: [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../2026-11-21-devsecops-cicd-supply-chain-security/index.md), [SAST·DAST·SCA·퍼즈 테스트의 탐지 범위](../2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md), [공급망 보안과 제로트러스트 아키텍처](../../exam/2026-11-30-supply-chain-security-zero-trust-architecture/index.md)

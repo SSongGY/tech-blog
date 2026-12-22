@@ -166,7 +166,7 @@ AI RMF는 "무엇을 관리 활동으로 해야 하는가"의 틀이고, 600-1�
 
 > 기출 답안: [기출문제 — 국가 인공지능 윤리기준의 3대 원칙·10대 요건과 생성형 AI의 역기능](../../exam/2026-11-29-national-ai-ethics-standard-and-generative-ai-harms/index.md)
 >
-> 관련 글: [기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../../exam/2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md) · [AI 편향의 3가지 범주](../2026-10-29-nist-ai-bias-three-categories/index.md) · [AI 생성물 표시와 콘텐츠 출처·이력(C2PA)](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [EU 범용 AI 행동강령 — 투명성·저작권·안전보안 3개 장](../2026-11-20-eu-gpai-code-of-practice-three-chapters/index.md)
+> 관련 글: [기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../../exam/2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md) · [AI 편향의 3가지 범주](../2026-10-29-nist-ai-bias-three-categories/index.md) · [AI 생성물 표시 방법 — 워터마크·메타데이터·C2PA가 각각 끊기는 지점](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [EU 범용 AI 행동강령 — 투명성·저작권·안전보안 3개 장](../2026-11-20-eu-gpai-code-of-practice-three-chapters/index.md)
 
 ## 정리
 

@@ -100,7 +100,7 @@ QUIC 연결은 IP·포트가 아니라 **연결 ID**로 식별된다. RFC 9000�
 패킷 번호는 **단조 증가하고 재사용하지 않는다.** 재전송도 새 번호를 받으므로 "원본에 대한 ACK인지 재전송에 대한
 ACK인지" 모호함이 없다(§4.2). ACK 범위를 TCP SACK의 3개보다 많이 실을 수 있고(§4.5), 상대의 ACK 지연을 명시적으로
 보정해 RTT를 더 정확히 잰다(§4.6). 기본 혼잡 제어는 TCP NewReno와 비슷한 것이고, 송신자가 CUBIC 같은 다른 알고리즘을
-혼자 골라 쓸 수 있다(§7). 알고리즘 자체는 [TCP 혼잡 제어 — Reno·CUBIC·BBR](../2026-10-06-tcp-congestion-control-reno-cubic-bbr/index.md)에서 다뤘다.
+혼자 골라 쓸 수 있다(§7). 알고리즘 자체는 [TCP 혼잡 제어 알고리즘 비교 — Reno·CUBIC·BBR은 무엇을 신호로 삼는가](../2026-10-06-tcp-congestion-control-reno-cubic-bbr/index.md)에서 다뤘다.
 
 ## 도식
 

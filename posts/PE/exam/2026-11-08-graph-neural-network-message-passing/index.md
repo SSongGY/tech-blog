@@ -101,7 +101,7 @@ ConvGNN의 대표 3개가 이웃을 모으는 방식이 다르다.
 
 > 개념 정리: [그래프 신경망(GNN) — 메시지 전달 틀과 GCN·GAT·GraphSAGE의 집계 방식 비교](../../ai/2026-11-08-gnn-message-passing-gcn-gat-graphsage/index.md)
 >
-> 개념 정리: [시계열 딥러닝 예측 — LSTM·TCN·Transformer와 TFT의 입력 3종 분리](../../data-analysis/2026-10-27-time-series-deep-learning-tft-inputs/index.md)
+> 개념 정리: [시계열 딥러닝 예측 — LSTM·TCN·Transformer와 달리 TFT가 입력을 3종으로 나누는 이유](../../data-analysis/2026-10-27-time-series-deep-learning-tft-inputs/index.md)
 
 끝
 

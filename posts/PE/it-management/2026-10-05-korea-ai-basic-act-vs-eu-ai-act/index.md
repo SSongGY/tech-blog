@@ -148,7 +148,7 @@ EU는 AI 시스템을 개발해 자기 이름으로 시장에 내놓는 **제공
 
 > 기출 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능: 정의, 활용 영역, 사업자의 안전성·신뢰성 확보 활동](../../exam/2026-10-05-high-impact-ai-basic-act/index.md)
 
-> 함께 볼 글: [AI 시스템 영향평가 — ISO/IEC 42005와 기본권 영향평가](../2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
+> 함께 볼 글: [AI 시스템 영향평가 — ISO/IEC 42005 절차와 국내법·EU AI법이 요구하는 평가 항목](../2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
 
 ## 참고 자료
 

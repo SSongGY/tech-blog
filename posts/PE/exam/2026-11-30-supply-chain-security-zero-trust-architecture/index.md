@@ -209,11 +209,11 @@ SP 800-204D 구현 전략과 같은 방향).
 증거 데이터를 먼저 갖추고, 비인간 신원과 정책 엔진의 가용성을 설계에 넣는 것이다.
 
 > 개념 정리: [제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소](../../security/2026-10-08-zero-trust-architecture-nist-sp-800-207/index.md) ·
-> [DevSecOps와 CI/CD 파이프라인 공급망 보안](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md) ·
-> [공급망 보안과 SBOM — 목록이 막는 것과 못 막는 것](../../security/2026-10-12-sbom-supply-chain-limits/index.md) ·
-> [비인간 신원(NHI)과 워크로드 신원 관리](../../security/2026-09-28-non-human-identity-workload-identity/index.md) ·
+> [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md) ·
+> [공급망 보안과 SBOM — 소프트웨어 구성요소 목록만으로 막지 못하는 위협](../../security/2026-10-12-sbom-supply-chain-limits/index.md) ·
+> [비인간 신원(NHI)과 워크로드 신원 — 프로그램이 쓰는 키와 계정을 관리하는 방법](../../security/2026-09-28-non-human-identity-workload-identity/index.md) ·
 > [사이버보안 공급망 위험관리(C-SCRM) — NIST SP 800-161r1의 3계층과 핵심 실무](../../security/2026-12-01-c-scrm-nist-sp-800-161r1-levels-practices/index.md) ·
-> [SLSA 빌드 트랙 레벨과 출처 데이터(provenance)](../../security/2026-12-07-slsa-build-levels-provenance/index.md)
+> [SLSA 빌드 트랙 레벨과 출처 데이터 — 배포 파일이 어디서 어떻게 빌드됐는지 검증하는 방법](../../security/2026-12-07-slsa-build-levels-provenance/index.md)
 
 끝
 

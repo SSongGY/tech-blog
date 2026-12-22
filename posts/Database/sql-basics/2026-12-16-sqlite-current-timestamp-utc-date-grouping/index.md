@@ -137,4 +137,4 @@ SQLite 문서의 `DEFAULT` 절 설명은 이 값이 현재 **UTC** 날짜·시�
 - [SQLite — Date And Time Functions §3 Modifiers](https://www.sqlite.org/lang_datefunc.html#modifiers) — `NNN hours`, `localtime`(왼쪽 값을 UTC로 가정), `utc`
 - [SQLite — Date And Time Functions §5 Caveats And Bugs](https://www.sqlite.org/lang_datefunc.html#caveats_and_bugs) — 지역 시각 계산에 `localtime_r()`을 쓴다
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — `SCAN`과 `SEARCH`
-- 같은 저장소: [날짜와 시간 다루기 — 저장과 연산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — 함수를 씌운 컬럼도 인덱스를 타게](../2026-10-15-expression-index-function-on-column/index.md), [EXPLAIN QUERY PLAN 읽는 법](../2026-10-08-explain-query-plan-reading/index.md)
+- 같은 저장소: [날짜와 시간 다루기 — 저장과 연산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — lower(email)처럼 함수를 씌운 조건도 인덱스로 찾는 방법](../2026-10-15-expression-index-function-on-column/index.md), [EXPLAIN QUERY PLAN 읽는 법](../2026-10-08-explain-query-plan-reading/index.md)

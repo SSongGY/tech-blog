@@ -167,7 +167,7 @@ FDA 지침은 역방향 분석을 요구사항이 부족한 곳을 찾는 기법
 - 순방향에 링크가 없으면 **미구현·미검증**, 역방향에 없으면 **자체 파생·추적 오류·금도금** 중 하나다.
 - 관리 절차 **4단계** — 모델 정의 · 기록 · 점검 · 변경 시 갱신.
 
-> 기출 답안: [기출문제 — 요구사항 추적표(RTM)](../../exam/2026-12-02-requirements-traceability-matrix/index.md)
+> 기출 답안: [기출문제 — 요구사항 추적표(RTM)의 추적 방향과 활용](../../exam/2026-12-02-requirements-traceability-matrix/index.md)
 >
 > 관련 개념: [요구공학 — 도출부터 검증까지 4단계](../2026-09-18-requirements-engineering-four-phases/index.md)
 

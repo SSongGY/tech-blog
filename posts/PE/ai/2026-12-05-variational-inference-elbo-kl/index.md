@@ -160,7 +160,7 @@ q = N(0, 1)에서 표본 10개는 −2.84, 10만 개는 −3.4194로 닫힌 식 
 **④ 수렴은 국소 최적이다.** Blei 외는 ELBO가 일반적으로 볼록 함수가 아니어서 CAVI가 국소 최적까지만 수렴을 보장한다고 적는다(2.5절 초기화).
 초기값을 여러 개 두고 가장 큰 ELBO를 고르는 운영이 필요하다.
 
-> 기출 답안: [기출문제 — VAE(Variational AutoEncoder)](../../exam/2026-12-04-variational-autoencoder-elbo-reparameterization/index.md)
+> 기출 답안: [기출문제 — VAE(변분 오토인코더)의 구성요소와 학습 원리](../../exam/2026-12-04-variational-autoencoder-elbo-reparameterization/index.md)
 
 > 함께 보기: [오토인코더 기반 이상 탐지](../../data-analysis/2026-10-07-autoencoder-reconstruction-anomaly-detection/index.md)
 

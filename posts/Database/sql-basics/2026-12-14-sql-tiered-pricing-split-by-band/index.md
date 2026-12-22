@@ -145,4 +145,4 @@ min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty
 - [SQLite — max(X,Y,...)](https://www.sqlite.org/lang_corefunc.html#max_scalar) — 인자에 NULL이 있으면 NULL을 돌려준다
 - [SQLite — min(X,Y,...)](https://www.sqlite.org/lang_corefunc.html#min_scalar) — 최솟값 인자를 돌려준다(NULL 규칙은 적혀 있지 않음)
 - [SQLite — sum() and total()](https://www.sqlite.org/lang_aggfunc.html#sumunc) — NULL이 아닌 값만 더한다
-- 같은 저장소: [LEFT JOIN — 없는 쪽을 남기는 조인](../2026-09-23-left-join-basics/index.md), [COALESCE와 NULLIF](../2026-09-28-coalesce-nullif-null-handling/index.md), [BETWEEN과 IN](../2026-10-13-between-in-range-list/index.md), [스칼라 max와 집계 MAX](../2026-11-07-scalar-max-vs-aggregate-max/index.md)
+- 같은 저장소: [LEFT JOIN — 조건을 ON에 쓸 때와 WHERE에 쓸 때 결과가 다른 이유](../2026-09-23-left-join-basics/index.md), [COALESCE와 NULLIF](../2026-09-28-coalesce-nullif-null-handling/index.md), [BETWEEN과 IN](../2026-10-13-between-in-range-list/index.md), [스칼라 max와 집계 MAX](../2026-11-07-scalar-max-vs-aggregate-max/index.md)

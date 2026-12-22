@@ -128,6 +128,6 @@ RFC 8017 은 안전성의 전제를 **"n 을 법으로 e 제곱근을 구하는 
 - [RFC 8017, PKCS #1: RSA Cryptography Specifications Version 2.2 (2016-11)](https://www.rfc-editor.org/rfc/rfc8017.html) — §3.1·§3.2 키 정의와 λ(n), §3 CRT 표현의 비용 이점, §5.1.1~§5.2.2 기본 연산과 범위 검사, §7 OAEP 필수·PKCS1-v1_5 호환용, §7.1 e 제곱근 가정과 메시지 길이, §7.2 Bleichenbacher 공격, §8 PSS 필수
 - [RFC 8017 §5.1.2 RSADP](https://www.rfc-editor.org/rfc/rfc8017.html#section-5.1.2) — CRT 복호 단계 2b
 - [NIST SP 800-131A Rev.2, Transitioning the Use of Cryptographic Algorithms and Key Lengths (2019-03)](https://doi.org/10.6028/NIST.SP.800-131Ar2) — Table 2 서명 키 길이 승인 상태, Table 5 RSA 키 전송과 PKCS1-v1_5 패딩 금지 시점
-- [대칭키와 공개키 — 쓰임이 갈리는 지점](../2026-09-29-symmetric-vs-public-key-hybrid/index.md) — 같은 저장소에서 공개키를 키 확립과 서명에 쓰는 구조를 다룬 글
-- [공개키 기반구조(PKI)와 인증서 검증 경로](../2026-10-08-pki-certificate-path-validation-revocation/index.md) — RSA 서명이 인증서 체인에서 쓰이는 자리
+- [대칭키와 공개키 — 두 암호 방식의 차이와 함께 섞어 쓰는 이유](../2026-09-29-symmetric-vs-public-key-hybrid/index.md) — 같은 저장소에서 공개키를 키 확립과 서명에 쓰는 구조를 다룬 글
+- [공개키 기반구조(PKI)와 인증서 검증 — 검증 경로를 확인하고 폐기된 인증서를 걸러 내는 방법](../2026-10-08-pki-certificate-path-validation-revocation/index.md) — RSA 서명이 인증서 체인에서 쓰이는 자리
 - [대칭키와 공개키의 속도 차이는 몇 배인가](../../../Security/crypto/2026-11-03-openssl-speed-symmetric-vs-public-key/index.md) — openssl speed 로 RSA 서명·검증 속도를 잰 글

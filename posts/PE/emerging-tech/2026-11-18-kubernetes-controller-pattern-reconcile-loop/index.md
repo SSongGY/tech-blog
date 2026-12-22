@@ -130,7 +130,7 @@ Deployment의 `scale` 하위 자원만 고친다(기본 15초 주기, 허용 오
 - **안전 장치 3가지**: `resourceVersion`(409 충돌) · `observedGeneration` · `ownerReferences`
 - **연쇄 사례**: HPA → Deployment → ReplicaSet → 스케줄러·kubelet, 각 화살표가 객체 쓰기와 관찰
 
-> 기출 답안: [기출문제 — 쿠버네티스의 개념·주요 컴포넌트와 HPA](../../exam/2026-11-17-kubernetes-components-hpa/index.md)
+> 기출 답안: [기출문제 — 쿠버네티스의 개념·주요 컴포넌트와 파드 수를 자동으로 조절하는 HPA](../../exam/2026-11-17-kubernetes-components-hpa/index.md)
 
 ## 참고 자료
 

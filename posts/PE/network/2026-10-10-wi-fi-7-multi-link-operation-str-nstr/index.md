@@ -153,7 +153,7 @@ Carrascosa-Zamacois 외 2022 §II).
 - **전송 2가지** — STR이면 비동기(독립 접근, 이용률↑), NSTR이면 동기(시작·끝 맞춤, 이용률↓). 가르는 것은 **장치 내 간섭(IDC)**.
 - **구현 4가지** — MLSR·EMLSR·MLMR·EMLMR. 고려사항 키워드: STR 능력, 주파수 간격, 이웃 BSS 기아, 레거시 공정성.
 
-> 기출 답안: [기출문제 — Wi-Fi 7(IEEE 802.11be)](../../exam/2026-10-10-wi-fi-7-ieee-802-11be/index.md)
+> 기출 답안: [기출문제 — Wi-Fi 7(IEEE 802.11be)의 핵심 기술 6가지와 Wi-Fi 6과의 차이](../../exam/2026-10-10-wi-fi-7-ieee-802-11be/index.md)
 
 ## 참고 자료
 

@@ -166,7 +166,7 @@ DSA를 효율적으로 프로그래밍할 수 없고, 이식성과 효율 사이
 - **고려사항 5가지**: 영역 수명 · DSL 의존 · 범용 코드 혼입 · 접근 패턴 · 수직 통합
 - 정의 한 줄: **프로그래밍 가능하고 대개 튜링 완전하지만 한 응용 부류에 맞춘 프로세서 부류**
 
-> 기출 답안: [기출문제 — GPU와 TPU의 개념·비교, TPU 선택 이유와 효율성](../../exam/2026-10-29-gpu-tpu-architecture-and-efficiency/index.md)
+> 기출 답안: [기출문제 — GPU와 TPU의 차이, TPU를 선택하는 이유와 효율성](../../exam/2026-10-29-gpu-tpu-architecture-and-efficiency/index.md)
 
 ## 참고 자료
 

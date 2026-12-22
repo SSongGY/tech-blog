@@ -261,9 +261,9 @@ P3는 C를 2개 기다리는데 가용분이 0이고 P1·P2는 교착이라 영�
 - Need는 미래, **Request는 현재**. 안전 알고리즘과 탐지 알고리즘을 가르는 한 글자다
 - 복구는 **종료와 선점** 두 갈래. 종료 순서 기준 6가지, 선점은 희생자·되돌리기·기아 3가지
 
-> 관련 개념: [교착상태 4조건과 해결 기법](../2026-10-12-deadlock-conditions-bankers-algorithm/index.md) · [모니터와 조건 변수 — signal 의미론](../2026-10-26-monitor-condition-variable-signal-semantics/index.md)
+> 관련 개념: [교착상태 4조건과 해결 기법](../2026-10-12-deadlock-conditions-bankers-algorithm/index.md) · [모니터와 조건변수 — 대기를 if가 아니라 while로 쓰는 이유](../2026-10-26-monitor-condition-variable-signal-semantics/index.md)
 
-> 기출 답안: [기출문제 — 은행원 알고리즘](../../exam/2026-10-27-bankers-algorithm/index.md)
+> 기출 답안: [기출문제 — 은행가 알고리즘이 교착상태를 피하는 방법](../../exam/2026-10-27-bankers-algorithm/index.md)
 
 ## 참고 자료
 

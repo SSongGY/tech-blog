@@ -219,9 +219,9 @@ CSC가 직접 관리 계층을 만들기 어려우면 이 역할을 브로커에
 
 > 개념 정리: [멀티클라우드·하이브리드·인터클라우드·연합 클라우드 — ISO/IEC 5140의 다중 CSP 배치 모델](../../cloud/2026-12-11-multi-csp-deployment-models-iso-iec-5140/index.md) ·
 > [클라우드 상호운용성과 이식성 — ISO/IEC 19941의 5개 상호운용성 층과 데이터·애플리케이션 이식성](../../cloud/2026-12-11-cloud-interoperability-portability-iso-iec-19941/index.md) ·
-> [벤더 종속(Vendor Lock-in)](../../it-management/2026-11-05-vendor-lock-in/index.md) ·
+> [벤더 종속(Vendor Lock-in) — 다른 제품으로 옮기는 비용이 커지는 이유와 줄이는 방법](../../it-management/2026-11-05-vendor-lock-in/index.md) ·
 > [제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소](../../security/2026-10-08-zero-trust-architecture-nist-sp-800-207/index.md) ·
-> [서비스 메시 — 데이터 플레인과 컨트롤 플레인](../../emerging-tech/2026-11-03-service-mesh-data-plane-control-plane/index.md)
+> [서비스 메시 — 통신 기능을 프록시로 옮기는 구조와 서비스 코드에 남는 기능](../../emerging-tech/2026-11-03-service-mesh-data-plane-control-plane/index.md)
 
 끝
 

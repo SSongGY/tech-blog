@@ -115,9 +115,9 @@ verified: true
   원본 값을 그대로 저장할 유인이 생긴다. 집계치만 남기고 **원본은 관측 저장소에
   두지 않도록** 수집 설계 단계에서 끊는다.
 
-> 개념 정리: [ISO/IEC 25024 데이터 품질 측정 — 품질 측정원소와 측정함수](../../data-analysis/2026-10-25-iso-25024-data-quality-measurement-qme/index.md)
+> 개념 정리: [ISO/IEC 25024 데이터 품질 측정 — 품질특성을 지표 값으로 바꾸는 방법](../../data-analysis/2026-10-25-iso-25024-data-quality-measurement-qme/index.md)
 >
-> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
+> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그 — 데이터가 어디서 왔는지 자동으로 기록하는 방법](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
 
 끝
 

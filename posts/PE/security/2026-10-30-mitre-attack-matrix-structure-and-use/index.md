@@ -229,7 +229,7 @@ MITRE가 설계 문서에서 적는 것도 같은 취지다. 고수준 생애주
 - **귀속은 기법만으로 하지 않는다** — 여러 그룹이 같은 기법을 쓴다
 - **숫자를 쓸 때는 버전을 붙인다** — 반기 갱신이고, 전술 이름까지 바뀐다
 
-> 기출 답안: [기출문제 — TTPs(전술·기법·절차)](../../exam/2026-10-26-ttps-tactics-techniques-procedures/index.md)
+> 기출 답안: [기출문제 — TTPs(전술·기법·절차)의 3계층과 침해지표와의 차이](../../exam/2026-10-26-ttps-tactics-techniques-procedures/index.md)
 
 ## 참고 자료
 

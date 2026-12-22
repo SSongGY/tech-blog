@@ -62,7 +62,7 @@ RIP는 이웃이 계산한 거리에 비용을 더해 쓰므로 링크가 끊기
 3. **OSPF는 라우터 부담이 크다.** 모든 라우터가 영역의 데이터베이스를 보관하고 계산한다
 4. **루프 완화 설정을 확인한다.** RIP는 split horizon(배워 온 쪽으로는 그 경로를 다시 알리지 않음), poisoned reverse(배워 온 쪽에는 도달 불가로 알림), triggered update(바뀌면 주기를 기다리지 않고 알림) 3가지를 쓴다(§3.4)
 
-> 개념 정리: [라우팅 프로토콜 — 거리벡터와 링크상태](../../network/2026-09-28-routing-distance-vector-vs-link-state/index.md)
+> 개념 정리: [라우팅 프로토콜 — 거리벡터가 링크상태보다 느리게 수렴하는 이유](../../network/2026-09-28-routing-distance-vector-vs-link-state/index.md)
 
 끝
 

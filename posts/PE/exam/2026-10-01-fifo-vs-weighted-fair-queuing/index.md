@@ -223,8 +223,8 @@ GPS 근사를 보장한다. 따라서 망 설계에서는 두 방식 가운데 �
 FIFO와 AQM으로, 혼잡이 생기는 저속 병목 구간은 클래스 기반 WFQ와 우선순위 큐로** 구간에 따라
 배치하고 QoS 정책(트래픽 분류·가중치)을 조직의 서비스 수준 목표와 맞춰 관리해야 한다.
 
-> 개념 정리: [패킷 스케줄링 기법 — PQ·WRR·DRR·WFQ](../../network/2026-10-01-packet-scheduling-pq-wrr-drr-wfq/index.md)
-> · [능동 큐 관리(AQM) — RED와 CoDel](../../network/2026-10-01-active-queue-management-red-codel/index.md)
+> 개념 정리: [패킷 스케줄링 기법 — PQ·WRR·DRR·WFQ가 다음에 보낼 큐를 고르는 기준](../../network/2026-10-01-packet-scheduling-pq-wrr-drr-wfq/index.md)
+> · [능동 큐 관리(AQM) — RED와 CoDel이 큐가 차기 전에 패킷을 버리는 기준](../../network/2026-10-01-active-queue-management-red-codel/index.md)
 
 끝
 

@@ -167,7 +167,7 @@ def duration(self, r, years=HORIZON):
 
 전체 소스: [`code/`](code/) · 실행 기록: [`code/output.txt`](code/output.txt)
 
-> 듀레이션의 정의와 채권에서의 쓰임은 [채권 기초 — 표면금리·만기수익률·듀레이션](../2026-10-21-bond-coupon-ytm-duration/index.md)에 정리해 두었다.
+> 듀레이션의 정의와 채권에서의 쓰임은 [채권의 표면금리와 만기수익률이 다른 이유 — 듀레이션으로 가격 변동 폭 재기](../2026-10-21-bond-coupon-ytm-duration/index.md)에 정리해 두었다.
 
 ## 실무에서 주의할 점
 

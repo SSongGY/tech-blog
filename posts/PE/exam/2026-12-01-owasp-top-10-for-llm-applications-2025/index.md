@@ -195,7 +195,7 @@ OWASP LLM Top 10 2025판은 LLM이 고객 응대와 내부 업무에 깊이 들�
 
 > 개념 정리: [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../../security/2026-11-02-prompt-injection-defense-design/index.md)
 >
-> 개념 정리: [과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
+> 개념 정리: [과도한 에이전시(Excessive Agency) — AI 에이전트의 기능·권한·자율을 최소화하는 방법](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
 >
 > 개념 정리: [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](../../security/2026-12-01-system-prompt-leakage-controls-outside-llm/index.md)
 >
@@ -205,9 +205,9 @@ OWASP LLM Top 10 2025판은 LLM이 고객 응대와 내부 업무에 깊이 들�
 >
 > 개념 정리: [웹 취약점 — OWASP Top 10 분류와 대응](../../security/2026-10-29-owasp-top-10-categories-and-defenses/index.md)
 >
-> 개념 정리: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
+> 개념 정리: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
 >
-> 관련 답안: [기출문제 — 프롬프트 인젝션](../2026-10-27-prompt-injection/index.md)
+> 관련 답안: [기출문제 — 프롬프트 인젝션이 생기는 이유와 대응 방안](../2026-10-27-prompt-injection/index.md)
 >
 > 관련 답안: [기출문제 — AI 기반 소프트웨어 개발에 LLM을 도입할 때의 보안 위험과 대응 방안](../2026-11-23-llm-adoption-security-risks-in-software-development/index.md)
 

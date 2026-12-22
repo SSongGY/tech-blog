@@ -186,7 +186,7 @@ MTBF 와 MTTR 의 비율이 같으면 가용도가 같았다. 고장 횟수는 8
 - **가용도 식 1개**: MTBF / (MTBF + MTTR) — 비율이 같으면 같은 값, 횟수는 따로 본다
 - 암기 단서: "**직곱병보, 다수결은 반 넘어야 이득, 사슬은 약한 고리가 정한다**"
 
-> 기출 답안: [기출문제 — 가용성 보장: 결함 허용 시스템(FTS)과 고가용성(HA)의 구현 방법과 비교](../../exam/2026-11-03-fault-tolerant-system-vs-high-availability/index.md)
+> 기출 답안: [기출문제 — 가용성을 보장하는 결함 허용 시스템(FTS)과 고가용성(HA)의 구현 방법 비교](../../exam/2026-11-03-fault-tolerant-system-vs-high-availability/index.md)
 >
 > 관련 개념 글: [결함 허용 기법의 분류](../2026-11-05-fault-tolerance-error-detection-recovery-taxonomy/index.md) — 중복 구성이 오류를 숨기고 복구하는 방법
 

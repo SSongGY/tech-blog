@@ -160,7 +160,7 @@ U의 성능을 쓰되 U를 믿지 않는 것이 출발점이다. T만 쓰면 안
 
 > 기출 답안: [기출문제 — AI 보안: 사이버 공격 지원 위협과 자율성에 따른 통제 상실](../../exam/2026-10-01-ai-security-cyber-offense-loss-of-control/index.md)
 
-> 관련 글: [프런티어 AI 안전 프레임워크 — 역량 임계치와 안전장치로 배포를 정하는 구조](../2026-10-01-frontier-ai-safety-frameworks/index.md)
+> 관련 글: [프런티어 AI 안전 프레임워크 — 모델의 위험 역량을 재고 배포 여부를 정하는 구조](../2026-10-01-frontier-ai-safety-frameworks/index.md)
 
 ## 참고 자료
 

@@ -120,7 +120,7 @@ GovS 002는 인도를 **트랜치**(tranche) 단위로 나눈다. 트랜치는 �
    이어지는 절(§6.4.9)은 종료 뒤 별도 검토로 편익 실현을 평가하도록 한다. 프로그램을 닫을 때 편익이
    다 나오지 않았다고 실패로 판정하지 않는다.
 
-> 기출 답안: [기출문제 — IT 프로젝트 관리의 개념·프로세스와 프로젝트·프로그램·포트폴리오 관리 비교](../../exam/2026-12-08-it-project-program-portfolio-management/index.md)
+> 기출 답안: [기출문제 — IT 프로젝트 관리 프로세스와 프로그램·포트폴리오 관리 비교](../../exam/2026-12-08-it-project-program-portfolio-management/index.md)
 >
 > 함께 보기: [프로젝트 포트폴리오 관리(PPM) — 사업 선별·우선순위·균형](../2026-12-10-project-portfolio-management-selection-balance/index.md)
 

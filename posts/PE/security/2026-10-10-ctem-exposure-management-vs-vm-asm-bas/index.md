@@ -135,7 +135,7 @@ ASM과 BAS는 CTEM과 경쟁 관계가 아니라 **한 단계를 맡는 구성 �
 - **우선순위 입력 3가지** — CVSS(심각도)·EPSS(30일 악용 확률)·KEV(실제 악용) + 업무 영향.
 - **대응 4가지(NIST)** — 수용·완화·전가·회피. 패치 불가 노출은 완화·회피로 간다.
 
-> 기출 답안: [기출문제 — CTEM(지속적 위협 노출 관리)](../../exam/2026-10-10-continuous-threat-exposure-management/index.md)
+> 기출 답안: [기출문제 — CTEM(지속적 위협 노출 관리)의 5단계와 기존 취약점 관리와의 차이](../../exam/2026-10-10-continuous-threat-exposure-management/index.md)
 
 ## 참고 자료
 

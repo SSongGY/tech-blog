@@ -197,11 +197,11 @@ ISO/IEC 19086-1:2016은 SLA 관리 모범 사례(7장)를 **설계 → 평가·�
 전자상거래처럼 외부 결제 연동과 트래픽 급증이 있는 시스템은 **구간을 나눠 재고 책임 경계를 예외
 조항으로 적어 두는 것**이 SLA가 분쟁 대신 품질 개선에 쓰이게 하는 조건이다.
 
-> 개념 정리: [SLA·SLO·SLI와 서비스수준관리(SLM) — 재는 것, 목표, 그리고 계약](../../it-management/2026-10-19-sla-slo-sli-service-level-management/index.md)
+> 개념 정리: [SLA·SLO·SLI의 차이와 서비스수준관리(SLM) — 측정값·목표치·계약을 구분하는 기준](../../it-management/2026-10-19-sla-slo-sli-service-level-management/index.md)
 >
 > 지표 산술: [SLA 지표 설계와 측정 — 99.9%가 실제로 허용하는 장애 시간](../../it-management/2026-10-20-sla-metrics-design-and-measurement/index.md)
 >
-> 네트워크 지표: [IPPM 네트워크 성능 지표 — 단방향·왕복 지연, 패킷 손실, 지연 변이와 능동·수동 측정](../../network/2026-11-11-ippm-delay-loss-variation-metrics/index.md)
+> 네트워크 지표: [IPPM 네트워크 성능 지표 — 지연·손실·지연 변이를 누가 재도 같은 값이 나오게 정의하는 방법](../../network/2026-11-11-ippm-delay-loss-variation-metrics/index.md)
 
 끝
 

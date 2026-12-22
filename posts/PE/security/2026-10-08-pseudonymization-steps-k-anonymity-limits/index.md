@@ -163,7 +163,7 @@ k=4라도 30대 집합은 네 명이 모두 위암이라 누구인지 몰라도 
 | 쓰는 곳 | 빅데이터 분석 등 | 통계작성·과학적 연구·공익적 기록보존 등 | 불특정 제3자에게 공개할 때 원칙 (2022.4판) |
 
 차분 프라이버시는 표가 아니라 **질의 결과에 잡음을 넣는 방식**이라 위 세 모델과 축이 다르다.
-→ [차분 프라이버시 — ε과 누적 손실](../2026-10-03-differential-privacy-epsilon-composition/index.md)
+→ [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../2026-10-03-differential-privacy-epsilon-composition/index.md)
 
 ## 적용 시 고려사항
 

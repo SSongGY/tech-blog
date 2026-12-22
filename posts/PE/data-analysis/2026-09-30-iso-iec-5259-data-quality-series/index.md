@@ -144,7 +144,7 @@ ML에서는 두 가지가 달라진다. 첫째, 5259-2 서론이 적듯 데이�
 - 5259-3 생애주기 **8단계**(동기·명세·계획·획득·전처리·증강·제공·폐기), 5259-4 프레임워크 **4요소**(계획·평가·개선·검증).
 - 한 줄: **25012가 값 하나를 본다면, 5259는 데이터셋과 생애주기를 본다.**
 
-> 기출 답안: [기출문제 — 인공지능 학습용 데이터 품질관리](../../exam/2026-09-30-ai-training-data-quality-management/index.md)
+> 기출 답안: [기출문제 — 인공지능 학습용 데이터의 생애주기와 품질관리 원칙·범위·활동](../../exam/2026-09-30-ai-training-data-quality-management/index.md)
 >
 > 관련 개념: [SQuaRE 표준 체계](../../software-engineering/2026-09-22-square-standard-family-structure/index.md) — ISO/IEC 25012가 속한 품질 모델 부문
 

@@ -203,11 +203,11 @@ verified: true
 
 > 개념 정리: [데이터 가치평가 — 수익·원가·시장접근법과 데이터산업법 가치평가 제도](../../data-analysis/2026-10-05-data-valuation-income-cost-market-approach/index.md)
 >
-> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 체계](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
+> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
 >
-> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
+> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그 — 데이터가 어디서 왔는지 자동으로 기록하는 방법](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
 >
-> 개념 정리: [데이터 자산화 — 관리적 자산화와 재무적 자산화](../../data-analysis/2026-10-20-data-assetization-managerial-vs-financial/index.md)
+> 개념 정리: [데이터 자산화의 관리적·재무적 구분 — 데이터를 장부에 올리기 어려운 이유](../../data-analysis/2026-10-20-data-assetization-managerial-vs-financial/index.md)
 >
 > 개념 정리: [ISO/IEC 38505-1 데이터 거버넌스 — 데이터 책임 지도와 가치·위험·제약](../../it-management/2026-10-20-iso-iec-38505-1-data-accountability-map/index.md)
 >

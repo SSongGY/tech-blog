@@ -143,7 +143,7 @@ OECD는 데이터의 재사용성 때문에 미래 수익 흐름을 정확히 �
 
 > 기출 답안: [기출문제 — 데이터 가치평가의 평가 요인, 방법론, 객관성을 정하는 핵심변수](../../exam/2026-10-05-data-valuation-factors-methods/index.md)
 >
-> 관련 개념: [현금흐름할인(DCF) — 미래의 돈을 오늘 값으로](../../../Finance/valuation/2026-10-03-dcf-discount-rate-sensitivity/index.md)
+> 관련 개념: [현금흐름할인(DCF) — 할인율 1%p에 기업가치가 크게 달라지는 이유](../../../Finance/valuation/2026-10-03-dcf-discount-rate-sensitivity/index.md)
 
 ## 정리
 

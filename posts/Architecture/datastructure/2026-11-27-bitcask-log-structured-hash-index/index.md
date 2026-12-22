@@ -174,4 +174,4 @@ B-Tree가 "정렬된 구조를 디스크에 유지"한다면 Bitcask는 정렬�
 - [Justin Sheehy, David Smith — Bitcask: A Log-Structured Hash Table for Fast Key/Value Data (Basho Technologies, 2010-04-27)](https://riak.com/assets/bitcask-intro.pdf) — 디렉터리·활성 파일·keydir·병합·힌트 파일, keydir가 RAM에 들어가야 한다는 제약, API(`sync_on_put` 포함)
 - [basho/bitcask — src/bitcask_fileops.erl (develop 브랜치)](https://github.com/basho/bitcask/blob/develop/src/bitcask_fileops.erl) — 데이터 항목·힌트 항목의 비트 배치, CRC 범위
 - [basho/bitcask — include/bitcask.hrl (develop 브랜치)](https://github.com/basho/bitcask/blob/develop/include/bitcask.hrl) — `HEADER_SIZE` 14, `HINT_RECORD_SZ` 18, 묘비 값 정의
-- 같은 저장소: [LSM 트리 쓰기 증폭 — 크기 계층 압축과 레벨 압축을 직접 세어 보기](../../../Database/storage-engine/2026-11-08-lsm-compaction-write-amplification/index.md)
+- 같은 저장소: [LSM 트리에서 디스크 쓰기가 몇 배로 늘어나는 이유 — 레벨 압축과 크기 계층 압축 비교](../../../Database/storage-engine/2026-11-08-lsm-compaction-write-amplification/index.md)

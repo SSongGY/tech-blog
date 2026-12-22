@@ -153,9 +153,9 @@ SSDF는 툴체인(toolchain, 이어서 쓰는 개발 도구 묶음) 실천(PO.3)
 정하며, 자동화가 그 확인을 **매 변경마다 기록과 함께** 반복하게 만든다. 세 층이 함께 있어야
 보안성이 주장이 아니라 측정된 품질이 된다.
 
-> 개념 정리: [소프트웨어 개발 보안 — 시큐어 코딩과 SDL](../../software-engineering/2026-10-23-secure-coding-and-sdl/index.md)
+> 개념 정리: [소프트웨어 개발 보안 — 시큐어 코딩만으로 부족한 이유와 SDL](../../software-engineering/2026-10-23-secure-coding-and-sdl/index.md)
 
-> 개념 정리: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
+> 개념 정리: [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
 
 > 개념 정리: [애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계](../../security/2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md)
 

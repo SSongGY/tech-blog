@@ -169,9 +169,9 @@ PagedAttention 논문은 그 이전 시스템에서 할당한 KV 캐시 메모�
 - **낭비 제거는 별개 축**: 블록 단위 관리로 단편화와 중복을 없앤다
 - **대가는 공통**: 네 갈래 모두 품질이나 구조 변경을 대가로 낸다. 공짜는 없다
 
-> 개념 정리: [대규모 언어 모델(LLM)의 구조와 한계](../2026-10-14-llm-architecture-limits/index.md)
+> 개념 정리: [대규모 언어 모델(LLM)의 구조와 한계 — 비용과 환각이 생기는 지점](../2026-10-14-llm-architecture-limits/index.md)
 
-> 기출 답안: [기출문제 — 터보퀀트(TurboQuant) 벡터 양자화](../../exam/2026-10-14-turboquant-vector-quantization/index.md)
+> 기출 답안: [기출문제 — 터보퀀트(TurboQuant), 벡터를 더 적은 비트로 저장하는 양자화 기법](../../exam/2026-10-14-turboquant-vector-quantization/index.md)
 
 ## 참고 자료
 

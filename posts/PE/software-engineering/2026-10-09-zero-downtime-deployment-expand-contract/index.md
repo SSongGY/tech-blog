@@ -160,7 +160,7 @@ SRE Workbook의 카나리 장에서 판정을 자동화할 때의 조건을 추�
 
 > 개념 연결: [DevOps 파이프라인 구성요소와 DORA 지표 — 지표마다 재는 구간](../2026-10-03-devops-pipeline-dora-metrics/index.md) — 배포 뒤 변경 실패율·실패 배포 복구 시간을 재는 자리
 >
-> 개념 연결: [브랜치·병합 전략 — 트렁크 기반 개발과 기능 브랜치](../2026-10-06-branching-merging-strategy-trunk-feature/index.md)
+> 개념 연결: [브랜치·병합 전략 — 트렁크 기반 개발과 기능 브랜치는 무엇이 다른가](../2026-10-06-branching-merging-strategy-trunk-feature/index.md)
 
 > 기출 답안: [기출문제 — 소프트웨어 무중단 배포 방식: 롤링·블루그린·카나리](../../exam/2026-10-09-zero-downtime-deployment-strategies/index.md)
 

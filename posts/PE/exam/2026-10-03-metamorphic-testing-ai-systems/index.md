@@ -240,7 +240,7 @@ AI 시스템의 신뢰성 확보를 막는 것은 테스트 실행이 아니라 
 위반 시 결함 위치가 흐리므로, 오라클이 있는 부분의 전통적 테스트, 백투백·A/B 테스트와
 **역할을 나눠 조합할 때** AI 시스템 검증 체계의 한 축이 된다.
 
-> 개념 정리: [메타모픽 테스트와 테스트 오라클 문제](../../software-engineering/2026-10-03-metamorphic-testing-test-oracle-problem/index.md)
+> 개념 정리: [메타모픽 테스트와 테스트 오라클 문제 — 정답을 모를 때 결과를 판정하는 방법](../../software-engineering/2026-10-03-metamorphic-testing-test-oracle-problem/index.md)
 
 끝
 

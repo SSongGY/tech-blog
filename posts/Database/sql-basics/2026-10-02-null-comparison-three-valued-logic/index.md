@@ -156,7 +156,7 @@ topic_id: db-019
 `IS ?`는 값이 있으면 `=`과 같은 행을, NULL이면 `IS NULL`과 같은 행을 돌려준다.
 
 같은 원리로 `NOT IN` 목록에 NULL이 하나만 섞여도 결과가 통째로 비는데, 이 함정은
-[IN, EXISTS, NOT IN — 결과가 갈리는 지점](../2026-09-28-in-exists-not-in-null/index.md)에서 따로 다뤘다.
+[IN, EXISTS, NOT IN — NULL이 섞이면 NOT IN만 결과가 비는 이유](../2026-09-28-in-exists-not-in-null/index.md)에서 따로 다뤘다.
 
 ### 예상과 달랐던 결과 — 같은 조건이 CHECK에서는 통과한다
 

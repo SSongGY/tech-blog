@@ -153,10 +153,10 @@ OWASP 문서는 위험과 대응을 목록으로만 제시하고 단계에 대�
 - 대응 4가지 **권·검·분·기** — 권한 기반 저장소·분할, 데이터 검증·출처 인증, 결합 검토·분류 태깅, 감시·기록
 - 두 착각을 지운다: **벡터도 원문이다**(역전), **검색은 인가가 아니다**(권한 필터는 검색 전에)
 
-관련 개념 글: [시스템 프롬프트 유출 — 프롬프트를 보안 통제로 쓰지 않는 설계](../2026-12-01-system-prompt-leakage-controls-outside-llm/index.md) ·
+관련 개념 글: [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](../2026-12-01-system-prompt-leakage-controls-outside-llm/index.md) ·
 [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../2026-11-02-prompt-injection-defense-design/index.md)
 
-> 기출 답안: [기출문제 — OWASP Top 10 for LLM Applications 2025](../../exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md)
+> 기출 답안: [기출문제 — OWASP LLM Top 10(2025) 보안 위협과 기업의 활용 방안](../../exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md)
 
 ## 참고 자료
 

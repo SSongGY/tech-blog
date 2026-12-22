@@ -100,7 +100,7 @@ Java는 1.3부터 **동적 프록시**를 표준 API로 제공한다. `java.lang
 ①과 ④는 refactoring.guru가 단점으로 드는 "응답 지연"과 "코드 복잡도 증가"에 해당한다. ③은 Java SE 21
 API 문서의 프록시 클래스 정의("지정한 인터페이스 목록을 구현하는 클래스")에서 나온다.
 
-> 개념 정리: [GoF 디자인 패턴 23개의 3분류](../../software-engineering/2026-10-02-gof-design-patterns-three-purposes/index.md)
+> 개념 정리: [GoF 디자인 패턴 23개의 3분류 — 목적과 범위로 나누는 기준과 헷갈리는 패턴 구분](../../software-engineering/2026-10-02-gof-design-patterns-three-purposes/index.md)
 
 끝
 

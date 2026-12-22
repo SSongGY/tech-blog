@@ -112,9 +112,9 @@ Sawadogo와 Darmont는 데이터 레이크를 **모든 유형의 데이터를 �
 
 > 기출 답안: [데이터 레이크 아키텍처와 데이터 스웜프](../2026-10-13-data-lake-architecture-data-swamp/index.md)
 >
-> 개념 정리: [데이터 웨어하우스·데이터 레이크·레이크하우스](../../database/2026-10-06-dw-lake-lakehouse-schema-timing/index.md)
+> 개념 정리: [데이터 웨어하우스·데이터 레이크·레이크하우스 — 스키마를 언제 검사하느냐로 가르는 차이](../../database/2026-10-06-dw-lake-lakehouse-schema-timing/index.md)
 >
-> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
+> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그 — 데이터가 어디서 왔는지 자동으로 기록하는 방법](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
 
 끝
 

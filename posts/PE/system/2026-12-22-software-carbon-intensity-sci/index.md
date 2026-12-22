@@ -148,9 +148,9 @@ ML 학습, 백업·이중화·장애 조치 자원, 최종 사용자 기기까�
 - **행동 3가지**: 에너지 효율(E) · 탄소 인지(I) · 하드웨어 효율(M)
 - **배제 1가지**: 상쇄·REC(재생에너지 인증서)·PPA(전력 구매 계약) 등 시장 기반 수단은 I와 M에 넣지 않는다 — 비율이고, 상쇄로 낮출 수 없다
 
-> 관련 글: [온실가스 배출 산정 Scope 1·2·3 — GHG Protocol과 IFRS S2](../../it-management/2026-12-22-ghg-scope-1-2-3-accounting/index.md) · [데이터센터 효율 지표 — PUE·WUE와 ISO/IEC 30134 시리즈](../2026-10-08-data-center-pue-wue-iso-iec-30134/index.md)
+> 관련 글: [온실가스 배출 산정 Scope 1·2·3 — GHG Protocol이 배출을 나누고 계산하는 기준](../../it-management/2026-12-22-ghg-scope-1-2-3-accounting/index.md) · [데이터센터 전력·용수 효율 지표 — PUE·WUE와 ISO/IEC 30134](../2026-10-08-data-center-pue-wue-iso-iec-30134/index.md)
 >
-> 기출 답안: [기출문제 — ESG 경영의 정의·목표, 주요 지표, 목표 달성을 지원하는 정보기술](../../exam/2026-12-21-esg-management-indicators-it/index.md)
+> 기출 답안: [기출문제 — ESG 경영의 목표와 주요 지표, 이를 지원하는 정보기술](../../exam/2026-12-21-esg-management-indicators-it/index.md)
 
 ## 참고 자료
 

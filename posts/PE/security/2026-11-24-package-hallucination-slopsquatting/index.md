@@ -111,7 +111,7 @@ LLM이 코드를 쓰기 시작하면서 추측할 필요가 줄었다. 같은 �
 
 > 기출 답안: [기출문제 — AI 기반 소프트웨어 개발에 LLM을 도입할 때의 보안 위험과 대응 방안](../../exam/2026-11-23-llm-adoption-security-risks-in-software-development/index.md)
 >
-> 함께 보기: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../2026-11-21-devsecops-cicd-supply-chain-security/index.md)
+> 함께 보기: [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../2026-11-21-devsecops-cicd-supply-chain-security/index.md)
 
 ## 참고 자료
 

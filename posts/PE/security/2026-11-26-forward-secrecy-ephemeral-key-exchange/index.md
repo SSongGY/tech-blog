@@ -111,7 +111,7 @@ TLS 1.2 명세의 보안 분석 부록(RFC 5246 Appendix F.1.1.2)은 이 구조�
 
 > 기출 답안: [기출문제 — TLS 프로토콜 구조와 핸드셰이크, TLS 1.2 취약점과 TLS 1.3 개선 사항](../../exam/2026-11-25-tls-handshake-tls12-weaknesses-tls13/index.md)
 >
-> 함께 보기: [타원곡선 암호(ECC) — 점 덧셈과 스칼라 곱, ECDH·ECDSA를 작은 체에서 계산하기](../2026-11-22-ecc-point-addition-ecdh-ecdsa-small-field/index.md)
+> 함께 보기: [타원곡선 암호(ECC) — 점 덧셈부터 키 합의(ECDH)와 서명(ECDSA)까지 작은 수로 계산하기](../2026-11-22-ecc-point-addition-ecdh-ecdsa-small-field/index.md)
 
 ## 참고 자료
 

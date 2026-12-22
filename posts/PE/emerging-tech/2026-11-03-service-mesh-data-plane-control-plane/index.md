@@ -201,8 +201,8 @@ SP 800-204는 마이크로게이트웨이와 사이드카도 구별한다. 마�
 - **배치 방식 3가지**(SM-AR1~3): 프레임워크 내장 · 라이브러리 · 사이드카 프록시
 - **배포 권고 28건**(SM-DR1~28): 프록시 통신 · 인그레스 · 외부 접근 · 신원과 접근 · 모니터링 · 복원력 · CORS · 관리 권한의 8개 영역
 
-> 기출 답안: [기출문제 — 클라우드 네이티브 전환 사업의 TA와 AA, 역할 분담과 협업](../../exam/2026-10-29-ta-aa-role-split-and-collaboration/index.md)
-> · 관련 개념: [MSA — 분해 기준과 감당해야 할 비용](../../software-engineering/2026-09-22-msa-decomposition-and-cost/index.md), [제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소](../../security/2026-10-08-zero-trust-architecture-nist-sp-800-207/index.md)
+> 기출 답안: [기출문제 — 클라우드 네이티브 전환 사업에서 TA와 AA의 역할 분담과 협업 방안](../../exam/2026-10-29-ta-aa-role-split-and-collaboration/index.md)
+> · 관련 개념: [MSA — 서비스를 나누는 기준과 나눈 뒤 늘어나는 비용](../../software-engineering/2026-09-22-msa-decomposition-and-cost/index.md), [제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소](../../security/2026-10-08-zero-trust-architecture-nist-sp-800-207/index.md)
 
 ## 참고 자료
 

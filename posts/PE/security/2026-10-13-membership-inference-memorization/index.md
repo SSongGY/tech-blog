@@ -128,7 +128,7 @@ NIST는 차분 프라이버시(한 사람의 데이터가 들어가든 빠지든
 - **RAG 문서함과 시스템 프롬프트도 같은 위험에 놓인다.** NIST는 생성형 모델에서 학습 데이터뿐 아니라 RAG로 넣은 데이터베이스 행이나
   PDF 본문도 직접 요청으로 그대로 뽑아낼 수 있다고 적는다. 학습하지 않은 데이터라도 문맥에 넣으면 유출 대상이다.
 
-> 개념 정리: [차분 프라이버시(Differential Privacy) — 프라이버시 손실 매개변수 ε과 누적 손실](../2026-10-03-differential-privacy-epsilon-composition/index.md)
+> 개념 정리: [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../2026-10-03-differential-privacy-epsilon-composition/index.md)
 >
 > 개념 정리: [적대적 머신러닝 공격 분류 — 회피·오염·프라이버시·오용 허용](../2026-10-13-adversarial-ml-attack-taxonomy/index.md)
 >

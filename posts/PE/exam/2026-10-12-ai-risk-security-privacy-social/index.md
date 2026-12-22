@@ -250,11 +250,11 @@ AI 리스크는 발생 가능성과 피해 크기의 결합이라는 점에서 �
 
 > 관련 답안: [기출문제 — AI 보안: 사이버 공격 지원 위협과 자율성에 따른 통제 상실](../2026-10-01-ai-security-cyber-offense-loss-of-control/index.md)
 
-> 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능](../2026-10-05-high-impact-ai-basic-act/index.md)
+> 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능: 정의, 활용 영역, 사업자의 안전성·신뢰성 확보 활동](../2026-10-05-high-impact-ai-basic-act/index.md)
 
-> 개념 정리: [차분 프라이버시(Differential Privacy) — 프라이버시 손실 매개변수 ε과 누적 손실](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
+> 개념 정리: [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
 
-> 개념 정리: [AI 시스템 영향평가 — ISO/IEC 42005와 기본권 영향평가](../../it-management/2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
+> 개념 정리: [AI 시스템 영향평가 — ISO/IEC 42005 절차와 국내법·EU AI법이 요구하는 평가 항목](../../it-management/2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
 
 > 개념 정리: [적대적 머신러닝 공격 분류 — 회피·오염·프라이버시·오용 허용](../../security/2026-10-13-adversarial-ml-attack-taxonomy/index.md)
 

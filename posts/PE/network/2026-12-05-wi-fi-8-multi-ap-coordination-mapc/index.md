@@ -133,7 +133,7 @@ MAPC와 MLO의 결합은 작다. MLD에 딸린 각 AP가 **자기 MAPC 합의를
 - Co-TDMA **3단계**: 폴링(ICF/ICR) → 할당(트리거/CTS) → 반환
 - 빠진 것: **JT·Co-OFDMA**(동기 부담) — 다음 개정 후보
 
-> 기출 답안: [기출문제 — IEEE 802.11bn(UHR, Wi-Fi 8)](../../exam/2026-12-04-ieee-802-11bn-ultra-high-reliability/index.md)
+> 기출 답안: [기출문제 — IEEE 802.11bn(Wi-Fi 8)의 목표와 다중 AP 협력 기술](../../exam/2026-12-04-ieee-802-11bn-ultra-high-reliability/index.md)
 >
 > 관련 개념: [Wi-Fi 7 다중 링크 동작(MLO)](../2026-10-10-wi-fi-7-multi-link-operation-str-nstr/index.md) · [IEEE 802.11 DCF와 CSMA/CA](../2026-10-04-ieee-802-11-dcf-csma-ca/index.md)
 

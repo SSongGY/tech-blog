@@ -144,7 +144,7 @@ IDEF1X는 절차를 **Phase 0~4, 5단계**로 둔다. 0 착수, 1 엔터티 정�
 - 논리→물리 **4가지**: DBMS 선택, 이름 대응, 저장 구조, 접근 구조
 - ANSI/SPARC 3층(외부·개념·내부)은 작업 단계가 아니라 관점이다
 
-> 개념 정리: [정규화 1NF부터 BCNF까지](../2026-09-23-normalization-1nf-to-bcnf/index.md)
+> 개념 정리: [정규화 1NF부터 BCNF까지 — 단계마다 어떤 함수 종속을 없애는가](../2026-09-23-normalization-1nf-to-bcnf/index.md)
 
 ## 참고 자료
 

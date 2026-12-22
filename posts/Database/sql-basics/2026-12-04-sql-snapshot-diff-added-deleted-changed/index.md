@@ -176,4 +176,4 @@ LEFT-JOIN`은 `new_side` 한 행마다 `old_side`를 처음부터 훑는다는 �
 - [SQLite — Datatypes: Type Conversions Prior To Comparison](https://www.sqlite.org/datatype3.html#type_conversions_prior_to_comparison) — 비교 전에 친화도를 입히는 규칙
 - [SQLite — Datatypes: Sorting, Grouping and Compound SELECTs](https://www.sqlite.org/datatype3.html#sorting_grouping_and_compound_selects) — 집합 연산의 비교에는 친화도가 붙지 않는다는 규칙
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — 실행계획 출력 읽는 법
-- 같은 저장소: [RIGHT JOIN과 FULL OUTER JOIN](../2026-11-05-right-full-outer-join/index.md), [IS DISTINCT FROM — NULL을 안전하게 비교하기](../2026-11-12-sql-is-distinct-from-null-safe-compare/index.md), [INTERSECT와 EXCEPT](../2026-10-12-intersect-except-set-operators/index.md), [동적 타입과 친화도](../2026-10-06-sqlite-dynamic-typing-affinity/index.md)
+- 같은 저장소: [RIGHT JOIN과 FULL OUTER JOIN](../2026-11-05-right-full-outer-join/index.md), [두 표에서 바뀐 행을 찾을 때 NULL이 든 행이 빠지는 이유 — IS NOT과 IS DISTINCT FROM](../2026-11-12-sql-is-distinct-from-null-safe-compare/index.md), [INTERSECT와 EXCEPT](../2026-10-12-intersect-except-set-operators/index.md), [동적 타입과 친화도](../2026-10-06-sqlite-dynamic-typing-affinity/index.md)

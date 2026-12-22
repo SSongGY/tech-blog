@@ -141,7 +141,7 @@ pipe(7)는 응용이 특정 파이프 용량에 기대지 말라고 적는다. �
 
 > 기출 답안: [기출문제 — 프로세스 간 통신(IPC)의 개념·주요 기법·동기화](../../exam/2026-11-29-ipc-concepts-techniques-synchronization/index.md)
 >
-> 관련 글: [모니터와 조건변수 — 두 가지 시그널 의미론](../2026-10-26-monitor-condition-variable-signal-semantics/index.md) · [교착상태 4조건과 해결 기법](../2026-10-12-deadlock-conditions-bankers-algorithm/index.md)
+> 관련 글: [모니터와 조건변수 — 대기를 if가 아니라 while로 쓰는 이유](../2026-10-26-monitor-condition-variable-signal-semantics/index.md) · [교착상태 4조건과 해결 기법](../2026-10-12-deadlock-conditions-bankers-algorithm/index.md)
 
 ## 정리
 

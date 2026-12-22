@@ -235,13 +235,13 @@ PET는 데이터를 넘겨받는 쪽을 신뢰한다는 가정을 기술로 대�
 다르다. 그러므로 하나를 골라 끝내는 것이 아니라 위협 모델에 맞춰 조합하고, 매개변수와 검증 결과를
 정보시스템의 데이터 거버넌스 기록으로 남기는 것이 PET 도입의 핵심이다.
 
-> 개념 정리: [차분 프라이버시(Differential Privacy) — 프라이버시 손실 매개변수 ε과 누적 손실](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
+> 개념 정리: [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
 >
 > 개념 정리: [합성데이터 — 유용성과 안전성의 상충, 구별·연결·추론 위험도](../../data-analysis/2026-10-03-synthetic-data-utility-privacy-tradeoff/index.md)
 >
-> 개념 정리: [가명처리용 암호 기법 — 형태보존·순서보존·동형 암호가 분석에서 남기는 것과 새는 것](../../security/2026-10-12-pseudonymization-ope-fpe-he-leakage/index.md)
+> 개념 정리: [가명처리용 암호 기법 — 순서보존·형태보존·동형 암호의 암호문에서 드러나는 정보](../../security/2026-10-12-pseudonymization-ope-fpe-he-leakage/index.md)
 >
-> 개념 정리: [동형암호 — 부분·준·완전 동형과 BGV·BFV·CKKS, 잡음과 부트스트래핑](../../security/2026-11-07-homomorphic-encryption-bgv-bfv-ckks-bootstrapping/index.md)
+> 개념 정리: [동형암호의 3분류와 BGV·BFV·CKKS — 연산 횟수가 제한되는 이유와 부트스트래핑](../../security/2026-11-07-homomorphic-encryption-bgv-bfv-ckks-bootstrapping/index.md)
 >
 > 개념 정리: [다자간 연산(MPC)과 사설 교집합(PSI) — 입력을 숨긴 공동 계산](../../security/2026-11-07-mpc-secret-sharing-and-private-set-intersection/index.md)
 

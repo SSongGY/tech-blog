@@ -126,7 +126,7 @@ topic_id: pe-314
 - 배점은 **3유형·20점** 범위에서 조정, 넘으면 재정경제부장관 협의.
 - 가격 평점은 최저가 대비 비율이라, 낮은 입찰 하나가 다른 입찰자 사이의 순위를 바꿀 수 있다(계산 예 A·B).
 
-> 관련 기출 답안: [조달청 협상계약 제안서평가 세부기준 개정 내용과 대형 SW사업 전문평가제](../../exam/2026-11-30-pps-proposal-evaluation-revision-expert-evaluation/index.md), 개념 글: [정보화 사업 발주와 제안 평가](../2026-11-01-it-procurement-rfp-and-proposal-evaluation/index.md)
+> 관련 기출 답안: [조달청 협상계약 제안서평가 세부기준 개정 내용과 대형 SW사업 전문평가제](../../exam/2026-11-30-pps-proposal-evaluation-revision-expert-evaluation/index.md), 개념 글: [정보화 사업 발주와 제안 평가 — 과업 범위를 정하는 기준 문서가 바뀌는 지점](../2026-11-01-it-procurement-rfp-and-proposal-evaluation/index.md)
 
 ## 참고 자료
 

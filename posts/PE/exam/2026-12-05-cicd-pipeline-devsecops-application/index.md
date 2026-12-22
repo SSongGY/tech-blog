@@ -178,15 +178,15 @@ CI/CD 파이프라인의 DevSecOps는 보안 도구를 몇 개 끼워 넣는 일
 속도를 줄이지 않으면서 보안을 확보하는 길은 사람이 하던 확인을 파이프라인에 넘기고, 그 확인이 일어났다는 사실을
 기록으로 남기는 데 있다.
 
-> 개념 정리: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
+> 개념 정리: [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
 
 > 개념 정리: [애플리케이션 보안 시험 도구 — SAST·DAST·SCA·퍼즈 테스트의 탐지 범위와 한계](../../security/2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md)
 
-> 개념 정리: [공급망 보안과 SBOM — 목록이 막는 것과 못 막는 것](../../security/2026-10-12-sbom-supply-chain-limits/index.md)
+> 개념 정리: [공급망 보안과 SBOM — 소프트웨어 구성요소 목록만으로 막지 못하는 위협](../../security/2026-10-12-sbom-supply-chain-limits/index.md)
 
-> 개념 정리: [OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)](../../security/2026-12-06-owasp-cicd-top10-poisoned-pipeline-execution/index.md)
+> 개념 정리: [OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE) — 저장소 권한만으로 빌드가 조작되는 경로](../../security/2026-12-06-owasp-cicd-top10-poisoned-pipeline-execution/index.md)
 
-> 개념 정리: [SLSA 빌드 트랙 레벨과 출처 데이터(provenance)](../../security/2026-12-07-slsa-build-levels-provenance/index.md)
+> 개념 정리: [SLSA 빌드 트랙 레벨과 출처 데이터 — 배포 파일이 어디서 어떻게 빌드됐는지 검증하는 방법](../../security/2026-12-07-slsa-build-levels-provenance/index.md)
 
 끝
 

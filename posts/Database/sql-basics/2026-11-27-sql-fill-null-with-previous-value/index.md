@@ -216,4 +216,4 @@ SQLite 기본값은 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`이고, `
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `lag(expr, offset, default)`는 해당 행이 없을 때만 기본값을 돌려준다
 - [SQLite — Built-in Aggregate Functions: count(X)](https://www.sqlite.org/lang_aggfunc.html#count) — X가 NULL이 아닌 횟수를 센다
 - [SQLite — The SQLite Query Optimizer Overview](https://www.sqlite.org/optoverview.html) — 상관 부질의가 인덱스로 탐색 범위를 좁히는 방식
-- 같은 저장소: [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md), [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [시간 간격으로 세션 나누기 — 누적 SUM으로 번호 붙이기](../2026-11-19-sql-sessionize-by-time-gap/index.md)(같은 "누적 집계로 묶음 번호" 기법을 세션 나누기에 쓴 글)
+- 같은 저장소: [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md), [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [클릭 기록을 30분 간격으로 끊어 세션 번호를 붙이는 방법 — LAG와 누적 SUM](../2026-11-19-sql-sessionize-by-time-gap/index.md)(같은 "누적 집계로 묶음 번호" 기법을 세션 나누기에 쓴 글)

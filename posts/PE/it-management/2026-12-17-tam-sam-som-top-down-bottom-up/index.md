@@ -148,7 +148,7 @@ HubSpot이 제시하는 세 번째 방식(작년 매출 ÷ 작년 SAM로 구한 
 **④ 다시 계산할 시점을 정한다.** Salesforce는 숫자를 주기적으로 다시 보라고 권한다. 작년 점유율 방식은 직전 추정이
 있어야 하므로, 추정값과 그때의 가정을 함께 기록해 두어야 다음 해의 검산이 된다.
 
-> 기출 답안: [기출문제 — 시장 규모 추정 프레임워크 TAM-SAM-SOM](../../exam/2026-12-16-tam-sam-som-market-sizing/index.md)
+> 기출 답안: [기출문제 — TAM-SAM-SOM으로 시장 규모를 추정하는 방법](../../exam/2026-12-16-tam-sam-som-market-sizing/index.md)
 
 ## 정리
 

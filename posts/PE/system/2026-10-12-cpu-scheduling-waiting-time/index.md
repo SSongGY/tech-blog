@@ -189,7 +189,7 @@ P1 24·P2 3·P3 3에 할당량만 바꿔 돌렸다. 할당량이 커질수록 �
 - 교재 값 17·3·7·6.5·8.2와 RR 반환 15.7을 계산으로 확인했다. SJF 예제는 도착 시각을 쓰면 5다.
 - RR 할당량이 크면 FCFS가 되고, 작으면 문맥 교환이 늘며, 반환은 할당량에 단조롭지 않다 — 경험칙은 "실행 시간의 80%가 q보다 짧게".
 
-> 관련 개념: [프로세스 상태 전이 모델 — 5상태와 대기 큐](../2026-09-23-process-state-transition-model/index.md), [프로세스와 스레드 — 문맥 교환 비용](../2026-09-29-process-thread-context-switch-cost/index.md)
+> 관련 개념: [프로세스 상태 전이 모델 — 5상태와 준비 큐·대기 큐를 나누는 이유](../2026-09-23-process-state-transition-model/index.md), [프로세스와 스레드 — 스레드의 문맥 교환 비용이 더 작은 이유](../2026-09-29-process-thread-context-switch-cost/index.md)
 
 ## 참고 자료
 

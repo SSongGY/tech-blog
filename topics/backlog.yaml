@@ -56,7 +56,7 @@ topics:
     code: python
     status: done
   - id: db-004
-    title: "MVCC는 왜 읽기 잠금을 없앴고 무엇을 대가로 치르는가"
+    title: "MVCC는 왜 읽기 잠금을 없앴고 무엇을 대가로 치르는가 — SQLite WAL로 잰 비용"
     category: Database
     tags: [mvcc, undo, vacuum]
     feature: mvcc
@@ -65,7 +65,7 @@ topics:
     code: sql
     status: done
   - id: db-005
-    title: "데드락은 어떻게 만들어지고 DB는 누구를 죽이는가"
+    title: "데드락은 어떻게 만들어지고 SQLite는 누구에게 BUSY를 돌려주는가"
     category: Database
     tags: [deadlock, lock, wait-for-graph]
     feature: deadlock
@@ -91,7 +91,7 @@ topics:
     code: python
     status: done
   - id: db-008
-    title: "커서 기반 페이지네이션이 OFFSET을 이기는 지점"
+    title: "커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용"
     category: Database
     subcategory: sqlite
     tags: [pagination, offset, keyset]
@@ -110,7 +110,7 @@ topics:
     code: sql
     status: done
   - id: db-010
-    title: "파티셔닝이 항상 빨라지지 않는 이유"
+    title: "파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용"
     category: Database
     tags: [partition, pruning, global-index]
     feature: table-partitioning
@@ -129,7 +129,7 @@ topics:
     code: python
     status: done
   - id: db-012
-    title: "옵티마이저 힌트를 쓰기 전에 확인해야 할 3가지"
+    title: "옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마"
     category: Database
     tags: [hint, plan-stability, statistics]
     feature: optimizer-hint
@@ -156,7 +156,7 @@ topics:
     code: python
     status: done
   - id: be-003
-    title: "HTTP Keep-Alive를 껐다 켰을 때 실제로 달라지는 것"
+    title: "HTTP Keep-Alive를 켜면 연결 수와 걸리는 시간이 얼마나 달라지는가"
     category: Backend
     tags: [http, keep-alive, tcp]
     difficulty: 중급
@@ -164,7 +164,7 @@ topics:
     code: python
     status: done
   - id: be-004
-    title: "재시도에 지수 백오프와 지터가 둘 다 필요한 이유"
+    title: "재시도 간격을 늘려도 요청이 한꺼번에 몰리는 이유 — 지수 백오프와 지터"
     category: Backend
     tags: [retry, backoff, jitter, thundering-herd]
     difficulty: 중급
@@ -189,7 +189,7 @@ topics:
     code: python
     status: done
   - id: be-007
-    title: "낙관적 잠금과 비관적 잠금, 어느 쪽이 언제 싼가"
+    title: "낙관적 잠금과 비관적 잠금 — 충돌이 잦아질 때 처리 시간과 재시도가 어떻게 달라지는가"
     category: Backend
     tags: [locking, optimistic, version]
     difficulty: 중급
@@ -197,7 +197,7 @@ topics:
     code: python
     status: done
   - id: be-008
-    title: "캐시 스탬피드를 막는 세 가지 방법 비교"
+    title: "캐시가 만료되는 순간 원본에 요청이 몰리는 현상(캐시 스탬피드)을 막는 세 가지 방법"
     category: Backend
     tags: [cache, stampede, mutex, probabilistic]
     difficulty: 심화
@@ -205,7 +205,7 @@ topics:
     code: python
     status: done
   - id: be-009
-    title: "아웃박스 패턴 없이 이벤트가 유실되는 경로"
+    title: "주문은 저장됐는데 이벤트가 사라지는 이유 — 아웃박스 패턴으로 되살리는 방법"
     category: Backend
     subcategory: kafka
     tags: [outbox, transaction, kafka, dual-write]
@@ -224,7 +224,7 @@ topics:
 
   # ---------- Performance ----------
   - id: perf-001
-    title: "p99가 평균보다 훨씬 나쁜 이유 — 큐잉 이론 최소한"
+    title: "p99 응답시간이 평균보다 훨씬 긴 이유 — 서버 이용률과 처리 시간의 흔들림"
     category: Performance
     tags: [latency, percentile, queueing]
     difficulty: 중급
@@ -232,7 +232,7 @@ topics:
     code: python
     status: done
   - id: perf-002
-    title: "벤치마크가 거짓말하는 5가지 방식"
+    title: "벤치마크 결과가 실제와 다르게 나오는 다섯 가지 원인 — 준비부터 집계까지"
     category: Performance
     tags: [benchmark, warmup, measurement]
     difficulty: 중급
@@ -240,7 +240,7 @@ topics:
     code: python
     status: done
   - id: perf-003
-    title: "CPU 캐시 라인을 의식하면 같은 루프가 몇 배 빨라진다"
+    title: "계산량이 같은 루프가 순회 방향에 따라 몇 배 느려지는 이유 — CPU 캐시 라인과 거짓 공유"
     category: Performance
     tags: [cache-line, locality, false-sharing]
     difficulty: 심화
@@ -248,7 +248,7 @@ topics:
     code: c
     status: done
   - id: perf-004
-    title: "GC 로그에서 실제로 봐야 할 지표"
+    title: "Java 8 GC 로그에서 할당률과 승격률을 구해 다음 Full GC까지 남은 시간을 계산하는 방법"
     category: Performance
     subcategory: java
     tags: [gc, pause, allocation-rate]
@@ -295,7 +295,7 @@ topics:
     code: javascript
     status: done
   - id: lang-005
-    title: "async/await가 숨기고 있는 상태 머신"
+    title: "await를 적어도 코루틴이 멈추지 않는 이유 — 파이썬 async/await의 내부 동작"
     category: Language
     subcategory: python
     tags: [async, state-machine, coroutine]
@@ -334,7 +334,7 @@ topics:
     code: yaml
     status: todo
   - id: infra-004
-    title: "TLS 핸드셰이크에서 실제로 오가는 것"
+    title: "TLS 핸드셰이크에서 오가는 메시지를 openssl로 확인하는 방법"
     category: Infra
     subcategory: tls
     track: linux
@@ -380,7 +380,7 @@ topics:
     code: python
     status: done
   - id: arch-004
-    title: "모놀리스를 쪼개기 전에 확인할 경계 찾기"
+    title: "커밋 이력으로 서비스를 나눌 경계를 찾는 방법"
     category: Architecture
     tags: [microservice, bounded-context, coupling]
     difficulty: 중급
@@ -399,7 +399,7 @@ topics:
     code: python
     status: done
   - id: sec-002
-    title: "비밀번호 해시에 bcrypt/argon2를 쓰는 이유"
+    title: "비밀번호 해시에 bcrypt·argon2를 쓰는 이유"
     category: Security
     tags: [password, hash, bcrypt, argon2, salt]
     difficulty: 중급
@@ -407,7 +407,7 @@ topics:
     code: python
     status: done
   - id: sec-003
-    title: "JWT를 세션 대신 쓸 때 포기하는 것"
+    title: "JWT를 세션 대신 쓰면 로그아웃과 권한 회수가 바로 반영되지 않는 이유"
     category: Security
     tags: [jwt, session, revocation, stateless]
     difficulty: 중급
@@ -435,7 +435,7 @@ topics:
     code: shell
     status: done
   - id: tool-003
-    title: "플레임 그래프를 제대로 읽는 법"
+    title: "플레임 그래프 읽는 법 — 폭과 높이가 각각 무엇을 나타내는가"
     category: Tooling
     tags: [profiling, flamegraph, perf]
     difficulty: 중급
@@ -447,7 +447,7 @@ topics:
   # 실행 환경이 없으면 공식 매뉴얼 근거로만 쓰고 verification: manual-only 로 표시한다.
   # feature 키가 같은 다른 제품 글이 있으면 서로 링크하고 비교 절을 넣는다.
   - id: tb-001
-    title: "Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 튀는 순간"
+    title: "Tibero 7 시퀀스 — 만드는 방법과 번호가 건너뛰는 이유"
     category: Database
     subcategory: tibero
     track: product
@@ -460,7 +460,7 @@ topics:
     code: sql
     status: done
   - id: tb-002
-    title: "Tibero 7 계층 질의 — CONNECT BY와 순환 참조"
+    title: "Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법"
     category: Database
     subcategory: tibero
     track: product
@@ -473,7 +473,7 @@ topics:
     code: sql
     status: done
   - id: tb-003
-    title: "Tibero 7 분석 함수 — 윈도우 절을 정확히 쓰는 법"
+    title: "Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우"
     category: Database
     subcategory: tibero
     track: product
@@ -486,7 +486,7 @@ topics:
     code: sql
     status: done
   - id: tb-004
-    title: "Tibero 7 MERGE 문 — UPSERT를 한 문장으로"
+    title: "Tibero 7 MERGE 문 — 넣기·갱신·삭제를 한 문장에서 처리하는 순서"
     category: Database
     subcategory: tibero
     track: product
@@ -525,7 +525,7 @@ topics:
     code: sql
     status: done
   - id: tb-007
-    title: "Tibero 7 옵티마이저 힌트 — 문법과 적용 확인"
+    title: "Tibero 7 옵티마이저 힌트 — 쓰는 문법과 적용됐는지 확인하는 방법"
     category: Database
     subcategory: tibero
     track: product
@@ -590,7 +590,7 @@ topics:
     code: sql
     status: done
   - id: tb-012
-    title: "Tibero 7 딕셔너리 뷰 — 무엇을 어디서 찾는가"
+    title: "Tibero 7 딕셔너리 뷰 — 테이블·인덱스·제약 정보를 어느 뷰에서 찾는가"
     category: Database
     subcategory: tibero
     track: product
@@ -603,7 +603,7 @@ topics:
     code: sql
     status: done
   - id: tb-013
-    title: "Tibero 7 LOB — CLOB/BLOB 저장과 조회"
+    title: "Tibero 7 LOB — CLOB·BLOB 값이 저장되는 위치와 읽고 쓰는 방법"
     category: Database
     subcategory: tibero
     track: product
@@ -629,7 +629,7 @@ topics:
     code: sql
     status: done
   - id: tb-015
-    title: "Tibero 7 WITH 절 — CTE와 재귀 질의"
+    title: "Tibero 7 WITH 절 — 이름 붙인 부질의와 재귀 질의, SEARCH·CYCLE 절"
     category: Database
     subcategory: tibero
     track: product
@@ -642,7 +642,7 @@ topics:
     code: sql
     status: done
   - id: tb-016
-    title: "Tibero 7 페이징 — ROWNUM과 그 함정"
+    title: "Tibero 7 페이징 — ROWNUM이 정렬보다 먼저 붙는 이유와 OFFSET·FETCH"
     category: Database
     subcategory: tibero
     track: product
@@ -681,7 +681,7 @@ topics:
     code: sql
     status: done
   - id: tb-019
-    title: "Tibero 7 시노님 — 공용과 전용의 차이"
+    title: "Tibero 7 시노님 — 공용과 전용의 차이, 스키마 없는 이름을 찾는 순서"
     category: Database
     subcategory: tibero
     track: product
@@ -694,7 +694,7 @@ topics:
     code: sql
     status: done
   - id: tb-020
-    title: "Tibero 7 권한과 롤 — GRANT 체계 정리"
+    title: "Tibero 7 권한과 롤 — ADMIN OPTION과 GRANT OPTION의 회수 범위 차이"
     category: Database
     subcategory: tibero
     track: product
@@ -712,7 +712,7 @@ topics:
   # 분량 기준이 짧고(1,200~2,500자) 실행 검증이 쉬워 하루 편수를 받치는 트랙이다.
   # 이 트랙이 소진되면 daily_plan()이 하루 4편으로 자동 전환한다.
   - id: bas-001
-    title: "SELECT 기본 — 컬럼 고르기와 별칭"
+    title: "SELECT 기본 — 필요한 컬럼만 골라야 하는 이유와 별칭을 쓸 수 있는 자리"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -732,7 +732,7 @@ topics:
     code: python
     status: done
   - id: bas-003
-    title: "ORDER BY — 다중 정렬과 NULL이 놓이는 자리"
+    title: "ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -743,7 +743,7 @@ topics:
     code: python
     status: done
   - id: bas-004
-    title: "LIMIT과 OFFSET — 결과를 잘라내는 문법"
+    title: "LIMIT과 OFFSET — 뒤쪽 페이지로 갈수록 느려지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -754,7 +754,7 @@ topics:
     code: python
     status: done
   - id: bas-005
-    title: "DISTINCT — 중복 제거가 정렬을 부르는 이유"
+    title: "DISTINCT — 중복을 없앤 결과가 정렬된 것처럼 보이는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -764,7 +764,7 @@ topics:
     code: python
     status: done
   - id: bas-006
-    title: "GROUP BY와 집계 함수 — 묶는 기준 정하기"
+    title: "GROUP BY와 집계 함수 — NULL이 섞이면 개수와 평균이 달라지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -784,7 +784,7 @@ topics:
     code: python
     status: done
   - id: bas-008
-    title: "INNER JOIN — 두 테이블을 잇는 기본"
+    title: "INNER JOIN — 두 테이블을 합치면 결과 행 수가 어떻게 정해지는가"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -794,7 +794,7 @@ topics:
     code: python
     status: done
   - id: bas-009
-    title: "LEFT JOIN — 없는 쪽을 남기는 조인"
+    title: "LEFT JOIN — 조건을 ON에 쓸 때와 WHERE에 쓸 때 결과가 다른 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -814,7 +814,7 @@ topics:
     code: python
     status: done
   - id: bas-011
-    title: "서브쿼리 세 가지 — 스칼라, 인라인 뷰, 상관"
+    title: "서브쿼리 세 가지 — 스칼라, 인라인 뷰, 상관 서브쿼리의 차이"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -825,7 +825,7 @@ topics:
     code: python
     status: done
   - id: bas-012
-    title: "IN, EXISTS, NOT IN — 결과가 갈리는 지점"
+    title: "IN, EXISTS, NOT IN — NULL이 섞이면 NOT IN만 결과가 비는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -846,7 +846,7 @@ topics:
     code: python
     status: done
   - id: bas-014
-    title: "CASE WHEN — 조건부 값과 피벗"
+    title: "CASE WHEN — 조건에 따라 값을 바꾸고 행을 열로 돌리는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -867,7 +867,7 @@ topics:
     code: python
     status: done
   - id: bas-016
-    title: "INSERT — 단건, 다건, SELECT로 넣기"
+    title: "INSERT — 한 건, 여러 건, SELECT 결과로 넣는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -877,7 +877,7 @@ topics:
     code: python
     status: done
   - id: bas-017
-    title: "UPDATE — 조건 없는 UPDATE를 막는 습관"
+    title: "UPDATE — 잘못 바꾼 행을 확정하기 전에 알아채고 되돌리는 절차"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -897,7 +897,7 @@ topics:
     code: python
     status: done
   - id: bas-019
-    title: "CREATE TABLE — 타입과 기본 제약조건"
+    title: "CREATE TABLE — 타입과 제약조건이 막는 값과 통과시키는 값"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -908,7 +908,7 @@ topics:
     code: python
     status: done
   - id: bas-020
-    title: "ALTER TABLE — 컬럼을 바꿀 때의 제약"
+    title: "ALTER TABLE — SQLite에서 바로 되는 변경과 표를 다시 만들어야 하는 변경"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -918,7 +918,7 @@ topics:
     code: python
     status: done
   - id: bas-021
-    title: "VIEW — 만들고 쓰는 법, 그리고 한계"
+    title: "VIEW — 조회 문장에 이름을 붙여 쓰는 법과 뷰로 할 수 없는 일"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -929,7 +929,7 @@ topics:
     code: python
     status: done
   - id: bas-022
-    title: "트랜잭션 기본 — COMMIT, ROLLBACK, SAVEPOINT"
+    title: "트랜잭션 기본 — COMMIT, ROLLBACK, SAVEPOINT로 저장하고 되돌리는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -961,7 +961,7 @@ topics:
     code: python
     status: done
   - id: bas-025
-    title: "숫자 타입과 반올림 — 돈을 다룰 때"
+    title: "숫자 타입과 반올림 — 금액을 실수로 저장하면 계산이 어긋나는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -986,7 +986,7 @@ topics:
     code: none
     status: done
   - id: pe-002
-    title: "소프트웨어 아키텍처 4+1 뷰"
+    title: "소프트웨어 아키텍처 4+1 뷰 — 보는 사람에 따라 설계 그림을 나누는 기준"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1006,7 +1006,7 @@ topics:
     code: none
     status: done
   - id: pe-004
-    title: "테스트 레벨과 테스트 기법 분류"
+    title: "테스트 레벨 5개와 테스트 기법 3분류 — 무엇을 대상으로, 무엇을 근거로 시험하는가"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1016,7 +1016,7 @@ topics:
     code: none
     status: done
   - id: pe-005
-    title: "형상관리 — 4대 활동과 베이스라인"
+    title: "형상관리 — 4대 활동과 승인된 상태를 정하는 베이스라인"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1026,7 +1026,7 @@ topics:
     code: none
     status: done
   - id: pe-006
-    title: "CMMI 성숙도 5단계와 프로세스 영역"
+    title: "CMMI 성숙도 레벨과 프랙티스 영역 — 0단계부터 5단계까지"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1046,7 +1046,7 @@ topics:
     code: none
     status: done
   - id: pe-008
-    title: "MSA — 분해 기준과 감당해야 할 비용"
+    title: "MSA — 서비스를 나누는 기준과 나눈 뒤 늘어나는 비용"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1056,7 +1056,7 @@ topics:
     code: none
     status: done
   - id: pe-009
-    title: "정규화 1NF부터 BCNF까지"
+    title: "정규화 1NF부터 BCNF까지 — 단계마다 어떤 함수 종속을 없애는가"
     category: PE
     subcategory: database
     track: pe
@@ -1066,7 +1066,7 @@ topics:
     code: none
     status: done
   - id: pe-010
-    title: "트랜잭션 ACID와 격리 수준"
+    title: "트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식"
     category: PE
     subcategory: database
     track: pe
@@ -1076,7 +1076,7 @@ topics:
     code: none
     status: done
   - id: pe-011
-    title: "분산 데이터베이스 — 투명성 6가지"
+    title: "분산 데이터베이스의 투명성 6가지 — 응용에게 무엇을 숨기는가"
     category: PE
     subcategory: database
     track: pe
@@ -1086,7 +1086,7 @@ topics:
     code: none
     status: done
   - id: pe-012
-    title: "데이터 모델링 3단계 — 개념·논리·물리"
+    title: "데이터 모델링 3단계 — 개념·논리·물리로 넘어갈 때 정하는 것"
     category: PE
     subcategory: database
     track: pe
@@ -1116,7 +1116,7 @@ topics:
     code: none
     status: done
   - id: pe-016
-    title: "라우팅 프로토콜 — 거리벡터와 링크상태"
+    title: "라우팅 프로토콜 — 거리벡터가 링크상태보다 느리게 수렴하는 이유"
     category: PE
     subcategory: network
     track: pe
@@ -1126,7 +1126,7 @@ topics:
     code: none
     status: done
   - id: pe-017
-    title: "SDN과 NFV — 제어와 데이터 평면 분리"
+    title: "SDN과 NFV — 제어 평면 분리와 네트워크 기능 가상화의 차이"
     category: PE
     subcategory: network
     track: pe
@@ -1136,7 +1136,7 @@ topics:
     code: none
     status: done
   - id: pe-018
-    title: "대칭키와 공개키 — 쓰임이 갈리는 지점"
+    title: "대칭키와 공개키 — 두 암호 방식의 차이와 함께 섞어 쓰는 이유"
     category: PE
     subcategory: security
     track: pe
@@ -1146,7 +1146,7 @@ topics:
     code: none
     status: done
   - id: pe-020
-    title: "접근통제 모델 — DAC, MAC, RBAC, ABAC"
+    title: "접근통제 모델 DAC·MAC·RBAC·ABAC — 무엇을 보고 판단하고 누가 권한을 정하는가"
     category: PE
     subcategory: security
     track: pe
@@ -1166,7 +1166,7 @@ topics:
     code: none
     status: done
   - id: pe-024
-    title: "프로세스와 스레드 — 문맥 교환 비용"
+    title: "프로세스와 스레드 — 스레드의 문맥 교환 비용이 더 작은 이유"
     category: PE
     subcategory: system
     track: pe
@@ -1176,7 +1176,7 @@ topics:
     code: none
     status: done
   - id: pe-028
-    title: "클라우드 서비스 모델과 책임 공유"
+    title: "클라우드 서비스 모델과 책임 공유 — IaaS·PaaS·SaaS에서 이용자에게 끝까지 남는 책임"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -1186,7 +1186,7 @@ topics:
     code: none
     status: done
   - id: pe-029
-    title: "컨테이너와 가상머신 — 격리 수준의 차이"
+    title: "컨테이너와 가상머신 — 무엇을 공유하고 어디에서 격리되는가"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -1196,7 +1196,7 @@ topics:
     code: none
     status: done
   - id: pe-030
-    title: "블록체인 합의 알고리즘 — PoW, PoS, PBFT"
+    title: "블록체인 합의 알고리즘 — PoW·PoS·PBFT는 누가 블록을 내고 언제 거래가 확정되는가"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -1206,7 +1206,7 @@ topics:
     code: none
     status: done
   - id: pe-031
-    title: "머신러닝 모델 평가 지표"
+    title: "머신러닝 모델 평가 지표 — 정확도가 높아도 쓸모없는 모델을 정밀도와 재현율로 가려내는 법"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -1216,7 +1216,7 @@ topics:
     code: none
     status: done
   - id: pe-032
-    title: "PMBOK 지식 영역과 프로세스 그룹"
+    title: "PMBOK 지식 영역과 프로세스 그룹 — 6판의 49개 프로세스와 7판·8판에서 바뀐 구조"
     category: PE
     subcategory: it-management
     track: pe
@@ -1541,7 +1541,7 @@ topics:
     code: shell
     status: todo
   - id: lx-006
-    title: "grep — 로그에서 원하는 줄만 뽑기"
+    title: "grep — 로그에서 원하는 줄과 그 앞뒤 줄을 함께 뽑는 방법"
     category: Linux
     subcategory: command
     track: linux
@@ -1561,7 +1561,7 @@ topics:
     code: shell
     status: done
   - id: lx-008
-    title: "sed — 파일 일괄 치환의 안전한 사용법"
+    title: "sed — 파일 일괄 치환을 안전하게 하는 법"
     category: Linux
     subcategory: command
     track: linux
@@ -1582,7 +1582,7 @@ topics:
     status: blocked
     blocked_note: find -exec 예제가 허용 규칙에 걸린다. code/ 안에서 run-example 로 돌리도록 각도를 바꾼 뒤 사람이 있을 때 시도
   - id: lx-010
-    title: "tail -f와 journalctl — 로그를 실시간으로 쫓기"
+    title: "tail -f와 -F — 로그 파일이 교체된 뒤에도 이어서 보기"
     category: Linux
     subcategory: command
     track: linux
@@ -1683,7 +1683,7 @@ topics:
     code: shell
     status: done
   - id: lx-020
-    title: "sort, uniq, wc — 텍스트 집계 조합"
+    title: "sort, uniq, wc — 로그에서 값별 건수를 세는 방법"
     category: Linux
     subcategory: command
     track: linux
@@ -1763,7 +1763,7 @@ topics:
     code: shell
     status: done
   - id: lx-028
-    title: "환경변수와 셸 초기화 순서"
+    title: "bash가 시작할 때 읽는 초기화 파일의 순서와 환경변수를 두는 위치"
     category: Linux
     subcategory: command
     track: linux
@@ -1808,7 +1808,7 @@ topics:
     status: blocked
     blocked_note: 19시 개념 회차가 뼈대만 만들고 끊겼다. 다음에 처음부터 쓴다
   - id: pe-038
-    title: "GoF 디자인 패턴 23개의 3분류"
+    title: "GoF 디자인 패턴 23개의 3분류 — 목적과 범위로 나누는 기준과 헷갈리는 패턴 구분"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1819,7 +1819,7 @@ topics:
     origin: manual
     status: done
   - id: pe-039
-    title: "클린 아키텍처와 헥사고날 아키텍처"
+    title: "클린 아키텍처와 헥사고날 아키텍처 — 업무 규칙이 DB와 화면에 의존하지 않게 하는 구조"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1830,7 +1830,7 @@ topics:
     origin: manual
     status: done
   - id: pe-040
-    title: "마이크로서비스 분해 전략과 사가(Saga) 패턴"
+    title: "사가(Saga) 패턴 — 분산 트랜잭션 대신 보상 트랜잭션"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1874,7 +1874,7 @@ topics:
     origin: manual
     status: done
   - id: pe-044
-    title: "소프트웨어 품질 비용(COQ)과 결함 제거 효율"
+    title: "소프트웨어 품질 비용(COQ)과 결함 제거 효율 — 테스트를 늘려도 장애가 줄지 않는 이유"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1885,7 +1885,7 @@ topics:
     origin: manual
     status: done
   - id: pe-045
-    title: "프로젝트 일정 관리 — CPM과 PERT"
+    title: "프로젝트 일정 관리 — CPM과 PERT로 주공정과 납기 확률 구하기"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -1896,7 +1896,7 @@ topics:
     origin: manual
     status: done
   - id: pe-047
-    title: "트랜잭션 ACID와 2단계 커밋(2PC)"
+    title: "2단계 커밋(2PC) — 분산 트랜잭션의 원자성을 지키는 절차와 막히는 구간"
     category: PE
     subcategory: database
     track: pe
@@ -1907,7 +1907,7 @@ topics:
     origin: manual
     status: done
   - id: pe-048
-    title: "분산 데이터베이스 — CAP 정리와 BASE"
+    title: "CAP 정리와 BASE — 서버 사이 통신이 끊기면 일관성과 가용성 중 무엇을 지키는가"
     category: PE
     subcategory: database
     track: pe
@@ -1918,7 +1918,7 @@ topics:
     origin: manual
     status: done
   - id: pe-049
-    title: "데이터 웨어하우스·데이터 레이크·레이크하우스"
+    title: "데이터 웨어하우스·데이터 레이크·레이크하우스 — 스키마를 언제 검사하느냐로 가르는 차이"
     category: PE
     subcategory: database
     track: pe
@@ -1929,7 +1929,7 @@ topics:
     origin: manual
     status: done
   - id: pe-050
-    title: "데이터 거버넌스와 데이터 품질 관리 체계"
+    title: "데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가"
     category: PE
     subcategory: database
     track: pe
@@ -1940,7 +1940,7 @@ topics:
     origin: manual
     status: done
   - id: pe-051
-    title: "NoSQL 4가지 유형과 선택 기준"
+    title: "NoSQL 4가지 유형 — 데이터를 찾는 방식에 따라 고르는 기준"
     category: PE
     subcategory: database
     track: pe
@@ -1951,7 +1951,7 @@ topics:
     origin: manual
     status: done
   - id: pe-053
-    title: "TCP 혼잡 제어 알고리즘 비교"
+    title: "TCP 혼잡 제어 알고리즘 비교 — Reno·CUBIC·BBR은 무엇을 신호로 삼는가"
     category: PE
     subcategory: network
     track: pe
@@ -1962,7 +1962,7 @@ topics:
     origin: manual
     status: done
   - id: pe-055
-    title: "IPv6 전환 기술 3가지"
+    title: "IPv6 전환 기술 3가지 — 듀얼스택·터널링·변환은 언제 쓰는가"
     category: PE
     subcategory: network
     track: pe
@@ -1973,7 +1973,7 @@ topics:
     origin: manual
     status: done
   - id: pe-056
-    title: "5G 네트워크 슬라이싱"
+    title: "5G 네트워크 슬라이싱 — 물리망 하나를 여러 논리망으로 나누고 품질 약속을 지키는 방법"
     category: PE
     subcategory: network
     track: pe
@@ -1984,7 +1984,7 @@ topics:
     origin: manual
     status: done
   - id: pe-057
-    title: "QUIC와 HTTP/3"
+    title: "QUIC와 HTTP/3 — TCP로는 풀 수 없던 세 문제를 UDP 위에서 해결한 방법"
     category: PE
     subcategory: network
     track: pe
@@ -1995,7 +1995,7 @@ topics:
     origin: manual
     status: done
   - id: pe-058
-    title: "로드 밸런싱 — L4와 L7, 분배 알고리즘"
+    title: "로드 밸런싱 — L4와 L7의 차이, 분배 알고리즘 6가지, 세션 고정이 부하를 치우치게 하는 이유"
     category: PE
     subcategory: network
     track: pe
@@ -2006,7 +2006,7 @@ topics:
     origin: manual
     status: done
   - id: pe-059
-    title: "제로 트러스트 아키텍처 — NIST SP 800-207"
+    title: "제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소"
     category: PE
     subcategory: security
     track: pe
@@ -2017,7 +2017,7 @@ topics:
     origin: manual
     status: done
   - id: pe-060
-    title: "공개키 기반구조(PKI)와 인증서 검증 경로"
+    title: "공개키 기반구조(PKI)와 인증서 검증 — 검증 경로를 확인하고 폐기된 인증서를 걸러 내는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -2028,7 +2028,7 @@ topics:
     origin: manual
     status: done
   - id: pe-061
-    title: "개인정보 비식별 조치 5단계와 적정성 평가"
+    title: "개인정보 비식별·가명처리 절차와 적정성 평가 — k-익명성·ℓ-다양성·t-근접성이 막는 공격과 못 막는 공격"
     category: PE
     subcategory: security
     track: pe
@@ -2050,7 +2050,7 @@ topics:
     origin: manual
     status: done
   - id: pe-063
-    title: "공급망 보안과 SBOM"
+    title: "공급망 보안과 SBOM — 소프트웨어 구성요소 목록만으로 막지 못하는 위협"
     category: PE
     subcategory: security
     track: pe
@@ -2105,7 +2105,7 @@ topics:
     origin: manual
     status: done
   - id: pe-069
-    title: "RAID 레벨별 특성과 선택 기준"
+    title: "RAID 레벨별 특성과 선택 기준 — 쓰기 한 번에 드는 I/O 횟수"
     category: PE
     subcategory: system
     track: pe
@@ -2116,7 +2116,7 @@ topics:
     origin: manual
     status: done
   - id: pe-070
-    title: "메모리 계층과 캐시 일관성 프로토콜"
+    title: "메모리 계층과 캐시 일관성 프로토콜 — MESI 네 상태와 전이"
     category: PE
     subcategory: system
     track: pe
@@ -2127,7 +2127,7 @@ topics:
     origin: manual
     status: done
   - id: pe-071
-    title: "대규모 언어 모델(LLM)의 구조와 한계"
+    title: "대규모 언어 모델(LLM)의 구조와 한계 — 비용과 환각이 생기는 지점"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2138,7 +2138,7 @@ topics:
     origin: manual
     status: done
   - id: pe-072
-    title: "RAG 구성요소와 검색 품질 지표"
+    title: "RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2149,7 +2149,7 @@ topics:
     origin: manual
     status: done
   - id: pe-073
-    title: "MLOps 파이프라인과 모델 드리프트 대응"
+    title: "MLOps 파이프라인과 모델 드리프트 — 입력 감시와 성능 감시를 함께 두는 이유"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2160,7 +2160,7 @@ topics:
     origin: manual
     status: done
   - id: pe-074
-    title: "디지털 트윈 — ISO 23247 프레임워크"
+    title: "디지털 트윈과 시뮬레이션을 가르는 기준 — ISO 23247 프레임워크"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2171,7 +2171,7 @@ topics:
     origin: manual
     status: done
   - id: pe-075
-    title: "양자 내성 암호(PQC)와 전환 전략"
+    title: "양자 내성 암호(PQC)와 전환 전략 — 양자컴퓨터가 나오기 전에 바꿔야 하는 이유"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2182,7 +2182,7 @@ topics:
     origin: manual
     status: done
   - id: pe-076
-    title: "엣지 컴퓨팅과 클라우드 연계 구조"
+    title: "엣지 컴퓨팅과 클라우드 연계 구조 — 어떤 작업을 어느 계층에 두는가"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2193,7 +2193,7 @@ topics:
     origin: manual
     status: done
   - id: pe-077
-    title: "설명가능 AI(XAI) 기법 분류"
+    title: "설명가능 AI(XAI) 기법 분류 — 내재적 해석과 사후 설명의 신뢰도 차이"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2204,7 +2204,7 @@ topics:
     origin: manual
     status: done
   - id: pe-078
-    title: "ISP와 ISMP — 무엇이 다른가"
+    title: "ISP와 ISMP의 차이 — 대상 범위·상세 수준·수행 시점과 ISMP 5단계"
     category: PE
     subcategory: it-management
     track: pe
@@ -2215,7 +2215,7 @@ topics:
     origin: manual
     status: done
   - id: pe-079
-    title: "IT 거버넌스 — COBIT 2019 구성요소"
+    title: "IT 거버넌스와 COBIT 2019 — 설계요인 11가지에서 목표 40개를 고르는 구조"
     category: PE
     subcategory: it-management
     track: pe
@@ -2226,7 +2226,7 @@ topics:
     origin: manual
     status: done
   - id: pe-080
-    title: "ITSM과 ITIL 4 — 서비스 가치 시스템"
+    title: "ITSM과 ITIL 4 — 서비스 가치 시스템의 구성과 ITIL v3에서 바뀐 점"
     category: PE
     subcategory: it-management
     track: pe
@@ -2237,7 +2237,7 @@ topics:
     origin: manual
     status: done
   - id: pe-082
-    title: "IT 투자 평가 — TCO와 ROI"
+    title: "IT 투자 평가 TCO와 ROI — 숨은 비용을 넣으면 대안 순위가 바뀌는 이유"
     category: PE
     subcategory: it-management
     track: pe
@@ -2248,7 +2248,7 @@ topics:
     origin: manual
     status: done
   - id: pe-083
-    title: "SLA 지표 설계와 측정"
+    title: "SLA 지표 설계와 측정 — 99.9%가 실제로 허용하는 장애 시간"
     category: PE
     subcategory: it-management
     track: pe
@@ -2259,7 +2259,7 @@ topics:
     origin: manual
     status: done
   - id: pe-084
-    title: "업무 프로세스 재설계(BPR) — 원안과 AI 도입 이후"
+    title: "업무 프로세스 재설계(BPR) — 재설계 7원칙과 AI가 해결하는 범위"
     category: PE
     subcategory: it-management
     track: pe
@@ -2270,7 +2270,7 @@ topics:
     origin: exam
     status: done
   - id: pe-085
-    title: "다크 팩토리 — 무인화가 성립하기 위한 전제"
+    title: "다크 팩토리 — 사람 없이 돌아가는 공장이 되려면 무엇이 갖춰져야 하는가"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -2281,7 +2281,7 @@ topics:
     origin: exam
     status: done
   - id: pe-086
-    title: "품질속성 시나리오와 유틸리티 트리"
+    title: "품질속성 시나리오와 유틸리티 트리 — 모호한 품질 요구를 검사할 수 있게 바꾸는 방법"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2292,7 +2292,7 @@ topics:
     origin: exam
     status: done
   - id: pe-087
-    title: "정보시스템 감리"
+    title: "정보시스템 감리 — 법이 정한 대상·절차·시점과 PMO와의 차이"
     category: PE
     subcategory: it-management
     track: pe
@@ -2326,7 +2326,7 @@ topics:
     origin: manual
     status: done
   - id: db-019
-    title: "NULL 비교 — = NULL이 안 되는 이유"
+    title: "NULL 비교 — WHERE 컬럼 = NULL이 한 행도 찾지 못하는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2337,7 +2337,7 @@ topics:
     origin: manual
     status: done
   - id: db-024
-    title: "기본 키와 UNIQUE 제약"
+    title: "기본 키와 UNIQUE 제약 — 중복과 NULL을 다루는 방식의 차이"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2348,7 +2348,7 @@ topics:
     origin: manual
     status: done
   - id: db-025
-    title: "외래 키 — 참조 무결성과 ON DELETE"
+    title: "외래 키 — 주문이 남은 고객을 지울 때 ON DELETE가 하는 일"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2359,7 +2359,7 @@ topics:
     origin: manual
     status: done
   - id: db-026
-    title: "NOT NULL과 DEFAULT — 값이 없을 때"
+    title: "NOT NULL과 DEFAULT — 기본값이 들어가는 경우와 들어가지 않는 경우"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2370,7 +2370,7 @@ topics:
     origin: manual
     status: done
   - id: db-027
-    title: "자료형 — SQLite의 동적 타입"
+    title: "SQLite 자료형 — 컬럼에 적은 타입과 다른 값이 저장되는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2381,7 +2381,7 @@ topics:
     origin: manual
     status: done
   - id: db-032
-    title: "인덱스 만들기 — CREATE INDEX 기본"
+    title: "인덱스 만들기 — CREATE INDEX로 빨라지는 조회와 늘어나는 쓰기 비용"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2392,7 +2392,7 @@ topics:
     origin: manual
     status: done
   - id: pe-088
-    title: "SQuaRE 표준군 구조와 품질 모델의 분화"
+    title: "SQuaRE 표준군 구조 — 5개 부문과 확장 부문, 그리고 품질 모델 4종"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2403,7 +2403,7 @@ topics:
     origin: exam
     status: done
   - id: pe-089
-    title: "BM25 — 확률적 적합성 프레임워크에서 나온 순위 함수"
+    title: "BM25 — 검색 순위 점수가 계산되는 원리와 두 매개변수 k1·b의 역할"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2414,7 +2414,7 @@ topics:
     origin: exam
     status: done
   - id: pe-090
-    title: "근사 최근접 이웃 탐색과 HNSW 색인"
+    title: "근사 최근접 이웃 탐색과 HNSW 색인 — 고차원 벡터에서 정확한 탐색 대신 근사를 쓰는 이유"
     category: PE
     subcategory: database
     track: pe
@@ -2425,7 +2425,7 @@ topics:
     origin: exam
     status: done
   - id: pe-091
-    title: "부트스트랩 재표집 — 복원추출로 추정량의 분포를 세우는 절차"
+    title: "부트스트랩 재표집 — 표본 하나로 표준오차와 신뢰구간을 구하는 절차"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -2436,7 +2436,7 @@ topics:
     origin: exam
     status: done
   - id: pe-092
-    title: "프로세스 상태 전이 모델 — 5상태와 대기 큐"
+    title: "프로세스 상태 전이 모델 — 5상태와 준비 큐·대기 큐를 나누는 이유"
     category: PE
     subcategory: system
     track: pe
@@ -2447,7 +2447,7 @@ topics:
     origin: exam
     status: done
   - id: db-033
-    title: "LIKE와 와일드카드 — % 와 _ 가 걸리는 자리"
+    title: "LIKE 검색 — 검색어에 든 %와 _가 엉뚱한 행까지 찾는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2458,7 +2458,7 @@ topics:
     origin: manual
     status: done
   - id: db-034
-    title: "BETWEEN과 IN — 범위와 목록을 쓰는 법"
+    title: "BETWEEN과 IN — 끝값의 날짜와 NULL 때문에 행이 빠지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2469,7 +2469,7 @@ topics:
     origin: manual
     status: done
   - id: db-035
-    title: "ORDER BY에 별칭과 표현식 쓰기"
+    title: "ORDER BY와 별칭 — SELECT에서 지은 이름을 절마다 다르게 읽는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2480,7 +2480,7 @@ topics:
     origin: manual
     status: done
   - id: db-036
-    title: "GROUP BY 여러 컬럼 — 묶는 단위가 달라질 때"
+    title: "GROUP BY 여러 컬럼 — 결과가 몇 줄이 되는지 정해지는 방식"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2502,7 +2502,7 @@ topics:
     origin: manual
     status: done
   - id: db-038
-    title: "RANK와 DENSE_RANK — 동점을 어떻게 셀까"
+    title: "RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2513,7 +2513,7 @@ topics:
     origin: manual
     status: done
   - id: db-039
-    title: "누적합과 이동평균 — SUM OVER의 프레임"
+    title: "누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2524,7 +2524,7 @@ topics:
     origin: manual
     status: done
   - id: db-040
-    title: "CTE — WITH 절로 질의에 이름 붙이기"
+    title: "CTE — 두 번 쓰는 중간 결과에 WITH 절로 이름 붙이는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2535,7 +2535,7 @@ topics:
     origin: manual
     status: done
   - id: db-041
-    title: "재귀 CTE — 계층 구조를 펴는 법"
+    title: "재귀 CTE — 몇 단계인지 모르는 조직도를 한 질의로 조회하는 법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2546,7 +2546,7 @@ topics:
     origin: manual
     status: done
   - id: db-042
-    title: "UPSERT — INSERT ... ON CONFLICT"
+    title: "UPSERT — 있으면 고치고 없으면 넣는 INSERT ... ON CONFLICT"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2568,7 +2568,7 @@ topics:
     origin: manual
     status: done
   - id: db-044
-    title: "GROUP_CONCAT — 여러 행을 한 줄로"
+    title: "GROUP_CONCAT — 여러 행을 한 줄로 합치는 법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2579,7 +2579,7 @@ topics:
     origin: manual
     status: done
   - id: db-045
-    title: "COLLATE — 대소문자와 정렬 규칙"
+    title: "COLLATE — 이름순 정렬에서 대문자가 소문자보다 먼저 나오는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2590,7 +2590,7 @@ topics:
     origin: manual
     status: done
   - id: db-046
-    title: "CHECK 제약 — 값의 범위를 DB가 지키게"
+    title: "CHECK 제약 — 할인가가 정가보다 큰 행을 DB가 막게 하는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2601,7 +2601,7 @@ topics:
     origin: manual
     status: done
   - id: db-047
-    title: "생성 컬럼 — 계산 결과를 컬럼처럼"
+    title: "생성 컬럼 — 계산식을 표에 한 번만 적는 법과 VIRTUAL·STORED의 차이"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2612,7 +2612,7 @@ topics:
     origin: manual
     status: done
   - id: db-048
-    title: "EXPLAIN QUERY PLAN 읽는 법"
+    title: "EXPLAIN QUERY PLAN 읽는 법 — 표를 전부 읽는지 일부만 읽는지 구분하기"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2634,7 +2634,7 @@ topics:
     origin: manual
     status: done
   - id: db-050
-    title: "키셋 페이지네이션 — OFFSET을 버리는 이유"
+    title: "키셋 페이지네이션 — 뒤쪽 페이지도 OFFSET 없이 같은 속도로 읽는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -2656,7 +2656,7 @@ topics:
     origin: manual
     status: done
   - id: infra-006
-    title: "cut, paste, tr — 텍스트를 칼럼으로 다루기"
+    title: "cut, paste, tr — 텍스트를 칸 단위로 자르고 붙이고 바꾸는 방법"
     category: Infra
     subcategory: linux
     track: linux
@@ -2755,7 +2755,7 @@ topics:
     origin: manual
     status: todo
   - id: infra-015
-    title: "ssh config — 접속 설정과 포트 포워딩"
+    title: "ssh_config — 별칭·점프 호스트·포워딩에 적용되는 값을 확인하는 방법"
     category: Infra
     subcategory: linux
     track: linux
@@ -2833,7 +2833,7 @@ topics:
     status: blocked
     blocked_note: Git Bash(NTFS, noacl) 에서 chmod 가 모드도 ctime 도 바꾸지 않고, 디렉터리 링크 수가 1, df 아이노드 총계가 무의미해 stat 의 리눅스 의미를 검증할 수 없다 — WSL 이 생기면 다시
   - id: infra-022
-    title: "diff와 patch — 설정 변경을 추적하기"
+    title: "diff와 patch — 설정 변경을 기록하고 되돌리는 방법"
     category: Infra
     subcategory: linux
     track: linux
@@ -2844,7 +2844,7 @@ topics:
     origin: manual
     status: done
   - id: infra-023
-    title: "split과 csplit — 큰 파일 쪼개기"
+    title: "split과 csplit — 큰 파일을 크기나 내용 기준으로 나누는 방법"
     category: Infra
     subcategory: linux
     track: linux
@@ -2855,7 +2855,7 @@ topics:
     origin: manual
     status: done
   - id: infra-024
-    title: "time으로 재는 세 가지 — real, user, sys"
+    title: "time 명령의 real·user·sys로 느린 원인을 가려내는 방법"
     category: Infra
     subcategory: linux
     track: linux
@@ -2866,7 +2866,7 @@ topics:
     origin: manual
     status: done
   - id: infra-025
-    title: "locale과 iconv — 한글이 깨질 때"
+    title: "locale과 iconv — 한글이 깨지고 정렬 순서가 달라지는 이유와 확인 방법"
     category: Infra
     subcategory: linux
     track: linux
@@ -2877,7 +2877,7 @@ topics:
     origin: manual
     status: done
   - id: pe-093
-    title: "소프트웨어 개발 보안 — 시큐어 코딩과 SDL"
+    title: "소프트웨어 개발 보안 — 시큐어 코딩만으로 부족한 이유와 SDL"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2888,7 +2888,7 @@ topics:
     origin: manual
     status: done
   - id: pe-094
-    title: "소프트웨어 비용 산정 — 기능점수와 COCOMO"
+    title: "소프트웨어 비용 산정 — 기능점수와 COCOMO가 다른 값을 내는 이유"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2899,7 +2899,7 @@ topics:
     origin: manual
     status: done
   - id: pe-095
-    title: "소프트웨어 재공학과 역공학"
+    title: "소프트웨어 재공학과 역공학 — 시스템을 바꾸는 활동과 바꾸지 않는 활동"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2910,7 +2910,7 @@ topics:
     origin: manual
     status: done
   - id: pe-096
-    title: "객체지향 설계 원칙 SOLID 5가지"
+    title: "객체지향 설계 원칙 SOLID 5가지 — 원칙마다 위반 사례와 고친 모습"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2921,7 +2921,7 @@ topics:
     origin: manual
     status: done
   - id: pe-097
-    title: "UML 다이어그램 분류 — 구조와 행위"
+    title: "UML 다이어그램 분류 — 구조 7종과 행위 7종"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2932,7 +2932,7 @@ topics:
     origin: manual
     status: done
   - id: pe-098
-    title: "소프트웨어 테스트 자동화와 테스트 피라미드"
+    title: "소프트웨어 테스트 자동화 피라미드 — 계층마다 테스트를 얼마나 둘 것인가"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -2943,7 +2943,7 @@ topics:
     origin: manual
     status: done
   - id: pe-099
-    title: "인덱스 구조 비교 — B+트리, 해시, 비트맵"
+    title: "인덱스 구조 비교 — B+트리, 해시, 비트맵은 각각 어떤 조회에 맞는가"
     category: PE
     subcategory: database
     track: pe
@@ -2954,7 +2954,7 @@ topics:
     origin: manual
     status: done
   - id: pe-100
-    title: "데이터베이스 백업과 복구 기법"
+    title: "데이터베이스 백업과 복구 기법 — 백업 3유형과 장애 뒤 로그로 되살리는 3단계"
     category: PE
     subcategory: database
     track: pe
@@ -2965,7 +2965,7 @@ topics:
     origin: manual
     status: done
   - id: pe-101
-    title: "데이터베이스 이중화와 복제 방식"
+    title: "데이터베이스 이중화와 복제 방식 — 동기·반동기·비동기는 데이터 손실과 응답시간을 어떻게 바꾸는가"
     category: PE
     subcategory: database
     track: pe
@@ -2976,7 +2976,7 @@ topics:
     origin: manual
     status: done
   - id: pe-102
-    title: "쿼리 최적화 — 옵티마이저의 판단 근거"
+    title: "쿼리 최적화 — 옵티마이저는 무엇을 보고 실행 방법을 고르는가"
     category: PE
     subcategory: database
     track: pe
@@ -2987,7 +2987,7 @@ topics:
     origin: manual
     status: done
   - id: pe-103
-    title: "무선 네트워크 보안 — WPA3와 인증 방식"
+    title: "WPA3 무선 보안 — 비밀번호 대입 공격을 막는 인증 방식과 WPA2 혼합 모드의 한계"
     category: PE
     subcategory: network
     track: pe
@@ -2998,7 +2998,7 @@ topics:
     origin: manual
     status: done
   - id: pe-104
-    title: "네트워크 가상화 — VLAN, VXLAN, 오버레이"
+    title: "네트워크 가상화 — VLAN의 한계 3가지와 VXLAN 오버레이가 이를 푸는 방식"
     category: PE
     subcategory: network
     track: pe
@@ -3009,7 +3009,7 @@ topics:
     origin: manual
     status: done
   - id: pe-105
-    title: "CDN과 캐시 계층 — 응답을 앞당기는 구조"
+    title: "CDN과 캐시 계층 — 응답을 어디에 보관하고 바뀐 내용을 어떻게 반영하는가"
     category: PE
     subcategory: network
     track: pe
@@ -3031,7 +3031,7 @@ topics:
     origin: manual
     status: done
   - id: pe-107
-    title: "암호 알고리즘 안전성 — 키 길이와 수명"
+    title: "암호 알고리즘 안전성 — 보안강도, 키 길이, 그리고 암호주기"
     category: PE
     subcategory: security
     track: pe
@@ -3086,7 +3086,7 @@ topics:
     origin: manual
     status: done
   - id: pe-112
-    title: "정보화 사업 발주와 제안 평가"
+    title: "정보화 사업 발주와 제안 평가 — 과업 범위를 정하는 기준 문서가 바뀌는 지점"
     category: PE
     subcategory: it-management
     track: pe
@@ -3097,7 +3097,7 @@ topics:
     origin: manual
     status: done
   - id: pe-113
-    title: "Physical AI — 인지·추론·행동 순환과 시뮬레이션 기반 학습"
+    title: "Physical AI — 로봇은 어떻게 보고 판단해 움직이고, 왜 가상 환경에서 먼저 배우는가"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -3108,7 +3108,7 @@ topics:
     origin: exam
     status: done
   - id: pe-114
-    title: "선로 부호화(Line Coding) — NRZ·NRZI·맨체스터·차등 맨체스터·4B5B"
+    title: "선로 부호화(Line Coding) — NRZ·NRZI·맨체스터·차등 맨체스터·4B5B를 고르는 기준"
     category: PE
     subcategory: network
     track: pe
@@ -3119,7 +3119,7 @@ topics:
     origin: exam
     status: done
   - id: pe-115
-    title: "비인간 신원(NHI)과 워크로드 신원 관리"
+    title: "비인간 신원(NHI)과 워크로드 신원 — 프로그램이 쓰는 키와 계정을 관리하는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -3130,7 +3130,7 @@ topics:
     origin: exam
     status: done
   - id: pe-116
-    title: "디지털 포렌식 절차와 증거 무결성"
+    title: "디지털 포렌식 절차와 증거 무결성 — 수집한 증거가 바뀌지 않았음을 증명하는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -3141,7 +3141,7 @@ topics:
     origin: exam
     status: done
   - id: pe-117
-    title: "하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조"
+    title: "하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -3152,7 +3152,7 @@ topics:
     origin: exam
     status: done
   - id: pe-118
-    title: "WBS와 범위 기준선 — 100% 규칙, 작업 패키지, 통제 계정"
+    title: "WBS와 범위 기준선 — 작업 분할이 일정·원가·책임 조직과 이어지는 구조"
     category: PE
     subcategory: it-management
     track: pe
@@ -3163,7 +3163,7 @@ topics:
     origin: exam
     status: done
   - id: pe-119
-    title: "컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술"
+    title: "컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -3174,7 +3174,7 @@ topics:
     origin: exam
     status: done
   - id: pe-120
-    title: "서버리스 컴퓨팅 — FaaS·BaaS와 콜드 스타트"
+    title: "서버리스 컴퓨팅 — FaaS·BaaS 구성과 첫 호출이 늦어지는 콜드 스타트"
     category: PE
     subcategory: cloud
     track: pe
@@ -3185,7 +3185,7 @@ topics:
     origin: exam
     status: done
   - id: pe-121
-    title: "오픈소스 라이선스 컴플라이언스 — ISO/IEC 5230(OpenChain)과 라이선스 유형"
+    title: "오픈소스 라이선스 컴플라이언스 — 라이선스 유형별 공개 의무와 ISO/IEC 5230 요구사항"
     category: PE
     subcategory: it-management
     track: pe
@@ -3196,7 +3196,7 @@ topics:
     origin: exam
     status: done
   - id: pe-122
-    title: "AI-BOM — SPDX 3.0 AI 프로필과 CycloneDX ML-BOM"
+    title: "AI-BOM — 모델과 학습 데이터까지 적는 부품 명세서, SPDX 3.0과 CycloneDX 비교"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -3207,7 +3207,7 @@ topics:
     origin: exam
     status: done
   - id: pe-123
-    title: "오픈웨이트 모델과 오픈소스 AI 정의(OSAID 1.0)"
+    title: "오픈웨이트 모델과 오픈소스 AI 정의(OSAID 1.0) — 가중치만 공개한 모델은 왜 오픈소스 AI가 아닌가"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -3262,7 +3262,7 @@ topics:
     origin: manual
     status: done
   - id: fin-005
-    title: "영업이익과 당기순이익이 크게 벌어질 때"
+    title: "영업이익은 흑자인데 당기순이익은 적자인 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -3306,7 +3306,7 @@ topics:
     origin: manual
     status: done
   - id: fin-009
-    title: "매출채권과 재고자산 — 자산인데 위험한 자산"
+    title: "매출채권과 재고자산 — 자산이 늘었는데 현금이 줄어드는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -3317,7 +3317,7 @@ topics:
     origin: manual
     status: done
   - id: fin-010
-    title: "주석과 감사보고서 — 본문보다 중요한 자리"
+    title: "주석과 감사보고서 — 재무제표 본문 숫자에 나오지 않는 정보를 읽는 방법"
     category: Finance
     subcategory: statements
     track: finance
@@ -3328,7 +3328,7 @@ topics:
     origin: manual
     status: done
   - id: fin-011
-    title: "안정성 비율 — 부채비율과 유동비율"
+    title: "부채비율과 유동비율 — 같은 숫자가 업종과 부채 구성에 따라 다르게 읽히는 이유"
     category: Finance
     subcategory: ratios
     track: finance
@@ -3350,7 +3350,7 @@ topics:
     origin: manual
     status: done
   - id: fin-013
-    title: "듀폰 분석 — ROE를 세 조각으로 쪼개기"
+    title: "듀폰 분석 — ROE가 어디서 나왔는지 세 요인으로 나눠 보는 방법"
     category: Finance
     subcategory: ratios
     track: finance
@@ -3361,7 +3361,7 @@ topics:
     origin: manual
     status: done
   - id: fin-014
-    title: "활동성 비율 — 자산을 얼마나 굴리는가"
+    title: "활동성 비율 — 어느 자산의 회전이 느려졌는지 항목별로 읽는 방법"
     category: Finance
     subcategory: ratios
     track: finance
@@ -3372,7 +3372,7 @@ topics:
     origin: manual
     status: done
   - id: fin-015
-    title: "이자보상배율 — 빚을 감당하는가"
+    title: "이자보상배율 — 영업이익으로 이자를 몇 번 낼 수 있는가"
     category: Finance
     subcategory: ratios
     track: finance
@@ -3383,7 +3383,7 @@ topics:
     origin: manual
     status: done
   - id: fin-016
-    title: "PER — 이익 대비 주가를 재는 법"
+    title: "PER — 같은 주가인데 배수가 여러 개 나오는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -3394,7 +3394,7 @@ topics:
     origin: manual
     status: done
   - id: fin-017
-    title: "PBR과 청산가치 — 1배 아래가 뜻하는 것"
+    title: "PBR 1배 미만이 청산가치보다 싸다는 뜻이 아닌 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -3405,7 +3405,7 @@ topics:
     origin: manual
     status: done
   - id: fin-018
-    title: "EV/EBITDA — 빚까지 포함해 회사를 사는 값"
+    title: "EV/EBITDA — PER이 같은 두 회사가 빚 때문에 갈리는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -3416,7 +3416,7 @@ topics:
     origin: manual
     status: done
   - id: fin-019
-    title: "배당수익률과 배당성향 — 얼마를 나눠 주는가"
+    title: "배당수익률과 배당성향 — 같은 배당금을 무엇으로 나누는가"
     category: Finance
     subcategory: valuation
     track: finance
@@ -3427,7 +3427,7 @@ topics:
     origin: manual
     status: done
   - id: fin-020
-    title: "현금흐름할인(DCF) — 미래의 돈을 오늘 값으로"
+    title: "현금흐름할인(DCF) — 할인율 1%p에 기업가치가 크게 달라지는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -3438,7 +3438,7 @@ topics:
     origin: manual
     status: done
   - id: fin-021
-    title: "시가총액과 주가 — 비싼 주식과 비싼 회사"
+    title: "시가총액과 주가 — 한 주 가격으로 회사 크기를 비교할 수 없는 이유"
     category: Finance
     subcategory: market
     track: finance
@@ -3449,7 +3449,7 @@ topics:
     origin: manual
     status: done
   - id: fin-022
-    title: "액면분할과 무상증자 — 주식 수가 늘 때"
+    title: "액면분할과 무상증자 — 주식 수가 늘 때 바뀌는 것과 그대로인 것"
     category: Finance
     subcategory: market
     track: finance
@@ -3504,7 +3504,7 @@ topics:
     origin: manual
     status: done
   - id: fin-027
-    title: "주가지수는 어떻게 계산되는가"
+    title: "주가지수는 어떻게 계산되는가 — 주가 가중과 시가총액 가중"
     category: Finance
     subcategory: market
     track: finance
@@ -3515,7 +3515,7 @@ topics:
     origin: manual
     status: done
   - id: fin-028
-    title: "ETF — 바구니를 주식처럼 사고파는 구조"
+    title: "ETF 시장가격이 순자산가치와 벌어지는 이유 — 괴리율과 추적오차"
     category: Finance
     subcategory: market
     track: finance
@@ -3526,7 +3526,7 @@ topics:
     origin: manual
     status: done
   - id: fin-029
-    title: "공시 체계 — 정기·수시·공정공시"
+    title: "공시 체계 — 정기·수시·공정공시의 차이와 제출 시한을 세는 방법"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -3537,7 +3537,7 @@ topics:
     origin: manual
     status: done
   - id: fin-030
-    title: "K-IFRS 연결과 별도 — 어느 쪽을 봐야 하는가"
+    title: "K-IFRS 연결재무제표와 별도재무제표 — 같은 회사의 두 숫자 중 어느 쪽을 보는가"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -3548,7 +3548,7 @@ topics:
     origin: manual
     status: done
   - id: pe-124
-    title: "ISO/IEC 5259 — 분석·머신러닝용 데이터 품질 표준 시리즈"
+    title: "ISO/IEC 5259 — 분석·머신러닝용 데이터 품질 표준 6개 문서의 역할과 품질 특성"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -3559,7 +3559,7 @@ topics:
     origin: exam
     status: done
   - id: pe-125
-    title: "LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬"
+    title: "LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬이 각각 나누는 것"
     category: PE
     subcategory: system
     track: pe
@@ -3570,7 +3570,7 @@ topics:
     origin: exam
     status: done
   - id: pe-126
-    title: "GPU 클러스터 인터커넥트 — NVLink·InfiniBand·RoCE"
+    title: "GPU 클러스터 인터커넥트 — NVLink와 InfiniBand·RoCE가 나눠 맡는 연결 구간"
     category: PE
     subcategory: network
     track: pe
@@ -3581,7 +3581,7 @@ topics:
     origin: exam
     status: done
   - id: pe-127
-    title: "패킷 스케줄링 기법 — PQ·WRR·DRR·WFQ"
+    title: "패킷 스케줄링 기법 — PQ·WRR·DRR·WFQ가 다음에 보낼 큐를 고르는 기준"
     category: PE
     subcategory: network
     track: pe
@@ -3592,7 +3592,7 @@ topics:
     origin: exam
     status: done
   - id: pe-128
-    title: "능동 큐 관리(AQM) — RED와 CoDel"
+    title: "능동 큐 관리(AQM) — RED와 CoDel이 큐가 차기 전에 패킷을 버리는 기준"
     category: PE
     subcategory: network
     track: pe
@@ -3603,7 +3603,7 @@ topics:
     origin: exam
     status: done
   - id: pe-129
-    title: "프런티어 AI 안전 프레임워크 — 역량 임계치와 안전장치로 배포를 정하는 구조"
+    title: "프런티어 AI 안전 프레임워크 — 모델의 위험 역량을 재고 배포 여부를 정하는 구조"
     category: PE
     subcategory: security
     track: pe
@@ -3614,7 +3614,7 @@ topics:
     origin: exam
     status: done
   - id: pe-130
-    title: "AI 통제(AI Control) — 오정렬을 전제로 에이전트를 감독하는 설계"
+    title: "AI 통제(AI Control) — 모델이 속일 수 있다고 가정하고 에이전트를 감독하는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -3625,7 +3625,7 @@ topics:
     origin: exam
     status: done
   - id: pe-131
-    title: "재해복구 전략 — RTO·RPO·MTD와 4가지 복구 방식"
+    title: "재해복구 전략 — RTO·RPO·MTD를 정하는 순서와 4가지 복구 방식"
     category: PE
     subcategory: system
     track: pe
@@ -3636,7 +3636,7 @@ topics:
     origin: exam
     status: done
   - id: pe-132
-    title: "메타모픽 테스트와 테스트 오라클 문제"
+    title: "메타모픽 테스트와 테스트 오라클 문제 — 정답을 모를 때 결과를 판정하는 방법"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -3658,7 +3658,7 @@ topics:
     origin: exam
     status: done
   - id: pe-134
-    title: "차분 프라이버시(Differential Privacy) — 프라이버시 손실 매개변수 ε과 누적 손실"
+    title: "차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -3669,7 +3669,7 @@ topics:
     origin: exam
     status: done
   - id: pe-135
-    title: "무선 다중 접속 방식 — FDMA·TDMA·CDMA·OFDMA"
+    title: "무선 다중 접속 방식 — FDMA·TDMA·CDMA·OFDMA가 자원을 나누는 기준"
     category: PE
     subcategory: network
     track: pe
@@ -3680,7 +3680,7 @@ topics:
     origin: exam
     status: done
   - id: pe-136
-    title: "IEEE 802.11 DCF와 CSMA/CA — IFS·백오프·RTS/CTS"
+    title: "IEEE 802.11 DCF와 CSMA/CA — 무선랜이 IFS·백오프·RTS/CTS로 충돌을 피하는 절차"
     category: PE
     subcategory: network
     track: pe
@@ -3691,7 +3691,7 @@ topics:
     origin: exam
     status: done
   - id: pe-137
-    title: "블록·파일·오브젝트 스토리지 — 접근 모델 3가지와 SAN·NAS·DAS"
+    title: "블록·파일·오브젝트 스토리지와 SAN·NAS·DAS의 분류 기준"
     category: PE
     subcategory: system
     track: pe
@@ -3702,7 +3702,7 @@ topics:
     origin: exam
     status: done
   - id: pe-138
-    title: "병렬 파일 시스템 — Lustre의 MDS·OSS 분리와 스트라이핑"
+    title: "병렬 파일 시스템 — Lustre가 메타데이터 서버와 데이터 서버를 나누는 이유"
     category: PE
     subcategory: system
     track: pe
@@ -3713,7 +3713,7 @@ topics:
     origin: exam
     status: done
   - id: pe-139
-    title: "인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교"
+    title: "인공지능 기본법과 EU AI법 비교 — 위험을 나누는 방식과 의무를 지는 주체"
     category: PE
     subcategory: it-management
     track: pe
@@ -3724,7 +3724,7 @@ topics:
     origin: exam
     status: done
   - id: pe-140
-    title: "AI 시스템 영향평가 — ISO/IEC 42005와 기본권 영향평가"
+    title: "AI 시스템 영향평가 — ISO/IEC 42005 절차와 국내법·EU AI법이 요구하는 평가 항목"
     category: PE
     subcategory: it-management
     track: pe
@@ -3768,7 +3768,7 @@ topics:
     origin: exam
     status: done
   - id: pe-144
-    title: "브랜치·병합 전략 — 트렁크 기반 개발과 기능 브랜치"
+    title: "브랜치·병합 전략 — 트렁크 기반 개발과 기능 브랜치는 무엇이 다른가"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -3823,7 +3823,7 @@ topics:
     origin: exam
     status: done
   - id: pe-149
-    title: "컴플라이언스 경영시스템 ISO 37301 — 의무 식별과 위험 평가"
+    title: "컴플라이언스 경영시스템 ISO 37301 — 지켜야 할 의무를 찾아 통제로 잇는 절차"
     category: PE
     subcategory: it-management
     track: pe
@@ -3856,7 +3856,7 @@ topics:
     origin: manual
     status: done
   - id: fin-033
-    title: "기본 EPS와 희석 EPS — 전환사채가 있을 때 주당이익"
+    title: "기본 EPS와 희석 EPS — 주당이익이 두 줄로 나오는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -3889,7 +3889,7 @@ topics:
     origin: manual
     status: done
   - id: fin-036
-    title: "배당락과 권리락 — 기준일 다음 날 주가가 내려가는 이유"
+    title: "배당락과 권리락 — 기준일보다 하루 먼저 주가가 내려가는 이유"
     category: Finance
     subcategory: market
     track: finance
@@ -3900,7 +3900,7 @@ topics:
     origin: manual
     status: done
   - id: pe-150
-    title: "데이터센터 액체 냉각 — 콜드플레이트·액침과 ASHRAE 시설수 온도 등급"
+    title: "데이터센터 액체 냉각 방식과 ASHRAE 시설수 온도 등급"
     category: PE
     subcategory: system
     track: pe
@@ -3911,7 +3911,7 @@ topics:
     origin: exam
     status: done
   - id: pe-151
-    title: "데이터센터 효율 지표 — PUE·WUE와 ISO/IEC 30134 시리즈"
+    title: "데이터센터 전력·용수 효율 지표 — PUE·WUE와 ISO/IEC 30134"
     category: PE
     subcategory: system
     track: pe
@@ -3933,7 +3933,7 @@ topics:
     origin: manual
     status: done
   - id: db-053
-    title: "INTERSECT와 EXCEPT — 두 결과의 교집합과 차집합"
+    title: "INTERSECT와 EXCEPT — 두 명단에서 겹치는 행과 한쪽에만 있는 행 찾기"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -3955,7 +3955,7 @@ topics:
     origin: manual
     status: done
   - id: db-055
-    title: "중복 행 찾아 지우기 — GROUP BY HAVING과 rowid"
+    title: "중복 행을 찾아 하나만 남기고 지우는 방법 — GROUP BY HAVING과 rowid"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -3977,7 +3977,7 @@ topics:
     origin: manual
     status: done
   - id: pe-152
-    title: "대수의 법칙과 중심극한정리"
+    title: "대수의 법칙과 중심극한정리 — 전제가 깨지는 운영 데이터에서 무엇이 틀어지는가"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -3988,7 +3988,7 @@ topics:
     origin: exam
     status: done
   - id: pe-153
-    title: "Modular RAG — 모듈·연산자 3계층과 흐름 패턴"
+    title: "Modular RAG — 질문 종류마다 검색과 생성의 경로를 다르게 짜는 구조"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -3999,7 +3999,7 @@ topics:
     origin: exam
     status: done
   - id: pe-154
-    title: "무중단 배포 전략 — 롤링·블루그린·카나리와 확장-축소 스키마 변경"
+    title: "무중단 배포 전략 — 롤링·블루그린·카나리의 차이와 스키마를 나눠 바꾸는 순서"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -4010,7 +4010,7 @@ topics:
     origin: exam
     status: done
   - id: pe-155
-    title: "엣지·포그·MEC 컴퓨팅"
+    title: "엣지·포그·MEC 컴퓨팅 — NIST 포그 모델과 ETSI MEC 참조 구조"
     category: PE
     subcategory: cloud
     track: pe
@@ -4098,7 +4098,7 @@ topics:
     origin: exam
     status: done
   - id: pe-159
-    title: "CTEM과 노출 관리 — 취약점 관리에서 검증·동원 단계를 더한 이유"
+    title: "지속적 위협 노출 관리(CTEM) — 취약점 관리에 범위 설정·검증·동원을 더한 이유"
     category: PE
     subcategory: security
     track: pe
@@ -4131,7 +4131,7 @@ topics:
     origin: manual
     status: done
   - id: pe-160
-    title: "변분 양자 알고리즘(VQA)과 양자머신러닝 — 하이브리드 루프와 기울기 소실 고원"
+    title: "변분 양자 알고리즘(VQA)과 양자머신러닝 — 구성요소 4가지와 큐비트를 늘리면 학습이 멈추는 이유"
     category: PE
     subcategory: ai
     track: pe
@@ -4142,7 +4142,7 @@ topics:
     origin: exam
     status: done
   - id: pe-161
-    title: "가명처리용 암호 기법 — 형태보존·순서보존·동형 암호가 분석에서 남기는 것과 새는 것"
+    title: "가명처리용 암호 기법 — 순서보존·형태보존·동형 암호의 암호문에서 드러나는 정보"
     category: PE
     subcategory: security
     track: pe
@@ -4153,7 +4153,7 @@ topics:
     origin: exam
     status: done
   - id: fin-043
-    title: "재고자산 평가 — 선입선출과 가중평균이 이익을 가르는 자리"
+    title: "재고자산 평가 — 선입선출과 가중평균에서 이익이 달라지는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -4186,7 +4186,7 @@ topics:
     origin: manual
     status: done
   - id: fin-046
-    title: "금융자산 세 분류 — 상각후원가·FVOCI·FVPL"
+    title: "금융자산 세 분류 — 같은 채권을 들고도 해마다의 순이익이 달라지는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -4208,7 +4208,7 @@ topics:
     origin: manual
     status: done
   - id: fin-048
-    title: "차입금과 사채 — 조달 수단이 재무제표에 남기는 자국"
+    title: "차입금과 사채 — 이자비용이 표면이자와 다르게 잡히는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -4241,7 +4241,7 @@ topics:
     origin: manual
     status: done
   - id: fin-051
-    title: "현금전환주기(CCC) — 돈이 묶여 있는 날수"
+    title: "현금전환주기 — 돈이 묶여 있는 날수, 그리고 음수가 되는 구조"
     category: Finance
     subcategory: ratios
     track: finance
@@ -4263,7 +4263,7 @@ topics:
     origin: manual
     status: done
   - id: fin-053
-    title: "세 가지 마진 — 매출총이익률·영업이익률·순이익률"
+    title: "매출총이익률·영업이익률·순이익률 — 세 가지 마진을 함께 봐야 하는 이유"
     category: Finance
     subcategory: ratios
     track: finance
@@ -4274,7 +4274,7 @@ topics:
     origin: manual
     status: done
   - id: fin-054
-    title: "자기자본비율과 차입금의존도 — 안정성을 보는 다른 각도"
+    title: "자기자본비율과 차입금의존도 — 부채비율이 같아도 이자 부담이 다른 이유"
     category: Finance
     subcategory: ratios
     track: finance
@@ -4285,7 +4285,7 @@ topics:
     origin: manual
     status: done
   - id: fin-055
-    title: "비율 분석이 틀리는 세 가지 경우"
+    title: "비율 분석이 틀리는 세 가지 경우 — 업종, 회계정책, 시점"
     category: Finance
     subcategory: ratios
     track: finance
@@ -4296,7 +4296,7 @@ topics:
     origin: manual
     status: done
   - id: fin-056
-    title: "PSR과 PCR — 이익이 적자일 때 쓰는 배수"
+    title: "PSR과 PCR — 적자라 PER을 못 쓸 때 매출과 현금흐름으로 재는 법"
     category: Finance
     subcategory: valuation
     track: finance
@@ -4318,7 +4318,7 @@ topics:
     origin: manual
     status: done
   - id: fin-058
-    title: "WACC — 할인율은 어떻게 만들어지는가"
+    title: "WACC — 기업가치 평가에 쓰는 할인율을 계산하는 방법"
     category: Finance
     subcategory: valuation
     track: finance
@@ -4329,7 +4329,7 @@ topics:
     origin: manual
     status: done
   - id: fin-059
-    title: "잔여이익모형(RIM) — 장부가에서 출발하는 평가"
+    title: "잔여이익모형(RIM) — 자기자본에서 출발해 주식 가치를 계산하는 방법"
     category: Finance
     subcategory: valuation
     track: finance
@@ -4340,7 +4340,7 @@ topics:
     origin: manual
     status: done
   - id: fin-060
-    title: "지배주주지분 순이익 — 연결에서 EPS를 계산할 때"
+    title: "연결 EPS에 당기순이익 전체가 아니라 지배주주 몫을 쓰는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -4351,7 +4351,7 @@ topics:
     origin: manual
     status: done
   - id: fin-061
-    title: "총주주수익률(TSR) — 배당과 자사주를 합쳐 보기"
+    title: "총주주수익률(TSR) — 주가 상승률만으로 두 회사를 비교할 수 없는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -4362,7 +4362,7 @@ topics:
     origin: manual
     status: done
   - id: fin-062
-    title: "상·하한가와 변동성완화장치(VI)"
+    title: "상·하한가와 변동성완화장치(VI) — 어느 장치가 먼저 걸리는가"
     category: Finance
     subcategory: market
     track: finance
@@ -4373,7 +4373,7 @@ topics:
     origin: manual
     status: done
   - id: fin-063
-    title: "증거금과 반대매매 — 돈 없이 사는 구조"
+    title: "증거금과 반대매매 — 예수금보다 많이 주문되는 이유"
     category: Finance
     subcategory: market
     track: finance
@@ -4384,7 +4384,7 @@ topics:
     origin: manual
     status: done
   - id: fin-064
-    title: "신용융자와 대차잔고 — 빌려서 사고 빌려서 파는 쪽"
+    title: "신용융자 잔고와 대차 잔고 — 두 금액을 나란히 비교할 수 없는 이유"
     category: Finance
     subcategory: market
     track: finance
@@ -4406,7 +4406,7 @@ topics:
     origin: manual
     status: done
   - id: fin-066
-    title: "지수 편입과 리밸런싱 — 지수가 바뀔 때 생기는 수급"
+    title: "지수 편입 종목이 바뀔 때 펀드가 사고파는 금액을 계산하는 방법"
     category: Finance
     subcategory: market
     track: finance
@@ -4439,7 +4439,7 @@ topics:
     origin: manual
     status: done
   - id: fin-069
-    title: "채권 기초 — 표면금리·만기수익률·듀레이션"
+    title: "채권의 표면금리와 만기수익률이 다른 이유 — 듀레이션으로 가격 변동 폭 재기"
     category: Finance
     subcategory: market
     track: finance
@@ -4450,7 +4450,7 @@ topics:
     origin: manual
     status: done
   - id: fin-070
-    title: "금리가 바뀌면 무엇이 먼저 움직이는가"
+    title: "금리가 오를 때 회사마다 기업가치 하락 폭이 다른 이유"
     category: Finance
     subcategory: market
     track: finance
@@ -4472,7 +4472,7 @@ topics:
     origin: manual
     status: done
   - id: fin-072
-    title: "감사의견 변형과 상장폐지 사유 — 숫자 밖의 위험 신호"
+    title: "감사의견 한정·부적정·의견거절이 갈리는 기준과 상장폐지로 이어지는 조건"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -4483,7 +4483,7 @@ topics:
     origin: manual
     status: done
   - id: fin-073
-    title: "임원·주요주주 소유보고 — 누가 언제 사고팔았는지"
+    title: "임원·주요주주 소유보고 — 누가 언제 사고팔았는지 확인하는 공시 세 가지"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -4505,7 +4505,7 @@ topics:
     origin: manual
     status: done
   - id: db-057
-    title: "부분 인덱스 — WHERE가 붙은 인덱스"
+    title: "부분 인덱스 — 전체의 1%만 찾는 질의에 맞춰 인덱스 크기를 줄이는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4516,7 +4516,7 @@ topics:
     origin: manual
     status: done
   - id: db-058
-    title: "표현식 인덱스 — 함수를 씌운 컬럼도 인덱스를 타게"
+    title: "표현식 인덱스 — lower(email)처럼 함수를 씌운 조건도 인덱스로 찾는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4527,7 +4527,7 @@ topics:
     origin: manual
     status: done
   - id: db-059
-    title: "커버링 인덱스 — 테이블을 안 보고 끝내기"
+    title: "커버링 인덱스 — 표를 찾아가지 않고 인덱스만 읽어 빨라지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4538,7 +4538,7 @@ topics:
     origin: manual
     status: done
   - id: db-060
-    title: "인덱스와 NULL — 색인은 NULL을 어떻게 다루는가"
+    title: "인덱스와 NULL — IS NULL은 찾고 = NULL은 0건이 나오는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4549,7 +4549,7 @@ topics:
     origin: manual
     status: done
   - id: db-061
-    title: "ANALYZE와 통계 — 옵티마이저가 보는 숫자"
+    title: "ANALYZE와 통계 — 인덱스가 있는데도 쓰이지 않는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4560,7 +4560,7 @@ topics:
     origin: manual
     status: done
   - id: db-062
-    title: "FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝"
+    title: "FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4571,7 +4571,7 @@ topics:
     origin: manual
     status: done
   - id: db-063
-    title: "NTILE — 데이터를 n등분하는 법"
+    title: "NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4582,7 +4582,7 @@ topics:
     origin: manual
     status: done
   - id: db-064
-    title: "집계 함수의 FILTER 절 — CASE WHEN보다 읽기 쉬운 조건부 집계"
+    title: "집계 함수의 FILTER 절 — 전체 건수와 조건에 맞는 건수를 한 줄에 같이 세는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4593,7 +4593,7 @@ topics:
     origin: manual
     status: done
   - id: db-065
-    title: "ON CONFLICT 다섯 가지 — ROLLBACK·ABORT·FAIL·IGNORE·REPLACE"
+    title: "ON CONFLICT 다섯 가지 — 제약을 어긴 행이 나오면 어디까지 되돌리는가"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4604,7 +4604,7 @@ topics:
     origin: manual
     status: done
   - id: db-066
-    title: "복합 기본키와 대리키 — 어느 쪽을 쓸까"
+    title: "복합 기본키와 대리키 — 키로 쓴 값이 바뀔 때 고쳐야 하는 행 수의 차이"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4615,7 +4615,7 @@ topics:
     origin: manual
     status: done
   - id: db-067
-    title: "자기참조 외래키 — 계층 데이터를 한 표에 담기"
+    title: "자기참조 외래키 — 층수가 정해지지 않은 조직도를 한 표에 담는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4626,7 +4626,7 @@ topics:
     origin: manual
     status: done
   - id: db-068
-    title: "WITHOUT ROWID 테이블 — 기본키가 곧 저장 순서"
+    title: "WITHOUT ROWID 테이블 — 짧은 행은 크기가 줄고 긴 행은 늘어나는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4648,7 +4648,7 @@ topics:
     origin: manual
     status: done
   - id: db-070
-    title: "스키마 조회 — sqlite_master와 PRAGMA table_info"
+    title: "SQLite 스키마 조회 — 어떤 표와 컬럼이 있는지 질의로 알아내는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4659,7 +4659,7 @@ topics:
     origin: manual
     status: done
   - id: db-071
-    title: "PRAGMA — 동작을 바꾸는 설정들"
+    title: "PRAGMA — 연결을 끊으면 사라지는 설정과 파일에 남는 설정"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4670,7 +4670,7 @@ topics:
     origin: manual
     status: done
   - id: db-072
-    title: "ATTACH — 여러 데이터베이스 파일을 한 연결에서"
+    title: "ATTACH — 여러 SQLite 파일에 나뉜 표를 한 질의로 조회하는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4681,7 +4681,7 @@ topics:
     origin: manual
     status: done
   - id: db-073
-    title: "JSON 함수 — 문서를 컬럼처럼 다루기"
+    title: "SQLite JSON 함수 — 한 칸에 저장한 JSON에서 값을 꺼내고 조건으로 찾는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4692,7 +4692,7 @@ topics:
     origin: manual
     status: done
   - id: db-074
-    title: "전문검색 FTS5 — LIKE로는 안 되는 검색"
+    title: "본문 검색이 LIKE로 느릴 때 쓰는 방법 — SQLite 전문검색 FTS5"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4703,7 +4703,7 @@ topics:
     origin: manual
     status: done
   - id: db-075
-    title: "generate_series와 가상 테이블 — 없는 행을 만들어 쓰기"
+    title: "일별 집계에서 주문 없는 날도 0으로 채우는 방법 — generate_series와 재귀 CTE"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4725,7 +4725,7 @@ topics:
     origin: manual
     status: done
   - id: db-077
-    title: "배치 삽입 — 한 건씩 넣을 때와 묶을 때"
+    title: "배치 삽입 — 1만 건을 넣는 시간이 커밋 횟수에 따라 달라지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4736,7 +4736,7 @@ topics:
     origin: manual
     status: done
   - id: db-078
-    title: "VACUUM — 지웠는데 파일이 안 줄어들 때"
+    title: "VACUUM — 행을 지워도 SQLite 파일 크기가 줄지 않는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4747,7 +4747,7 @@ topics:
     origin: manual
     status: done
   - id: db-079
-    title: "파라미터 바인딩 — 문자열을 붙이면 안 되는 이유"
+    title: "파라미터 바인딩 — 질의문에 값을 문자열로 붙이면 안 되는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4758,7 +4758,7 @@ topics:
     origin: manual
     status: done
   - id: db-080
-    title: "피벗과 언피벗 — 행을 열로, 열을 행으로"
+    title: "SQL로 행을 열로 펴고 다시 행으로 되돌리는 방법 — 피벗과 언피벗"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4769,7 +4769,7 @@ topics:
     origin: manual
     status: done
   - id: db-081
-    title: "문자열을 구분자로 나누기"
+    title: "SQLite에서 쉼표로 이어 붙인 문자열을 여러 행으로 나누는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4780,7 +4780,7 @@ topics:
     origin: manual
     status: done
   - id: db-082
-    title: "날짜 함수 심화 — strftime으로 주차·분기 뽑기"
+    title: "strftime으로 주차·분기 뽑기 — 연초 주차가 포맷마다 다르게 나오는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -4824,7 +4824,7 @@ topics:
     origin: exam
     status: done
   - id: pe-164
-    title: "RLHF — 사람 피드백 강화학습의 SFT·보상 모델·PPO 3단계"
+    title: "RLHF(사람 피드백 강화학습) — 사람의 선호를 모델에 학습시키는 SFT·보상 모델·PPO 3단계"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -4835,7 +4835,7 @@ topics:
     origin: exam
     status: done
   - id: pe-165
-    title: "매개변수 효율적 미세조정(PEFT) — LoRA·어댑터·프롬프트 튜닝"
+    title: "매개변수 효율적 미세조정(PEFT) — LoRA·어댑터·프롬프트 튜닝은 모델의 어디를 얼마나 학습하는가"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -4846,7 +4846,7 @@ topics:
     origin: exam
     status: done
   - id: pe-166
-    title: "데이터 계보(Data Lineage)와 메타데이터 카탈로그"
+    title: "데이터 계보(Data Lineage)와 메타데이터 카탈로그 — 데이터가 어디서 왔는지 자동으로 기록하는 방법"
     category: PE
     subcategory: database
     track: pe
@@ -4857,7 +4857,7 @@ topics:
     origin: exam
     status: done
   - id: pe-167
-    title: "람다 아키텍처와 카파 아키텍처"
+    title: "람다 아키텍처와 카파 아키텍처 — 배치와 실시간 집계를 두 벌로 둘지 하나로 합칠지"
     category: PE
     subcategory: database
     track: pe
@@ -4868,7 +4868,7 @@ topics:
     origin: exam
     status: done
   - id: pe-168
-    title: "KV 캐시 — 트랜스포머 추론의 메모리 병목"
+    title: "KV 캐시 — 트랜스포머 추론에서 문맥이 길수록 메모리가 느는 이유"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -4890,7 +4890,7 @@ topics:
     origin: exam
     status: done
   - id: pe-170
-    title: "존슨-린덴스트라우스 보조정리와 랜덤 투영"
+    title: "존슨-린덴스트라우스 보조정리와 랜덤 투영 — 차원을 줄여도 거리가 남는 이유"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -4901,7 +4901,7 @@ topics:
     origin: exam
     status: done
   - id: pe-171
-    title: "SLA·SLO·SLI와 서비스수준관리(SLM)"
+    title: "SLA·SLO·SLI의 차이와 서비스수준관리(SLM) — 측정값·목표치·계약을 구분하는 기준"
     category: PE
     subcategory: it-management
     track: pe
@@ -4912,7 +4912,7 @@ topics:
     origin: exam
     status: done
   - id: pe-172
-    title: "RTO·RPO와 재해복구시스템 구축 수준"
+    title: "재해복구시스템 구축 수준 — RTO·RPO에 맞춘 백업·복제·훈련"
     category: PE
     subcategory: system
     track: pe
@@ -4923,7 +4923,7 @@ topics:
     origin: exam
     status: done
   - id: pe-173
-    title: "데이터 자산화 — 관리적 자산화와 재무적 자산화"
+    title: "데이터 자산화의 관리적·재무적 구분 — 데이터를 장부에 올리기 어려운 이유"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -4945,7 +4945,7 @@ topics:
     origin: exam
     status: done
   - id: pe-175
-    title: "에이전트 간 상호운용 프로토콜 — 능력 공표와 과업 수명주기"
+    title: "에이전트 간 상호운용 프로토콜(A2A) — 상대를 찾고 과업을 맡기는 규약"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -4956,7 +4956,7 @@ topics:
     origin: exam
     status: done
   - id: pe-176
-    title: "계약망 프로토콜(Contract Net Protocol)"
+    title: "계약망 프로토콜 — 공고·입찰·낙찰로 과업을 나누는 분산 조정 규약"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -4978,7 +4978,7 @@ topics:
     origin: exam
     status: done
   - id: pe-178
-    title: "강건 통계량 — 중앙값, MAD, 절사평균의 붕괴점"
+    title: "강건 통계량의 붕괴점 — 중앙값·MAD·절사평균이 이상치를 견디는 한계"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -4989,7 +4989,7 @@ topics:
     origin: exam
     status: done
   - id: pe-179
-    title: "요구사항 스멜(Requirements Smell)"
+    title: "요구사항 스멜 — 문제가 될 표현을 찾는 기준 9가지와 자동 탐지의 한계"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -5011,7 +5011,7 @@ topics:
     origin: exam
     status: done
   - id: pe-181
-    title: "MC/DC — 변경 조건·결정 커버리지와 안전필수 소프트웨어"
+    title: "MC/DC — 조건 하나하나가 결과를 바꾸는지 확인하는 커버리지와 필요한 케이스 수"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -5022,7 +5022,7 @@ topics:
     origin: exam
     status: done
   - id: pe-182
-    title: "최장 접두사 일치와 포워딩 테이블 탐색"
+    title: "최장 접두사 일치 — 포워딩 테이블에서 겹치는 경로 중 하나를 고르는 규칙"
     category: PE
     subcategory: network
     track: pe
@@ -5044,7 +5044,7 @@ topics:
     origin: exam
     status: done
   - id: pe-184
-    title: "ISO/IEC 25024 데이터 품질 측정 — 측정함수와 품질 측정원소"
+    title: "ISO/IEC 25024 데이터 품질 측정 — 품질특성을 지표 값으로 바꾸는 방법"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -5055,7 +5055,7 @@ topics:
     origin: exam
     status: done
   - id: pe-185
-    title: "DBSCAN 밀도 기반 군집화 — 군집과 잡음을 같은 정의로 산출하는 구조"
+    title: "DBSCAN — 군집 개수를 정하지 않고 군집과 이상치를 함께 찾는 방법"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -5066,7 +5066,7 @@ topics:
     origin: exam
     status: done
   - id: pe-186
-    title: "협업 필터링 — 사용자 기반, 아이템 기반, 행렬 분해"
+    title: "협업 필터링 — 사용자 기반·아이템 기반·행렬 분해는 무엇이 다른가"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -5077,7 +5077,7 @@ topics:
     origin: exam
     status: done
   - id: pe-187
-    title: "우선순위 역전과 우선순위 상속 프로토콜"
+    title: "우선순위 역전과 해결 방법 — 우선순위 상속과 우선순위 상한"
     category: PE
     subcategory: system
     track: pe
@@ -5088,7 +5088,7 @@ topics:
     origin: exam
     status: done
   - id: pe-188
-    title: "모니터와 조건변수 — 두 가지 시그널 의미론"
+    title: "모니터와 조건변수 — 대기를 if가 아니라 while로 쓰는 이유"
     category: PE
     subcategory: system
     track: pe
@@ -5099,7 +5099,7 @@ topics:
     origin: exam
     status: done
   - id: pe-189
-    title: "불변 백업과 에어갭 — 복제가 따라가는 훼손을 끊는 사본"
+    title: "불변 백업과 에어갭 — 공격자가 백업까지 지우거나 암호화하지 못하게 하는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -5110,7 +5110,7 @@ topics:
     origin: exam
     status: done
   - id: pe-190
-    title: "데이터 주권과 국외 이전 — 역외 백업이 부딪히는 법적 제약"
+    title: "데이터 주권과 국외 이전 — 해외에 백업을 둘 때 적용되는 법적 제약"
     category: PE
     subcategory: it-management
     track: pe
@@ -5148,7 +5148,7 @@ topics:
     origin: manual
     status: done
   - id: fin-077
-    title: "유형자산 재평가모형 — 장부가를 다시 매길 때 어디로 들어가는가"
+    title: "유형자산 재평가모형 — 건물 장부가를 올리면 이익이 늘어나는가 자본이 늘어나는가"
     category: Finance
     subcategory: statements
     track: finance
@@ -5159,7 +5159,7 @@ topics:
     origin: manual
     status: done
   - id: fin-078
-    title: "퇴직급여 — 확정기여형과 확정급여형이 남기는 자국이 다른 이유"
+    title: "퇴직급여 — 확정기여형과 확정급여형이 재무제표에 다르게 찍히는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -5170,7 +5170,7 @@ topics:
     origin: manual
     status: done
   - id: fin-079
-    title: "현금흐름표 직접법과 간접법 — 같은 현금, 다른 서술"
+    title: "현금흐름표 직접법과 간접법 — 적는 방식이 달라도 합계가 같은 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -5181,7 +5181,7 @@ topics:
     origin: manual
     status: done
   - id: fin-080
-    title: "부문별 정보 — 합쳐진 숫자를 쪼개 보는 자리"
+    title: "부문별 정보 — 회사 전체 이익률에 가려진 사업별 손익을 읽는 방법"
     category: Finance
     subcategory: statements
     track: finance
@@ -5192,7 +5192,7 @@ topics:
     origin: manual
     status: done
   - id: fin-081
-    title: "주식기준보상 — 스톡옵션이 비용으로 잡히는 구조"
+    title: "주식기준보상 — 현금이 나가지 않는데 비용으로 잡히는 구조"
     category: Finance
     subcategory: statements
     track: finance
@@ -5203,7 +5203,7 @@ topics:
     origin: manual
     status: done
   - id: fin-082
-    title: "특수관계자 거래 주석 — 내부 거래가 실적에 섞일 때"
+    title: "특수관계자 거래 주석 — 연결에서 사라지는 거래와 별도에 남는 거래"
     category: Finance
     subcategory: statements
     track: finance
@@ -5214,7 +5214,7 @@ topics:
     origin: manual
     status: done
   - id: fin-083
-    title: "순차입금과 Net Debt/EBITDA — 빚의 크기를 이익으로 재기"
+    title: "순차입금배수(Net Debt/EBITDA) — 현금을 뺀 빚이 한 해 이익의 몇 배인가"
     category: Finance
     subcategory: ratios
     track: finance
@@ -5236,7 +5236,7 @@ topics:
     origin: manual
     status: done
   - id: fin-085
-    title: "EBITDA 마진 — 편하지만 틀리기 쉬운 지표"
+    title: "EBITDA 마진 — 마진이 같아도 남는 현금이 다른 이유"
     category: Finance
     subcategory: ratios
     track: finance
@@ -5247,7 +5247,7 @@ topics:
     origin: manual
     status: done
   - id: fin-086
-    title: "매출원가율과 판관비율 — 이익률이 깎이는 자리 찾기"
+    title: "매출원가율과 판관비율 — 영업이익률이 떨어진 원인을 비용에서 찾는 방법"
     category: Finance
     subcategory: ratios
     track: finance
@@ -5258,7 +5258,7 @@ topics:
     origin: manual
     status: done
   - id: fin-087
-    title: "업종 평균과 비교할 때 — 공표된 집계를 쓰는 법과 그 한계"
+    title: "재무비율의 업종 평균 — 평균을 내는 방법에 따라 판정이 달라지는 이유"
     category: Finance
     subcategory: ratios
     track: finance
@@ -5269,7 +5269,7 @@ topics:
     origin: manual
     status: done
   - id: fin-088
-    title: "배당할인모형(DDM) — 배당만으로 값을 매길 때"
+    title: "배당할인모형(DDM) — 성장률 가정에 따라 주식 가치가 크게 갈리는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -5280,7 +5280,7 @@ topics:
     origin: manual
     status: done
   - id: fin-089
-    title: "EV 를 실제로 계산하기 — 순차입금·우선주·비지배지분"
+    title: "시가총액에서 기업가치(EV)를 구할 때 더하고 빼는 항목"
     category: Finance
     subcategory: valuation
     track: finance
@@ -5291,7 +5291,7 @@ topics:
     origin: manual
     status: done
   - id: fin-090
-    title: "영구성장률과 터미널 밸류 — DCF 값의 대부분이 걸린 가정"
+    title: "DCF에서 영구성장률 하나가 기업가치의 대부분을 정하는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -5302,7 +5302,7 @@ topics:
     origin: manual
     status: done
   - id: fin-091
-    title: "SOTP — 사업부를 따로 평가해 더하는 법"
+    title: "SOTP — 사업이 여럿인 회사를 부문별로 평가해 더하는 방법"
     category: Finance
     subcategory: valuation
     track: finance
@@ -5313,7 +5313,7 @@ topics:
     origin: manual
     status: done
   - id: fin-092
-    title: "비교기업 선정 — 멀티플이 흔들리는 가장 큰 이유"
+    title: "비교기업을 어떻게 고르느냐에 따라 적정주가가 달라지는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -5324,7 +5324,7 @@ topics:
     origin: manual
     status: done
   - id: fin-093
-    title: "공모주 청약 — 공모가는 어떻게 정해지는가"
+    title: "공모주 청약 — 공모가가 정해지는 절차와 배정 계산"
     category: Finance
     subcategory: market
     track: finance
@@ -5335,7 +5335,7 @@ topics:
     origin: manual
     status: done
   - id: fin-094
-    title: "주식 병합과 감자 — 주식 수가 줄 때 지분과 자본이 움직이는 방향"
+    title: "주식 병합과 감자 — 주식 수가 줄 때 자본금과 현금이 어떻게 달라지는가"
     category: Finance
     subcategory: market
     track: finance
@@ -5368,7 +5368,7 @@ topics:
     origin: manual
     status: done
   - id: fin-097
-    title: "프로그램매매와 차익거래 — 선물과 현물의 가격 차이가 수급을 만들 때"
+    title: "프로그램매매와 차익거래 — 선물이 비싸지면 누가 현물을 사는가"
     category: Finance
     subcategory: market
     track: finance
@@ -5379,7 +5379,7 @@ topics:
     origin: manual
     status: done
   - id: fin-098
-    title: "주요사항보고서 — 수시공시 중 따로 떼어 둔 것"
+    title: "주요사항보고서와 수시공시 — 한 사건이 두 갈래로 알려지는 이유"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -5390,7 +5390,7 @@ topics:
     origin: manual
     status: done
   - id: fin-099
-    title: "분기·반기보고서와 결산 일정 — 언제 무엇이 나오는가"
+    title: "정기보고서 세 종류 — 어디까지 감사받았고, 어느 숫자가 아직 바뀌는가"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -5401,7 +5401,7 @@ topics:
     origin: manual
     status: done
   - id: fin-100
-    title: "불성실공시와 공시번복 — 제재가 작동하는 방식"
+    title: "불성실공시와 공시번복 — 벌점이 쌓여 제재가 되는 방식"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -5423,7 +5423,7 @@ topics:
     origin: manual
     status: done
   - id: fin-102
-    title: "DART 활용법 — 공시 원문을 찾아 읽는 순서"
+    title: "DART에서 공시 원문 찾기 — 공시유형으로 좁히는 순서와 XBRL을 쓰는 경우"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -5439,7 +5439,7 @@ topics:
   # 이 환경에서 실제로 돌릴 수 있는 것만 골랐다 — Python 3.13 / SQLite / JDK 8 /
   # openssl 3.5 / git / bash·sed·grep·awk. gcc·go·docker·redis 가 필요한 주제는 넣지 않았다.
   - id: gen-001
-    title: "파이썬 딕셔너리는 언제 커지는가 — 해시 충돌과 리사이즈 실측"
+    title: "파이썬 딕셔너리는 언제 커지는가 — 크기가 바뀌는 지점과 해시 충돌 실측"
     category: Language
     subcategory: python
     track: general
@@ -5459,7 +5459,7 @@ topics:
     code: python
     status: done
   - id: gen-003
-    title: "0.1 + 0.2 가 0.3 이 아닌 것으로 끝나지 않는다 — 금액 계산이 틀어지는 자리"
+    title: "float 으로 금액을 계산할 때 합계가 틀어지는 지점 — 누적 합산과 건별 반올림"
     category: Language
     subcategory: python
     track: general
@@ -5469,7 +5469,7 @@ topics:
     code: python
     status: done
   - id: gen-004
-    title: "인증서 체인을 직접 만들어 보면 검증 실패가 읽힌다"
+    title: "인증서 검증 오류 번호는 각각 무엇이 틀렸다는 뜻인가 — openssl로 인증서 체인을 만들어 확인하기"
     category: Security
     subcategory: tls
     track: general
@@ -5479,7 +5479,7 @@ topics:
     code: shell
     status: done
   - id: gen-005
-    title: "대칭키와 공개키의 속도 차이는 몇 배인가 — openssl speed 로 재기"
+    title: "대칭키와 공개키의 속도 차이는 몇 배인가 — openssl speed 로 직접 재기"
     category: Security
     subcategory: crypto
     track: general
@@ -5499,7 +5499,7 @@ topics:
     code: python
     status: done
   - id: gen-007
-    title: "자바 HashMap 이 링크드 리스트를 버리고 트리로 바뀌는 순간"
+    title: "자바 HashMap 의 버킷이 연결 리스트에서 트리로 바뀌는 시점과, 트리가 돼도 조회가 느린 키"
     category: Language
     subcategory: java
     track: general
@@ -5509,7 +5509,7 @@ topics:
     code: java
     status: done
   - id: gen-008
-    title: "문자열을 더하는 네 가지 방법의 비용"
+    title: "자바 문자열 더하기 네 가지의 비용 — 루프 안 += 는 왜 제곱으로 느려지는가"
     category: Language
     subcategory: java
     track: general
@@ -5519,7 +5519,7 @@ topics:
     code: java
     status: done
   - id: gen-009
-    title: "정규식 하나로 서버를 멈추는 법 — 백트래킹 폭발 재현과 방어"
+    title: "정규식 하나 때문에 서버가 멈추는 이유와 막는 방법 — 길이 제한·식 수정·타임아웃 비교"
     category: Security
     subcategory: redos
     track: general
@@ -5529,7 +5529,7 @@ topics:
     code: python
     status: done
   - id: gen-010
-    title: "제너레이터가 실제로 아끼는 것 — tracemalloc 으로 본 메모리"
+    title: "파이썬 제너레이터는 메모리를 얼마나 아끼고 언제 느려지는가 — tracemalloc 으로 재기"
     category: Performance
     subcategory: python
     track: general
@@ -5539,7 +5539,7 @@ topics:
     code: python
     status: done
   - id: gen-011
-    title: "GIL 이 걸리는 작업과 안 걸리는 작업을 실측으로 가르기"
+    title: "파이썬에서 스레드를 늘리면 빨라지는 작업과 그대로인 작업 — GIL의 영향 실측"
     category: Performance
     subcategory: python
     track: general
@@ -5549,7 +5549,7 @@ topics:
     code: python
     status: done
   - id: gen-012
-    title: "write 는 디스크에 쓰는 것이 아니다 — 버퍼·flush·fsync 를 가르기"
+    title: "서버가 죽으면 마지막 로그가 사라지는 이유 — write·flush·fsync 가 각각 보장하는 것"
     category: Backend
     subcategory: storage
     track: general
@@ -5559,7 +5559,7 @@ topics:
     code: python
     status: done
   - id: gen-013
-    title: "커밋을 몇 번으로 나누느냐가 만드는 차이 — 1회·100회·1만 회"
+    title: "커밋 횟수에 따라 적재 시간이 달라지는 이유 — 같은 1만 건을 1회·100회·1만 회로 나눠 커밋하기"
     category: Database
     subcategory: sqlite
     track: general
@@ -5579,7 +5579,7 @@ topics:
     code: python
     status: done
   - id: gen-015
-    title: "캐시 크기를 늘리면 적중률은 어디서 꺾이는가"
+    title: "캐시 크기를 두 배로 늘리면 적중률은 얼마나 오르는가"
     category: Performance
     subcategory: caching
     track: general
@@ -5589,7 +5589,7 @@ topics:
     code: python
     status: done
   - id: gen-016
-    title: "git 이 파일을 어떻게 저장하는지 객체를 직접 뜯어본다"
+    title: "git 은 파일을 어떻게 저장하는가 — blob·tree·commit 을 cat-file 로 확인하기"
     category: Tooling
     subcategory: git
     track: general
@@ -5609,7 +5609,7 @@ topics:
     code: python
     status: done
   - id: gen-018
-    title: "이미 정렬된 데이터를 다시 정렬하면 왜 빠른가 — Timsort 의 런 탐지"
+    title: "이미 정렬된 데이터를 다시 정렬하면 왜 빠른가 — Timsort가 정렬된 구간을 찾아 쓰는 방식"
     category: Performance
     subcategory: algorithm
     track: general
@@ -5884,7 +5884,7 @@ topics:
     code: sql
     status: todo
   - id: pe-191
-    title: "버디 시스템과 슬랩 할당기"
+    title: "버디 시스템과 슬랩 할당기 — 외부·내부 단편화를 줄이는 방법"
     category: PE
     subcategory: system
     track: pe
@@ -5895,7 +5895,7 @@ topics:
     origin: exam
     status: done
   - id: pe-192
-    title: "워킹셋 모델과 스래싱"
+    title: "워킹셋 모델과 스래싱 — 프로그램을 더 올리면 처리율이 급락하는 이유"
     category: PE
     subcategory: system
     track: pe
@@ -5906,7 +5906,7 @@ topics:
     origin: exam
     status: done
   - id: pe-193
-    title: "시계열 딥러닝 예측 — LSTM·TCN·Transformer와 TFT의 입력 3종 분리"
+    title: "시계열 딥러닝 예측 — LSTM·TCN·Transformer와 달리 TFT가 입력을 3종으로 나누는 이유"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -5928,7 +5928,7 @@ topics:
     origin: exam
     status: done
   - id: pe-195
-    title: "강화학습 — MDP와 정책·보상·가치 함수·모델 4요소"
+    title: "강화학습 — 마르코프 결정 과정(MDP)과 정책·보상·가치 함수·모델 4요소"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -5939,7 +5939,7 @@ topics:
     origin: exam
     status: done
   - id: pe-196
-    title: "VLSM — 가변 길이 서브넷 마스크"
+    title: "VLSM(가변 길이 서브넷 마스크) — 서브넷을 큰 것부터 배치해야 하는 이유"
     category: PE
     subcategory: network
     track: pe
@@ -5950,7 +5950,7 @@ topics:
     origin: exam
     status: done
   - id: pe-197
-    title: "CIDR와 라우팅 집약"
+    title: "CIDR와 라우팅 집약 — 여러 경로를 하나로 묶어 광고하는 조건과 묶을 수 없는 경우"
     category: PE
     subcategory: network
     track: pe
@@ -5994,7 +5994,7 @@ topics:
     origin: exam
     status: done
   - id: pe-201
-    title: "나이브 베이즈 분류기"
+    title: "나이브 베이즈 분류기 — 조건부 독립 가정, 라플라스 스무딩, 로그 확률 합산"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -6005,7 +6005,7 @@ topics:
     origin: exam
     status: done
   - id: pe-202
-    title: "ISO/IEC 23894 인공지능 위험관리"
+    title: "ISO/IEC 23894 인공지능 위험관리 — ISO 31000에 AI 전용으로 더해진 것"
     category: PE
     subcategory: it-management
     track: pe
@@ -6016,7 +6016,7 @@ topics:
     origin: exam
     status: done
   - id: pe-203
-    title: "생체인식 템플릿 보호 (ISO/IEC 24745)"
+    title: "생체인식 템플릿 보호 (ISO/IEC 24745) — 바꿀 수 없는 인증정보를 갱신 가능하게 만드는 법"
     category: PE
     subcategory: security
     track: pe
@@ -6027,7 +6027,7 @@ topics:
     origin: exam
     status: done
   - id: pe-204
-    title: "제시공격 탐지 (PAD, ISO/IEC 30107)"
+    title: "제시공격 탐지 (PAD, ISO/IEC 30107) — 가짜 얼굴·지문을 가려내는 성능을 재는 기준"
     category: PE
     subcategory: security
     track: pe
@@ -6038,7 +6038,7 @@ topics:
     origin: exam
     status: done
   - id: pe-205
-    title: "ISO/IEC/IEEE 12207 소프트웨어 생명주기 프로세스"
+    title: "ISO/IEC/IEEE 12207 소프트웨어 생명주기 프로세스 — 프로세스군 4개의 구성과 15288과의 차이"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -6049,7 +6049,7 @@ topics:
     origin: exam
     status: done
   - id: pe-206
-    title: "ARIMA와 Box-Jenkins 모형화 절차"
+    title: "ARIMA와 Box-Jenkins 모형화 절차 — 식별·추정·진단 3단계"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -6060,7 +6060,7 @@ topics:
     origin: exam
     status: done
   - id: pe-207
-    title: "MITRE ATT&CK 프레임워크 — 행렬 구조와 활용"
+    title: "MITRE ATT&CK — 공격 행위를 분류하는 행렬 구조와 탐지 범위를 재는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -6071,7 +6071,7 @@ topics:
     origin: exam
     status: done
   - id: pe-208
-    title: "사이버 킬체인과 침해지표(IoC) — 고통의 피라미드"
+    title: "사이버 킬체인과 고통의 피라미드 — 침입을 어느 단계에서 어떤 침해지표(IoC)로 막을 것인가"
     category: PE
     subcategory: security
     track: pe
@@ -6093,7 +6093,7 @@ topics:
     origin: exam
     status: done
   - id: pe-210
-    title: "무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의"
+    title: "무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의가 각각 막는 값"
     category: PE
     subcategory: database
     track: pe
@@ -6115,7 +6115,7 @@ topics:
     origin: exam
     status: done
   - id: pe-212
-    title: "자원 할당 그래프와 대기 그래프 — 교착 탐지"
+    title: "자원 할당 그래프와 대기 그래프로 교착상태를 찾는 방법"
     category: PE
     subcategory: system
     track: pe
@@ -6149,7 +6149,7 @@ topics:
     origin: manual
     status: done
   - id: db-086
-    title: "INDEXED BY와 NOT INDEXED — 옵티마이저에 손을 대는 두 구문"
+    title: "SQLite 질의가 쓸 인덱스를 직접 지정하거나 막는 방법 — INDEXED BY와 NOT INDEXED"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6160,7 +6160,7 @@ topics:
     origin: manual
     status: done
   - id: db-087
-    title: "VALUES 절을 표처럼 쓰기 — 임시 데이터를 조인에 끼워 넣는다"
+    title: "VALUES 절을 표처럼 쓰기 — 코드표를 만들지 않고 코드 이름을 조인하는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6171,7 +6171,7 @@ topics:
     origin: manual
     status: done
   - id: db-088
-    title: "foreign_key_check — 제약을 켜기 전에 깨진 참조를 찾는다"
+    title: "외래키 제약을 켜기 전에 깨진 참조를 찾는 방법 — SQLite foreign_key_check"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6182,7 +6182,7 @@ topics:
     origin: manual
     status: done
   - id: db-089
-    title: "R*Tree 가상 테이블 — 범위가 겹치는 행 찾기"
+    title: "기간이 겹치는 예약을 빠르게 찾는 방법 — SQLite R*Tree"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6204,7 +6204,7 @@ topics:
     origin: exam
     status: done
   - id: pe-214
-    title: "경로벡터 라우팅과 BGP 경로 선택 — 메트릭이 아니라 정책으로 고른다"
+    title: "경로벡터 라우팅과 BGP 경로 선택 — 가장 짧은 경로 대신 정책으로 고르는 이유"
     category: PE
     subcategory: network
     track: pe
@@ -6215,7 +6215,7 @@ topics:
     origin: exam
     status: done
   - id: pe-215
-    title: "이기종 DBMS 마이그레이션 — 스키마 변환과 데이터 정합성 검증"
+    title: "이기종 DBMS 마이그레이션 — 자동으로 변환되지 않는 부분과 옮긴 데이터가 같다는 것을 증명하는 방법"
     category: PE
     subcategory: database
     track: pe
@@ -6226,7 +6226,7 @@ topics:
     origin: exam
     status: done
   - id: pe-216
-    title: "전사적 아키텍처(EA/ITA) — 참조모형과 아키텍처 매트릭스"
+    title: "전사적 아키텍처(EA/ITA) — 참조모형 5종과 아키텍처 5영역"
     category: PE
     subcategory: it-management
     track: pe
@@ -6237,7 +6237,7 @@ topics:
     origin: exam
     status: done
   - id: pe-217
-    title: "시스톨릭 어레이"
+    title: "시스톨릭 어레이 — 한 번 읽은 값을 배열 안에서 여러 번 쓰는 구조"
     category: PE
     subcategory: computer-architecture
     track: pe
@@ -6248,7 +6248,7 @@ topics:
     origin: exam
     status: done
   - id: pe-218
-    title: "루프라인 모델"
+    title: "루프라인 모델 — 연산강도와 능선점으로 병목이 메모리인지 연산기인지 가른다"
     category: PE
     subcategory: computer-architecture
     track: pe
@@ -6259,7 +6259,7 @@ topics:
     origin: exam
     status: done
   - id: pe-219
-    title: "도메인 특화 아키텍처(DSA)"
+    title: "도메인 특화 아키텍처(DSA) — 범용 기능을 빼서 얻는 효율과 그 대가"
     category: PE
     subcategory: computer-architecture
     track: pe
@@ -6270,7 +6270,7 @@ topics:
     origin: exam
     status: done
   - id: pe-220
-    title: "서비스 메시 — 데이터 플레인과 컨트롤 플레인"
+    title: "서비스 메시 — 통신 기능을 프록시로 옮기는 구조와 서비스 코드에 남는 기능"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -6281,7 +6281,7 @@ topics:
     origin: exam
     status: done
   - id: pe-221
-    title: "아키텍처 결정 기록(ADR)"
+    title: "아키텍처 결정 기록(ADR) — 결정한 이유를 남기는 5항목과 설계 문서와의 차이"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -6327,7 +6327,7 @@ topics:
     status: blocked
     blocked_note: 이미 발행된 2026-09-22-having-vs-where 와 같은 주제 (백로그 중복)
   - id: db-093
-    title: "LIMIT과 OFFSET — 페이지를 넘길 때 생기는 문제"
+    title: "LIMIT과 OFFSET — 뒤쪽 페이지가 느려지고 같은 글이 두 번 나오는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6360,7 +6360,7 @@ topics:
     origin: manual
     status: done
   - id: fin-105
-    title: "총액 인식과 순액 인식 — 본인인가 대리인인가"
+    title: "총액 인식과 순액 인식 — 같은 거래인데 매출액이 크게 달라지는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -6371,7 +6371,7 @@ topics:
     origin: manual
     status: done
   - id: fin-106
-    title: "유형자산 손상차손 — 회수가능액은 둘 중 큰 값이다"
+    title: "유형자산 손상차손 — 설비의 장부금액을 얼마까지 낮추는지 정하는 방법"
     category: Finance
     subcategory: statements
     track: finance
@@ -6404,7 +6404,7 @@ topics:
     origin: manual
     status: done
   - id: fin-109
-    title: "합병·분할 공시와 주식매수청구권 — 반대한 주주가 받는 길"
+    title: "합병·분할 공시와 주식매수청구권 — 반대한 주주가 회사에 주식을 파는 절차와 기한"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -6437,7 +6437,7 @@ topics:
     origin: manual
     status: done
   - id: pe-222
-    title: "소프트웨어 유지보수 유형과 유지보수 프로세스"
+    title: "소프트웨어 유지보수 유형과 프로세스 — ISO/IEC/IEEE 14764:2022에서 4유형이 5유형과 긴급으로 나뉜 이유"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -6448,7 +6448,7 @@ topics:
     origin: exam
     status: done
   - id: pe-223
-    title: "데이터 역공학 — 물리 스키마에서 논리 모델 복원"
+    title: "데이터 역공학 — DDL에 없는 제약을 찾아 논리 모델을 복원하는 절차"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -6481,7 +6481,7 @@ topics:
     origin: exam
     status: done
   - id: pe-226
-    title: "동적 메모리 할당기의 구조 — brk·mmap과 아레나"
+    title: "동적 메모리 할당기의 구조 — free해도 메모리가 줄지 않는 이유"
     category: PE
     subcategory: system
     track: pe
@@ -6492,7 +6492,7 @@ topics:
     origin: exam
     status: done
   - id: pe-227
-    title: "AI 생성물 표시와 콘텐츠 출처·이력(C2PA)"
+    title: "AI 생성물 표시 방법 — 워터마크·메타데이터·C2PA가 각각 끊기는 지점"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -6514,7 +6514,7 @@ topics:
     origin: manual
     status: done
   - id: pe-228
-    title: "모델 기반 공학(MDE)"
+    title: "모델 기반 공학(MDE) — 모델에서 코드를 만들어 내는 구조와 로우코드와의 차이"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -6525,7 +6525,7 @@ topics:
     origin: exam
     status: done
   - id: pe-229
-    title: "벤더 종속(Vendor Lock-in)"
+    title: "벤더 종속(Vendor Lock-in) — 다른 제품으로 옮기는 비용이 커지는 이유와 줄이는 방법"
     category: PE
     subcategory: it-management
     track: pe
@@ -6558,7 +6558,7 @@ topics:
     origin: manual
     status: done
   - id: db-094
-    title: "타입 친화성 — 선언한 타입과 실제로 저장되는 값이 다를 때"
+    title: "SQLite 타입 친화성 — 저장·비교·CAST 에서 값의 타입이 바뀌는 경우와 안 바뀌는 경우"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6569,7 +6569,7 @@ topics:
     origin: manual
     status: done
   - id: db-095
-    title: "ON CONFLICT 다섯 가지 — ABORT·FAIL·IGNORE·REPLACE·ROLLBACK"
+    title: "SQLite INSERT OR REPLACE 로 갱신하면 기존 값과 자식 행이 사라지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6613,7 +6613,7 @@ topics:
     origin: manual
     status: todo
   - id: pe-230
-    title: "반결합(semijoin) — 분산 질의에서 전송량을 줄이는 연산"
+    title: "반결합(semijoin) — 분산 질의에서 전송량을 줄이는 방법과 오히려 늘어나는 조건"
     category: PE
     subcategory: database
     track: pe
@@ -6624,7 +6624,7 @@ topics:
     origin: exam
     status: done
   - id: pe-231
-    title: "속성 친화도 행렬과 결합 에너지 알고리즘 — 수직분할 설계"
+    title: "속성 친화도 행렬과 결합 에너지 알고리즘 — 테이블을 열 단위로 나눌 때 함께 둘 열을 정하는 방법"
     category: PE
     subcategory: database
     track: pe
@@ -6723,7 +6723,7 @@ topics:
     origin: exam
     status: done
   - id: pe-234
-    title: "프로세스 쌍과 트랜잭션 — 소프트웨어 결함 허용의 원리와 Heisenbug 가설"
+    title: "프로세스 쌍과 트랜잭션 — 재시작하면 장애가 풀리는 이유와 소프트웨어 결함 허용"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -6734,7 +6734,7 @@ topics:
     origin: exam
     status: done
   - id: db-105
-    title: "소계와 총계를 한 결과에 — ROLLUP 이 없는 SQLite 에서 합계 줄 붙이기"
+    title: "ROLLUP 이 없는 SQLite 에서 소계와 총계를 한 결과에 넣는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6800,7 +6800,7 @@ topics:
     origin: manual
     status: done
   - id: fin-120
-    title: "매각예정비유동자산 — 감가상각이 멈추고 장부금액이 공정가치로 내려가는 분류"
+    title: "매각예정비유동자산 — 팔기로 한 설비의 감가상각을 멈추면 이익이 어떻게 달라지는가"
     category: Finance
     subcategory: statements
     track: finance
@@ -6811,7 +6811,7 @@ topics:
     origin: manual
     status: done
   - id: pe-235
-    title: "HMAC과 해시 길이 확장 공격"
+    title: "HMAC과 해시 길이 확장 공격 — 키를 앞에 붙인 해시가 인증이 되지 못하는 이유"
     category: PE
     subcategory: security
     track: pe
@@ -6822,7 +6822,7 @@ topics:
     origin: exam
     status: done
   - id: pe-236
-    title: "머클 트리(Merkle Tree)와 포함 증명"
+    title: "머클 트리와 포함 증명 — 루트 해시 하나로 일부 데이터의 존재를 확인하는 구조"
     category: PE
     subcategory: security
     track: pe
@@ -6833,7 +6833,7 @@ topics:
     origin: exam
     status: done
   - id: gen-019
-    title: "HTTP 조건부 요청 — ETag 와 Last-Modified 로 304 를 받는 조건"
+    title: "HTTP 조건부 요청 — 내용이 그대로면 본문 없이 304 만 받는 방법(ETag·Last-Modified)"
     category: Backend
     subcategory: http
     track: general
@@ -6855,7 +6855,7 @@ topics:
     origin: manual
     status: done
   - id: gen-021
-    title: "zlib 압축 수준 1~9 — 시간과 크기가 어디서 꺾이는가"
+    title: "70바이트짜리 메시지가 zlib으로 줄지 않는 이유와 사전(zdict)으로 줄이는 방법"
     category: Performance
     subcategory: compression
     track: general
@@ -6866,7 +6866,7 @@ topics:
     origin: manual
     status: done
   - id: db-106
-    title: "RIGHT JOIN과 FULL OUTER JOIN — SQLite 3.39 에서 생긴 양쪽 외부 조인"
+    title: "RIGHT JOIN과 FULL OUTER JOIN — 양쪽 표에서 짝 없는 행을 한 번에 찾는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6877,7 +6877,7 @@ topics:
     origin: manual
     status: done
   - id: fin-121
-    title: "리스 제공자 회계 — 금융리스와 운용리스는 무엇으로 갈리고 표에 어떻게 남는가"
+    title: "설비를 빌려주는 회사의 리스 회계 — 금융리스와 운용리스를 나누는 기준과 이익 차이"
     category: Finance
     subcategory: statements
     track: finance
@@ -6888,7 +6888,7 @@ topics:
     origin: manual
     status: done
   - id: fin-122
-    title: "연결 범위 — 지배력 세 요소가 모자 회사 합산 대상을 가른다"
+    title: "지분율 40%는 연결되고 60%는 제외되는 이유 — 연결 범위를 정하는 지배력 세 요소"
     category: Finance
     subcategory: statements
     track: finance
@@ -6899,7 +6899,7 @@ topics:
     origin: manual
     status: done
   - id: pe-237
-    title: "자가조직 네트워크(SON) — 자기 구성·최적화·치유"
+    title: "자가조직 네트워크(SON) — 이동통신망이 스스로 구성·최적화·치유하는 방법"
     category: PE
     subcategory: network
     track: pe
@@ -6910,7 +6910,7 @@ topics:
     origin: exam
     status: done
   - id: pe-238
-    title: "O-RAN 아키텍처와 RIC — Near-RT·Non-RT 제어 루프"
+    title: "O-RAN 아키텍처와 RIC — 외부 소프트웨어가 기지국을 제어하는 구조와 시간 척도별 제어 루프"
     category: PE
     subcategory: network
     track: pe
@@ -6921,7 +6921,7 @@ topics:
     origin: exam
     status: done
   - id: fin-123
-    title: "ROIC — 투하자본과 세후영업이익으로 읽는 사업의 수익성"
+    title: "ROIC(투하자본이익률) — 사업에 묶인 자본으로 얼마를 버는지 재는 방법"
     category: Finance
     subcategory: ratios
     track: finance
@@ -6932,7 +6932,7 @@ topics:
     origin: manual
     status: done
   - id: fin-124
-    title: "발생액 비율 — 이익은 같은데 현금이 다른 두 회사"
+    title: "발생액 비율 — 이익 가운데 현금으로 들어오지 않은 몫을 재는 방법"
     category: Finance
     subcategory: ratios
     track: finance
@@ -6943,7 +6943,7 @@ topics:
     origin: manual
     status: done
   - id: db-107
-    title: "INSTEAD OF 트리거 — 읽기 전용인 뷰에 쓰기를 달아 주기"
+    title: "INSTEAD OF 트리거 — 조인한 뷰에 INSERT·UPDATE 를 할 수 있게 만드는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -6954,7 +6954,7 @@ topics:
     origin: manual
     status: done
   - id: gen-022
-    title: "상위 k개만 필요할 때 — sorted 와 heapq.nsmallest 의 손익분기"
+    title: "상위 k개만 뽑을 때 sorted 와 heapq.nsmallest 중 어느 쪽이 빠른가 — k 에 따라 순위가 바뀌는 지점"
     category: Performance
     subcategory: algorithm
     track: general
@@ -6976,7 +6976,7 @@ topics:
     origin: exam
     status: done
   - id: pe-240
-    title: "Selective Repeat ARQ와 TCP SACK"
+    title: "Selective Repeat ARQ와 TCP SACK — 선택적 재전송과 윈도우 크기 제약"
     category: PE
     subcategory: network
     track: pe
@@ -6998,7 +6998,7 @@ topics:
     origin: manual
     status: done
   - id: fin-126
-    title: "사업결합 영업권 — 이전대가·비지배지분·순식별가능자산의 차이"
+    title: "같은 인수인데 영업권이 두 가지로 나오는 이유 — 전부영업권과 부분영업권"
     category: Finance
     subcategory: statements
     track: finance
@@ -7020,7 +7020,7 @@ topics:
     origin: manual
     status: done
   - id: gen-023
-    title: "파이썬 dict 조회가 리스트 탐색을 이기는 지점 — 선형·이진·해시 탐색 실측"
+    title: "데이터가 늘 때 파이썬 list·bisect·set·dict 의 조회 시간은 어떻게 달라지는가"
     category: Performance
     subcategory: algorithm
     track: general
@@ -7042,7 +7042,7 @@ topics:
     origin: manual
     status: done
   - id: gen-024
-    title: "UUID v4와 v7을 기본키로 넣으면 — 무작위 키가 B-Tree에 남기는 흔적"
+    title: "UUID v4와 v7을 기본키로 쓸 때의 차이 — 인덱스 공간과 커밋당 쓰는 페이지 수"
     category: Database
     subcategory: sqlite
     track: general
@@ -7053,7 +7053,7 @@ topics:
     origin: manual
     status: done
   - id: fin-127
-    title: "단계적 취득 — 지배력을 얻는 날 기존 지분을 공정가치로 다시 잰다"
+    title: "지분을 더 사서 자회사로 만든 날 이익이 생기는 이유 — 단계적 취득"
     category: Finance
     subcategory: statements
     track: finance
@@ -7064,7 +7064,7 @@ topics:
     origin: manual
     status: done
   - id: fin-128
-    title: "지배력 상실 — 종속기업 지분을 일부 팔고 남은 지분까지 공정가치로 잰다"
+    title: "자회사 지분을 일부만 팔았는데 남은 지분에서도 이익이 생기는 이유 — 지배력 상실 회계"
     category: Finance
     subcategory: statements
     track: finance
@@ -7108,7 +7108,7 @@ topics:
     origin: manual
     status: done
   - id: pe-242
-    title: "동형암호 — 부분·준·완전 동형과 BGV·BFV·CKKS, 잡음과 부트스트래핑"
+    title: "동형암호의 3분류와 BGV·BFV·CKKS — 연산 횟수가 제한되는 이유와 부트스트래핑"
     category: PE
     subcategory: security
     track: pe
@@ -7141,7 +7141,7 @@ topics:
     origin: manual
     status: done
   - id: pe-244
-    title: "TLB와 유효 메모리 접근 시간 — 페이지 테이블 단계 수와 적중률로 계산하기"
+    title: "TLB 적중률로 유효 메모리 접근 시간(EAT)을 계산하는 방법"
     category: PE
     subcategory: system
     track: pe
@@ -7163,7 +7163,7 @@ topics:
     origin: manual
     status: done
   - id: fin-129
-    title: "연결 내부거래 미실현이익 — 재고는 팔릴 때, 설비는 감가상각으로 실현된다"
+    title: "계열사끼리 사고판 이익을 연결재무제표에서 지우고 되돌리는 시점 — 내부거래 미실현이익"
     category: Finance
     subcategory: statements
     track: finance
@@ -7185,7 +7185,7 @@ topics:
     origin: manual
     status: done
   - id: db-112
-    title: "관계 나눗셈 — '전부 가진' 행을 SQL로 찾는 두 가지 방법"
+    title: "필수 항목을 전부 가진 행을 SQL로 찾는 두 가지 방법 — 관계 나눗셈"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7262,7 +7262,7 @@ topics:
     origin: manual
     status: done
   - id: gen-028
-    title: "스킵 리스트 — 동전 던지기로 균형을 잡는 정렬 연결 리스트"
+    title: "스킵 리스트 — 난수로 높이를 정해 균형을 맞추는 정렬 연결 리스트"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -7295,7 +7295,7 @@ topics:
     origin: exam
     status: done
   - id: fin-131
-    title: "원가기준 진행률 — 추정 총원가가 바뀌면 누적 수익을 그해에 다시 맞춘다"
+    title: "공사 원가 추정이 오르면 그해 이익이 크게 줄어드는 이유 — 원가기준 진행률"
     category: Finance
     subcategory: statements
     track: finance
@@ -7306,7 +7306,7 @@ topics:
     origin: manual
     status: done
   - id: fin-132
-    title: "손실부담계약 충당부채 — 아직 이행하지 않은 계약의 손실을 미리 잡는 경우"
+    title: "아직 하지 않은 공사의 손실을 미리 잡는 경우 — 손실부담계약 충당부채"
     category: Finance
     subcategory: statements
     track: finance
@@ -7317,7 +7317,7 @@ topics:
     origin: manual
     status: done
   - id: db-114
-    title: "중앙값 구하기 — 함수가 없을 때 ROW_NUMBER와 COUNT로 홀짝 행을 함께 처리하는 법"
+    title: "중앙값 함수가 없는 SQLite에서 ROW_NUMBER와 COUNT로 중앙값을 구하는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7350,7 +7350,7 @@ topics:
     origin: manual
     status: done
   - id: pe-252
-    title: "MoE(전문가 혼합) — 라우터, 상위 k 선택, 부하 균형과 전문가 병렬"
+    title: "MoE(전문가 혼합) — 파라미터를 늘려도 토큰당 연산이 늘지 않는 구조와 부하 균형"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -7361,7 +7361,7 @@ topics:
     origin: exam
     status: done
   - id: pe-253
-    title: "ISO/IEC 38507 AI 거버넌스 — 38500을 AI 사용에 적용한 거버넌스체 지침"
+    title: "ISO/IEC 38507 AI 거버넌스 — AI 사용에서 이사회가 판단하고 책임질 것"
     category: PE
     subcategory: it-management
     track: pe
@@ -7372,7 +7372,7 @@ topics:
     origin: exam
     status: done
   - id: db-115
-    title: "GROUP BY에 없는 컬럼을 SELECT에 쓰면 — SQLite 맨 컬럼 규칙과 MAX()의 특례"
+    title: "GROUP BY에 없는 컬럼을 SELECT에 쓰면 SQLite는 어느 행의 값을 돌려주는가"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7405,7 +7405,7 @@ topics:
     origin: manual
     status: done
   - id: fin-133
-    title: "반품권이 있는 판매 — 환불부채와 반환재고 회수권, 변동대가 제약"
+    title: "반품을 받아 주는 판매에서 매출이 판 금액보다 적은 이유 — 환불부채와 반환재고 회수권"
     category: Finance
     subcategory: statements
     track: finance
@@ -7416,7 +7416,7 @@ topics:
     origin: manual
     status: done
   - id: fin-134
-    title: "고객 포인트 — 중요한 권리면 수익의 일부를 계약부채로 미룬다"
+    title: "포인트를 적립해 준 만큼 매출을 나중에 잡는 이유 — 고객 포인트와 계약부채"
     category: Finance
     subcategory: statements
     track: finance
@@ -7427,7 +7427,7 @@ topics:
     origin: manual
     status: done
   - id: db-116
-    title: "행 값(row value) — 여러 컬럼을 괄호로 묶어 비교하고 IN 하고 UPDATE 하기"
+    title: "행 값(row value) — 여러 컬럼을 괄호로 묶어 한 번에 비교하고 수정하는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7449,7 +7449,7 @@ topics:
     origin: manual
     status: done
   - id: gen-031
-    title: "LSM 트리 쓰기 증폭 — 크기 계층 압축과 레벨 압축을 직접 세어 보기"
+    title: "LSM 트리에서 디스크 쓰기가 몇 배로 늘어나는 이유 — 레벨 압축과 크기 계층 압축 비교"
     category: Database
     subcategory: storage-engine
     track: general
@@ -7460,7 +7460,7 @@ topics:
     origin: manual
     status: done
   - id: pe-256
-    title: "차분 암호분석과 선형 암호분석"
+    title: "차분 암호분석과 선형 암호분석 — S-box의 통계적 치우침으로 블록 암호의 키를 좁히는 원리"
     category: PE
     subcategory: security
     track: pe
@@ -7471,7 +7471,7 @@ topics:
     origin: exam
     status: done
   - id: pe-257
-    title: "부채널 공격과 대응"
+    title: "부채널 공격 — 실행 시간·전력·전자파·캐시로 키가 새는 이유와 대응 3가지"
     category: PE
     subcategory: security
     track: pe
@@ -7482,7 +7482,7 @@ topics:
     origin: exam
     status: done
   - id: db-117
-    title: "CREATE TABLE AS SELECT로 복사한 표가 잃는 것 — 기본키·제약조건·인덱스와 INSERT INTO ... SELECT"
+    title: "CREATE TABLE AS SELECT로 표를 복사하면 기본키·제약조건·인덱스가 빠지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7504,7 +7504,7 @@ topics:
     origin: manual
     status: done
   - id: gen-032
-    title: "저수지 표본추출 — 길이를 모르는 스트림에서 k개를 고르게 뽑는 Algorithm R과 L"
+    title: "저수지 표본추출 — 길이를 모르는 데이터에서 k개를 고르게 뽑는 두 가지 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -7526,7 +7526,7 @@ topics:
     origin: exam
     status: done
   - id: db-118
-    title: "윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계"
+    title: "윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7548,7 +7548,7 @@ topics:
     origin: manual
     status: done
   - id: fin-135
-    title: "보증의 두 얼굴 — 확신 유형은 충당부채, 용역 유형은 수행의무"
+    title: "무상 수리 보증과 연장보증의 회계 처리가 다른 이유 — 확신 유형과 용역 유형"
     category: Finance
     subcategory: statements
     track: finance
@@ -7559,7 +7559,7 @@ topics:
     origin: manual
     status: done
   - id: fin-136
-    title: "환불되지 않는 선수수수료 — 가입비는 받은 날의 수익이 아니다"
+    title: "돌려주지 않는 가입비를 받은 날 매출로 잡지 않는 이유 — 선수수수료의 수익 인식"
     category: Finance
     subcategory: statements
     track: finance
@@ -7570,7 +7570,7 @@ topics:
     origin: manual
     status: done
   - id: pe-260
-    title: "균형 이진 탐색 트리 — AVL 트리와 레드-블랙 트리"
+    title: "균형 이진 탐색 트리 — AVL 트리와 레드-블랙 트리의 높이와 회전 비교"
     category: PE
     subcategory: computer-architecture
     track: pe
@@ -7614,7 +7614,7 @@ topics:
     origin: manual
     status: done
   - id: gen-034
-    title: "Misra-Gries와 Space-Saving — k칸으로 상위 빈도 항목 찾기와 오차 상한"
+    title: "칸 몇 개만으로 가장 자주 나오는 항목 찾기 — Misra-Gries와 Space-Saving"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -7625,7 +7625,7 @@ topics:
     origin: manual
     status: done
   - id: fin-137
-    title: "계약체결 증분원가 — 영업 수수료를 자산으로 두는 조건과 1년 간편법"
+    title: "영업 수수료를 바로 비용으로 잡지 않고 자산으로 두는 조건 — 계약체결 증분원가"
     category: Finance
     subcategory: statements
     track: finance
@@ -7636,7 +7636,7 @@ topics:
     origin: manual
     status: done
   - id: fin-138
-    title: "계약원가 자산의 손상 — 남은 대가에서 남은 원가를 뺀 한도와 환입 상한"
+    title: "계약은 이익인데 영업 수수료 자산은 손상되는 이유 — 계약원가 자산의 손상 검사"
     category: Finance
     subcategory: statements
     track: finance
@@ -7647,7 +7647,7 @@ topics:
     origin: manual
     status: done
   - id: pe-263
-    title: "IPPM 네트워크 성능 지표 — 단방향·왕복 지연, 패킷 손실, 지연 변이와 능동·수동 측정"
+    title: "IPPM 네트워크 성능 지표 — 지연·손실·지연 변이를 누가 재도 같은 값이 나오게 정의하는 방법"
     category: PE
     subcategory: network
     track: pe
@@ -7658,7 +7658,7 @@ topics:
     origin: exam
     status: done
   - id: pe-264
-    title: "MCP 인가 구조 — OAuth 2.1, 보호 자원 메타데이터, 자원 지시자와 토큰 대상 검증"
+    title: "MCP 인가 구조 — OAuth 2.1 토큰을 서버 하나에만 쓰이도록 묶는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -7669,7 +7669,7 @@ topics:
     origin: exam
     status: done
   - id: pe-265
-    title: "과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화"
+    title: "과도한 에이전시(Excessive Agency) — AI 에이전트의 기능·권한·자율을 최소화하는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -7680,7 +7680,7 @@ topics:
     origin: exam
     status: done
   - id: db-120
-    title: "다른 표를 기준으로 행 지우기 — DELETE와 IN·EXISTS, 그리고 SQLite에 없는 DELETE JOIN"
+    title: "DELETE JOIN이 없는 SQLite에서 다른 표를 기준으로 행을 지우는 방법 — IN과 EXISTS"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7702,7 +7702,7 @@ topics:
     origin: manual
     status: done
   - id: fin-139
-    title: "라이선스 접근권과 사용권 — 같은 계약금이 기간에 걸쳐 또는 한 시점에 수익이 되는 기준"
+    title: "상표 계약금은 4년에 나누고 영화 계약금은 한 번에 수익으로 잡는 이유 — 라이선스 접근권과 사용권"
     category: Finance
     subcategory: statements
     track: finance
@@ -7713,7 +7713,7 @@ topics:
     origin: manual
     status: done
   - id: fin-140
-    title: "판매·사용기준 로열티 — 변동대가 추정 대신 실제 판매가 일어날 때 수익을 인식하는 예외"
+    title: "로열티 수익은 왜 미리 추정해 넣지 않고 고객이 팔았을 때 잡는가 — 판매·사용기준 로열티 예외"
     category: Finance
     subcategory: statements
     track: finance
@@ -7724,7 +7724,7 @@ topics:
     origin: manual
     status: done
   - id: pe-266
-    title: "분류 트리 기법 — 분류와 클래스로 입력 영역을 계층 분할하고 조합표로 케이스를 고르는 법"
+    title: "분류 트리 기법 — 입력값을 트리로 나누고 조합표로 테스트 케이스를 고르는 방법"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -7735,7 +7735,7 @@ topics:
     origin: exam
     status: done
   - id: pe-267
-    title: "Text-to-SQL — 스키마 연결·분해·자가 수정과 실행 정확도"
+    title: "Text-to-SQL — 자연어로 SQL을 만드는 4단계와 정확도 지표마다 점수가 다른 이유"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -7746,7 +7746,7 @@ topics:
     origin: exam
     status: done
   - id: db-121
-    title: "NULL끼리도 같다고 비교하기 — IS와 IS DISTINCT FROM으로 두 스냅숏의 바뀐 행 찾기"
+    title: "두 표에서 바뀐 행을 찾을 때 NULL이 든 행이 빠지는 이유 — IS NOT과 IS DISTINCT FROM"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7768,7 +7768,7 @@ topics:
     origin: manual
     status: done
   - id: fin-141
-    title: "재매입 선도·콜옵션 — 다시 사 오기로 한 판매를 리스나 금융약정으로 처리하는 기준"
+    title: "다시 사 오기로 하고 넘긴 자산을 매출로 잡지 않는 이유 — 재매입 선도와 콜옵션"
     category: Finance
     subcategory: statements
     track: finance
@@ -7779,7 +7779,7 @@ topics:
     origin: manual
     status: done
   - id: fin-142
-    title: "고객 풋옵션이 붙은 판매 — 행사 유인으로 리스·반품권 판매·금융약정을 가르는 기준"
+    title: "고객이 원하면 되사 주는 판매를 매출로 잡을 수 있는 조건 — 고객 풋옵션"
     category: Finance
     subcategory: statements
     track: finance
@@ -7790,7 +7790,7 @@ topics:
     origin: manual
     status: done
   - id: pe-268
-    title: "회전 위치 최적화 — SLTF·SPTF·MTPT"
+    title: "회전 지연까지 줄이는 디스크 스케줄링 — SLTF·SPTF·MTPT"
     category: PE
     subcategory: system
     track: pe
@@ -7801,7 +7801,7 @@ topics:
     origin: exam
     status: done
   - id: db-122
-    title: "한 질의로 쪽 데이터와 전체 건수 받기 — COUNT(*) OVER ()는 LIMIT보다 먼저 센다"
+    title: "목록과 전체 건수를 한 질의로 받기 — COUNT(*) OVER ()가 LIMIT 전의 행을 세는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7856,7 +7856,7 @@ topics:
     origin: manual
     status: done
   - id: pe-270
-    title: "다중 리전 쓰기 충돌 해결 — 마지막 쓰기 우선, 사용자 정의 병합, CRDT"
+    title: "여러 리전에서 동시에 쓴 데이터가 충돌할 때 해결하는 방법 3가지 — 마지막 쓰기 우선, 사용자 정의 병합, CRDT"
     category: PE
     subcategory: database
     track: pe
@@ -7867,7 +7867,7 @@ topics:
     origin: exam
     status: done
   - id: pe-271
-    title: "전역 트래픽 라우팅 — DNS 기반 부하분산과 애니캐스트"
+    title: "전역 트래픽 라우팅 — DNS 기반 부하분산과 애니캐스트로 장애 리전을 제외하는 방법"
     category: PE
     subcategory: network
     track: pe
@@ -7878,7 +7878,7 @@ topics:
     origin: exam
     status: done
   - id: db-123
-    title: "ALL·ANY 비교를 SQLite에서 쓰는 법 — MAX·MIN과 NOT EXISTS 재작성이 빈 집합과 NULL에서 갈리는 자리"
+    title: "SQLite에 없는 ALL·ANY 비교 — MIN과 NOT EXISTS로 바꿔 쓸 때 결과가 달라지는 경우"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7911,7 +7911,7 @@ topics:
     origin: manual
     status: done
   - id: fin-145
-    title: "유의적인 금융요소 — 할부판매와 선수금에서 거래가격을 현금판매가격으로 조정하는 법"
+    title: "할부판매와 선수금에서 매출과 이자를 나누는 방법 — 유의적인 금융요소"
     category: Finance
     subcategory: statements
     track: finance
@@ -7922,7 +7922,7 @@ topics:
     origin: manual
     status: done
   - id: fin-146
-    title: "계약변경 — 별도 계약, 기존 계약 종료 후 새 계약, 누적효과 일괄조정의 세 갈래"
+    title: "진행 중인 계약의 수량이나 가격이 바뀌면 매출을 어떻게 다시 잡는가 — 계약변경의 세 가지 처리"
     category: Finance
     subcategory: statements
     track: finance
@@ -7933,7 +7933,7 @@ topics:
     origin: manual
     status: done
   - id: pe-273
-    title: "인터넷 프로토콜 설계 원칙 — RFC 1958 아키텍처 원칙과 강건성 원칙의 재평가"
+    title: "인터넷 프로토콜 설계 원칙 — 잘못된 입력도 받아 주라는 강건성 원칙을 다시 검토한 이유"
     category: PE
     subcategory: network
     track: pe
@@ -7944,7 +7944,7 @@ topics:
     origin: exam
     status: done
   - id: db-124
-    title: "값을 구간으로 묶어 세기 — 정수 나눗셈 버킷과 음수에서 틀어지는 경계"
+    title: "값을 구간으로 묶어 세기 — 정수 나눗셈을 쓰면 음수가 0 구간에 섞이는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -7977,7 +7977,7 @@ topics:
     origin: manual
     status: done
   - id: fin-147
-    title: "변동대가 추정과 제약 — 기댓값과 가능성이 가장 높은 금액, 되돌릴 수익의 크기"
+    title: "받을 금액이 아직 정해지지 않은 계약에서 매출을 얼마로 잡는가 — 변동대가 추정과 제약"
     category: Finance
     subcategory: statements
     track: finance
@@ -7988,7 +7988,7 @@ topics:
     origin: manual
     status: done
   - id: fin-148
-    title: "고객에게 지급할 대가 — 판매장려금과 광고 지원금을 매출에서 빼는 기준과 시점"
+    title: "판매장려금과 광고 지원금을 비용이 아니라 매출에서 빼는 기준 — 고객에게 지급할 대가"
     category: Finance
     subcategory: statements
     track: finance
@@ -8010,7 +8010,7 @@ topics:
     origin: exam
     status: done
   - id: pe-276
-    title: "CDS(Cross Domain Solution) — 접근형·전송형·다중등급형과 등급 간 데이터 연계"
+    title: "CDS(Cross Domain Solution) — 보안 등급이 다른 망 사이에서 접근과 전송을 통제하는 3유형"
     category: PE
     subcategory: security
     track: pe
@@ -8021,7 +8021,7 @@ topics:
     origin: exam
     status: done
   - id: pe-277
-    title: "BPF와 eBPF — 소켓 필터에서 커널 안 범용 실행 환경으로"
+    title: "BPF와 eBPF의 차이 — 소켓 필터와 커널 안 실행 환경"
     category: PE
     subcategory: system
     track: pe
@@ -8032,7 +8032,7 @@ topics:
     origin: exam
     status: done
   - id: pe-278
-    title: "YARA 룰 — 문자열·바이트 패턴 기반 악성코드 탐지"
+    title: "YARA 규칙 — 문자열·바이트 패턴으로 악성코드 변종을 찾는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -8043,7 +8043,7 @@ topics:
     origin: exam
     status: done
   - id: pe-279
-    title: "역파일 색인(IVF)과 IVF-PQ — 군집 분할과 잔차 압축으로 벡터 검색 범위 줄이기"
+    title: "역파일 색인(IVF)과 IVF-PQ — 벡터를 전부 비교하지 않고 비슷한 것을 찾는 방법"
     category: PE
     subcategory: database
     track: pe
@@ -8076,7 +8076,7 @@ topics:
     origin: manual
     status: done
   - id: fin-149
-    title: "비현금 대가 — 주식이나 설비로 받는 판매 대가를 공정가치로 재는 법"
+    title: "용역 대금을 현금 대신 주식으로 받으면 매출은 얼마인가 — 비현금 대가의 공정가치"
     category: Finance
     subcategory: statements
     track: finance
@@ -8087,7 +8087,7 @@ topics:
     origin: manual
     status: done
   - id: fin-150
-    title: "거래가격 배분 — 묶음 할인을 일부 수행의무에만 몰아주는 조건과 잔여접근법"
+    title: "묶음 할인은 어느 품목의 매출에서 빼는가 — 거래가격 배분과 잔여접근법"
     category: Finance
     subcategory: statements
     track: finance
@@ -8098,7 +8098,7 @@ topics:
     origin: manual
     status: done
   - id: pe-280
-    title: "쿠버네티스 컨트롤러 패턴 — 선언적 상태와 조정 루프"
+    title: "쿠버네티스 컨트롤러 패턴 — 원하는 상태를 적어 두면 맞춰지는 원리"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -8109,7 +8109,7 @@ topics:
     origin: exam
     status: done
   - id: pe-281
-    title: "페트리 넷(Petri Net) — 플레이스·트랜지션·토큰과 병행성 분석"
+    title: "페트리 넷(Petri Net) — 동시에 진행되는 작업이 서로 막혀 멈추는지 분석하는 방법"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -8142,7 +8142,7 @@ topics:
     origin: manual
     status: done
   - id: fin-151
-    title: "수행의무 식별 — 구별되는 재화와 결합산출물, 일련의 재화"
+    title: "설비와 설치를 함께 팔 때 매출을 따로 잡는가 묶어 잡는가 — 수행의무 식별"
     category: Finance
     subcategory: statements
     track: finance
@@ -8153,7 +8153,7 @@ topics:
     origin: manual
     status: done
   - id: fin-152
-    title: "진행률 산출법과 미설치 자재 — 원가 진행률이 수행 정도를 나타내지 못할 때"
+    title: "자재만 들여놓고 설치는 덜 했을 때 공사 진행률을 재는 방법 — 산출법과 미설치 자재 조정"
     category: Finance
     subcategory: statements
     track: finance
@@ -8164,7 +8164,7 @@ topics:
     origin: manual
     status: done
   - id: pe-282
-    title: "유전 알고리즘 — 스키마 정리와 엘리트 보존의 수렴 조건"
+    title: "유전 알고리즘이 최적해에 도달하는 조건 — 스키마 정리와 엘리트 보존"
     category: PE
     subcategory: ai
     track: pe
@@ -8208,7 +8208,7 @@ topics:
     origin: manual
     status: done
   - id: fin-153
-    title: "기간에 걸쳐 이행하는 수행의무의 세 기준 — 대체 용도와 집행 가능한 지급청구권"
+    title: "주문 제작 설비의 매출을 만드는 동안 나누어 잡을 수 있는 조건 — 기간에 걸친 이행의 세 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -8219,7 +8219,7 @@ topics:
     origin: manual
     status: done
   - id: fin-154
-    title: "고객의 인수 조항 — 형식적 인수와 실질적 인수가 수익 인식 시점을 가르는 기준"
+    title: "납품한 장비의 매출을 고객이 인수할 때까지 미뤄야 하는 경우 — 고객의 인수 조항"
     category: Finance
     subcategory: statements
     track: finance
@@ -8230,7 +8230,7 @@ topics:
     origin: manual
     status: done
   - id: pe-285
-    title: "멀티테넌트 SaaS의 테넌트 격리 모델과 요청-테넌트 매핑"
+    title: "멀티테넌트 SaaS — 고객 간 격리 모델과 요청이 어느 고객의 것인지 가려내는 방법"
     category: PE
     subcategory: cloud
     track: pe
@@ -8252,7 +8252,7 @@ topics:
     origin: exam
     status: done
   - id: pe-287
-    title: "다치 종속과 조인 종속 — 제4정규형에서 제5정규형까지"
+    title: "다치 종속과 조인 종속 — 제4정규형과 제5정규형은 어떤 중복을 없애는가"
     category: PE
     subcategory: database
     track: pe
@@ -8274,7 +8274,7 @@ topics:
     origin: exam
     status: done
   - id: db-128
-    title: "시간 간격으로 세션 나누기 — LAG로 끊는 자리를 찾고 누적 SUM으로 번호 붙이기"
+    title: "클릭 기록을 30분 간격으로 끊어 세션 번호를 붙이는 방법 — LAG와 누적 SUM"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -8285,7 +8285,7 @@ topics:
     origin: manual
     status: done
   - id: gen-042
-    title: "지수가중 이동평균(EWMA) — 응답 시간 감시에서 α가 정하는 반응 속도와 잡음"
+    title: "지수가중 이동평균(EWMA) — α 값에 따라 응답 시간 경보가 얼마나 늦고 얼마나 잘못 울리는가"
     category: Backend
     subcategory: monitoring
     track: general
@@ -8296,7 +8296,7 @@ topics:
     origin: manual
     status: done
   - id: fin-155
-    title: "계약의 식별 — 다섯 조건과 회수 가능성이 낮은 고객에게서 받은 대가"
+    title: "선금을 받고 물건을 보냈는데 매출로 잡지 못하는 경우 — 계약의 식별 다섯 조건"
     category: Finance
     subcategory: statements
     track: finance
@@ -8318,7 +8318,7 @@ topics:
     origin: manual
     status: done
   - id: pe-289
-    title: "DevSecOps와 CI/CD 파이프라인 공급망 보안"
+    title: "DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제"
     category: PE
     subcategory: security
     track: pe
@@ -8329,7 +8329,7 @@ topics:
     origin: exam
     status: done
   - id: db-129
-    title: "구성비 — SUM() OVER()로 전체 대비 비율을 구하고 반올림 합을 100에 맞추기"
+    title: "전체에서 차지하는 비율 구하기 — 반올림한 퍼센트의 합이 99나 101이 되는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -8362,7 +8362,7 @@ topics:
     origin: manual
     status: done
   - id: fin-158
-    title: "계약 잔액과 나머지 수행의무 공시 — 계약부채 변동표와 수주잔고 읽기"
+    title: "계약부채가 줄면 신규 계약도 줄어든 것인가 — 계약 잔액과 나머지 수행의무 공시 읽기"
     category: Finance
     subcategory: statements
     track: finance
@@ -8384,7 +8384,7 @@ topics:
     origin: exam
     status: done
   - id: pe-291
-    title: "타원곡선 암호(ECC) — 점 덧셈과 스칼라 곱, ECDH·ECDSA를 작은 체에서 계산하기"
+    title: "타원곡선 암호(ECC) — 점 덧셈부터 키 합의(ECDH)와 서명(ECDSA)까지 작은 수로 계산하기"
     category: PE
     subcategory: security
     track: pe
@@ -8395,7 +8395,7 @@ topics:
     origin: exam
     status: done
   - id: pe-292
-    title: "MCP 개정판 2026-07-28의 무상태 전환 — 핸드셰이크 제거, 요청별 버전·능력 선언, server/discover"
+    title: "MCP 개정판 2026-07-28의 무상태 전환 — 세션과 초기 연결 절차를 없앤 이유와 바뀐 점"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -8428,7 +8428,7 @@ topics:
     origin: manual
     status: done
   - id: fin-159
-    title: "수익 인식의 유의적 판단 공시 — 진행률 방법, 통제 이전 시점, 거래가격 가정"
+    title: "수익 인식의 유의적 판단 공시 — 회사의 판단에 따라 매출이 달라지는 자리"
     category: Finance
     subcategory: statements
     track: finance
@@ -8439,7 +8439,7 @@ topics:
     origin: manual
     status: done
   - id: fin-160
-    title: "계약원가 자산 공시 — 범주별 잔액, 상각 방법, 간편법 사용 사실"
+    title: "계약원가 자산 공시 — 영업 수수료를 자산으로 둔 회사의 주석 읽는 법"
     category: Finance
     subcategory: statements
     track: finance
@@ -8461,7 +8461,7 @@ topics:
     origin: exam
     status: done
   - id: pe-294
-    title: "SCOR 모델 — 관리 프로세스 6가지와 성과 속성 5가지"
+    title: "SCOR 모델 — 공급망 관리 프로세스 6가지와 성과 속성 5가지"
     category: PE
     subcategory: it-management
     track: pe
@@ -8483,7 +8483,7 @@ topics:
     origin: manual
     status: done
   - id: gen-045
-    title: "t-digest — 꼬리 분위수가 정확한 이유는 척도 함수에 있다"
+    title: "t-digest — 표본을 다 저장하지 않고 p99 를 정확하게 추정하는 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -8494,7 +8494,7 @@ topics:
     origin: manual
     status: done
   - id: fin-161
-    title: "구조조정 충당부채 — 이사회 결의만으로는 잡지 않는 이유와 넣을 수 있는 원가"
+    title: "구조조정 충당부채 — 이사회 결의만으로 잡지 않는 이유와 넣는 비용"
     category: Finance
     subcategory: statements
     track: finance
@@ -8505,7 +8505,7 @@ topics:
     origin: manual
     status: done
   - id: fin-162
-    title: "충당부채의 변제 — 보험금을 부채에서 빼지 않고 자산으로 따로 잡는 이유"
+    title: "충당부채의 변제 — 받을 보험금을 부채에서 빼지 않는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -8549,7 +8549,7 @@ topics:
     origin: manual
     status: done
   - id: gen-046
-    title: "ARC 캐시 — 순차 스캔 한 번에 LRU가 비워질 때 최근성과 빈도를 나눠 갖는 법"
+    title: "ARC 캐시 — 큰 테이블을 한 번 훑어도 자주 쓰는 데이터가 밀려나지 않는 이유"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -8571,7 +8571,7 @@ topics:
     origin: manual
     status: done
   - id: fin-164
-    title: "충당부채 측정에 넣는 미래사건 — 예상되는 기술 발전과 제정을 앞둔 법률"
+    title: "충당부채를 잴 때 미래의 기술 발전과 새 법률을 어디까지 반영하나"
     category: Finance
     subcategory: statements
     track: finance
@@ -8582,7 +8582,7 @@ topics:
     origin: manual
     status: done
   - id: pe-297
-    title: "소프트웨어 제품계열 공학 — 도메인 공학과 애플리케이션 공학"
+    title: "소프트웨어 제품계열 공학 — 도메인 공학과 애플리케이션 공학을 나누는 이유"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -8593,7 +8593,7 @@ topics:
     origin: exam
     status: done
   - id: pe-298
-    title: "피처 모델과 가변성 모델링 — 가변점·변형·바인딩 시점"
+    title: "피처 모델과 가변성 모델링 — 제품마다 다른 기능과 허용되는 조합을 적는 방법"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -8615,7 +8615,7 @@ topics:
     origin: manual
     status: done
   - id: fin-166
-    title: "우발부채 공시 — 유출 가능성 세 구간과 해마다 다시 하는 평가"
+    title: "우발부채 공시 — 주석에 적힌 소송이 충당부채로 바뀌는 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -8626,7 +8626,7 @@ topics:
     origin: manual
     status: done
   - id: pe-299
-    title: "클러스터드 인덱스와 인덱스 구성 테이블(IOT)"
+    title: "클러스터드 인덱스와 인덱스 구성 테이블(IOT) — 행을 인덱스 안에 두는 구조와 보조 인덱스"
     category: PE
     subcategory: database
     track: pe
@@ -8637,7 +8637,7 @@ topics:
     origin: exam
     status: done
   - id: pe-300
-    title: "전방 비밀성(Forward Secrecy) — 임시 키 교환과 키 유출 피해 범위"
+    title: "전방 비밀성(Forward Secrecy) — 서버 개인키가 유출돼도 지난 통신이 풀리지 않는 조건"
     category: PE
     subcategory: security
     track: pe
@@ -8648,7 +8648,7 @@ topics:
     origin: exam
     status: done
   - id: pe-301
-    title: "AEAD 인증 암호 — MAC-then-Encrypt의 패딩 오라클에서 GCM까지"
+    title: "AEAD 인증 암호 — 암호화와 변조 검사(MAC)를 따로 엮으면 생기는 문제와 GCM"
     category: PE
     subcategory: security
     track: pe
@@ -8659,7 +8659,7 @@ topics:
     origin: exam
     status: done
   - id: db-133
-    title: "누적 비율로 ABC 등급 나누기 — 80%를 넘기는 경계 행과 동점"
+    title: "매출 누적 비율로 ABC 등급 나누기 — 80% 선에 걸친 상품과 동점을 처리하는 법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -8670,7 +8670,7 @@ topics:
     origin: manual
     status: done
   - id: gen-047
-    title: "같은 한글 파일명이 두 개 — 유니코드 정규화 NFC와 NFD"
+    title: "화면에 똑같은 한글 파일명이 두 개 생기는 이유 — 유니코드 정규화 NFC와 NFD"
     category: Language
     subcategory: python
     track: general
@@ -8681,7 +8681,7 @@ topics:
     origin: manual
     status: done
   - id: fin-167
-    title: "리스부채 재측정 — 할인율을 바꾸는 경우와 그대로 두는 경우"
+    title: "리스부채 재측정 — 리스료가 바뀔 때 할인율도 바꾸는 경우"
     category: Finance
     subcategory: statements
     track: finance
@@ -8692,7 +8692,7 @@ topics:
     origin: manual
     status: done
   - id: fin-168
-    title: "리스 변경 — 별도 리스, 범위 축소, 그 밖의 변경을 가르는 기준"
+    title: "리스 변경 — 빌린 면적이나 기간을 바꾸면 리스부채가 달라지는 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -8703,7 +8703,7 @@ topics:
     origin: manual
     status: done
   - id: pe-302
-    title: "터크만 팀 발달 5단계 모델"
+    title: "터크만 팀 발달 5단계 모델 — 1965년 4단계와 1977년 해산기, 단속 평형 모형과의 비교"
     category: PE
     subcategory: it-management
     track: pe
@@ -8714,7 +8714,7 @@ topics:
     origin: exam
     status: done
   - id: pe-303
-    title: "토마스-킬만 갈등 처리 모드 5가지"
+    title: "토마스-킬만 갈등 처리 모드 5가지 — 주장성·협조성 두 차원과 모드를 고르는 조건"
     category: PE
     subcategory: it-management
     track: pe
@@ -8725,7 +8725,7 @@ topics:
     origin: exam
     status: done
   - id: pe-304
-    title: "AI 도입 성숙도와 준비도 진단 — 데이터·역량·인프라 수준 평가"
+    title: "AI 도입 성숙도와 준비도 진단 — 5개 수준·8개 차원 모형과 데이터·역량 평가 항목"
     category: PE
     subcategory: it-management
     track: pe
@@ -8747,7 +8747,7 @@ topics:
     origin: manual
     status: done
   - id: gen-048
-    title: "TOTP 6자리 코드는 어떻게 만들어지는가 — RFC 시험 벡터로 맞춰 보는 HOTP·TOTP"
+    title: "인증 앱의 6자리 코드는 어떻게 만들어지는가 — HOTP·TOTP 계산 과정"
     category: Backend
     subcategory: security
     track: general
@@ -8758,7 +8758,7 @@ topics:
     origin: manual
     status: done
   - id: fin-169
-    title: "판매후리스 — 처분이익 중 계속 쓰는 몫은 인식하지 않는다"
+    title: "판매후리스 — 건물을 팔고 다시 빌리면 처분이익이 줄어드는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -8824,7 +8824,7 @@ topics:
     origin: exam
     status: done
   - id: db-135
-    title: "NULL을 직전 값으로 채우기 — IGNORE NULLS 없이 COUNT 창으로 묶는 법"
+    title: "빠진 값(NULL)을 바로 앞의 값으로 채우기 — LAG로 부족한 이유와 세 가지 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -8835,7 +8835,7 @@ topics:
     origin: manual
     status: done
   - id: gen-049
-    title: "Bitcask — 추가 전용 로그와 메모리 해시 색인으로 읽기를 한 번에 끝내는 저장 구조"
+    title: "Bitcask — 쓰기는 파일 끝에 붙이고 읽기는 한 번에 끝내는 키-값 저장 구조"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -8846,7 +8846,7 @@ topics:
     origin: manual
     status: done
   - id: fin-171
-    title: "리스의 식별과 구성요소 분리 — 식별되는 자산, 실질적 대체권, 사용 지시권"
+    title: "리스의 식별 — 같은 운송 계약이 리스가 되기도 하고 용역이 되기도 하는 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -8857,7 +8857,7 @@ topics:
     origin: manual
     status: done
   - id: fin-172
-    title: "전대리스 — 분류 기준은 기초자산이 아니라 사용권자산이다"
+    title: "전대리스 — 빌린 사무실을 다시 빌려줄 때 금융리스가 되는 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -8868,7 +8868,7 @@ topics:
     origin: manual
     status: done
   - id: pe-309
-    title: "매튜스 상관계수(MCC)와 불균형 데이터의 분류 평가"
+    title: "매튜스 상관계수(MCC) — 불균형 데이터에서 F1과 정확도가 놓치는 것을 재는 방법"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -8890,7 +8890,7 @@ topics:
     origin: exam
     status: done
   - id: db-136
-    title: "로그인·로그아웃 행을 한 줄 구간으로 — 시작·종료 이벤트 짝짓기"
+    title: "로그인·로그아웃 기록을 짝지어 접속 시간 구하기 — 로그아웃이 빠지면 부풀려지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -8901,7 +8901,7 @@ topics:
     origin: manual
     status: done
   - id: gen-050
-    title: "하이브리드 논리 시계(HLC) — 물리 시계 오차 안에서 인과 순서를 지키는 타임스탬프"
+    title: "하이브리드 논리 시계(HLC) — 서버 시계가 어긋나도 쓰기의 앞뒤 순서를 지키는 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -8912,7 +8912,7 @@ topics:
     origin: manual
     status: done
   - id: fin-173
-    title: "제조자·판매자 리스제공자 — 개시일 매출이익과 시장이자율 상한"
+    title: "제조자·판매자 리스 — 저금리 리스로 내준 기계의 첫날 이익 계산"
     category: Finance
     subcategory: statements
     track: finance
@@ -8956,7 +8956,7 @@ topics:
     origin: exam
     status: done
   - id: pe-313
-    title: "프로세스 간 통신(IPC) — 공유 메모리와 메시지 전달 모델, 파이프·메시지 큐·공유 메모리 비교"
+    title: "프로세스 간 통신(IPC) — 파이프·메시지 큐·공유 메모리 비교"
     category: PE
     subcategory: system
     track: pe
@@ -8967,7 +8967,7 @@ topics:
     origin: exam
     status: done
   - id: db-137
-    title: "겹치는 예약 구간을 하나로 합치기 — LAG 대신 누적 MAX로 끊는 자리 찾기"
+    title: "겹치는 예약 시간을 하나로 합치기 — 바로 앞 행의 끝과 비교하면 틀리는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -8978,7 +8978,7 @@ topics:
     origin: manual
     status: done
   - id: gen-051
-    title: "퓨니코드 — 한글 도메인이 xn-- 로 바뀌는 계산을 RFC 3492대로 직접 해 보기"
+    title: "퓨니코드 — 한글 도메인이 xn-- 로 시작하는 문자열로 바뀌는 계산 과정"
     category: Backend
     subcategory: network
     track: general
@@ -8989,7 +8989,7 @@ topics:
     origin: manual
     status: done
   - id: fin-175
-    title: "현금창출단위 손상차손 배분 — 공동자산 배분과 개별 자산 하한"
+    title: "현금창출단위 손상차손 배분 — 본사 건물을 사업부에 나눠 넣는 방법"
     category: Finance
     subcategory: statements
     track: finance
@@ -9000,7 +9000,7 @@ topics:
     origin: manual
     status: done
   - id: fin-176
-    title: "현금창출단위 손상차손환입 배분 — 영업권 제외와 개별 자산 상한"
+    title: "현금창출단위 손상차손환입 — 회복된 금액이 전부 이익이 되지 않는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9033,7 +9033,7 @@ topics:
     origin: exam
     status: done
   - id: db-138
-    title: "선입선출(FIFO) 매칭 — 입고 묶음과 출고를 누적 합 구간 겹침으로 짝짓기"
+    title: "선입선출로 출고 원가 계산하기 — 입고와 출고를 반복문 없이 짝짓는 SQL"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9044,7 +9044,7 @@ topics:
     origin: manual
     status: done
   - id: gen-052
-    title: "파이썬 dict 해시 충돌 — 같은 해시 키 2만 개가 삽입을 제곱 시간으로 만든다"
+    title: "파이썬 set에 정수 3만 2천 개를 넣는 데 3.5초가 걸리는 경우 — dict·set의 해시 충돌"
     category: Language
     subcategory: python
     track: general
@@ -9055,7 +9055,7 @@ topics:
     origin: manual
     status: done
   - id: fin-177
-    title: "비지배지분이 있는 현금창출단위의 영업권 손상 — 영업권 총액 환산과 손상차손 배분"
+    title: "비지배지분이 있을 때의 영업권 손상 — 부족액보다 손상차손이 작은 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9066,7 +9066,7 @@ topics:
     origin: manual
     status: done
   - id: fin-178
-    title: "영업권 배분 단위와 영업 처분 — 상대적 가치로 떼어 내는 영업권"
+    title: "영업권이 붙은 사업을 팔 때 — 처분이익이 순자산 차익보다 작은 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9143,7 +9143,7 @@ topics:
     origin: manual
     status: done
   - id: fin-179
-    title: "무형자산 상각 방법 — 수익기준 상각이 막혀 있는 이유와 수익 한도 계약의 예외"
+    title: "무형자산 상각 방법 — 수익에 비례한 상각을 막아 둔 이유와 예외"
     category: Finance
     subcategory: statements
     track: finance
@@ -9154,7 +9154,7 @@ topics:
     origin: manual
     status: done
   - id: fin-180
-    title: "무형자산 잔존가치 — 영으로 보는 원칙과 두 예외, 상각이 멈추는 경우"
+    title: "무형자산 잔존가치 — 0으로 보는 원칙과 두 가지 예외"
     category: Finance
     subcategory: statements
     track: finance
@@ -9165,7 +9165,7 @@ topics:
     origin: manual
     status: done
   - id: pe-320
-    title: "멀티모달 LLM 연결부 — 선형 투영·Q-Former·게이트 교차 어텐션"
+    title: "멀티모달 LLM에서 이미지 인코더와 LLM을 잇는 방법 — 선형 투영·Q-Former·게이트 교차 어텐션"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -9187,7 +9187,7 @@ topics:
     origin: exam
     status: done
   - id: pe-322
-    title: "요구사항 추적성(Requirements Traceability)"
+    title: "요구사항 추적성 — 순방향 점검과 역방향 점검이 찾아내는 결함의 차이"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -9198,7 +9198,7 @@ topics:
     origin: exam
     status: done
   - id: pe-323
-    title: "의도 기반 네트워킹(IBN, Intent-Based Networking)"
+    title: "의도 기반 네트워킹(IBN) — 설정 방법 대신 원하는 결과를 선언해 관리하는 네트워크"
     category: PE
     subcategory: network
     track: pe
@@ -9209,7 +9209,7 @@ topics:
     origin: exam
     status: done
   - id: db-140
-    title: "상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리"
+    title: "상위 N개만 남기고 나머지를 '기타'로 묶기 — 정렬·동점·이름 겹침에서 결과가 틀리는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9231,7 +9231,7 @@ topics:
     origin: manual
     status: done
   - id: fin-181
-    title: "무형자산 재평가모형 — 활성시장이 있어야 쓸 수 있는 이유와 재평가잉여금의 이동"
+    title: "무형자산 재평가모형 — 활성시장이 있어야만 쓸 수 있는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9242,7 +9242,7 @@ topics:
     origin: manual
     status: done
   - id: fin-182
-    title: "무형자산의 제거 — 처분손익 계산, 대체된 부분, 상각을 멈추는 날"
+    title: "무형자산의 제거 — 상각을 멈춘 날에 따라 달라지는 처분손익"
     category: Finance
     subcategory: statements
     track: finance
@@ -9253,7 +9253,7 @@ topics:
     origin: manual
     status: done
   - id: pe-324
-    title: "군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법"
+    title: "군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz·엘보로 군집 수를 정하는 방법과 한계"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -9286,7 +9286,7 @@ topics:
     origin: exam
     status: done
   - id: db-141
-    title: "누적 고유 고객 수 — COUNT(DISTINCT) OVER가 막히는 자리와 첫 등장 표시로 세기"
+    title: "누적 고유 고객 수 구하기 — 일별 고객 수를 그냥 더하면 부풀려지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9297,7 +9297,7 @@ topics:
     origin: manual
     status: done
   - id: gen-055
-    title: "diff는 바뀐 줄을 어떻게 찾는가 — Myers 알고리즘과 difflib가 다른 답을 내는 자리"
+    title: "같은 두 파일인데 git diff와 파이썬 difflib의 결과가 다른 이유 — Myers 알고리즘과 비교"
     category: Tooling
     subcategory: diff
     track: general
@@ -9308,7 +9308,7 @@ topics:
     origin: manual
     status: done
   - id: fin-183
-    title: "유형자산 구성요소별 감가상각 — 유의적인 부분을 나누는 기준과 통째로 상각할 때 생기는 차이"
+    title: "유형자산 구성요소별 감가상각 — 자산 하나를 부분별로 나눠 상각하는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9319,7 +9319,7 @@ topics:
     origin: manual
     status: done
   - id: fin-184
-    title: "유형자산 후속 원가 — 일상 수선, 부품 교체, 정기 종합검사를 장부에 올리는 기준"
+    title: "유형자산 후속 원가 — 수선비로 둘 지출과 자산에 더할 지출의 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -9330,7 +9330,7 @@ topics:
     origin: manual
     status: done
   - id: pe-327
-    title: "무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인"
+    title: "무선랜 다중 AP 협력(MAPC) — Wi-Fi 8에서 이웃 AP끼리 전송 시간·출력·빔을 맞추는 방법"
     category: PE
     subcategory: network
     track: pe
@@ -9341,7 +9341,7 @@ topics:
     origin: exam
     status: done
   - id: pe-328
-    title: "술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계"
+    title: "술어 잠금과 다음 키 잠금 — 아직 없는 행이 끼어드는 팬텀을 막으려면 무엇을 잠가야 하는가"
     category: PE
     subcategory: database
     track: pe
@@ -9374,7 +9374,7 @@ topics:
     origin: exam
     status: done
   - id: db-142
-    title: "두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기"
+    title: "어제 표와 오늘 표 비교하기 — 추가·삭제·변경된 행을 한 질의로 찾는 방법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9396,7 +9396,7 @@ topics:
     origin: manual
     status: done
   - id: fin-185
-    title: "유형자산 교환 취득 — 상업적 실질이 있으면 공정가치, 없으면 내준 자산의 장부금액"
+    title: "유형자산 교환 취득 — 맞바꿔 받은 자산의 원가를 정하는 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -9407,7 +9407,7 @@ topics:
     origin: manual
     status: done
   - id: fin-186
-    title: "유형자산 처분손익 — 순매각금액에서 장부금액을 빼고 수익으로 분류하지 않는다"
+    title: "유형자산 처분손익 — 쓰던 차를 판 돈이 매출이 되는 회사와 아닌 회사"
     category: Finance
     subcategory: statements
     track: finance
@@ -9418,7 +9418,7 @@ topics:
     origin: manual
     status: done
   - id: pe-331
-    title: "반정규화 — 절차, 15가지 유형, 중복 데이터 동기화 방안"
+    title: "반정규화 — 절차 3단계와 15가지 유형, 복사해 둔 값을 원본과 맞추는 방법"
     category: PE
     subcategory: database
     track: pe
@@ -9429,7 +9429,7 @@ topics:
     origin: exam
     status: done
   - id: pe-332
-    title: "OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)"
+    title: "OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE) — 저장소 권한만으로 빌드가 조작되는 경로"
     category: PE
     subcategory: security
     track: pe
@@ -9440,7 +9440,7 @@ topics:
     origin: exam
     status: done
   - id: pe-333
-    title: "SLSA 빌드 트랙 레벨과 출처 데이터(provenance)"
+    title: "SLSA 빌드 트랙 레벨과 출처 데이터 — 배포 파일이 어디서 어떻게 빌드됐는지 검증하는 방법"
     category: PE
     subcategory: security
     track: pe
@@ -9451,7 +9451,7 @@ topics:
     origin: exam
     status: done
   - id: db-143
-    title: "전년 동기 대비 — 날짜를 1년 밀어 붙일 때 2월 29일과 빠진 달에서 생기는 일"
+    title: "전년 동기 대비 매출 구하기 — 빠진 달과 2월 29일에서 숫자가 틀어지는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9473,7 +9473,7 @@ topics:
     origin: manual
     status: done
   - id: fin-187
-    title: "자가사용 건물을 공정가치 투자부동산으로 대체할 때 — 차액이 당기손익과 기타포괄손익으로 나뉘는 기준"
+    title: "사옥을 임대로 돌릴 때 — 차액이 당기손익과 기타포괄손익으로 나뉘는 기준"
     category: Finance
     subcategory: statements
     track: finance
@@ -9484,7 +9484,7 @@ topics:
     origin: manual
     status: done
   - id: fin-188
-    title: "투자부동산 대체의 나머지 방향 — 원가모형의 장부금액 승계, 공정가치모형의 간주원가, 재고자산 대체 차액"
+    title: "투자부동산 대체 — 용도를 바꾼 부동산의 차액이 손익이 되는 경우"
     category: Finance
     subcategory: statements
     track: finance
@@ -9495,7 +9495,7 @@ topics:
     origin: manual
     status: done
   - id: pe-334
-    title: "가우스-마르코프 정리와 BLUE"
+    title: "가우스-마르코프 정리와 BLUE — WLS·GLS가 더 정밀해지는 조건"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -9506,7 +9506,7 @@ topics:
     origin: exam
     status: done
   - id: pe-335
-    title: "주성분 분석(PCA)과 주성분 회귀"
+    title: "주성분 분석(PCA)과 주성분 회귀 — 고유분해 5단계와 성분을 버릴 때 잃는 것"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -9528,7 +9528,7 @@ topics:
     origin: exam
     status: done
   - id: pe-337
-    title: "비지상 네트워크(NTN) — 위성·HIBS·무인기와 이동통신망의 연동 구조"
+    title: "비지상 네트워크(NTN) — 위성·고고도 플랫폼·무인기를 이동통신망에 연결하는 구조"
     category: PE
     subcategory: network
     track: pe
@@ -9539,7 +9539,7 @@ topics:
     origin: exam
     status: done
   - id: db-144
-    title: "0 아래로 내려가지 않는 누적 합 — 재귀 CTE와 누적 최솟값 공식"
+    title: "0 아래로 내려가지 않는 누적 합 — 재고 잔량을 재귀 CTE와 창 함수로 구하기"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9550,7 +9550,7 @@ topics:
     origin: manual
     status: done
   - id: gen-058
-    title: "콘텐츠 정의 청킹(CDC) — 앞에 한 바이트를 끼워도 중복 제거가 살아남는 이유"
+    title: "콘텐츠 정의 청킹(CDC) — 파일 앞에 한 바이트가 끼어도 바뀐 조각만 다시 올리는 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -9572,7 +9572,7 @@ topics:
     origin: manual
     status: done
   - id: fin-190
-    title: "저가법의 적용 단위 — 항목별 비교, 원재료 감액 예외, 확정판매계약 수량"
+    title: "재고자산 저가법 — 비교하는 단위에 따라 달라지는 평가손실"
     category: Finance
     subcategory: statements
     track: finance
@@ -9605,7 +9605,7 @@ topics:
     origin: exam
     status: done
   - id: pe-340
-    title: "학습 경험 데이터 표준 — xAPI·LRS·Caliper·LTI·cmi5"
+    title: "학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI가 각각 맡는 일"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -9627,7 +9627,7 @@ topics:
     origin: exam
     status: done
   - id: db-145
-    title: "(A,B)와 (B,A)는 같은 쌍이다 — 방향 없는 관계의 중복을 min·max로 정규화하기"
+    title: "친구 관계가 양쪽 방향으로 저장됐을 때 한 번만 세기 — min·max로 순서 맞추기"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9649,7 +9649,7 @@ topics:
     origin: manual
     status: done
   - id: fin-191
-    title: "연산품 결합원가 배부와 부산물 — 상대적 판매가치 기준과 순실현가능가치 차감"
+    title: "결합원가 배부 — 나누는 기준에 따라 제품이 흑자도 적자도 되는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9660,7 +9660,7 @@ topics:
     origin: manual
     status: done
   - id: fin-192
-    title: "표준원가법과 소매재고법 — 실제 원가와 유사할 때만 쓰는 두 측정 방법"
+    title: "표준원가법과 소매재고법 — 추정한 재고 금액이 실제 원가와 벌어지는 경우"
     category: Finance
     subcategory: statements
     track: finance
@@ -9693,7 +9693,7 @@ topics:
     origin: exam
     status: done
   - id: pe-344
-    title: "프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)"
+    title: "프롬프트 엔지니어링 — 구성요소 6가지와 기법 6개 범주, 범주마다 다른 호출 비용"
     category: PE
     subcategory: emerging-tech
     track: pe
@@ -9704,7 +9704,7 @@ topics:
     origin: exam
     status: done
   - id: db-146
-    title: "퍼널 전환율 — 단계별 사용자 수를 이벤트 수가 아니라 사람 수로 세기"
+    title: "퍼널 전환율 구하기 — 조회·장바구니·구매를 클릭 수가 아니라 사람 수로 세는 법"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9715,7 +9715,7 @@ topics:
     origin: manual
     status: done
   - id: gen-060
-    title: "Snowflake ID — 64비트 시간순 ID의 비트 배치와 시계가 거꾸로 갈 때"
+    title: "Snowflake ID — 서버끼리 묻지 않고 시간순 64비트 번호를 만드는 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -9726,7 +9726,7 @@ topics:
     origin: manual
     status: done
   - id: fin-193
-    title: "매각계획을 철회할 때 — 매각예정 분류를 그만둔 자산의 장부금액과 계속영업손익 조정"
+    title: "매각계획을 철회할 때 — 팔려던 설비의 장부금액을 다시 정하는 방법"
     category: Finance
     subcategory: statements
     track: finance
@@ -9737,7 +9737,7 @@ topics:
     origin: manual
     status: done
   - id: fin-194
-    title: "처분자산집단의 손상차손 배분 — 영업권부터 줄이고 재고·채권은 건드리지 않는 순서"
+    title: "사업부를 통째로 팔 때 — 손상차손을 어느 자산부터 줄이는가"
     category: Finance
     subcategory: statements
     track: finance
@@ -9770,7 +9770,7 @@ topics:
     origin: exam
     status: done
   - id: pe-347
-    title: "양자키분배(QKD)와 QKD 네트워크"
+    title: "양자키분배(QKD) — BB84에서 도청이 드러나는 원리와 QKD 네트워크 구조"
     category: PE
     subcategory: security
     track: pe
@@ -9781,7 +9781,7 @@ topics:
     origin: exam
     status: done
   - id: db-147
-    title: "평균의 평균은 평균이 아니다 — 묶음 평균을 다시 묶을 때 SUM/COUNT로 계산하기"
+    title: "지점별 평균을 다시 평균 내면 전체 평균과 다른 이유 — 합계와 건수로 계산하기"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9803,7 +9803,7 @@ topics:
     origin: manual
     status: done
   - id: fin-195
-    title: "매각이 1년을 넘길 때 — 1년 요건의 예외와 처분부대원가 현재가치"
+    title: "매각이 1년을 넘길 때 — 매각예정 분류를 유지하는 조건과 처분 비용"
     category: Finance
     subcategory: statements
     track: finance
@@ -9814,7 +9814,7 @@ topics:
     origin: manual
     status: done
   - id: fin-196
-    title: "현물배당 — 분배예정 자산은 장부금액, 미지급배당은 공정가치로 재는 이유"
+    title: "현물배당 — 토지를 주주에게 나눠 준 날 이익이 생기는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9847,7 +9847,7 @@ topics:
     origin: exam
     status: done
   - id: pe-350
-    title: "생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임"
+    title: "생성적 적대 신경망(GAN) — 생성자·판별자의 최소최대 게임과 학습이 불안정한 이유"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -9880,7 +9880,7 @@ topics:
     origin: manual
     status: done
   - id: gen-062
-    title: "골롬-라이스 부호 — 작은 정수가 몰린 데이터를 파라미터 k 하나로 줄이는 원리"
+    title: "골롬-라이스 부호 — 작은 정수가 몰린 데이터를 값마다 몇 비트로 줄이는 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -9891,7 +9891,7 @@ topics:
     origin: manual
     status: done
   - id: fin-197
-    title: "후불조건 구입 — 재고자산·유형자산·투자부동산의 원가를 현금가격상당액으로 적고 차액을 이자비용으로 나누는 방법"
+    title: "후불조건 구입 — 자산 원가에서 이자비용을 떼어 내는 방법"
     category: Finance
     subcategory: statements
     track: finance
@@ -9902,7 +9902,7 @@ topics:
     origin: manual
     status: done
   - id: fin-198
-    title: "투자부동산의 처분과 제3자 보상 — 처분손익의 대가 산정과 보험금을 손상과 따로 적는 이유"
+    title: "투자부동산 처분이익 계산과 보험금을 손상과 따로 적는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9913,7 +9913,7 @@ topics:
     origin: manual
     status: done
   - id: pe-352
-    title: "동적 해싱 — 확장성 해싱과 선형 해싱"
+    title: "동적 해싱 — 확장성 해싱과 선형 해싱이 저장 공간을 늘리는 방식의 차이"
     category: PE
     subcategory: database
     track: pe
@@ -9924,7 +9924,7 @@ topics:
     origin: exam
     status: done
   - id: db-149
-    title: "계층을 경로 문자열로 저장하기 — LIKE 접두사로 하위 전체를 한 번에"
+    title: "분류 트리를 경로 문자열로 저장하기 — LIKE로 하위 분류를 찾을 때 색인을 타는 조건"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -9935,7 +9935,7 @@ topics:
     origin: manual
     status: done
   - id: gen-063
-    title: "UTF-8 디코더가 거르는 바이트열 — 과잉 길이·서로게이트·범위 초과"
+    title: "UTF-8로 읽을 때 오류가 나는 바이트열의 종류 — 파이썬과 SQLite는 어떻게 처리하는가"
     category: Language
     subcategory: python
     track: general
@@ -9946,7 +9946,7 @@ topics:
     origin: manual
     status: done
   - id: fin-199
-    title: "기타포괄손익에 붙는 법인세 — 재평가잉여금의 이연법인세부채와 세전·세후 표시"
+    title: "토지 재평가차익에 붙는 세금이 법인세비용에 안 보이는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9957,7 +9957,7 @@ topics:
     origin: manual
     status: done
   - id: fin-200
-    title: "세무상결손금의 이연법인세자산 — 최근 결손 이력이 있을 때의 인식 조건과 재검토"
+    title: "세무상결손금 — 같은 적자에도 당기순손실이 달라지는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -9979,7 +9979,7 @@ topics:
     origin: manual
     status: done
   - id: gen-064
-    title: "φ 누적 장애 감지기 — 고정 타임아웃 대신 하트비트 간격 분포로 의심 정도를 재기"
+    title: "φ 누적 장애 감지기 — 멀쩡한 서버를 죽었다고 판단하는 일을 줄이는 방법"
     category: Backend
     subcategory: monitoring
     track: general
@@ -10001,7 +10001,7 @@ topics:
     origin: exam
     status: done
   - id: fin-201
-    title: "이연법인세의 측정 세율 — 누진세율의 평균세율과 회수 방식에 따라 갈리는 세율"
+    title: "이연법인세 세율 — 같은 일시적차이에 부채가 다르게 잡히는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -10012,7 +10012,7 @@ topics:
     origin: manual
     status: done
   - id: fin-202
-    title: "종속기업·관계기업 투자의 일시적차이 — 미배당이익에 이연법인세부채를 잡지 않는 조건"
+    title: "종속기업 미배당이익에 이연법인세부채를 잡지 않는 조건"
     category: Finance
     subcategory: statements
     track: finance
@@ -10023,7 +10023,7 @@ topics:
     origin: manual
     status: done
   - id: pe-354
-    title: "빅데이터 시각화의 데이터 축소 — 구간 집계·표본 추출·M4 시계열 집계"
+    title: "빅데이터 시각화의 데이터 축소 — 구간 집계·표본 추출·M4로 줄이면 그림이 얼마나 달라지는가"
     category: PE
     subcategory: data-analysis
     track: pe
@@ -10034,7 +10034,7 @@ topics:
     origin: exam
     status: done
   - id: db-151
-    title: "동시에 열려 있던 세션의 최대치 — 시작 +1, 종료 -1 사건으로 풀어 누적 합"
+    title: "가장 붐빌 때 동시에 열린 세션 수 구하기 — 시작 +1, 종료 -1의 누적 합"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -10045,7 +10045,7 @@ topics:
     origin: manual
     status: done
   - id: gen-065
-    title: "TCP 재전송 타임아웃(RTO) 계산 — SRTT와 RTTVAR로 기다릴 시간을 정하는 법"
+    title: "TCP 재전송 타임아웃(RTO) — 응답이 없을 때 얼마나 기다렸다 다시 보낼지 정하는 방법"
     category: Backend
     subcategory: network
     track: general
@@ -10056,7 +10056,7 @@ topics:
     origin: manual
     status: done
   - id: fin-203
-    title: "사업결합에서 생기는 이연법인세 — 공정가치 조정에 붙는 세금과 영업권"
+    title: "영업권이 인수대금과 순자산의 차이보다 크게 잡히는 이유 — 이연법인세"
     category: Finance
     subcategory: statements
     track: finance
@@ -10067,7 +10067,7 @@ topics:
     origin: manual
     status: done
   - id: fin-204
-    title: "법인세비용 조정표 읽기 — 회계이익에 적용세율을 곱한 금액에서 법인세비용까지"
+    title: "법인세비용 조정표 읽기 — 세전이익에 세율을 곱한 값과 법인세비용이 다른 이유"
     category: Finance
     subcategory: disclosure
     track: finance
@@ -10078,7 +10078,7 @@ topics:
     origin: manual
     status: done
   - id: pe-355
-    title: "신경망 커버리지 척도 — 뉴런·임계값·부호 변경·값 변경·부호-부호 커버리지"
+    title: "신경망 커버리지 척도 5가지 — AI 모델을 충분히 테스트했는지 무엇으로 재는가"
     category: PE
     subcategory: software-engineering
     track: pe
@@ -10089,7 +10089,7 @@ topics:
     origin: exam
     status: done
   - id: pe-356
-    title: "최대 안전 반경(MSR)과 DNN 점별 강건성 검증"
+    title: "최대 안전 반경(MSR) — 입력이 얼마나 바뀌어도 신경망의 분류가 유지되는지 검증하는 방법"
     category: PE
     subcategory: ai
     track: pe
@@ -10122,7 +10122,7 @@ topics:
     origin: manual
     status: done
   - id: gen-066
-    title: "Raft 리더 선출 — 선거 타임아웃의 무작위 폭이 분할 투표를 얼마나 줄이는가"
+    title: "Raft 리더 선출 — 선거 타임아웃을 무작위로 뽑는 폭이 리더 공백을 얼마나 줄이는가"
     category: Architecture
     subcategory: distributed
     track: general
@@ -10133,7 +10133,7 @@ topics:
     origin: manual
     status: done
   - id: fin-205
-    title: "기본주당이익의 분자 — 누적적·비누적적 우선주 배당과 우선주 재매입 차액"
+    title: "우선주가 있으면 주당이익을 계산할 때 순이익에서 무엇을 빼는가"
     category: Finance
     subcategory: valuation
     track: finance
@@ -10144,7 +10144,7 @@ topics:
     origin: manual
     status: done
   - id: fin-206
-    title: "조건부발행보통주 — 목표이익·주가 조건이 주당이익에 들어가는 시점"
+    title: "목표 실적을 채우면 주는 주식을 주당이익에 반영하는 시점"
     category: Finance
     subcategory: valuation
     track: finance
@@ -10177,7 +10177,7 @@ topics:
     origin: exam
     status: done
   - id: db-153
-    title: "CURRENT_TIMESTAMP 는 UTC 다 — 기본값으로 찍은 시각을 날짜별로 묶을 때 어긋나는 자리"
+    title: "오전 9시 전 주문이 전날 매출로 잡히는 이유 — CURRENT_TIMESTAMP가 찍는 UTC 시각"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -10188,7 +10188,7 @@ topics:
     origin: manual
     status: done
   - id: fin-207
-    title: "보통주나 현금으로 결제할 수 있는 계약의 희석주당이익 — 결제 선택권이 누구에게 있는가"
+    title: "주식이나 현금으로 갚을 수 있는 사채를 희석주당이익에 넣는 기준"
     category: Finance
     subcategory: valuation
     track: finance
@@ -10199,7 +10199,7 @@ topics:
     origin: manual
     status: done
   - id: fin-208
-    title: "매입옵션과 매도풋옵션의 희석주당이익 — 사 둔 옵션은 빼고 써 준 풋은 넣는다"
+    title: "주가가 내렸는데 희석주당이익이 더 낮아지는 이유 — 매도풋옵션"
     category: Finance
     subcategory: valuation
     track: finance
@@ -10221,7 +10221,7 @@ topics:
     origin: exam
     status: done
   - id: pe-361
-    title: "COCO 어노테이션 형식 — 상자·RLE·키포인트 구조"
+    title: "COCO 어노테이션 형식 — 이미지 정답의 상자·마스크·키포인트를 저장하는 구조"
     category: PE
     subcategory: ai
     track: pe
@@ -10243,7 +10243,7 @@ topics:
     origin: manual
     status: done
   - id: gen-067
-    title: "파이썬 sqlite3 모듈의 암묵 트랜잭션 — autocommit 설정에 따라 COMMIT 시점이 갈리는 자리"
+    title: "파이썬 sqlite3로 INSERT한 행이 다른 연결에서 안 보이는 이유 — autocommit 설정별 커밋 시점"
     category: Language
     subcategory: python
     track: general
@@ -10254,7 +10254,7 @@ topics:
     origin: manual
     status: done
   - id: fin-209
-    title: "희석주당이익의 기준이익 — 계속영업이익으로 희석 여부를 정하고 같은 주식을 다른 줄에도 넣는다"
+    title: "희석주당이익에 넣을 주식을 순이익이 아닌 계속영업이익으로 정하는 이유"
     category: Finance
     subcategory: valuation
     track: finance
@@ -10265,7 +10265,7 @@ topics:
     origin: manual
     status: done
   - id: fin-210
-    title: "행사가격을 채무상품으로 내는 주식매입권의 희석주당이익 — 채무 이자를 분자에 더한다"
+    title: "희석주당이익 — 주식매입권 대금을 사채로 낼 때 달라지는 계산"
     category: Finance
     subcategory: valuation
     track: finance
@@ -10276,7 +10276,7 @@ topics:
     origin: manual
     status: done
   - id: pe-362
-    title: "인터미턴트 컴퓨팅 — 체크포인트와 태스크 기반 실행 모델"
+    title: "인터미턴트 컴퓨팅 — 정전 뒤 실행을 잇는 체크포인트와 태스크 모델"
     category: PE
     subcategory: system
     track: pe
@@ -10287,7 +10287,7 @@ topics:
     origin: exam
     status: done
   - id: pe-363
-    title: "스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드"
+    title: "스토리지 가상화의 유형 — SNIA 분류와 인밴드·아웃오브밴드 비교"
     category: PE
     subcategory: system
     track: pe
@@ -10298,7 +10298,7 @@ topics:
     origin: exam
     status: done
   - id: db-155
-    title: "패턴 검색 세 가지 — LIKE, GLOB, 그리고 함수가 없는 REGEXP"
+    title: "SQLite 패턴 검색 — LIKE·GLOB·REGEXP의 차이와 인덱스를 쓰는 조건"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -10309,7 +10309,7 @@ topics:
     origin: manual
     status: done
   - id: gen-068
-    title: "Reed-Solomon 소거 부호 — 어떤 m개를 잃어도 복구되는 행렬의 조건"
+    title: "Reed-Solomon 소거 부호 — 디스크 몇 개를 잃어도 복구되려면 행렬이 갖춰야 할 조건"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -10320,7 +10320,7 @@ topics:
     origin: manual
     status: done
   - id: fin-211
-    title: "해외사업장 순투자의 일부인 장기대여금 외환차이 — 별도재무제표는 당기손익, 연결재무제표는 기타포괄손익"
+    title: "해외 자회사 장기대여금의 환율 손익이 별도와 연결에서 다른 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -10331,7 +10331,7 @@ topics:
     origin: manual
     status: done
   - id: fin-212
-    title: "해외사업장의 처분과 부분처분 — 해외사업환산차이 누계액을 재분류하는 몫과 비지배지분에 다시 귀속하는 몫"
+    title: "해외 자회사 지분을 팔 때 쌓인 환산차이가 손익으로 들어오는 조건"
     category: Finance
     subcategory: statements
     track: finance
@@ -10353,7 +10353,7 @@ topics:
     origin: exam
     status: done
   - id: pe-365
-    title: "클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인"
+    title: "클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인 — 공공기관이 민간 클라우드를 쓰기까지"
     category: PE
     subcategory: security
     track: pe
@@ -10375,7 +10375,7 @@ topics:
     origin: manual
     status: done
   - id: gen-069
-    title: "Elias-Fano 부호화 — 정렬된 정수열을 원소당 2+log(u/n) 비트로"
+    title: "Elias-Fano 부호화 — 정렬된 번호 목록을 압축한 채로 중간 값을 바로 읽는 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -10386,7 +10386,7 @@ topics:
     origin: manual
     status: done
   - id: fin-213
-    title: "해외사업장의 기능통화 변경 — 변경일 환율로 전진 환산하고 비화폐성항목의 새 역사적원가를 정한다"
+    title: "해외 자회사의 기능통화가 바뀌면 과거 금액을 다시 계산하지 않는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -10397,7 +10397,7 @@ topics:
     origin: manual
     status: done
   - id: fin-214
-    title: "해외사업장 취득으로 생긴 영업권과 공정가치 조정액 — 해외사업장의 자산으로 보고 마감환율로 다시 환산한다"
+    title: "해외 기업을 인수해 생긴 영업권이 환율에 따라 달라지는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -10408,7 +10408,7 @@ topics:
     origin: manual
     status: done
   - id: pe-366
-    title: "IT 균형성과표(IT BSC) — 4관점과 스코어카드 캐스케이드"
+    title: "IT 균형성과표(IT BSC) — 4관점으로 IT 성과를 재고 사업 전략과 잇는 방법"
     category: PE
     subcategory: it-management
     track: pe
@@ -10419,7 +10419,7 @@ topics:
     origin: exam
     status: done
   - id: pe-367
-    title: "ISO/IEC 38503 IT 거버넌스 평가 — 참조 모델과 평가 3단계"
+    title: "ISO/IEC 38503 IT 거버넌스 평가 — 거버넌스가 제대로 돌아가는지 재는 기준과 3단계"
     category: PE
     subcategory: it-management
     track: pe
@@ -10430,7 +10430,7 @@ topics:
     origin: exam
     status: done
   - id: db-157
-    title: "매출이 없는 날도 0으로 — 달력 CTE로 빈 날짜를 채우고 이동 평균 바로잡기"
+    title: "매출이 없는 날도 0으로 채우기 — 빈 날짜가 빠지면 이동 평균이 틀리는 이유"
     category: Database
     subcategory: sql-basics
     track: basics
@@ -10441,7 +10441,7 @@ topics:
     origin: manual
     status: done
   - id: gen-070
-    title: "검사 숫자는 어떤 오타를 잡는가 — Luhn·ISBN-13·ISBN-10을 모든 오류로 세어 보기"
+    title: "검사 숫자는 어떤 오타를 잡는가 — Luhn·ISBN-13·ISSN을 모든 오류로 세어 보기"
     category: Architecture
     subcategory: algorithm
     track: general
@@ -10452,7 +10452,7 @@ topics:
     origin: manual
     status: done
   - id: fin-215
-    title: "통화를 교환할 수 없을 때의 환율 — 목적별로 교환가능성을 평가하고 현물환율을 추정한다"
+    title: "외환 통제로 돈을 바꿀 수 없을 때 자회사 환산 환율을 정하는 방법"
     category: Finance
     subcategory: statements
     track: finance
@@ -10463,7 +10463,7 @@ topics:
     origin: manual
     status: done
   - id: fin-216
-    title: "초인플레이션 경제의 해외사업장 환산 — 일반물가지수로 재작성한 뒤 모든 금액을 마감환율로"
+    title: "초인플레이션 국가 자회사의 장부를 물가지수로 먼저 고치는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -10474,7 +10474,7 @@ topics:
     origin: manual
     status: done
   - id: pe-368
-    title: "Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA"
+    title: "Ultra Ethernet Transport(UET) — AI 학습망에서 패킷 손실을 허용하고 여러 경로로 나눠 보내는 이유"
     category: PE
     subcategory: network
     track: pe
@@ -10485,7 +10485,7 @@ topics:
     origin: exam
     status: done
   - id: pe-369
-    title: "DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이"
+    title: "DCI(Data Center Interconnect) — 떨어진 데이터센터를 400ZR 광 전송과 EVPN 게이트웨이로 잇는 방법"
     category: PE
     subcategory: network
     track: pe
@@ -10496,7 +10496,7 @@ topics:
     origin: exam
     status: done
   - id: pe-370
-    title: "온실가스 배출 산정 Scope 1·2·3 — GHG Protocol과 IFRS S2"
+    title: "온실가스 배출 산정 Scope 1·2·3 — GHG Protocol이 배출을 나누고 계산하는 기준"
     category: PE
     subcategory: it-management
     track: pe
@@ -10507,7 +10507,7 @@ topics:
     origin: exam
     status: done
   - id: pe-371
-    title: "소프트웨어 탄소 집약도(SCI) — ISO/IEC 21031과 그린 소프트웨어"
+    title: "소프트웨어 탄소 집약도(SCI)를 산정하는 방법 — ISO/IEC 21031"
     category: PE
     subcategory: system
     track: pe
@@ -10529,7 +10529,7 @@ topics:
     origin: manual
     status: done
   - id: gen-071
-    title: "정규식 역추적 폭발(ReDoS) — (a+)+ 가 글자 하나에 두 배씩 느려지는 이유와 소유 수량자"
+    title: "정규식 하나로 서버가 멈추는 이유(ReDoS) — 글자 하나에 두 배씩 느려지는 패턴과 고치는 방법"
     category: Backend
     subcategory: backend
     track: general
@@ -10540,7 +10540,7 @@ topics:
     origin: manual
     status: done
   - id: fin-217
-    title: "확정급여제도 개정·축소의 과거근무원가 — 개정 전후 채무 차이를 그 해 비용으로 인식한다"
+    title: "과거근무원가 — 퇴직금 제도를 바꾼 해에 비용이 한꺼번에 잡히는 이유"
     category: Finance
     subcategory: statements
     track: finance
@@ -10551,7 +10551,7 @@ topics:
     origin: manual
     status: done
   - id: fin-218
-    title: "확정급여제도의 정산 — 보험사 일괄 이전은 정산손익, 규약대로 준 일시금은 보험수리적손익"
+    title: "퇴직자 연금을 보험사에 넘길 때 손실이 당기손익에 들어가는 조건"
     category: Finance
     subcategory: statements
     track: finance

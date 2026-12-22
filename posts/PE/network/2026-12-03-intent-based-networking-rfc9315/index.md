@@ -141,7 +141,7 @@ RFC 9316은 일시 의도에는 수명주기 관리가 없다고 적으므로, �
 - **수명주기 2×3 + 루프 2**: 이행·보증 평면 × 사용자·IBS·운영 공간, 내부 루프(무인) · 외부 루프(사용자)
 - **의도 ≠ 정책**: 정책은 ECA 수단, 의도는 결과. RFC 9316 수명주기는 일시·지속 2가지
 
-> 기출 답안: [기출문제 — 의도 기반 네트워킹(IBN)](../../exam/2026-12-02-intent-based-networking/index.md)
+> 기출 답안: [기출문제 — 의도 기반 네트워킹(IBN)의 정의와 의도 수명주기](../../exam/2026-12-02-intent-based-networking/index.md)
 > 함께 보기: [SDN과 NFV](../2026-09-28-sdn-nfv-control-data-plane/index.md), [자가조직 네트워크(SON)](../2026-11-06-son-self-organizing-network/index.md), [O-RAN 구조와 RIC 제어 루프](../2026-11-06-oran-architecture-ric-control-loops/index.md)
 
 ## 참고 자료

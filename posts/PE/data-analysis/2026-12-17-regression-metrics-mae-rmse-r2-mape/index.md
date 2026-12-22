@@ -165,7 +165,7 @@ R²는 이 비교를 식 안에 넣은 지표다. 시험 데이터에서 R²가 
 
 > 기출 답안: [기출문제 — 머신러닝 성능지표: 분류·회귀·군집별 지표와 고르는 기준](../../exam/2026-12-16-ml-performance-metrics-by-task/index.md)
 
-> 함께 보기: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](../2026-12-04-cluster-validity-indices-elbow/index.md)
+> 함께 보기: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz·엘보로 군집 수를 정하는 방법과 한계](../2026-12-04-cluster-validity-indices-elbow/index.md)
 
 ## 정리
 

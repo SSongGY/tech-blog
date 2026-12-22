@@ -71,9 +71,9 @@ verified: true
 3. **인밴드는 장애 지점이 된다.** 모든 I/O가 지나가므로 이중화(장애가 나면 예비 장치로 넘기는 페일오버)를 함께 설계해야 한다
 4. **부가 서비스와 함께 판단한다.** 스냅숏, 복제, 마이그레이션, 캐싱 같은 서비스는 가상화 위에서 단순해진다(32쪽). 복제를 장치 기반으로 하면 호스트 부하가 거의 없고, 호스트 기반으로 하면 원본과 다른 기종의 장치로 복제할 수 있다(36~37쪽)
 
-> 개념 정리: [블록·파일·오브젝트 스토리지 — 접근 모델 3가지와 SAN·NAS·DAS](../../system/2026-10-04-storage-access-models-das-san-nas/index.md)
+> 개념 정리: [블록·파일·오브젝트 스토리지와 SAN·NAS·DAS의 분류 기준](../../system/2026-10-04-storage-access-models-das-san-nas/index.md)
 
-> 개념 정리: [스토리지 가상화 — SNIA 분류와 인밴드·아웃오브밴드](../../system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md)
+> 개념 정리: [스토리지 가상화의 유형 — SNIA 분류와 인밴드·아웃오브밴드 비교](../../system/2026-12-19-storage-virtualization-snia-inband-outofband/index.md)
 
 끝
 

@@ -150,15 +150,15 @@ LLM 출력을 신뢰하지 않는 입력으로 다뤄 기존 시큐어 코딩·�
 
 > 개념 정리: [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../../security/2026-11-02-prompt-injection-defense-design/index.md)
 >
-> 개념 정리: [과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
+> 개념 정리: [과도한 에이전시(Excessive Agency) — AI 에이전트의 기능·권한·자율을 최소화하는 방법](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
 >
 > 개념 정리: [패키지 환각과 슬롭스쿼팅 — LLM이 지어낸 의존성 이름을 노리는 공급망 공격](../../security/2026-11-24-package-hallucination-slopsquatting/index.md)
 >
-> 개념 정리: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
+> 개념 정리: [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
 >
-> 개념 정리: [소프트웨어 개발 보안 — 시큐어 코딩과 SDL](../../software-engineering/2026-10-23-secure-coding-and-sdl/index.md)
+> 개념 정리: [소프트웨어 개발 보안 — 시큐어 코딩만으로 부족한 이유와 SDL](../../software-engineering/2026-10-23-secure-coding-and-sdl/index.md)
 >
-> 관련 답안: [기출문제 — 프롬프트 인젝션](../2026-10-27-prompt-injection/index.md)
+> 관련 답안: [기출문제 — 프롬프트 인젝션이 생기는 이유와 대응 방안](../2026-10-27-prompt-injection/index.md)
 
 끝
 

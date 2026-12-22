@@ -16,7 +16,7 @@ topic_id: db-041
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`hierarchical-query`)
-> - [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) — Tibero 7
+> - [Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
@@ -32,7 +32,7 @@ topic_id: db-041
 ## 개념
 
 **CTE**(Common Table Expression, 공통 테이블 표현식)는 `WITH` 절에서 질의 결과에 이름을 붙인 것이다. 재귀하지 않는 보통 CTE는
-[WITH 절 — 질의에 이름을 붙이는 법](../2026-10-07-cte-with-clause/index.md)에서 다뤘다. **재귀 CTE**는 그
+[CTE — 두 번 쓰는 중간 결과에 WITH 절로 이름 붙이는 방법](../2026-10-07-cte-with-clause/index.md)에서 다뤘다. **재귀 CTE**는 그
 이름을 **자기 자신의 정의 안에서 다시 부르는** CTE다. 모양이 정해져 있다.
 
 ```sql
@@ -171,7 +171,7 @@ SQLite는 3.8.3(2014-02-03)에서 CTE와 `WITH` 절을 넣었다.
 
 ## 다른 환경에서는
 
-같은 기능(`hierarchical-query`)을 Tibero 7.2에서 돌린 글이 [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md)다.
+같은 기능(`hierarchical-query`)을 Tibero 7.2에서 돌린 글이 [Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md)다.
 두 문법은 같은 일을 다른 자리에서 한다.
 
 | 항목 | SQLite 3.49.1 재귀 CTE | Tibero 7.2 `CONNECT BY` |

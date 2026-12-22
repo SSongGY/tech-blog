@@ -151,8 +151,8 @@ C2PA의 구성요소는 세 묶음, 8가지로 외운다. 정의는 모두 명�
 - 규제는 EU가 **기계 판독 형식**을 명시하고, 우리 법은 **고지·표시 의무**를 둔다
 - 암기 단서: "**안에 심고(워터마크), 옆에 달고(메타데이터), 해시와 지문으로 잇는다(C2PA)**"
 
-> 기출 답안: [기출문제 — 인공지능 기본법 목적·기본계획·위원회·진흥](../../exam/2026-11-04-ai-basic-act-purpose-plan-committee-promotion/index.md) ·
-> [기출문제 — 생성형 인공지능 서비스 이용자 보호 가이드라인](../../exam/2026-10-31-generative-ai-user-protection-guideline/index.md)
+> 기출 답안: [기출문제 — 인공지능기본법의 목적·기본원칙, 기본계획, 국가인공지능전략위원회와 산업육성 시책](../../exam/2026-11-04-ai-basic-act-purpose-plan-committee-promotion/index.md) ·
+> [기출문제 — 생성형 인공지능 서비스 이용자 보호 가이드라인의 제정 배경과 실행방식](../../exam/2026-10-31-generative-ai-user-protection-guideline/index.md)
 
 ## 참고 자료
 

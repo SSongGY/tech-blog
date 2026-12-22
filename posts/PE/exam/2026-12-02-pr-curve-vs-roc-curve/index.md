@@ -105,7 +105,7 @@ PR로 운영 비율에서의 오경보 부담을 본다.
 클래스 비율로 정한다. 학습 데이터를 균형 맞춰 샘플링했다면 PR 곡선은 운영 비율로 다시 그려야 한다 —
 위 계산처럼 비율만 바뀌어도 같은 임계값의 정밀도가 달라진다.
 
-> 개념 정리: [머신러닝 모델 평가 지표 — 혼동행렬에서 정밀도와 재현율이 갈리는 곳](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
+> 개념 정리: [머신러닝 모델 평가 지표 — 정확도가 높아도 쓸모없는 모델을 정밀도와 재현율로 가려내는 법](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
 
 > 개념 정리: [평균 정밀도(AP)와 PR 곡선 보간 — 직선으로 잇지 않는 이유](../../data-analysis/2026-12-03-average-precision-pr-curve-interpolation/index.md)
 

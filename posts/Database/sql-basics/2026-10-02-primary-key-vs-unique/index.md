@@ -39,7 +39,7 @@ topic_id: db-024
 | 표에 몇 개 | 하나 | 여러 개 |
 
 NULL이 무엇인지, UNIQUE가 NULL을 서로 다른 값으로 치는 이유는
-[CREATE TABLE — 타입과 기본 제약조건](../2026-09-29-create-table-constraints-when-checked/index.md)에서 다뤘다.
+[CREATE TABLE — 타입과 제약조건이 막는 값과 통과시키는 값](../2026-09-29-create-table-constraints-when-checked/index.md)에서 다뤘다.
 이 글은 기본 키 쪽을 본다.
 
 ## 구조

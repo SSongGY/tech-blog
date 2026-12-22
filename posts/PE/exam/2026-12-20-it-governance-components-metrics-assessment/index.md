@@ -212,13 +212,13 @@ IT BSC 4관점과 COBIT 목표 지표로 잰다.
 프로젝트 관리 시스템, 재무 시스템)을 연계해 **자동으로 수집되는 지표 저장소**가 있어야 한다.
 분기마다 손으로 모은 숫자로는 감시가 사후 보고로 끝난다.
 
-> 개념 정리: [IT 거버넌스 — COBIT 2019 구성요소](../../it-management/2026-10-16-it-governance-cobit-2019/index.md)
+> 개념 정리: [IT 거버넌스와 COBIT 2019 — 설계요인 11가지에서 목표 40개를 고르는 구조](../../it-management/2026-10-16-it-governance-cobit-2019/index.md)
 >
-> 개념 정리: [IT 균형성과표(IT BSC) — 4관점과 스코어카드 캐스케이드](../../it-management/2026-12-20-it-balanced-scorecard/index.md)
+> 개념 정리: [IT 균형성과표(IT BSC) — 4관점으로 IT 성과를 재고 사업 전략과 잇는 방법](../../it-management/2026-12-20-it-balanced-scorecard/index.md)
 >
-> 개념 정리: [ISO/IEC 38503 IT 거버넌스 평가 — 참조 모델과 평가 3단계](../../it-management/2026-12-21-iso-iec-38503-it-governance-assessment/index.md)
+> 개념 정리: [ISO/IEC 38503 IT 거버넌스 평가 — 거버넌스가 제대로 돌아가는지 재는 기준과 3단계](../../it-management/2026-12-21-iso-iec-38503-it-governance-assessment/index.md)
 >
-> 관련 답안: [기출문제 — AI 거버넌스: 거버넌스체의 평가·지시·감시와 정책 영역 6가지](../2026-11-08-ai-governance-iso-iec-38507/index.md)
+> 관련 답안: [기출문제 — AI 거버넌스에서 거버넌스체가 하는 일과 정책 영역 6가지](../2026-11-08-ai-governance-iso-iec-38507/index.md)
 
 끝
 

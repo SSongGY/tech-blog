@@ -115,4 +115,4 @@ CPU는 메모리에서 바이트 하나를 가져오지 않는다. 고정된 크
 - [JEP 142: Reduce Cache Contention on Specified Fields](https://openjdk.org/jeps/142) — `@Contended`로 필드를 띄워 거짓 공유를 줄이는 제안
 - [Java SE 8 API — AtomicLongArray](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/AtomicLongArray.html) — `incrementAndGet`
 - [The Java Language Specification, Java SE 8 — Chapter 10 Arrays](https://docs.oracle.com/javase/specs/jls/se8/html/jls-10.html) — 다차원 배열은 배열의 배열
-- 같은 저장소: [메모리 계층과 캐시 일관성 프로토콜 — MESI 네 상태와 전이](../../PE/system/2026-10-13-memory-hierarchy-cache-coherence-mesi/index.md), [벤치마크가 거짓말하는 다섯 가지 방식](../2026-10-16-benchmark-five-lies/index.md)
+- 같은 저장소: [메모리 계층과 캐시 일관성 프로토콜 — MESI 네 상태와 전이](../../PE/system/2026-10-13-memory-hierarchy-cache-coherence-mesi/index.md), [벤치마크 결과가 실제와 다르게 나오는 다섯 가지 원인 — 준비부터 집계까지](../2026-10-16-benchmark-five-lies/index.md)

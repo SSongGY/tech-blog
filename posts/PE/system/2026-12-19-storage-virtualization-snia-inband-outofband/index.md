@@ -176,7 +176,7 @@ LVM이고, 네트워크에서 하면 가상 LUN(서버에 디스크 하나로 �
 
 > 기출 답안: [기출문제 — 스토리지 가상화 유형별 특징](../../exam/2026-12-18-storage-virtualization-types/index.md)
 
-> 함께 보기: [블록·파일·오브젝트 스토리지 — 접근 모델 3가지와 SAN·NAS·DAS](../2026-10-04-storage-access-models-das-san-nas/index.md) · [RAID 레벨별 특성과 선택 기준 — 쓰기 페널티를 I/O 수로 세기](../2026-10-13-raid-levels-write-penalty/index.md)
+> 함께 보기: [블록·파일·오브젝트 스토리지와 SAN·NAS·DAS의 분류 기준](../2026-10-04-storage-access-models-das-san-nas/index.md) · [RAID 레벨별 특성과 선택 기준 — 쓰기 한 번에 드는 I/O 횟수](../2026-10-13-raid-levels-write-penalty/index.md)
 
 ## 참고 자료
 

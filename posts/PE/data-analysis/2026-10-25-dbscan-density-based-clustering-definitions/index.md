@@ -201,7 +201,7 @@ DBSCAN의 순서 의존성은 **두 군집에 동시에 걸치는 경계점**에
 - 평균 수행 복잡도는 **O(n log n)**, 공간 색인이 있을 때
 - 분할 방식과의 결정적 차이는 **잡음이 정의 6으로 나온다**는 것
 
-> 기출 답안: [기출문제 — 빅데이터 분석의 클러스터링·필터링·이상치 탐지](../../exam/2026-10-21-bigdata-clustering-filtering-outlier-detection/index.md)
+> 기출 답안: [기출문제 — 빅데이터 분석기법: 클러스터링, 필터링, 이상치 탐지](../../exam/2026-10-21-bigdata-clustering-filtering-outlier-detection/index.md)
 
 ## 참고 자료
 

@@ -76,7 +76,7 @@ verified: true
 
 실무 고려사항으로는 ① 버퍼 크기(장치 크기와 연산량을 함께 정한다) ② 체크포인트 비용과 위치 ③ 정전 타이밍에서만 드러나는 버그를 잡을 디버깅 도구(EDB처럼 장치 에너지를 건드리지 않는 도구, 3.3절)를 든다. 활용 분야는 IoT 센서, 체내 삽입·섭취형 의료 센서, 시설 모니터링, 소형 위성이다(1절).
 
-> 개념 정리: [인터미턴트 컴퓨팅 — 체크포인트와 태스크 기반 실행 모델](../../system/2026-12-18-intermittent-computing-checkpoint-task-model/index.md)
+> 개념 정리: [인터미턴트 컴퓨팅 — 정전 뒤 실행을 잇는 체크포인트와 태스크 모델](../../system/2026-12-18-intermittent-computing-checkpoint-task-model/index.md)
 
 끝
 

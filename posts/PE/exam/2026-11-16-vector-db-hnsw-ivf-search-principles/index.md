@@ -180,11 +180,11 @@ HNSW와 IVF는 모두 고차원에서 정확 탐색을 포기하고 **거리 계
 데이터 규모, 갱신 빈도**다. 메모리가 넉넉하고 수시로 추가되는 중소 규모는 HNSW, 압축이 필요한
 대규모는 IVF-PQ가 맞고, 어느 쪽이든 운영 데이터로 재현율을 측정해 `ef`·`nprobe`를 정해야 한다.
 
-> 개념 정리: [근사 최근접 이웃 탐색과 HNSW 색인 — 정확한 답을 포기하고 얻는 것](../../database/2026-09-22-approximate-nearest-neighbor-hnsw/index.md)
+> 개념 정리: [근사 최근접 이웃 탐색과 HNSW 색인 — 고차원 벡터에서 정확한 탐색 대신 근사를 쓰는 이유](../../database/2026-09-22-approximate-nearest-neighbor-hnsw/index.md)
 >
 > 개념 정리: [벡터 양자화와 율-왜곡 이론 — 비트를 줄이면 무엇을 잃는가](../../data-analysis/2026-10-19-vector-quantization-rate-distortion/index.md)
 >
-> 개념 정리: [역파일 색인(IVF)과 IVF-PQ — 군집 분할과 잔차 압축으로 벡터 검색 범위 줄이기](../../database/2026-11-18-ivf-pq-inverted-file-residual-encoding/index.md)
+> 개념 정리: [역파일 색인(IVF)과 IVF-PQ — 벡터를 전부 비교하지 않고 비슷한 것을 찾는 방법](../../database/2026-11-18-ivf-pq-inverted-file-residual-encoding/index.md)
 
 끝
 

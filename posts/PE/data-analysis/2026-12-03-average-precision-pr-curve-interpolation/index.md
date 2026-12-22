@@ -151,9 +151,9 @@ Davis·Goadrich가 든 예(양성 20, 음성 2000, A는 TP 5·FP 5, B는 TP 10·
   어느 면적을 최적화할지 먼저 정한다.
 - **기준선과 함께 읽는다.** PR 공간의 무작위 기준선은 양성 비율이므로 면적 값만으로 데이터셋끼리 비교하지 않는다.
 
-> 관련 개념: [머신러닝 모델 평가 지표 — 혼동행렬에서 정밀도와 재현율이 갈리는 곳](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
+> 관련 개념: [머신러닝 모델 평가 지표 — 정확도가 높아도 쓸모없는 모델을 정밀도와 재현율로 가려내는 법](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
 >
-> 관련 개념: [매튜스 상관계수(MCC)와 불균형 데이터의 분류 평가](../2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md)
+> 관련 개념: [매튜스 상관계수(MCC) — 불균형 데이터에서 F1과 정확도가 놓치는 것을 재는 방법](../2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md)
 
 ## 정리
 

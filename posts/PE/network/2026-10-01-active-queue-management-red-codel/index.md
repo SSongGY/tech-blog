@@ -191,7 +191,7 @@ FQ-CoDel(RFC 8290)은 1024개 큐를 5-튜플 해시로 나누고 DRR 변형으�
 - **CoDel 구성 3개(추정기·목표치·제어 루프), 상수 2개(5 ms·100 ms)**, 다음 드롭 = INTERVAL / √count.
 - 대비의 축은 **입구에서 길이를 보느냐, 출구에서 시간을 보느냐**. RFC 7567은 튜닝이 필요 없는 쪽을 권고한다.
 
-> 기출 답안: [기출문제 — FIFO와 WFQ(Weighted Fair Queuing) 비교](../../exam/2026-10-01-fifo-vs-weighted-fair-queuing/index.md)
+> 기출 답안: [기출문제 — 패킷 전송 순서를 정하는 두 방식, FIFO와 WFQ 비교](../../exam/2026-10-01-fifo-vs-weighted-fair-queuing/index.md)
 
 ## 참고 자료
 

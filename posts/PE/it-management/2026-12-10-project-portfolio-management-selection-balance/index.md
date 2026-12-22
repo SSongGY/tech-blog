@@ -115,7 +115,7 @@ PPM은 재무 포트폴리오 관리와도 구별한다. ISO 21504는 적용 범
    제도로 중복 투자를 미리 걸러낸다(서울시 안내 기준). 포트폴리오의 ④ 단계를 제도가 일부
    맡는 셈이므로, 내부 심의 기준과 사전협의 제출 자료를 같은 항목으로 맞춰 두면 작업이 한 번에 끝난다.
 
-> 기출 답안: [기출문제 — IT 프로젝트 관리의 개념·프로세스와 프로젝트·프로그램·포트폴리오 관리 비교](../../exam/2026-12-08-it-project-program-portfolio-management/index.md)
+> 기출 답안: [기출문제 — IT 프로젝트 관리 프로세스와 프로그램·포트폴리오 관리 비교](../../exam/2026-12-08-it-project-program-portfolio-management/index.md)
 >
 > 함께 보기: [프로그램 관리와 편익 관리 — 정의·인도·종료 생애주기](../2026-12-10-program-benefits-management-lifecycle/index.md)
 

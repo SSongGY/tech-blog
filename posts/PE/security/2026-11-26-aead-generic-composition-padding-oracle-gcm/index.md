@@ -112,7 +112,7 @@ TLS 1.3 명세의 변경 요약(RFC 8446 §1.2)은 옛 대칭 알고리즘을 �
 
 > 기출 답안: [기출문제 — TLS 프로토콜 구조와 핸드셰이크, TLS 1.2 취약점과 TLS 1.3 개선 사항](../../exam/2026-11-25-tls-handshake-tls12-weaknesses-tls13/index.md)
 >
-> 함께 보기: [전방 비밀성(Forward Secrecy) — 임시 키 교환과 키 유출 피해 범위](../2026-11-26-forward-secrecy-ephemeral-key-exchange/index.md)
+> 함께 보기: [전방 비밀성(Forward Secrecy) — 서버 개인키가 유출돼도 지난 통신이 풀리지 않는 조건](../2026-11-26-forward-secrecy-ephemeral-key-exchange/index.md)
 
 ## 참고 자료
 

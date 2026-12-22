@@ -215,4 +215,4 @@ SQLite 3.49.1은 창 함수 안의 `DISTINCT`를 받지 않는다.
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `row_number()`의 정의
 - [SQLite — Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html) — `count(X)`가 NULL이 아닌 값만 센다는 정의와 `DISTINCT` 키워드
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — 실행계획 출력 읽는 법
-- 같은 저장소: [COUNT(*)와 COUNT(컬럼)](../2026-10-02-count-star-vs-column-null/index.md), [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md), [SUM OVER 프레임 — ROWS와 RANGE](../2026-10-06-sum-over-frame-rows-range/index.md), [코호트 표](../2026-11-18-sql-cohort-retention-first-purchase-month/index.md)
+- 같은 저장소: [COUNT(*)와 COUNT(컬럼)](../2026-10-02-count-star-vs-column-null/index.md), [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md), [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md), [코호트 표](../2026-11-18-sql-cohort-retention-first-purchase-month/index.md)

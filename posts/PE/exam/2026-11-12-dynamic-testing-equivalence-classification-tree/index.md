@@ -236,11 +236,11 @@ pairwise를 기준으로 삼고, 서로 양립할 수 없는 조합은 트리 �
 검출됐다. 기법은 하나를 고르는 문제가 아니라 **각 모델이 보지 못하는 자리를 다른 모델로 메우는 조합의
 문제**다.
 
-> 개념 정리: [테스트 레벨과 테스트 기법 분류](../../software-engineering/2026-09-21-test-levels-and-techniques/index.md)
+> 개념 정리: [테스트 레벨 5개와 테스트 기법 3분류 — 무엇을 대상으로, 무엇을 근거로 시험하는가](../../software-engineering/2026-09-21-test-levels-and-techniques/index.md)
 >
-> 개념 정리: [MC/DC — 조건마다 독립 영향을 보이는 커버리지와 안전필수 소프트웨어](../../software-engineering/2026-10-23-mcdc-modified-condition-decision-coverage/index.md)
+> 개념 정리: [MC/DC — 조건 하나하나가 결과를 바꾸는지 확인하는 커버리지와 필요한 케이스 수](../../software-engineering/2026-10-23-mcdc-modified-condition-decision-coverage/index.md)
 >
-> 개념 정리: [분류 트리 기법 — 분류와 클래스로 입력 영역을 계층 분할하고 조합표로 케이스를 고르는 법](../../software-engineering/2026-11-12-classification-tree-method-test-design/index.md)
+> 개념 정리: [분류 트리 기법 — 입력값을 트리로 나누고 조합표로 테스트 케이스를 고르는 방법](../../software-engineering/2026-11-12-classification-tree-method-test-design/index.md)
 >
 > 관련 답안: [기출문제 — 소프트웨어 테스트 7대 원리와 동등 분할·경계값 분석 테스트 케이스 설계](../2026-10-19-test-principles-equivalence-boundary/index.md)
 

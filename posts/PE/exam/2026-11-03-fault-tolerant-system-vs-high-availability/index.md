@@ -313,8 +313,8 @@ HA는 멤버십·자원 관리자·쿼럼·펜싱·공유 데이터의 다섯 �
 정하고, 실제 시스템은 둘을 계층별로 겹쳐 쓴다. 어느 경우든 중복의 전제는 **독립**이며,
 독립이 깨진 중복은 식 위에서는 나인을 더하지만 현장에서는 같이 죽는다.
 
-> 개념 정리: [데이터베이스 이중화와 복제 방식](../../database/2026-10-27-database-replication-ha/index.md)
-> 개념 정리: [결함 허용 기법의 분류 — 오류 검출과 시스템 복구](../../computer-architecture/2026-11-05-fault-tolerance-error-detection-recovery-taxonomy/index.md)
+> 개념 정리: [데이터베이스 이중화와 복제 방식 — 동기·반동기·비동기는 데이터 손실과 응답시간을 어떻게 바꾸는가](../../database/2026-10-27-database-replication-ha/index.md)
+> 개념 정리: [결함 허용 기법의 분류 — 오류 검출과 시스템 복구(롤백·롤포워드·보상, 진단·격리·재구성)](../../computer-architecture/2026-11-05-fault-tolerance-error-detection-recovery-taxonomy/index.md)
 > 개념 정리: [신뢰도와 가용성 — MTBF·MTTR과 직렬·병렬 구성의 계산](../../computer-architecture/2026-11-08-reliability-availability-mtbf-series-parallel/index.md)
 
 끝

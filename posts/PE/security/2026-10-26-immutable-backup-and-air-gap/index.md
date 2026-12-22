@@ -199,7 +199,7 @@ SP 800-209는 "에어갭"이라는 말이 **같은 강도를 뜻하지 않는다
   엄격한 쪽뿐이다
 - 삭제·파기에는 **2인 통제**(CP-9(7))를 건다. 공모 위험을 낮추려면 담당을 돌린다
 
-> 기출 답안: [기출문제 — IDC 입지 선정과 재해 대응](../../exam/2026-10-22-idc-site-selection-and-disaster-response/index.md)
+> 기출 답안: [기출문제 — 재난·전쟁에 대비한 데이터센터 위치 선정과 대응전략](../../exam/2026-10-22-idc-site-selection-and-disaster-response/index.md)
 
 ## 참고 자료
 

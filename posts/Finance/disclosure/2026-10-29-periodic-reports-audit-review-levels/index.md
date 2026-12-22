@@ -163,4 +163,4 @@ def quarterly_from_cumulative(cum):
 - [같은 법 시행령 제170조 — 반기보고서·분기보고서의 기재사항 및 첨부서류](https://korea.legal/wiki/%ec%9e%90%eb%b3%b8%ec%8b%9c%ec%9e%a5%ea%b3%bc-%ea%b8%88%ec%9c%b5%ed%88%ac%ec%9e%90%ec%97%85%ec%97%90-%ea%b4%80%ed%95%9c-%eb%b2%95%eb%a5%a0-%ec%8b%9c%ed%96%89%eb%a0%b9-%ec%a0%9c170/) (제3자 전재. 조문에 표시된 최종 개정일은 2025-12-30이고, 시행일은 이 페이지에 없다)
 - [IAS 34 Interim Financial Reporting — IFRS Foundation](https://www.ifrs.org/issued-standards/list-of-standards/ias-34-interim-financial-reporting/). 국내 기준서 제1034호 '중간재무보고'는 [한국회계기준원](https://www.kasb.or.kr/front/board/ingAccountingList.do)이 발행한다
 - [ISRE 2410 Review of Interim Financial Information Performed by the Independent Auditor of the Entity — 2012 IAASB Handbook (IFAC)](https://www.ifac.org/system/files/publications/files/B004%202012%20IAASB%20Handbook%20ISRE%202410.pdf). IAASB가 2026년 5월 개정 공개초안을 냈으므로 이후 문단 번호가 달라질 수 있다
-- 같은 저장소의 [공시 체계 — 정기·수시·공정공시, 그리고 시한을 세는 두 달력](../2026-10-07-disclosure-deadlines/index.md)에서 제출 시한을 날짜 단위로 계산한다
+- 같은 저장소의 [공시 체계 — 정기·수시·공정공시의 차이와 제출 시한을 세는 방법](../2026-10-07-disclosure-deadlines/index.md)에서 제출 시한을 날짜 단위로 계산한다

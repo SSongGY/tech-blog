@@ -246,7 +246,7 @@ ISO/IEC 20246:2017은 리뷰 유형과 무관한 일반 리뷰 프로세스를 *
 데이터 축적 — 은 그대로 쓰이며, 도구가 찾지 못하는 요구사항·설계 수준의 결함에 사람의 검토를 집중시키는
 방향으로 적용한다.
 
-> 개념 정리: [소프트웨어 품질 비용(COQ)과 결함 제거 효율](../../software-engineering/2026-10-03-cost-of-quality-defect-removal-efficiency/index.md)
+> 개념 정리: [소프트웨어 품질 비용(COQ)과 결함 제거 효율 — 테스트를 늘려도 장애가 줄지 않는 이유](../../software-engineering/2026-10-03-cost-of-quality-defect-removal-efficiency/index.md)
 >
 > 개념 정리: [SQuaRE 표준군 구조 — 5개 부문과 확장 부문, 그리고 품질 모델 4종](../../software-engineering/2026-09-22-square-standard-family-structure/index.md)
 >

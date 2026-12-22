@@ -159,11 +159,11 @@ CRDT 집합은 동시에 같은 원소를 추가·삭제했을 때 어느 쪽을
   **인과 전달 + 동시 연산 교환**
 - 어느 방식도 **전역 불변식**은 지키지 못한다. 그런 쓰기는 한 리전으로 모으거나 동기 처리한다
 
-> 기출 답안: [기출문제 — 다중 리전 동시 가동 재해복구시스템의 개념과 기술 요소](../../exam/2026-11-14-multi-region-active-active-dr/index.md)
+> 기출 답안: [기출문제 — 다중 리전 동시 가동(Multi-Region Active-Active) 재해복구시스템의 개념과 기술 요소](../../exam/2026-11-14-multi-region-active-active-dr/index.md)
 >
-> 관련 개념: [분산 데이터베이스 — CAP 정리와 BASE](../2026-10-06-cap-theorem-base-pacelc/index.md)
+> 관련 개념: [CAP 정리와 BASE — 서버 사이 통신이 끊기면 일관성과 가용성 중 무엇을 지키는가](../2026-10-06-cap-theorem-base-pacelc/index.md)
 >
-> 관련 개념: [데이터베이스 이중화와 복제 방식](../2026-10-27-database-replication-ha/index.md)
+> 관련 개념: [데이터베이스 이중화와 복제 방식 — 동기·반동기·비동기는 데이터 손실과 응답시간을 어떻게 바꾸는가](../2026-10-27-database-replication-ha/index.md)
 
 ## 참고 자료
 

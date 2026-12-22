@@ -105,7 +105,7 @@ verified: true
 | 평가 단위 | AI 시스템·사업자·이용자 | 조직의 AI 경영시스템 |
 | 시험 | 기능·성능 시험 포함 | 경영시스템 심사 |
 
-> 개념 정리: [ISO/IEC 23894 인공지능 위험관리 — ISO 31000을 AI에 옮긴 세 덩어리와 부속서 3개](../../it-management/2026-10-29-iso-iec-23894-ai-risk-management/index.md)
+> 개념 정리: [ISO/IEC 23894 인공지능 위험관리 — ISO 31000에 AI 전용으로 더해진 것](../../it-management/2026-10-29-iso-iec-23894-ai-risk-management/index.md)
 
 끝
 

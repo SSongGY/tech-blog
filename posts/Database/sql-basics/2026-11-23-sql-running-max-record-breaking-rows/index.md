@@ -106,7 +106,7 @@ QUERY PLAN                               QUERY PLAN
 - 동점은 `>` 와 `>=` 에서, 같은 날 두 판은 `ROWS` 와 `GROUPS` 에서 결과가 갈렸다
 - `NOT EXISTS` 는 섞인 데이터에서는 빨랐지만 매 판이 기록이면 판 수의 제곱으로 늘었다
 
-프레임 경계의 기본 규칙은 [SUM OVER 의 프레임 — ROWS 와 RANGE](../2026-10-06-sum-over-frame-rows-range/index.md), 프레임에서 현재 행을 빼는 다른 방법은 [윈도우 프레임 EXCLUDE 절](../2026-11-09-window-frame-exclude-clause/index.md), NULL 비교는 [NULL 비교와 3값 논리](../2026-10-02-null-comparison-three-valued-logic/index.md)에서 다뤘다.
+프레임 경계의 기본 규칙은 [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md), 프레임에서 현재 행을 빼는 다른 방법은 [윈도우 프레임 EXCLUDE 절](../2026-11-09-window-frame-exclude-clause/index.md), NULL 비교는 [NULL 비교와 3값 논리](../2026-10-02-null-comparison-three-valued-logic/index.md)에서 다뤘다.
 
 ## 참고 자료
 

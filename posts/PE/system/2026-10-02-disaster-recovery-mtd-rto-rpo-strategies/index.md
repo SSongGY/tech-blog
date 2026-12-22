@@ -178,7 +178,7 @@ RPO를 정하는 것은 데이터를 복구 위치로 옮기는 방식이다.
 - **RPO를 정하는 것은 복제 방식**: 동기는 손실 0·지연 큼, 비동기는 지연 작음·복제 지연만큼 손실.
   어느 쪽이든 손상 대비로 시점 백업을 함께 둔다.
 
-> 기출 답안: [기출문제 — 클라우드 네이티브 환경의 재해복구 전략 (RTO·RPO, Active-Active·Active-Passive·Pilot Light)](../../exam/2026-10-02-disaster-recovery-rto-rpo-strategies/index.md)
+> 기출 답안: [기출문제 — 클라우드 네이티브 환경의 재해복구 목표(RTO·RPO)와 복구 사이트 운영 방식 비교](../../exam/2026-10-02-disaster-recovery-rto-rpo-strategies/index.md)
 
 ## 참고 자료
 

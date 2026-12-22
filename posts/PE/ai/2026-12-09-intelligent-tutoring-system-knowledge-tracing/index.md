@@ -195,4 +195,4 @@ G가 평균값으로 뭉개진다. pyBKT는 문항 차이를 반영하는 확장
 - [Piech 외, Deep Knowledge Tracing, NeurIPS 2015, arXiv:1506.05908](https://arxiv.org/abs/1506.05908) — 3.1절 모형, 3.2절 입력 부호화, 4.1절 교육과정 개선, 표 1 AUC
 - [Corbett, Anderson, Knowledge tracing: Modeling the acquisition of procedural knowledge, User Modeling and User-Adapted Interaction 4(4), 253–278, 1994](https://doi.org/10.1007/BF01099821) — BKT 원 논문 (열람 못 함, 서지만 확인)
 - [Shen 외, A Survey of Knowledge Tracing: Models, Variants, and Applications, arXiv:2105.15106](https://arxiv.org/abs/2105.15106) — BKT·DKT 계열 정리
-- 같은 저장소: [AI 디지털교과서 기출 답안](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md), [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)
+- 같은 저장소: [AI 디지털교과서 기출 답안](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md), [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI가 각각 맡는 일](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)

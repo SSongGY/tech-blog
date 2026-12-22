@@ -231,4 +231,4 @@ EBITDA가 800 대 300이니 당연한 결과지만, 이 표가 말해 주는 것
 - [K-IFRS 제1108호 영업부문 — 문단 5·13·15](https://accountingwiki.co.kr/standards/1108) (제3자 전재) — 영업부문 정의, 양적기준 10%, 75% 기준
 - [IFRS 8 Operating Segments (IFRS Foundation, 2026년판)](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs8.html) — 제1108호가 채택한 원문
 - 금융감독원 「[외부평가업무 가이드라인](https://www.kofia.or.kr:12443/brd/m_17/view.do?seq=43)」 (2009년 제정, 금융투자협회 게시본) — 평가방법 선택의 합리적 근거 기재와 문서화 보존 의무
-- [시가총액에서 EV로 건너가는 다리 — 순차입금·우선주·비지배지분](../2026-10-26-ev-bridge-net-debt-preferred-minority/index.md) — 이 글에서 쓴 EV→지분가치 전환의 항목별 설명
+- [시가총액에서 기업가치(EV)를 구할 때 더하고 빼는 항목](../2026-10-26-ev-bridge-net-debt-preferred-minority/index.md) — 이 글에서 쓴 EV→지분가치 전환의 항목별 설명

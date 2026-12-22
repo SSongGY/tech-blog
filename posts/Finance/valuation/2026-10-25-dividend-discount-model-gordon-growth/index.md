@@ -48,7 +48,7 @@ k = D0 / P0 + g         배당수익률 + 성장률
 
 주식이 거래되는 가격에 내포된 요구수익률은 배당수익률에 성장률을 더한 값이라는 뜻이다. 논문은 이 `k`를 배당수익률·이익수익률과 구분해 **성장을 반영한 이익률**이라 부른다.
 
-자기자본이익률이 어디서 오는지는 [수익성 비율 — ROE와 ROA](../../ratios/2026-10-01-roe-vs-roa/index.md)와 [듀폰 분석](../../ratios/2026-10-02-dupont-roe-three-factors/index.md)에, 요구수익률 `k`를 만드는 쪽은 [WACC](../2026-10-15-wacc-capital-structure/index.md)에, 장부가에서 출발하는 다른 계열의 모형은 [잔여이익모형(RIM)](../2026-10-15-residual-income-model-book-value/index.md)에 정리해 두었다.
+자기자본이익률이 어디서 오는지는 [수익성 비율 — ROE와 ROA는 무엇이 다른가](../../ratios/2026-10-01-roe-vs-roa/index.md)와 [듀폰 분석](../../ratios/2026-10-02-dupont-roe-three-factors/index.md)에, 요구수익률 `k`를 만드는 쪽은 [WACC](../2026-10-15-wacc-capital-structure/index.md)에, 장부가에서 출발하는 다른 계열의 모형은 [잔여이익모형(RIM)](../2026-10-15-residual-income-model-book-value/index.md)에 정리해 두었다.
 
 ## 구조
 

@@ -184,6 +184,6 @@ DARA = Company(
 - [K-IFRS 제1007호 현금흐름표](https://accountingwiki.co.kr/standards/1007) (제3자 전재) — 문단 6 용어의 정의, 문단 13 영업활동 현금흐름의 의의, 문단 18~20 직접법과 간접법, 문단 31·33 이자와 배당금의 분류, 문단 50 미사용 차입한도 등 추가 공시 권장
 - [한국회계기준원](https://www.kasb.or.kr/front/board/ingAccountingList.do) — K-IFRS 기준서 원문 발행처
 - [한국은행, 『기업경영분석』 통계정보보고서(2019.12) — 분석지표 해설 624 금융비용 대 부채, 625 차입금평균이자율, 629 이자보상비율](https://mods.go.kr/boardDownload.es?bid=12030&list_no=379918&seq=1) — 통계청 정기통계품질진단 자료. 이자보상비율의 산식과 해석, 표준비율을 둔 지표와 두지 않은 지표
-- [이자보상배율 — 빚을 감당하는가](../2026-10-02-interest-coverage-ratio/index.md) — 발생주의 기준 이자보상배율과 한계기업 판정
+- [이자보상배율 — 영업이익으로 이자를 몇 번 낼 수 있는가](../2026-10-02-interest-coverage-ratio/index.md) — 발생주의 기준 이자보상배율과 한계기업 판정
 - [운전자본 증감 — 이익과 현금흐름을 가장 크게 벌리는 항목](../2026-10-25-working-capital-change-and-operating-cash-flow/index.md) — 회전일수가 영업활동 현금흐름을 끌어내리는 경로
 - [순차입금과 EBITDA 배수](../2026-10-25-net-debt-and-ebitda-multiple/index.md) — 차입금 규모를 이익 창출력으로 나눠 보는 쪽의 지표

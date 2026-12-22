@@ -180,7 +180,7 @@ topic_id: pe-173
   자산화가 어려운 이유를 한 줄로 대라면 이것이다.
 - **관리적 자산화 5요소**: 식별·품질·권리·측정·유통. 각각이 위 관문의 입증 재료가 된다.
 
-> 기출 답안: [기출문제 — 데이터 가치평가와 데이터 자산화](../../exam/2026-10-15-data-valuation-and-assetization/index.md)
+> 기출 답안: [기출문제 — 데이터 가치평가의 세 접근법과 데이터 자산화의 핵심요소](../../exam/2026-10-15-data-valuation-and-assetization/index.md)
 
 > 같은 분야의 개념 글: [데이터 가치평가 — 수익·원가·시장접근법과 데이터산업법 가치평가 제도](../2026-10-05-data-valuation-income-cost-market-approach/index.md)
 

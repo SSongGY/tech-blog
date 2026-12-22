@@ -284,7 +284,7 @@ SVr4 9.4μs, SunOS 4.1.3 25.0μs 순이었다. **같은 SunOS 5.4 기반 시스�
 - 2의 거듭제곱 정렬은 캐시에 **최악**이다. 슬랩 컬러링이 슬랩마다 시작 오프셋을 어긋나게
   주어 이를 푼다
 
-> 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
+> 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화의 유형, 줄이는 방안](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
 
 ## 참고 자료
 

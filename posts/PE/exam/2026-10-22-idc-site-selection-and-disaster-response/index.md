@@ -222,13 +222,13 @@ IBM은 동기 복제 방식인 Metro Mirror에 대해 **최대 300 km까지 지�
 된다. 거리로 자연재해를 가르고, 관할권과 격리로 공격을 가르고, 훈련으로 그 둘이
 실제로 작동하는지를 확인하는 것이 대응전략의 뼈대다.
 
-> 개념 정리: [재해복구 전략 — RTO·RPO·MTD와 4가지 복구 방식](../../system/2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
+> 개념 정리: [재해복구 전략 — RTO·RPO·MTD를 정하는 순서와 4가지 복구 방식](../../system/2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
 >
-> 개념 정리: [재해복구시스템 구축 수준 — 목표 시간을 백업 주기·복제 방식·훈련으로 옮기는 일](../../system/2026-10-20-dr-readiness-levels-backup-and-drills/index.md)
+> 개념 정리: [재해복구시스템 구축 수준 — RTO·RPO에 맞춘 백업·복제·훈련](../../system/2026-10-20-dr-readiness-levels-backup-and-drills/index.md)
 >
-> 개념 정리: [불변 백업과 에어갭 — 복제가 따라가는 훼손을 끊는 사본](../../security/2026-10-26-immutable-backup-and-air-gap/index.md)
+> 개념 정리: [불변 백업과 에어갭 — 공격자가 백업까지 지우거나 암호화하지 못하게 하는 방법](../../security/2026-10-26-immutable-backup-and-air-gap/index.md)
 >
-> 개념 정리: [데이터 주권과 국외 이전 — 역외 백업이 부딪히는 법적 제약](../../it-management/2026-10-27-data-sovereignty-and-cross-border-transfer/index.md)
+> 개념 정리: [데이터 주권과 국외 이전 — 해외에 백업을 둘 때 적용되는 법적 제약](../../it-management/2026-10-27-data-sovereignty-and-cross-border-transfer/index.md)
 
 끝
 

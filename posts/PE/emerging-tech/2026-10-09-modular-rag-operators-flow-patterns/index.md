@@ -164,7 +164,7 @@ Step-back은 질문을 한 단계 넓은 질문으로 바꿔 묻는 방법이다
 - 흐름 4: 선형 · 조건(하나 선택) · 분기(모두 실행 후 융합) · 반복(반복·재귀·적응형)
 - 포함 관계: Naive ⊂ Advanced ⊂ Modular. Advanced RAG는 선형 패턴 하나만 쓰는 Modular RAG다
 
-> 개념 연결: [컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술](../2026-09-29-context-engineering-token-curation/index.md) — 검색 결과를 프롬프트에 어떻게 담을지의 문제
+> 개념 연결: [컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법](../2026-09-29-context-engineering-token-curation/index.md) — 검색 결과를 프롬프트에 어떻게 담을지의 문제
 
 > 기출 답안: [기출문제 — Advanced RAG와 Modular RAG 비교](../../exam/2026-10-08-advanced-rag-vs-modular-rag/index.md)
 

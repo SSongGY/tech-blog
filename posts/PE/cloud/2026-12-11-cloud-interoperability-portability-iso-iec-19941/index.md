@@ -167,7 +167,7 @@ CSCC 해설서 부록 B는 명령어(실행 산출물이 올바르게 실행되�
 
 > 기출 답안: [기출문제 — 멀티클라우드의 개념·필요성, 시스템 요구사항과 주요 기술](../../exam/2026-12-09-multicloud-concept-requirements-technologies/index.md)
 >
-> 함께 보기: [멀티클라우드·하이브리드·인터클라우드·연합 클라우드 — ISO/IEC 5140의 다중 CSP 배치 모델](../2026-12-11-multi-csp-deployment-models-iso-iec-5140/index.md) · [벤더 종속(Vendor Lock-in)](../../it-management/2026-11-05-vendor-lock-in/index.md)
+> 함께 보기: [멀티클라우드·하이브리드·인터클라우드·연합 클라우드 — ISO/IEC 5140의 다중 CSP 배치 모델](../2026-12-11-multi-csp-deployment-models-iso-iec-5140/index.md) · [벤더 종속(Vendor Lock-in) — 다른 제품으로 옮기는 비용이 커지는 이유와 줄이는 방법](../../it-management/2026-11-05-vendor-lock-in/index.md)
 
 ## 참고 자료
 

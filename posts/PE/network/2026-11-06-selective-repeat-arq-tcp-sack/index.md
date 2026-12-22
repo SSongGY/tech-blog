@@ -105,7 +105,7 @@ SACK을 쓰는 재전송의 구체적 손실 복구 알고리즘은 별도 문�
 - SACK은 **SYN에서 합의(종류 4) → ACK에 블록(종류 5, 최대 4개)**
 - 블록은 **왼쪽 끝~오른쪽 끝**, 첫 블록은 **가장 최근 수신분**, 정보는 **권고**
 
-> 기출 답안: [기출문제 — 데이터 통신의 오류 제어와 ARQ(정지-대기·Go-Back-N)](../../exam/2026-11-06-error-control-arq-stop-and-wait-go-back-n/index.md)
+> 기출 답안: [기출문제 — 데이터 통신의 오류 검출·정정과 정지-대기 ARQ, Go-Back-N ARQ 비교](../../exam/2026-11-06-error-control-arq-stop-and-wait-go-back-n/index.md)
 
 ## 참고 자료
 

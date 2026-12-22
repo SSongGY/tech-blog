@@ -126,9 +126,9 @@ Streamable HTTP에서는 같은 버전을 `MCP-Protocol-Version` 헤더에도 �
 - 오류 코드 **3개**: `-32020` 헤더 불일치, `-32021` 능력 누락, `-32022` 미지원 버전
 - 암기 단서: **"묻지 말고 돌려줘라"** — 서버가 먼저 묻던 것을 결과로 돌려준다
 
-> 기출 답안: [기출문제 — MCP(Model Context Protocol)](../../exam/2026-11-21-model-context-protocol-mcp/index.md)
+> 기출 답안: [기출문제 — AI를 외부 데이터·도구와 잇는 MCP(Model Context Protocol)의 구조와 기능](../../exam/2026-11-21-model-context-protocol-mcp/index.md)
 >
-> 관련 개념: [MCP 인가 구조 — OAuth 2.1, 보호 자원 메타데이터, 자원 지시자와 토큰 대상 검증](../../security/2026-11-11-mcp-authorization-oauth-resource-audience/index.md)
+> 관련 개념: [MCP 인가 구조 — OAuth 2.1 토큰을 서버 하나에만 쓰이도록 묶는 방법](../../security/2026-11-11-mcp-authorization-oauth-resource-audience/index.md)
 
 ## 참고 자료
 

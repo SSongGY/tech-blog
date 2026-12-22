@@ -151,8 +151,8 @@ topic_id: pe-198
 적기 때문이다. 두 체계를 함께 쓰는 조직이라면 프로젝트에서 감당할 수 없는 위험을 조직 위험
 목록으로 올리는 **상부 보고 경로**를 명시해야 두 층이 끊기지 않는다.
 
-> 기출 답안: [기출문제 — 프로젝트 위험관리 프로세스](../../exam/2026-10-24-project-risk-management-processes/index.md)
-> · [기출문제 — 부정적 위험 대응 전략](../../exam/2026-10-09-negative-risk-response-strategies/index.md)
+> 기출 답안: [기출문제 — 프로젝트 위험관리의 7개 프로세스와 ISO 표준 절차 비교](../../exam/2026-10-24-project-risk-management-processes/index.md)
+> · [기출문제 — IT 프로젝트의 부정적 위험과 대응 전략 5가지](../../exam/2026-10-09-negative-risk-response-strategies/index.md)
 
 ## 적용 시 고려사항
 

@@ -136,9 +136,9 @@ DeepXplore 논문은 시험한 시스템 대부분에서 무작위 입력 하나
 **④ 테스트 입력 생성과 묶는다.** 척도만 재면 덮이지 않은 뉴런이 보일 뿐이다. DeepXplore는 덮이지 않은 뉴런의 활성을 높이는 방향으로 입력을 바꿔 새 테스트를 만들었다(§4.2).
 판정은 차이 테스트나 메타모픽 관계(입력을 바꿨을 때 출력이 지켜야 할 관계) 같은 오라클(기대 결과를 판정하는 기준)이 따로 맡아야 한다.
 
-> 기출 답안: [기출문제 — AI 소프트웨어 품질 보증 테스트 기법](../../exam/2026-12-15-ai-software-testing-metamorphic-neuron-coverage-safe-radius/index.md)
+> 기출 답안: [기출문제 — AI 소프트웨어 테스트 기법 3가지: 메타모픽·뉴런 커버리지·안전 반경](../../exam/2026-12-15-ai-software-testing-metamorphic-neuron-coverage-safe-radius/index.md)
 
-> 함께 보기: [MC/DC — 변형 조건/결정 커버리지](../2026-10-23-mcdc-modified-condition-decision-coverage/index.md) · [메타모픽 테스트와 테스트 오라클 문제](../2026-10-03-metamorphic-testing-test-oracle-problem/index.md)
+> 함께 보기: [MC/DC — 조건 하나하나가 결과를 바꾸는지 확인하는 커버리지와 필요한 케이스 수](../2026-10-23-mcdc-modified-condition-decision-coverage/index.md) · [메타모픽 테스트와 테스트 오라클 문제 — 정답을 모를 때 결과를 판정하는 방법](../2026-10-03-metamorphic-testing-test-oracle-problem/index.md)
 
 ## 정리
 

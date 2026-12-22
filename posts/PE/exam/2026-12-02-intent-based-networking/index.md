@@ -92,9 +92,9 @@ RFC 9315는 의도를 ① 운영 의도 ② 규칙 의도 ③ 서비스 의도 �
 
 ③ **능력 노출과 보증 데이터** — 의도를 결과로 지키려면 장치·도메인의 능력과 상태를 IBS가 읽을 수 있어야 한다. 텔레메트리(telemetry, 장치가 계속 내보내는 상태 측정 데이터)가 의도 단위로 집계되지 않으면 보증 평면이 동작하지 않고, 결국 일회성 자동 설정 도구로 남는다.
 
-> 함께 보기: [SDN과 NFV — 제어와 데이터 평면 분리](../../network/2026-09-28-sdn-nfv-control-data-plane/index.md)
+> 함께 보기: [SDN과 NFV — 제어 평면 분리와 네트워크 기능 가상화의 차이](../../network/2026-09-28-sdn-nfv-control-data-plane/index.md)
 
-> 개념 정리: [의도 기반 네트워킹(IBN, Intent-Based Networking)](../../network/2026-12-03-intent-based-networking-rfc9315/index.md)
+> 개념 정리: [의도 기반 네트워킹(IBN) — 설정 방법 대신 원하는 결과를 선언해 관리하는 네트워크](../../network/2026-12-03-intent-based-networking-rfc9315/index.md)
 
 끝
 

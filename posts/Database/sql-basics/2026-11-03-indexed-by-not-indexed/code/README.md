@@ -1,4 +1,4 @@
-# 예제 코드 — INDEXED BY와 NOT INDEXED — 옵티마이저에 손을 대는 두 구문
+# 예제 코드 — SQLite 질의가 쓸 인덱스를 직접 지정하거나 막는 방법 — INDEXED BY와 NOT INDEXED
 
 표준 라이브러리만 쓴다. 메모리 DB에 2만 행을 넣고 두 구문의 계획과 수행량을 비교한다.
 

@@ -16,7 +16,7 @@ topic_id: db-065
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`conflict-resolution`)
-> - [OR REPLACE 의 부작용 — UPDATE 의 충돌 처리, 외래키 CASCADE, 삭제 트리거](../2026-11-06-or-replace-side-effects/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [SQLite INSERT OR REPLACE 로 갱신하면 기존 값과 자식 행이 사라지는 이유](../2026-11-06-or-replace-side-effects/index.md) — SQLite 3.49.1, Python 3.13.5
 <!-- related:end -->
 
 ## 들어가며
@@ -41,7 +41,7 @@ SQLite는 이 "어디까지 되돌리는가"를 다섯 가지 중에서 고르�
 적는 자리는 둘이다. 표를 만들 때 제약 뒤에 `ON CONFLICT <알고리즘>`으로 적어 두면 그 제약의
 기본값이 되고, 문장에 `INSERT OR IGNORE`, `UPDATE OR FAIL`처럼 적으면 그 문장에만 적용된다.
 이 글은 둘 다 다룬다. 같은 `ON CONFLICT`라는 말이 **UPSERT 문법**(`INSERT ... ON CONFLICT
-DO UPDATE`)에도 쓰이는데 그건 별개 기능이고, [UPSERT — INSERT ... ON CONFLICT](../2026-10-07-sqlite-upsert-on-conflict/index.md)에서 따로 다뤘다.
+DO UPDATE`)에도 쓰이는데 그건 별개 기능이고, [UPSERT — 있으면 고치고 없으면 넣는 INSERT ... ON CONFLICT](../2026-10-07-sqlite-upsert-on-conflict/index.md)에서 따로 다뤘다.
 
 ## 구조
 

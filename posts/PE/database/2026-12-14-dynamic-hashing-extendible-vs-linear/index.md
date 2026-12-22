@@ -132,7 +132,7 @@ NIST 사전은 선형 해싱을 "한 칸씩 커지는 동적 해시 표"로 정�
 - **비교 4축**: 디렉터리 · 분할 대상 · 넘침 처리 · 성장 모양.
 - 같은 해시값은 어느 쪽도 못 가른다. 확장성은 디렉터리를, 선형은 오버플로 페이지를 비용으로 낸다.
 
-> 기출 답안: [확장성 해싱 — 개념과 구성요소, 충돌회피 기법](../../exam/2026-12-11-extendible-hashing-split-overflow/index.md) · 개념 정리: [인덱스 구조 비교 — B+트리, 해시, 비트맵](../2026-10-26-index-structure-comparison/index.md)
+> 기출 답안: [기출문제 — 확장성 해싱(Extendible Hashing)의 구성요소와 충돌회피 기법](../../exam/2026-12-11-extendible-hashing-split-overflow/index.md) · 개념 정리: [인덱스 구조 비교 — B+트리, 해시, 비트맵은 각각 어떤 조회에 맞는가](../2026-10-26-index-structure-comparison/index.md)
 
 ## 참고 자료
 

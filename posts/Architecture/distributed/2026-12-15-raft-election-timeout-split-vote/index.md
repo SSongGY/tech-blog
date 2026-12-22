@@ -103,4 +103,4 @@ Raft는 서버마다 **팔로워·후보·리더** 세 상태 중 하나를 두�
 
 - [D. Ongaro, J. Ousterhout, In Search of an Understandable Consensus Algorithm (Extended Version), 2014](https://raft.github.io/raft.pdf) — 그림 2 규칙 요약(팔로워·후보 규칙, RequestVote 수신 규칙), 5.1절 세 상태와 임기, 5.2절 선출 규칙과 무작위 타임아웃, 5.6절 시간 조건, 9.3절 선출 성능 측정과 그림 16
 - [Raft 합의 알고리즘 공식 사이트](https://raft.github.io/) — 논문과 구현 목록
-- 같은 저장소: [분산 데이터베이스 — CAP 정리와 BASE](../../../PE/database/2026-10-06-cap-theorem-base-pacelc/index.md)
+- 같은 저장소: [CAP 정리와 BASE — 서버 사이 통신이 끊기면 일관성과 가용성 중 무엇을 지키는가](../../../PE/database/2026-10-06-cap-theorem-base-pacelc/index.md)

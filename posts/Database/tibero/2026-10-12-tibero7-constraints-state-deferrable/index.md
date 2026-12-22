@@ -18,7 +18,7 @@ topic_id: tb-017
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`constraints`)
-> - [CREATE TABLE — 타입과 기본 제약조건](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [CREATE TABLE — 타입과 제약조건이 막는 값과 통과시키는 값](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 > **실행 검증 없음.** 이 글은 **Tibero 7.2.6 공개 매뉴얼**의 설명만 근거로 정리했다.
@@ -165,7 +165,7 @@ FOREIGN KEY에 `DEFERRABLE`을 주는 문장(8번)도 넣었다. 마지막에 �
 
 ## 다른 환경에서는
 
-같은 `constraints` 키로 [CREATE TABLE — 타입과 기본 제약조건](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md)을
+같은 `constraints` 키로 [CREATE TABLE — 타입과 제약조건이 막는 값과 통과시키는 값](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md)을
 SQLite 3.49.1에서 썼다. 그 글은 두 행의 `UNIQUE` 값을 한 문장으로 맞바꾸면 끝 상태가 문제없어도 실패한다는 것을 확인했다.
 지연 검사 부분은 이번에 SQLite 3.49.1에서 따로 돌려 봤다.
 
@@ -179,7 +179,7 @@ SQLite 3.49.1에서 썼다. 그 글은 두 행의 `UNIQUE` 값을 한 문장으�
 
 지연 검사를 허용하는 제약이 두 제품에서 정반대다. SQLite 3.49.1은 컬럼 레벨 `UNIQUE` 뒤의 `DEFERRABLE INITIALLY DEFERRED`를
 문법 오류 없이 받아들였지만 검사는 즉시 일어났다. 에러가 나지 않으니 지연 검사가 걸린 줄 알기 쉽다.
-SQLite에서 FOREIGN KEY를 미뤄 `COMMIT` 때 검사한 결과는 [외래 키 — 참조 무결성과 ON DELETE](../../sql-basics/2026-10-01-sqlite-foreign-key-on-delete/index.md)에 있다.
+SQLite에서 FOREIGN KEY를 미뤄 `COMMIT` 때 검사한 결과는 [외래 키 — 주문이 남은 고객을 지울 때 ON DELETE가 하는 일](../../sql-basics/2026-10-01-sqlite-foreign-key-on-delete/index.md)에 있다.
 두 제품을 함께 지원하는 코드라면 지연 검사에 기대는 로직(값 맞바꾸기, 부모·자식 순서를 가리지 않는 적재)을
 임시 값을 거치는 순서 있는 DML로 바꿔 두는 편이 옮기기 쉽다.
 

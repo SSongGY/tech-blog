@@ -236,11 +236,11 @@ A는 **물리적 피해**(정전·오염·사고), B는 **신체 피해**, C는 
 
 > 관련 글: [기출문제 — AI 보안: 사이버 공격 지원 위협과 자율성에 따른 통제 상실](../2026-10-01-ai-security-cyber-offense-loss-of-control/index.md)
 
-> 개념 정리: [프런티어 AI 안전 프레임워크 — 역량 임계치와 안전장치로 배포를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
+> 개념 정리: [프런티어 AI 안전 프레임워크 — 모델의 위험 역량을 재고 배포 여부를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
 
-> 개념 정리: [인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
+> 개념 정리: [인공지능 기본법과 EU AI법 비교 — 위험을 나누는 방식과 의무를 지는 주체](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
 
-> 개념 정리: [AI 시스템 영향평가 — ISO/IEC 42005와 기본권 영향평가](../../it-management/2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
+> 개념 정리: [AI 시스템 영향평가 — ISO/IEC 42005 절차와 국내법·EU AI법이 요구하는 평가 항목](../../it-management/2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
 
 끝
 

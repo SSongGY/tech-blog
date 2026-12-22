@@ -168,7 +168,7 @@ SPTF는 요청당 처리 시간을 SSTF보다 41% 줄였지만 최대 응답은 
 - SPTF 별명 셋: **SATF(OSTEP)·STF(Seltzer)**. 기아 보정 둘: **WSTF(대기 가중)·GSTF(실린더 그룹)**.
 - 회전 각도는 장치만 안다 → 운영체제는 **여러 요청을 넘기고 병합**, 순서는 **드라이브가** 정한다.
 
-> 기출 답안: [기출문제 — CPU·디스크 스케줄링, SJF와 SRT, SSTF와 SLTF](../../exam/2026-11-13-cpu-disk-scheduling-sjf-srt-sstf-sltf/index.md)
+> 기출 답안: [기출문제 — CPU 스케줄링(SJF·SRT)과 디스크 스케줄링(SSTF·SLTF)의 개념과 비교](../../exam/2026-11-13-cpu-disk-scheduling-sjf-srt-sstf-sltf/index.md)
 >
 > 관련 개념: [디스크 스케줄링 — FCFS·SSTF·SCAN·C-SCAN·LOOK·C-LOOK](../2026-11-06-disk-scheduling-six-algorithms/index.md)
 

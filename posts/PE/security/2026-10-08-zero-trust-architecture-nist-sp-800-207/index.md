@@ -205,7 +205,7 @@ PEP로 점선을 내리면 된다. 입력은 양옆에 이름만 적는다.
   공급자 선정에 전환 비용과 공급망 위험을 넣는다.
 
 > 관련 개념: [비인간 신원(NHI)](../2026-09-28-non-human-identity-workload-identity/index.md) ·
-> [접근통제 모델 — DAC·MAC·RBAC·ABAC](../2026-09-29-access-control-dac-mac-rbac-abac/index.md)
+> [접근통제 모델 DAC·MAC·RBAC·ABAC — 무엇을 보고 판단하고 누가 권한을 정하는가](../2026-09-29-access-control-dac-mac-rbac-abac/index.md)
 
 ## 정리
 

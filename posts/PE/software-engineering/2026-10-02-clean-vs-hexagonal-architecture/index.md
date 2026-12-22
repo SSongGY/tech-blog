@@ -152,7 +152,7 @@ class SqliteOrderRepository:          # adapters.py — 바깥이 포트에 맞�
    생성하면 import가 다시 바깥을 향한다.
 
 설계 원칙 쪽 배경은 [결합도와 응집도](../2026-09-21-coupling-and-cohesion-levels/index.md),
-어댑터라는 이름의 출처인 구조 패턴은 [GoF 디자인 패턴 23개의 3분류](../2026-10-02-gof-design-patterns-three-purposes/index.md)에서 다뤘다.
+어댑터라는 이름의 출처인 구조 패턴은 [GoF 디자인 패턴 23개의 3분류 — 목적과 범위로 나누는 기준과 헷갈리는 패턴 구분](../2026-10-02-gof-design-patterns-three-purposes/index.md)에서 다뤘다.
 
 ## 정리
 

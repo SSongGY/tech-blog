@@ -180,7 +180,7 @@ topic_id: pe-182
 
 > 같이 읽을 글: [트라이와 PATRICIA — 비교 대신 비트로 분기하는 탐색 구조](../../software-engineering/2026-10-25-trie-and-patricia-bit-branching/index.md) — 이 규칙을 실제로 푸는 자료구조
 >
-> 같이 읽을 글: [라우팅 프로토콜 — 거리벡터와 링크상태](../2026-09-28-routing-distance-vector-vs-link-state/index.md) — 이 글이 다루는 조회는 그쪽 프로토콜이 경로 계산을 끝낸 뒤의 단계다
+> 같이 읽을 글: [라우팅 프로토콜 — 거리벡터가 링크상태보다 느리게 수렴하는 이유](../2026-09-28-routing-distance-vector-vs-link-state/index.md) — 이 글이 다루는 조회는 그쪽 프로토콜이 경로 계산을 끝낸 뒤의 단계다
 
 ## 참고 자료
 

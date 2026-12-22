@@ -35,7 +35,7 @@ topic_id: db-042
 - **`excluded`**: 넣으려다 막힌 새 행을 가리키는 이름이다. `excluded.qty`는 새로 들어온 수량,
   그냥 `qty`는 표에 이미 있는 수량이다.
 
-INSERT 문법 자체는 [INSERT — 단건, 다건, SELECT로 넣기](../2026-09-29-insert-single-multi-select/index.md)에서 다뤘다.
+INSERT 문법 자체는 [INSERT — 한 건, 여러 건, SELECT 결과로 넣는 방법](../2026-09-29-insert-single-multi-select/index.md)에서 다뤘다.
 Tibero에서 같은 일을 하는 `MERGE` 문은 [Tibero 7 MERGE 문](../../tibero/2026-09-22-tibero7-merge-upsert/index.md)에 정리했다.
 
 ## 구조

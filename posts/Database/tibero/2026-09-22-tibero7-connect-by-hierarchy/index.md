@@ -18,7 +18,7 @@ topic_id: tb-002
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`hierarchical-query`)
-> - [재귀 CTE — 조직도를 한 질의로 펴는 법](../../sql-basics/2026-10-07-recursive-cte-hierarchy/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [재귀 CTE — 몇 단계인지 모르는 조직도를 한 질의로 조회하는 법](../../sql-basics/2026-10-07-recursive-cte-hierarchy/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 > **실행 검증 완료.** 이 글의 출력은 **Tibero 7.2** 인스턴스에서 실제로 돌려 받은 것이다.

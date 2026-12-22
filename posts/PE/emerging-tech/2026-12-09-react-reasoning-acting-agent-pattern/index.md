@@ -145,4 +145,4 @@ HotpotQA에서는 **ReAct 단독이 CoT보다 낮다.** 지식 질의응답에�
 - [Yao, Zhao, Yu, Du, Shafran, Narasimhan, Cao, ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629) — §2 정의(Â = A ∪ L)와 생각의 역할, §3.1 행동 공간, §3.2 결합 규칙, §3.3 표 1·표 2, §4 표 3·표 4
 - [ar5iv 판 본문 (HTML)](https://ar5iv.labs.arxiv.org/html/2210.03629) — 위 논문의 표를 옮긴 판
 - [Wei et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, NeurIPS 2022 (arXiv:2201.11903)](https://arxiv.org/abs/2201.11903) — 비교 대상 CoT의 원 논문
-- 같은 저장소: [하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조](../2026-09-28-harness-engineering-guides-sensors/index.md), [컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술](../2026-09-29-context-engineering-token-curation/index.md)
+- 같은 저장소: [하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치](../2026-09-28-harness-engineering-guides-sensors/index.md), [컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법](../2026-09-29-context-engineering-token-curation/index.md)

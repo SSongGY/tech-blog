@@ -194,5 +194,5 @@ def dividend_per_share(self, common_dps: float) -> float:
 - [자본시장과 금융투자업에 관한 법률 제165조의15 의결권이 없거나 제한되는 주식의 특례](https://casenote.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%B3%B8%EC%8B%9C%EC%9E%A5%EA%B3%BC_%EA%B8%88%EC%9C%B5%ED%88%AC%EC%9E%90%EC%97%85%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0/%EC%A0%9C165%EC%A1%B0%EC%9D%9815) (제3자 전재) — 1/4 한도 불산입 사유와 제2항의 1/2 총한도. 2013.8.29. 시행
 - [국가법령정보센터](https://www.law.go.kr/) — 상법·자본시장법 원문 발행처
 - [금융위원회 보도자료 「우선주 시장관리를 강화하여 투자자를 보다 효과적으로 보호하겠습니다」(2020.7.9.)](https://www.fsc.go.kr/no010101/74442) — 우선주 진입·퇴출 요건, 상시 단일가매매, 단기과열종목 지정요건
-- [시가총액과 주가 — 주가가 싸다는 말의 뜻](../2026-10-04-market-cap-vs-share-price/index.md) — 발행주식수가 분모에 들어가는 자리
+- [시가총액과 주가 — 한 주 가격으로 회사 크기를 비교할 수 없는 이유](../2026-10-04-market-cap-vs-share-price/index.md) — 발행주식수가 분모에 들어가는 자리
 - [배당락과 권리락](../2026-10-10-ex-dividend-ex-rights/index.md) — 배당금이 주가에서 빠지는 날의 계산

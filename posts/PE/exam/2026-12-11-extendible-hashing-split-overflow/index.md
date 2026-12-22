@@ -222,7 +222,7 @@ PostgreSQL 16의 해시 색인은 디렉터리 없이 삽입이 목표 적재율
 페이지가 필요하다. 그래서 확장성 해싱을 쓰는 시스템은 **해시 분포와 디렉터리 크기를 감시**하고, 중복이
 많은 키나 범위 질의에는 B+트리를 함께 두는 판단이 따라야 한다.
 
-> 관련 개념 글: [인덱스 구조 비교 — B+트리, 해시, 비트맵](../../database/2026-10-26-index-structure-comparison/index.md) · [동적 해싱 — 확장성 해싱과 선형 해싱](../../database/2026-12-14-dynamic-hashing-extendible-vs-linear/index.md)
+> 관련 개념 글: [인덱스 구조 비교 — B+트리, 해시, 비트맵은 각각 어떤 조회에 맞는가](../../database/2026-10-26-index-structure-comparison/index.md) · [동적 해싱 — 확장성 해싱과 선형 해싱이 저장 공간을 늘리는 방식의 차이](../../database/2026-12-14-dynamic-hashing-extendible-vs-linear/index.md)
 
 끝
 

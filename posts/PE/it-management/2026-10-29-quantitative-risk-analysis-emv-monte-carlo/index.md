@@ -279,7 +279,7 @@ P95가 16일 짧게 나온다. 기본값이 독립인 도구가 많으므로 **�
 - 고려사항 5가지는 **정·상·최·비·가**로 묶는다 — 정밀도 착각, 상관 누락,
   최악 분기, 비용, 가정 문서화
 
-> 기출 답안: [기출문제 — 프로젝트 위험관리](../../exam/2026-10-24-project-risk-management-processes/index.md)
+> 기출 답안: [기출문제 — 프로젝트 위험관리의 7개 프로세스와 ISO 표준 절차 비교](../../exam/2026-10-24-project-risk-management-processes/index.md)
 
 > 같은 날 쓴 상위 개념: [ISO 31000 위험관리 — 원칙 8가지, 프레임워크, 프로세스](../2026-10-29-iso-31000-risk-management-principles-framework-process/index.md)
 

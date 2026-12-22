@@ -276,11 +276,11 @@ AI 활용이 대응의 두 축이다. 통제 상실은 **모델 자체가 감독
 인공지능 기본법 같은 제도로 옮기고, 도입 조직도 같은 기준으로 에이전트의 권한을 설계하는 것이
 과제다.
 
-> 관련 글: [하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
+> 관련 글: [하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
 
-> 개념 정리: [프런티어 AI 안전 프레임워크 — 역량 임계치와 안전장치로 배포를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
+> 개념 정리: [프런티어 AI 안전 프레임워크 — 모델의 위험 역량을 재고 배포 여부를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
 
-> 개념 정리: [AI 통제(AI Control) — 오정렬을 전제로 에이전트를 감독하는 설계](../../security/2026-10-02-ai-control-untrusted-model-oversight/index.md)
+> 개념 정리: [AI 통제(AI Control) — 모델이 속일 수 있다고 가정하고 에이전트를 감독하는 방법](../../security/2026-10-02-ai-control-untrusted-model-oversight/index.md)
 
 끝
 

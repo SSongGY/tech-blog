@@ -16,7 +16,7 @@ topic_id: db-036
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`group-by`)
-> - [GROUP BY와 집계 함수 — 묶는 기준 정하기](../2026-09-22-group-by-aggregate-null/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [GROUP BY와 집계 함수 — NULL이 섞이면 개수와 평균이 달라지는 이유](../2026-09-22-group-by-aggregate-null/index.md) — SQLite 3.49.1, Python 3.13.5
 <!-- related:end -->
 
 ## 들어가며

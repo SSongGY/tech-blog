@@ -133,11 +133,11 @@ Manager 문서는 자신을 DNS 기반 트래픽 부하분산기라 부르고, �
 - **애니캐스트 주의 2가지**: 가까움은 지연이 아니라 라우팅 지표, 경로가 바뀌면 상태 있는 연결이 끊긴다
 - 상태 점검과 경로 광고를 **하나로 묶되**, DoS 때의 연쇄 철회는 막는다
 
-> 기출 답안: [기출문제 — 다중 리전 동시 가동 재해복구시스템의 개념과 기술 요소](../../exam/2026-11-14-multi-region-active-active-dr/index.md)
+> 기출 답안: [기출문제 — 다중 리전 동시 가동(Multi-Region Active-Active) 재해복구시스템의 개념과 기술 요소](../../exam/2026-11-14-multi-region-active-active-dr/index.md)
 >
-> 관련 개념: [CDN과 캐시 계층 — 응답을 앞당기는 구조](../2026-10-29-cdn-cache-layers/index.md)
+> 관련 개념: [CDN과 캐시 계층 — 응답을 어디에 보관하고 바뀐 내용을 어떻게 반영하는가](../2026-10-29-cdn-cache-layers/index.md)
 >
-> 관련 개념: [경로벡터 라우팅과 BGP 경로 선택 — 메트릭이 아니라 정책으로 고른다](../2026-11-03-path-vector-routing-and-bgp-decision-process/index.md)
+> 관련 개념: [경로벡터 라우팅과 BGP 경로 선택 — 가장 짧은 경로 대신 정책으로 고르는 이유](../2026-11-03-path-vector-routing-and-bgp-decision-process/index.md)
 
 ## 참고 자료
 

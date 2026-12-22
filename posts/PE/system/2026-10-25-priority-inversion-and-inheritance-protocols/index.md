@@ -208,7 +208,7 @@ POSIX.1-2017은 뮤텍스 속성 `protocol`에 값 **3가지**를 둔다.
 - POSIX 뮤텍스 `protocol` 값은 **3가지**: `NONE`·`INHERIT`·`PROTECT`.
   `PROTECT`는 상한을 쓰되 **잠그는 즉시** 올리는 보호 방식이다
 
-> 기출 답안: [기출문제 — 뮤텍스·세마포어·모니터](../../exam/2026-10-21-mutex-semaphore-monitor/index.md)
+> 기출 답안: [기출문제 — 뮤텍스, 세마포어, 모니터의 차이와 선택 기준](../../exam/2026-10-21-mutex-semaphore-monitor/index.md)
 
 ## 참고 자료
 

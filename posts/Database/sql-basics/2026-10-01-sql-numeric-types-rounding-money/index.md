@@ -16,7 +16,7 @@ topic_id: bas-025
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`numeric-types`)
-> - [0.1 + 0.2 로 끝나지 않는다 — 금액 계산이 실제로 틀어지는 자리](../../../Language/python/2026-10-31-float-money-rounding-decimal/index.md) — Python 3.13.5, Windows 11
+> - [float 으로 금액을 계산할 때 합계가 틀어지는 지점 — 누적 합산과 건별 반올림](../../../Language/python/2026-10-31-float-money-rounding-decimal/index.md) — Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며

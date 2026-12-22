@@ -154,10 +154,10 @@ SARIF(정적 분석 결과를 주고받는 표준 파일 형식) 같은 표준 �
 - 붙는 자리: SAST는 작성·커밋, DAST·퍼징은 시험, **SCA는 커밋부터 운영까지**
 - 셋은 대체재가 아니라 보완재. 결과는 이슈 추적에 기록·분류하고, 사람의 검토·침투 시험이 남은 영역을 맡는다
 
-관련 개념 글: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../2026-11-21-devsecops-cicd-supply-chain-security/index.md) ·
-[소프트웨어 개발 보안 — 시큐어 코딩과 SDL](../../software-engineering/2026-10-23-secure-coding-and-sdl/index.md)
+관련 개념 글: [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../2026-11-21-devsecops-cicd-supply-chain-security/index.md) ·
+[소프트웨어 개발 보안 — 시큐어 코딩만으로 부족한 이유와 SDL](../../software-engineering/2026-10-23-secure-coding-and-sdl/index.md)
 
-> 기출 답안: [기출문제 — 소프트웨어 보안 품질의 정의와 중요성, 보안 자동화 도구, 생명주기별 자동화 구현방안](../../exam/2026-12-01-software-security-quality-automation/index.md)
+> 기출 답안: [기출문제 — 소프트웨어 보안 품질과 생명주기별 보안 자동화 구현방안](../../exam/2026-12-01-software-security-quality-automation/index.md)
 
 ## 참고 자료
 

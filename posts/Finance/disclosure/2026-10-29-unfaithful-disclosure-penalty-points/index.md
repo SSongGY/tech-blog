@@ -185,5 +185,5 @@ def assess(case):
 
 - [한국거래소, 코스닥시장 공시·상장관리 해설(2025.9)](https://kind.krx.co.kr/external/dst/notice/11498/%28%EA%B3%B5%EC%A7%80%2925%EB%85%84%EC%BD%94%EC%8A%A4%EB%8B%A5%EC%8B%9C%EC%9E%A5%EA%B3%B5%EC%8B%9C%EC%83%81%EC%9E%A5%EA%B4%80%EB%A6%AC%ED%95%B4%EC%84%A4%EC%84%9C.pdf) — 제3장 Ⅰ. 불성실공시(유형·지정 절차·제재·제재심의 기준·가중 감경 사유·제재금 부과 기준)
 - [한국거래소 전자공시시스템 KIND](https://kind.krx.co.kr/) — 불성실공시법인 지정 내역이 2년간 게재된다
-- 같은 저장소의 [공시 체계 — 정기·수시·공정공시, 그리고 시한을 세는 두 달력](../2026-10-07-disclosure-deadlines/index.md)에서 어떤 공시가 어느 시한에 걸리는지를 다룬다
+- 같은 저장소의 [공시 체계 — 정기·수시·공정공시의 차이와 제출 시한을 세는 방법](../2026-10-07-disclosure-deadlines/index.md)에서 어떤 공시가 어느 시한에 걸리는지를 다룬다
 - 같은 저장소의 [주요사항보고서와 수시공시 — 한 사건이 두 갈래로 알려지는 이유](../2026-10-29-major-business-report-and-timely-disclosure/index.md)

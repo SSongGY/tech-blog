@@ -176,9 +176,9 @@ PERT 공식(0.838)과 "주공정만"의 차이는 분산 가정에서 온다. �
 - **기간 단위를 통일한다.** NASA Handbook은 한 일정에 시간·일·주 단위가 섞이면 도구가 계산하는 여유 값에 미세한 불일치가
   생겨 주공정 식별이 어려워진다고 적는다. 기본은 작업일 단위다.
 
-> 관련 개념: [WBS와 범위 기준선 — 100% 규칙, 작업 패키지, 통제 계정](../../it-management/2026-09-29-wbs-scope-baseline-control-account/index.md)
+> 관련 개념: [WBS와 범위 기준선 — 작업 분할이 일정·원가·책임 조직과 이어지는 구조](../../it-management/2026-09-29-wbs-scope-baseline-control-account/index.md)
 >
-> 관련 개념: [PMBOK 지식 영역과 프로세스 그룹](../../it-management/2026-10-01-pmbok-knowledge-areas-process-groups/index.md)
+> 관련 개념: [PMBOK 지식 영역과 프로세스 그룹 — 6판의 49개 프로세스와 7판·8판에서 바뀐 구조](../../it-management/2026-10-01-pmbok-knowledge-areas-process-groups/index.md)
 
 ## 정리
 

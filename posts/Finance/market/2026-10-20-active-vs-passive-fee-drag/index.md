@@ -138,6 +138,6 @@ topic_id: fin-068
 
 - [William F. Sharpe — "The Arithmetic of Active Management", Financial Analysts Journal, Vol. 47, No. 1 (1991-01/02), pp. 7–9](https://web.stanford.edu/~wfsharpe/art/active/active.htm) — 패시브·액티브의 정의와 두 명제. 저자 본인이 올린 전문이다
 - [금융투자협회 전자공시 — 펀드별 보수비용비교](https://dis.kofia.or.kr/websquare/index.jsp?w2xPath=/wq/fundann/DISFundFeeCMS.xml&divisionId=MDIS01005001000000&serviceId=SDIS01005001000) — 펀드별 보수율과 TER 조회. 운용·판매·수탁·사무관리, 합계(A), 기타비용(B), TER(A+B), 판매수수료(C), 매매·중개수수료율(D)의 열 구성(2026-10-21 조회)
-- [ETF — 바구니를 주식처럼 사고파는 구조](../2026-10-07-etf-nav-premium-tracking/index.md) — 보수가 NAV 에서 매일 빠지는 과정과 추적차이·추적오차
+- [ETF 시장가격이 순자산가치와 벌어지는 이유 — 괴리율과 추적오차](../2026-10-07-etf-nav-premium-tracking/index.md) — 보수가 NAV 에서 매일 빠지는 과정과 추적차이·추적오차
 - [호가 스프레드 — 체결 비용이 수익률을 깎는 정도](../2026-10-20-spread-and-round-trip-cost/index.md) — 회전율에 곱해지는 왕복 거래비용이 어디서 나오는지
 - [주가지수는 어떻게 계산되는가 — 주가 가중과 시가총액 가중](../2026-10-07-index-weighting-methods/index.md) — 패시브 운용이 따라가는 시가총액 비중의 뜻

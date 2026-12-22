@@ -119,7 +119,7 @@ Murata VI절은 모든 트랜지션이 입력·출력 플레이스를 정확히 
 - **분석 기법 3 "트리·행렬·축소"**, 상태 방정식은 도달의 필요조건
 - **계산 결과**: 교착 넷도 안전했다. 유계성과 활성은 독립이다
 
-> 기출 답안: [기출문제 — UML 행위 다이어그램: 활동·상태 머신·유스케이스](../../exam/2026-11-17-uml-activity-state-usecase-diagrams/index.md)
+> 기출 답안: [기출문제 — UML 행위 다이어그램 비교: 활동·상태 머신·유스케이스가 각각 나타내는 것](../../exam/2026-11-17-uml-activity-state-usecase-diagrams/index.md)
 >
 > 관련 개념: [UML 다이어그램 분류 — 구조 7종과 행위 7종](../2026-10-26-uml-diagram-classification-structure-behavior/index.md)
 

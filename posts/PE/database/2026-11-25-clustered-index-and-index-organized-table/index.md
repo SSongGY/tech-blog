@@ -127,7 +127,7 @@ Oracle 설명서는 IOT의 보조 인덱스로 행을 읽는 경우를 셋으로
 
 > 기출 답안: [데이터베이스 인덱스, 클러스터드와 논클러스터드 인덱스 비교](../../exam/2026-11-25-clustered-vs-nonclustered-index/index.md)
 >
-> 관련 글: [인덱스 구조 비교 — B+트리, 해시, 비트맵](../2026-10-26-index-structure-comparison/index.md)
+> 관련 글: [인덱스 구조 비교 — B+트리, 해시, 비트맵은 각각 어떤 조회에 맞는가](../2026-10-26-index-structure-comparison/index.md)
 
 ## 참고 자료
 

@@ -112,11 +112,11 @@ Silberschatz 슬라이드는 최초 적합을 분석하면 블록 N 개를 할�
 - 50% 규칙: 최초 적합에서 홀 수 ≈ 0.5 × 블록 수. **개수 규칙**이며 "1/3 손실"은 홀과 블록의 평균 크기가 같을 때의 값이다
 - 암기 단서: **"처·다·적·악 — 멈추는 둘, 훑는 둘"**
 
-> 같은 주제의 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
+> 같은 주제의 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화의 유형, 줄이는 방안](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
 
 ## 참고 자료
 
 - [Silberschatz·Galvin·Gagne, *Operating System Concepts* 10th ed. Ch.9 Main Memory 슬라이드 (S. Weiss 2020 개정판)](https://www.cs.hunter.cuny.edu/~sweiss/course_materials/csci340/slides/chapter09.pdf) — 9.20 가변 분할과 홀, 9.21 최초·최적·최악 적합과 비교, 9.22 외부·내부 단편화와 50% 규칙, 9.23 압축의 조건
 - [Arpaci-Dusseau, *Operating Systems: Three Easy Pieces* v1.10 Ch.17 Free-Space Management](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf) — 17.3 최적·최악·최초·다음 적합의 정의와 10·30·20 예제
-- [버디 시스템과 슬랩 할당기 — 단편화를 나눠 맡는 두 층](../2026-10-27-buddy-system-and-slab-allocator/index.md) — 같은 저장소에서 크기를 2의 거듭제곱으로 나눠 탐색 비용을 줄이는 방식을 다룬 글
-- [동적 메모리 할당기의 구조 — brk·mmap과 아레나](../2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md) — 같은 문제가 사용자 공간 힙에서 나타나는 모습
+- [버디 시스템과 슬랩 할당기 — 외부·내부 단편화를 줄이는 방법](../2026-10-27-buddy-system-and-slab-allocator/index.md) — 같은 저장소에서 크기를 2의 거듭제곱으로 나눠 탐색 비용을 줄이는 방식을 다룬 글
+- [동적 메모리 할당기의 구조 — free해도 메모리가 줄지 않는 이유](../2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md) — 같은 문제가 사용자 공간 힙에서 나타나는 모습

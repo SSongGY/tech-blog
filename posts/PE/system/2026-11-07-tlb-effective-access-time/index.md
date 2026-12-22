@@ -144,7 +144,7 @@ OSTEP 19장은 문제를 이렇게 세운다. 페이지 테이블은 물리 메�
 - **비교 2가지**: 실패 처리(하드웨어 / 소프트웨어), 문맥 교환(비우기 / ASID)
 - 암기 단서: "**단계마다 m 하나, 실패율은 1/k 로 빡빡해진다**"
 
-> 관련 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
+> 관련 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화의 유형, 줄이는 방안](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
 
 ## 참고 자료
 

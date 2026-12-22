@@ -234,7 +234,7 @@ Koren 등은 요인이 코미디 대 드라마처럼 명확한 축일 수도 있
 - 학습 알고리즘은 **2가지**(SGD, ALS), ALS가 유리한 경우도 **2가지**(병렬화, 암묵적 피드백)
 - 콜드스타트에서는 **내용 기반이 우월**하다고 원 논문이 명시한다
 
-> 기출 답안: [기출문제 — 빅데이터 분석의 클러스터링·필터링·이상치 탐지](../../exam/2026-10-21-bigdata-clustering-filtering-outlier-detection/index.md)
+> 기출 답안: [기출문제 — 빅데이터 분석기법: 클러스터링, 필터링, 이상치 탐지](../../exam/2026-10-21-bigdata-clustering-filtering-outlier-detection/index.md)
 
 ## 참고 자료
 

@@ -199,9 +199,9 @@ def align_up(value, size):
 
 > 기출 답안: [기출문제 — 서브네팅과 슈퍼네팅, /22를 네 팀에 VLSM으로 나누기](../../exam/2026-10-23-subnetting-supernetting-vlsm/index.md)
 
-> 같이 읽을 글: [최장 접두사 일치와 포워딩 테이블 탐색](../2026-10-25-longest-prefix-match-forwarding-lookup/index.md) — 길이가 가변이 된 접두사들이 포워딩 테이블에서 겹칠 때 하나를 고르는 규칙
+> 같이 읽을 글: [최장 접두사 일치 — 포워딩 테이블에서 겹치는 경로 중 하나를 고르는 규칙](../2026-10-25-longest-prefix-match-forwarding-lookup/index.md) — 길이가 가변이 된 접두사들이 포워딩 테이블에서 겹칠 때 하나를 고르는 규칙
 >
-> 같이 읽을 글: [CIDR와 라우팅 집약](../2026-10-28-cidr-and-route-aggregation/index.md) — 같은 가변 길이 원리를 조직 안이 아니라 인터넷 전체의 할당·집약에 적용한 것
+> 같이 읽을 글: [CIDR와 라우팅 집약 — 여러 경로를 하나로 묶어 광고하는 조건과 묶을 수 없는 경우](../2026-10-28-cidr-and-route-aggregation/index.md) — 같은 가변 길이 원리를 조직 안이 아니라 인터넷 전체의 할당·집약에 적용한 것
 
 ## 참고 자료
 

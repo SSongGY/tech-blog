@@ -87,9 +87,9 @@ Chikofsky와 Cross는 요구사항·설계·구현 세 단계 사이의 움직�
 
 > 기출 답안: [소프트웨어 재공학의 개념·목적·절차와 역공학의 활용](../2026-10-30-software-reengineering-process-and-reverse-engineering/index.md)
 >
-> 개념 정리: [소프트웨어 재공학과 역공학](../../software-engineering/2026-10-23-software-reengineering-reverse-engineering/index.md)
+> 개념 정리: [소프트웨어 재공학과 역공학 — 시스템을 바꾸는 활동과 바꾸지 않는 활동](../../software-engineering/2026-10-23-software-reengineering-reverse-engineering/index.md)
 >
-> 개념 정리: [데이터 역공학 — 물리 스키마에서 논리 모델 복원](../../software-engineering/2026-11-04-data-reverse-engineering-logical-schema-recovery/index.md)
+> 개념 정리: [데이터 역공학 — DDL에 없는 제약을 찾아 논리 모델을 복원하는 절차](../../software-engineering/2026-11-04-data-reverse-engineering-logical-schema-recovery/index.md)
 
 끝
 

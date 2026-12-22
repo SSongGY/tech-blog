@@ -1,4 +1,4 @@
-# ORDER BY — 다중 정렬과 NULL이 놓이는 자리
+# ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리
 
 ## 실행
 

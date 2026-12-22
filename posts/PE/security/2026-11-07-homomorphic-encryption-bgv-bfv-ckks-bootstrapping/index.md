@@ -131,9 +131,9 @@ HE 표준은 평문 공간으로 모듈러 정수(MI)와 확장 환(EX) 둘을 �
 - **Refresh 3종** — 재선형화(원소 수) · 모듈러스 전환(잡음 비율) · 부트스트래핑(잡음 초기화).
 - **암기 단서** — "**곱셈이 잡음을 키우고, 깊이가 키를 키운다.**" 정확한 정수는 BGV·BFV, 근사 실수는 CKKS.
 
-> 기출 답안: [기출문제 — 개인정보 보호 강화기술(PET): 정의·분류와 동형암호·차분 프라이버시·합성데이터 비교](../../exam/2026-11-07-privacy-enhancing-technologies-he-dp-synthetic/index.md)
+> 기출 답안: [기출문제 — 개인정보 보호 강화기술(PET)의 정의와 분류, 동형암호·차분 프라이버시·합성데이터 비교](../../exam/2026-11-07-privacy-enhancing-technologies-he-dp-synthetic/index.md)
 >
-> 함께 읽기: [가명처리용 암호 기법 — 형태보존·순서보존·동형 암호가 분석에서 남기는 것과 새는 것](../2026-10-12-pseudonymization-ope-fpe-he-leakage/index.md)
+> 함께 읽기: [가명처리용 암호 기법 — 순서보존·형태보존·동형 암호의 암호문에서 드러나는 정보](../2026-10-12-pseudonymization-ope-fpe-he-leakage/index.md)
 
 ## 참고 자료
 

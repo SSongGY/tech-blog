@@ -151,7 +151,7 @@ BLIP-2 논문은 표 1에서 학습 파라미터를 BLIP-2 1억 8,800만 개, Fl
 - **분류 2가지**: 토큰 수준(입력에 붙임) · 특징 수준(층 안에 넣음)
 - **숫자 단서**: 질의 **32**개(BLIP-2), 시각 토큰 **64**개(Flamingo), 게이트 초기값 **0**, 학습 **2**단계(LLaVA·BLIP-2)
 
-> 기출 답안: [기출문제 — 멀티모달 LLM의 구성과 학습 단계](../../exam/2026-12-02-multimodal-llm-architecture/index.md)
+> 기출 답안: [기출문제 — 멀티모달 LLM의 구성요소와 학습 단계](../../exam/2026-12-02-multimodal-llm-architecture/index.md)
 
 ## 참고 자료
 

@@ -195,11 +195,11 @@ verified: true
 재학습 없이 문서를 갱신하는 RAG가 기본값이 된다. 다만 어떤 구조든 환각(사실이 아닌 답을 그럴듯하게 내놓는 현상)은 남으므로 사람이 결정할
 지점을 업무 흐름에 고정하고, 4개 부서 거버넌스와 SLO로 운영 단계까지 관리해야 도입이 성과로 이어진다.
 
-> 개념 정리: [대규모 언어 모델(LLM)의 구조와 한계](../../emerging-tech/2026-10-14-llm-architecture-limits/index.md)
+> 개념 정리: [대규모 언어 모델(LLM)의 구조와 한계 — 비용과 환각이 생기는 지점](../../emerging-tech/2026-10-14-llm-architecture-limits/index.md)
 >
-> 개념 정리: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
+> 개념 정리: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
 >
-> 개념 정리: [매개변수 효율적 미세조정(PEFT) — LoRA·어댑터·프롬프트 튜닝](../../emerging-tech/2026-10-13-peft-lora-adapter-prompt-tuning/index.md)
+> 개념 정리: [매개변수 효율적 미세조정(PEFT) — LoRA·어댑터·프롬프트 튜닝은 모델의 어디를 얼마나 학습하는가](../../emerging-tech/2026-10-13-peft-lora-adapter-prompt-tuning/index.md)
 >
 > 개념 정리: [도메인 적응 사전학습(사후학습) — 파인튜닝과 무엇이 다른가](../../emerging-tech/2026-12-08-domain-adaptive-pretraining-vs-fine-tuning/index.md)
 >
@@ -207,7 +207,7 @@ verified: true
 >
 > 개념 정리: [국가 망 보안체계(N2SF) — C/S/O 등급분류와 위치-주체-객체 위협 모델](../../security/2026-11-16-n2sf-location-subject-object-threat-model/index.md)
 >
-> 개념 정리: [SLA·SLO·SLI와 서비스수준관리(SLM) — 재는 것, 목표, 그리고 계약](../../it-management/2026-10-19-sla-slo-sli-service-level-management/index.md)
+> 개념 정리: [SLA·SLO·SLI의 차이와 서비스수준관리(SLM) — 측정값·목표치·계약을 구분하는 기준](../../it-management/2026-10-19-sla-slo-sli-service-level-management/index.md)
 >
 > 관련 답안: [기출문제 — 파인튜닝과 RAG, RLHF와 RAFT 학습 파이프라인 비교](../2026-10-13-finetuning-rag-rlhf-vs-raft/index.md)
 >

@@ -108,7 +108,7 @@ topic_id: fin-027
 ## 실무에서 주의할 점
 
 - **지수 등락을 "대부분의 종목이 올랐다·내렸다"로 읽지 않는다.** 시가총액 가중 지수는 상위 몇 종목의 등락으로 방향이 정해질 수 있다. 종목 수 기준의 분위기는 상승·하락 종목 수를 따로 본다.
-- **주가 가중 지수에서 비중을 정하는 것은 회사 크기가 아니라 한 주 값이다.** 같은 회사라도 액면분할 한 번으로 지수 안의 무게가 바뀐다. 시가총액 가중 지수에서 주가가 높다는 것만으로는 비중이 커지지 않는다. 주가와 시가총액의 차이는 [시가총액과 주가 — 비싼 주식과 비싼 회사](../2026-10-04-market-cap-vs-share-price/index.md)에서 다뤘다.
+- **주가 가중 지수에서 비중을 정하는 것은 회사 크기가 아니라 한 주 값이다.** 같은 회사라도 액면분할 한 번으로 지수 안의 무게가 바뀐다. 시가총액 가중 지수에서 주가가 높다는 것만으로는 비중이 커지지 않는다. 주가와 시가총액의 차이는 [시가총액과 주가 — 한 주 가격으로 회사 크기를 비교할 수 없는 이유](../2026-10-04-market-cap-vs-share-price/index.md)에서 다뤘다.
 - **같은 시가총액 가중이라도 유동비율 적용 여부를 확인한다.** 대주주 지분이 큰 종목이 많은 시장일수록 상장 기준과 유동 기준의 비중이 크게 갈린다. 어느 기준인지는 그 지수의 산출 방법론에 적혀 있다.
 - **가격지수와 총수익지수를 섞어 비교하지 않는다.** 이 글의 지수는 주가만 따르는 가격지수다. S&P DJI 산식 문서는 배당을 다시 넣어 계산하는 총수익지수를 따로 둔다. 배당이 빠진 지수와 배당이 들어간 성과를 나란히 놓으면 배당만큼 차이가 난다.
 - **지수 값의 크기로 시장끼리 비교하지 않는다.** 한 지수가 2,000대이고 다른 지수가 40,000대인 것은 기준일과 기준값, 제수가 달라서 생긴 차이다. 비교는 같은 기간의 변화율로 한다.
@@ -126,4 +126,4 @@ topic_id: fin-027
 - [기획재정부 시사경제용어사전 — 코스피200](https://mofe.go.kr/sisa/dictionary/detail?idx=2566) — 시가총액 가중, 유동비율 적용, 기준시점 1990-01-03 = 100
 - [Nikkei Inc. — Nikkei 225 Index Guidebook](https://indexes.nikkei.co.jp/en/nkave/archives/file/nikkei_stock_average_guidebook_en.pdf) — 3: Calculation method의 (2) Price Adjustment Factor, (4) Divisor. 2025-07-24판을 읽었다
 - [S&P Dow Jones Indices — Index Mathematics Methodology](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-index-math.pdf) — Capitalization Weighted Indices의 Adjustments to Share Counts(IWF), Necessary Divisor Adjustments(주식분할 시 제수 조정 없음). 최신판은 내려받기만 허용돼 열지 못했고, 같은 문서의 2014-11판 사본을 읽었다
-- [시가총액과 주가 — 비싼 주식과 비싼 회사](../2026-10-04-market-cap-vs-share-price/index.md) · [액면분할과 무상증자 — 주식 수가 늘 때](../2026-10-04-stock-split-and-bonus-issue/index.md)
+- [시가총액과 주가 — 한 주 가격으로 회사 크기를 비교할 수 없는 이유](../2026-10-04-market-cap-vs-share-price/index.md) · [액면분할과 무상증자 — 주식 수가 늘 때 바뀌는 것과 그대로인 것](../2026-10-04-stock-split-and-bonus-issue/index.md)

@@ -96,9 +96,9 @@ DPA 논문 §6은 대응을 **3가지 범주**로 나눈다.
 - **대응 3가지**: 신호 줄이기 · 잡음 넣기 · 새도 견디게 설계 → "**줄·섞·견**". 공개키 연산은 블라인딩
 - **시험 체계**: FIPS 140-3 비침투 보안 → ISO/IEC 17825 시험 지표
 
-> 기출 답안: [기출문제 — 암호문 공격: 암호문 단독·기지 평문·선택 평문·선택 암호문](../../exam/2026-11-08-cryptanalysis-attack-models/index.md)
+> 기출 답안: [기출문제 — 암호문 공격의 4가지 모델: 암호문 단독·기지 평문·선택 평문·선택 암호문](../../exam/2026-11-08-cryptanalysis-attack-models/index.md)
 >
-> 함께 보기: [차분 암호분석과 선형 암호분석 — S-box의 차분 분포표와 선형 근사표를 직접 세어 보기](../2026-11-09-differential-linear-cryptanalysis-ddt-lat/index.md)
+> 함께 보기: [차분 암호분석과 선형 암호분석 — S-box의 통계적 치우침으로 블록 암호의 키를 좁히는 원리](../2026-11-09-differential-linear-cryptanalysis-ddt-lat/index.md)
 
 ## 참고 자료
 

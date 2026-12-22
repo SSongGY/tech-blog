@@ -244,4 +244,4 @@ room_id ORDER BY start_ts, booking_id)`처럼 프레임을 안 적으면 기본 
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `lag(expr)`가 파티션의 앞 행 값을, 앞 행이 없으면 NULL을 돌려준다
 - [SQLite — Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html) — `max(X)`·`sum(X)`가 NULL 입력을 건너뛰고, 입력이 모두 NULL이면 NULL을 돌려주는 규칙
 - [SQLite — The Query Optimizer Overview: Query Flattening](https://www.sqlite.org/optoverview.html#flattening) — FROM 절 부질의를 바깥 질의에 펼치는 최적화
-- 같은 저장소: [시간 간격으로 세션 나누기 — LAG로 끊는 자리를 찾고 누적 SUM으로 번호 붙이기](../2026-11-19-sql-sessionize-by-time-gap/index.md)(끝 시각이 없는 이벤트를 간격으로 자르는 글), [로그인·로그아웃 행을 한 줄 구간으로](../2026-11-28-sql-pair-start-end-events/index.md)
+- 같은 저장소: [클릭 기록을 30분 간격으로 끊어 세션 번호를 붙이는 방법 — LAG와 누적 SUM](../2026-11-19-sql-sessionize-by-time-gap/index.md)(끝 시각이 없는 이벤트를 간격으로 자르는 글), [로그인·로그아웃 행을 한 줄 구간으로](../2026-11-28-sql-pair-start-end-events/index.md)

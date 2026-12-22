@@ -156,7 +156,7 @@ COBIT과 IT BSC는 **관리가 낸 결과**를 재고, 38503은 **그 결과를 
 
 > 기출 답안: [기출문제 — IT 거버넌스의 구성요소, 효과 측정 지표와 측정 방법론](../../exam/2026-12-20-it-governance-components-metrics-assessment/index.md)
 >
-> 관련 개념: [IT 균형성과표(IT BSC) — 4관점과 스코어카드 캐스케이드](../2026-12-20-it-balanced-scorecard/index.md) · [IT 거버넌스 — COBIT 2019 구성요소](../2026-10-16-it-governance-cobit-2019/index.md) · [ISO/IEC 38507 AI 거버넌스](../2026-11-08-iso-iec-38507-ai-governance-implications/index.md)
+> 관련 개념: [IT 균형성과표(IT BSC) — 4관점으로 IT 성과를 재고 사업 전략과 잇는 방법](../2026-12-20-it-balanced-scorecard/index.md) · [IT 거버넌스와 COBIT 2019 — 설계요인 11가지에서 목표 40개를 고르는 구조](../2026-10-16-it-governance-cobit-2019/index.md) · [ISO/IEC 38507 AI 거버넌스](../2026-11-08-iso-iec-38507-ai-governance-implications/index.md)
 
 ## 참고 자료
 

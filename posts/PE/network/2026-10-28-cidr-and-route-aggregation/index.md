@@ -195,9 +195,9 @@ CIDR 표준은 문제 상황을 적은 절(RFC 4632 §2)에서 **세 가지 문�
 
 > 기출 답안: [기출문제 — 서브네팅과 슈퍼네팅, /22를 네 팀에 VLSM으로 나누기](../../exam/2026-10-23-subnetting-supernetting-vlsm/index.md)
 
-> 같이 읽을 글: [VLSM — 가변 길이 서브넷 마스크](../2026-10-28-vlsm-variable-length-subnet-mask/index.md) — 같은 정렬 규칙을 조직 안의 서브넷 배치에 적용한 쪽
+> 같이 읽을 글: [VLSM(가변 길이 서브넷 마스크) — 서브넷을 큰 것부터 배치해야 하는 이유](../2026-10-28-vlsm-variable-length-subnet-mask/index.md) — 같은 정렬 규칙을 조직 안의 서브넷 배치에 적용한 쪽
 >
-> 같이 읽을 글: [최장 접두사 일치와 포워딩 테이블 탐색](../2026-10-25-longest-prefix-match-forwarding-lookup/index.md) — 집약 경로와 구체 경로가 겹칠 때 하나를 고르는 규칙
+> 같이 읽을 글: [최장 접두사 일치 — 포워딩 테이블에서 겹치는 경로 중 하나를 고르는 규칙](../2026-10-25-longest-prefix-match-forwarding-lookup/index.md) — 집약 경로와 구체 경로가 겹칠 때 하나를 고르는 규칙
 
 ## 참고 자료
 

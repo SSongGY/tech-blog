@@ -251,7 +251,7 @@ Chandola 외는 맥락 정보를 넣으면 **점·군집 아웃라이어 문제�
 **맥락 속성과 순서를 보존하는 데이터 설계, 그리고 노이즈 처리와 탐지의 분리**에서 출발해야
 한다.
 
-> 개념 정리: [강건 통계량 — 중앙값, MAD, 절사평균의 붕괴점](../../data-analysis/2026-10-23-robust-statistics-breakdown-point/index.md)
+> 개념 정리: [강건 통계량의 붕괴점 — 중앙값·MAD·절사평균이 이상치를 견디는 한계](../../data-analysis/2026-10-23-robust-statistics-breakdown-point/index.md)
 >
 > 개념 정리: [맥락 아웃라이어 탐지 — 맥락 속성과 행동 속성을 나누는 설계](../../data-analysis/2026-11-28-contextual-outlier-context-behavioral-attributes/index.md)
 >
@@ -261,7 +261,7 @@ Chandola 외는 맥락 정보를 넣으면 **점·군집 아웃라이어 문제�
 >
 > 개념 정리: [오토인코더 기반 이상 탐지 — 재구성 오차로 정상에서 벗어난 것을 찾는 원리](../../data-analysis/2026-10-07-autoencoder-reconstruction-anomaly-detection/index.md)
 >
-> 관련 기출: [기출문제 — 데이터분석에서 이상치와 편향](../2026-10-16-outlier-and-bias-in-data-analysis/index.md)
+> 관련 기출: [기출문제 — 데이터분석에서 이상치와 편향의 차이와 처리 방안](../2026-10-16-outlier-and-bias-in-data-analysis/index.md)
 
 끝
 

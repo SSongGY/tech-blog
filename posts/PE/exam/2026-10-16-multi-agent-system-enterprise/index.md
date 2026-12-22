@@ -176,7 +176,7 @@ SC00023K, 2004-03-18 표준)이 이미 플랫폼에 **생명주기·식별 관�
 밖과 주고받아야 하는 업무라면, 규약 위에서 나누는 편이 전용 연동을 조합마다 만드는 것보다 싸다.
 **나눌 이유가 업무에 있을 때만 나눈다.**
 
-> 개념 정리: [에이전트 간 상호운용 프로토콜 — 능력 공표와 과업 수명주기](../../emerging-tech/2026-10-20-agent-interop-capability-and-task-lifecycle/index.md)
+> 개념 정리: [에이전트 간 상호운용 프로토콜(A2A) — 상대를 찾고 과업을 맡기는 규약](../../emerging-tech/2026-10-20-agent-interop-capability-and-task-lifecycle/index.md)
 >
 > 개념 정리: [계약망 프로토콜 — 공고·입찰·낙찰로 과업을 나누는 분산 조정 규약](../../software-engineering/2026-10-23-contract-net-protocol-task-allocation/index.md)
 

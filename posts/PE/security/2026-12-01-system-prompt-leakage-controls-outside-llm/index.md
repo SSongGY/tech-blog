@@ -148,9 +148,9 @@ OWASP가 참고 자료로 공개 저장소에 쌓인 유출 프롬프트 모음�
 - 숨기면 확률적, 꺼내면 구조적. 답안의 방향은 항상 **"모델 밖으로"**
 
 관련 개념 글: [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../2026-11-02-prompt-injection-defense-design/index.md) ·
-[과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화](../2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
+[과도한 에이전시(Excessive Agency) — AI 에이전트의 기능·권한·자율을 최소화하는 방법](../2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
 
-> 기출 답안: [기출문제 — OWASP Top 10 for LLM Applications 2025](../../exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md)
+> 기출 답안: [기출문제 — OWASP LLM Top 10(2025) 보안 위협과 기업의 활용 방안](../../exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md)
 
 ## 참고 자료
 

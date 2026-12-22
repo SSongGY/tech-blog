@@ -166,11 +166,11 @@ AI는 오픈소스가 들어오는 단위를 패키지에서 **조각과 가중�
 정보시스템 쪽에서는 생성 이력 기록, CI의 스니펫 스캔과 정책 판정, 모델까지 담는 AI-BOM
 세 가지가 갖춰져야 이 프로세스가 문서에 머물지 않고 실제로 수행된다.
 
-> 개념 정리: [오픈소스 라이선스 컴플라이언스 — ISO/IEC 5230(OpenChain)과 라이선스 유형](../../it-management/2026-09-29-open-source-license-compliance-iso-5230/index.md)
+> 개념 정리: [오픈소스 라이선스 컴플라이언스 — 라이선스 유형별 공개 의무와 ISO/IEC 5230 요구사항](../../it-management/2026-09-29-open-source-license-compliance-iso-5230/index.md)
 
-> 개념 정리: [AI-BOM — SPDX 3.0 AI 프로필과 CycloneDX ML-BOM](../../software-engineering/2026-09-30-ai-bom-spdx-cyclonedx/index.md)
+> 개념 정리: [AI-BOM — 모델과 학습 데이터까지 적는 부품 명세서, SPDX 3.0과 CycloneDX 비교](../../software-engineering/2026-09-30-ai-bom-spdx-cyclonedx/index.md)
 
-> 개념 정리: [오픈웨이트 모델과 오픈소스 AI 정의(OSAID 1.0)](../../emerging-tech/2026-09-30-open-weight-vs-osaid/index.md)
+> 개념 정리: [오픈웨이트 모델과 오픈소스 AI 정의(OSAID 1.0) — 가중치만 공개한 모델은 왜 오픈소스 AI가 아닌가](../../emerging-tech/2026-09-30-open-weight-vs-osaid/index.md)
 
 끝
 

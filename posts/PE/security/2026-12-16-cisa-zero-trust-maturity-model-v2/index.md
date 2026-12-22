@@ -148,4 +148,4 @@ CISA는 이 모델을 제로 트러스트 아키텍처로 가는 **여러 경로
 - [CISA, CISA Releases Updated Zero Trust Maturity Model (2023-04-11)](https://www.cisa.gov/news-events/news/cisa-releases-updated-zero-trust-maturity-model) — 초기 단계 추가, 기능 추가·갱신, 2021 공개 의견 반영
 - [NIST SP 800-207, Zero Trust Architecture (2020-08)](https://csrc.nist.gov/pubs/sp/800/207/final) — 제로 트러스트 정의, 7원칙
 - [OMB M-22-09, Moving the U.S. Government Toward Zero Trust Cybersecurity Principles (2022-01-26)](https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf) — 2.0이 정렬한 연방 전략
-- 같은 저장소: [기출 답안 — 경계 기반 보안과 제로 트러스트 성숙도 모델 2.0 비교, 도입 시 고려사항](../../exam/2026-12-15-perimeter-security-vs-zero-trust-maturity-model/index.md), [제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소](../2026-10-08-zero-trust-architecture-nist-sp-800-207/index.md)
+- 같은 저장소: [기출문제 — 경계 기반 보안과 제로 트러스트 성숙도 모델 2.0 비교, 도입 시 고려사항](../../exam/2026-12-15-perimeter-security-vs-zero-trust-maturity-model/index.md), [제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소](../2026-10-08-zero-trust-architecture-nist-sp-800-207/index.md)

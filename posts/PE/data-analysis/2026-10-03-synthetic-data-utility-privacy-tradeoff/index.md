@@ -187,7 +187,7 @@ NIST SP 800-226은 차분 프라이버시를 쓰지 않은 합성데이터는 **
 
 > 기출 답안: [기출문제 — 합성데이터의 개념과 생성 기법, 품질 평가 지표](../../exam/2026-10-03-synthetic-data-generation-quality-metrics/index.md)
 >
-> 관련 개념: [차분 프라이버시 — 프라이버시 손실 매개변수 ε과 누적 손실](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md) — 사후 측정 대신 수학적 보장을 주는 방식
+> 관련 개념: [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md) — 사후 측정 대신 수학적 보장을 주는 방식
 
 ## 참고 자료
 

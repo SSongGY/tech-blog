@@ -81,7 +81,7 @@ verified: true
 
 > 개념 정리: [애자일과 DevOps — 무엇이 같고 무엇이 다른가](../../software-engineering/2026-09-22-agile-and-devops-scope/index.md),
 > [DevOps 파이프라인 구성요소와 DORA 지표](../../software-engineering/2026-10-03-devops-pipeline-dora-metrics/index.md),
-> [DevSecOps와 CI/CD 파이프라인 공급망 보안](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
+> [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../../security/2026-11-21-devsecops-cicd-supply-chain-security/index.md)
 
 끝
 

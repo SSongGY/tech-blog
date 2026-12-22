@@ -126,9 +126,9 @@ MCP는 모델을 외부 도구·데이터에 연결하는 규약, A2A는 에이�
 
 네 차원은 한 번 거치고 끝나는 순서가 아니라 반복한다. 운영 중 이상이 발견되면 ①로 돌아가 다시 한정한다.
 
-> 관련 답안: [기출문제 — 다중 에이전트 시스템(MAS)의 정의·비교·효과](../2026-10-16-multi-agent-system-enterprise/index.md)
+> 관련 답안: [기출문제 — 다중 에이전트 시스템(MAS)의 정의와 단일 에이전트와의 비교, 도입 효과](../2026-10-16-multi-agent-system-enterprise/index.md)
 >
-> 개념 정리: [에이전트 간 상호운용 프로토콜 — 능력 공표와 과업 수명주기](../../emerging-tech/2026-10-20-agent-interop-capability-and-task-lifecycle/index.md)
+> 개념 정리: [에이전트 간 상호운용 프로토콜(A2A) — 상대를 찾고 과업을 맡기는 규약](../../emerging-tech/2026-10-20-agent-interop-capability-and-task-lifecycle/index.md)
 >
 > 개념 정리: [에이전트의 행동 공간과 자율성 — 사람 관여 4단계와 승인 지점 설계](../../emerging-tech/2026-11-21-agent-action-space-autonomy-approval-points/index.md)
 

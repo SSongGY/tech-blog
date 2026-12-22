@@ -215,9 +215,9 @@ SIMPLE·EXPRESSION·SCRIPT **3가지**로 구분한다.
 - 메타데이터 분류는 **3계층**(기술·비즈니스·운영), 수집 시점으로는 **설계 시점과 실행 시점 2가지**.
 - 규제는 계보가 아니라 **대사**를 요구한다(BCBS 239, 원칙 14개·묶음 4개).
 
-> 기출 답안: [기출문제 — 데이터 레이크 아키텍처와 데이터 스웜프](../../exam/2026-10-13-data-lake-architecture-data-swamp/index.md)
+> 기출 답안: [기출문제 — 데이터 레이크 아키텍처와 데이터 스웜프의 발생 원인·방지 방안](../../exam/2026-10-13-data-lake-architecture-data-swamp/index.md)
 
-> 관련 개념: [데이터 거버넌스와 데이터 품질 관리 체계](../2026-10-06-data-governance-quality-dimensions-roles/index.md)
+> 관련 개념: [데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가](../2026-10-06-data-governance-quality-dimensions-roles/index.md)
 
 ## 참고 자료
 

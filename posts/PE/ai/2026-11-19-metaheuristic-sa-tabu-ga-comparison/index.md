@@ -135,7 +135,7 @@ Wolpert·Macready(1997)는 **유한한 탐색 공간과 유한한 비용 값**�
 
 > 기출 답안: [기출문제 — 유전 알고리즘의 절차와 최적화 방법](../../exam/2026-11-18-genetic-algorithm-procedure-optimization/index.md)
 >
-> 관련 개념: [유전 알고리즘 — 스키마 정리와 엘리트 보존의 수렴 조건](../2026-11-19-ga-schema-theorem-elitist-convergence/index.md)
+> 관련 개념: [유전 알고리즘이 최적해에 도달하는 조건 — 스키마 정리와 엘리트 보존](../2026-11-19-ga-schema-theorem-elitist-convergence/index.md)
 
 ## 참고 자료
 

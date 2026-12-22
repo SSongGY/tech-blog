@@ -247,17 +247,17 @@ DynamoDB 전역 테이블이 두 방식을 모두 구현한다. 다중 리전 �
 재해복구시스템으로 완성된다. 도입은 업무의 읽기·쓰기 비중과 일관성 요구로 판단하고,
 필요한 업무에만 적용한다.
 
-> 개념 정리: [분산 데이터베이스 — CAP 정리와 BASE](../../database/2026-10-06-cap-theorem-base-pacelc/index.md)
+> 개념 정리: [CAP 정리와 BASE — 서버 사이 통신이 끊기면 일관성과 가용성 중 무엇을 지키는가](../../database/2026-10-06-cap-theorem-base-pacelc/index.md)
 >
-> 개념 정리: [데이터베이스 이중화와 복제 방식](../../database/2026-10-27-database-replication-ha/index.md)
+> 개념 정리: [데이터베이스 이중화와 복제 방식 — 동기·반동기·비동기는 데이터 손실과 응답시간을 어떻게 바꾸는가](../../database/2026-10-27-database-replication-ha/index.md)
 >
-> 개념 정리: [재해복구 전략 — RTO·RPO·MTD와 4가지 복구 방식](../../system/2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
+> 개념 정리: [재해복구 전략 — RTO·RPO·MTD를 정하는 순서와 4가지 복구 방식](../../system/2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
 >
-> 개념 정리: [다중 리전 쓰기 충돌 해결 — 마지막 쓰기 우선, 사용자 정의 병합, CRDT](../../database/2026-11-14-multi-region-write-conflict-lww-merge-crdt/index.md)
+> 개념 정리: [여러 리전에서 동시에 쓴 데이터가 충돌할 때 해결하는 방법 3가지 — 마지막 쓰기 우선, 사용자 정의 병합, CRDT](../../database/2026-11-14-multi-region-write-conflict-lww-merge-crdt/index.md)
 >
-> 개념 정리: [전역 트래픽 라우팅 — DNS 기반 부하분산과 애니캐스트](../../network/2026-11-14-global-traffic-routing-dns-anycast/index.md)
+> 개념 정리: [전역 트래픽 라우팅 — DNS 기반 부하분산과 애니캐스트로 장애 리전을 제외하는 방법](../../network/2026-11-14-global-traffic-routing-dns-anycast/index.md)
 >
-> 관련 답안: [기출문제 — 클라우드 네이티브 환경의 재해복구 전략](../2026-10-02-disaster-recovery-rto-rpo-strategies/index.md)
+> 관련 답안: [기출문제 — 클라우드 네이티브 환경의 재해복구 목표(RTO·RPO)와 복구 사이트 운영 방식 비교](../2026-10-02-disaster-recovery-rto-rpo-strategies/index.md)
 
 끝
 

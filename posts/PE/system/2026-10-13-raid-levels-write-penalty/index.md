@@ -209,7 +209,7 @@ RAID 5는 둘을 동시에 처리한다.
 - 견디는 고장: 0 → 0, 5 → 1, 6 → 아무 2, 1·10 → 쌍마다 1. 용량: N, N−1, N−2, N/2.
 - 고르는 순서: 쓰기 비율 → 고장 허용 수 → 용량 효율. 캐시·재구축·백업은 별도로 챙긴다.
 
-> 관련 개념: [재해복구 전략 — RTO·RPO·MTD와 4가지 복구 방식](../2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
+> 관련 개념: [재해복구 전략 — RTO·RPO·MTD를 정하는 순서와 4가지 복구 방식](../2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
 
 ## 참고 자료
 

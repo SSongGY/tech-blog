@@ -175,7 +175,7 @@ options〉, to achieve 〈quality〉, accepting 〈downside〉, because 〈ratio
 - 기록 범위 **5가지** — 구조·비기능 특성·의존성·인터페이스·구축 기법.
 - 템플릿 **3가지** — Nygard 5절, MADR 6절(필수 3절), Y-statement 한 문장(요소 7개).
 
-> 기출 답안: [기출문제 — 클라우드 네이티브 전환 사업의 TA와 AA, 역할 분담과 협업](../../exam/2026-10-29-ta-aa-role-split-and-collaboration/index.md) — 두 역할의 협업 절차에서 ADR 을 산출물로 둔 답안
+> 기출 답안: [기출문제 — 클라우드 네이티브 전환 사업에서 TA와 AA의 역할 분담과 협업 방안](../../exam/2026-10-29-ta-aa-role-split-and-collaboration/index.md) — 두 역할의 협업 절차에서 ADR 을 산출물로 둔 답안
 >
 > 함께 보기: [기술부채의 측정과 상환](../2026-10-03-technical-debt-measurement-repayment/index.md) — 의도적으로 진 부채를 ADR 로 남겨야 상환 시점을 정할 수 있다
 

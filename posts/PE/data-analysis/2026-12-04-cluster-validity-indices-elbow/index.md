@@ -157,9 +157,9 @@ k-평균 안내서도 inertia가 군집이 볼록하고 등방적(모든 방향�
 **④ 척도와 계산량을 맞춘다.** 변수 단위가 다르면 큰 단위의 변수가 거리를 지배하므로 표준화한 뒤 계산한다.
 실루엣은 점 쌍의 거리를 모두 구하므로 대용량에서는 표본을 뽑아 계산하고, DB·CH는 중심만 쓰므로 전수 계산이 가능하다.
 
-> 기출 답안: [기출문제 — 실루엣 계수](../../exam/2026-12-03-silhouette-coefficient/index.md)
+> 기출 답안: [기출문제 — 실루엣 계수로 군집이 잘 나뉘었는지 재는 방법](../../exam/2026-12-03-silhouette-coefficient/index.md)
 
-> 함께 보기: [DBSCAN — 군집과 잡음을 같은 정의에서 뽑아내는 여섯 단계](../2026-10-25-dbscan-density-based-clustering-definitions/index.md)
+> 함께 보기: [DBSCAN — 군집 개수를 정하지 않고 군집과 이상치를 함께 찾는 방법](../2026-10-25-dbscan-density-based-clustering-definitions/index.md)
 
 ## 정리
 

@@ -214,7 +214,7 @@ n이 수만이면 C(n, x)가 부동소수 범위를 넘으므로 로그 감마 �
 정해진 셈에 이항을 쓴다. 평균만으로 용량을 정하면 넘치는 구간이 생기므로 **분포의 꼬리 확률로 용량과 임계값을
 정하고**, 관측한 분산이 평균과 맞는지 확인해 모형의 전제가 지켜지는지 함께 점검해야 한다.
 
-> 관련 글: [p99가 평균보다 훨씬 나쁜 이유 — 큐잉 이론 최소한](../../../Performance/2026-10-15-p99-queueing-theory-utilization/index.md)
+> 관련 글: [p99 응답시간이 평균보다 훨씬 긴 이유 — 서버 이용률과 처리 시간의 흔들림](../../../Performance/2026-10-15-p99-queueing-theory-utilization/index.md)
 
 > 개념 정리: [포아송 과정과 지수 분포 — 도착 수와 도착 간격의 관계](../../data-analysis/2026-12-15-poisson-process-exponential-interarrival/index.md)
 

@@ -173,7 +173,7 @@ MSE가 더 작아질 수 있다. 기출 답안에서 편향 있는 SS/n의 MSE�
 전제인 분포 가정이 틀어진다. 계산 ③의 표본중앙값처럼 효율을 조금 내주고 이상값에 덜 흔들리는 추정량을 고르는 판단은
 하한 하나로 내릴 수 없다.
 
-> 기출 답안: [기출문제 — 불편추정량: 편향의 정의, n−1로 나누는 이유, 그리고 MSE](../../exam/2026-12-03-unbiased-estimator-bias-mse/index.md)
+> 기출 답안: [기출문제 — 불편추정량의 뜻과 표본분산을 n−1로 나누는 이유](../../exam/2026-12-03-unbiased-estimator-bias-mse/index.md)
 
 > 함께 보기: [편향-분산 트레이드오프와 규제 — 모형 용량을 고르는 방법](../2026-10-10-bias-variance-tradeoff-regularization/index.md)
 

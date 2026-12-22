@@ -129,7 +129,7 @@ FMSR은 네 경우 모두 참값보다 커서 상계로는 맞다(보조정리 3
 **④ 거리가 가깝다고 같은 대상은 아니다.** L<sub>k</sub> 반경은 픽셀 단위의 작은 변형만 다룬다. 회전·날씨처럼 의미 수준의 변형은 메타모픽 테스트(metamorphic testing, 입력을 바꿨을 때 출력 사이에 지켜져야 할 관계로 판정하는 테스트)가 맡는다.
 차원이 커질수록 계산량이 지수로 늘므로 안전 필수 기능에 한정해 쓴다.
 
-> 기출 답안: [기출문제 — AI 소프트웨어 품질 보증 테스트 기법](../../exam/2026-12-15-ai-software-testing-metamorphic-neuron-coverage-safe-radius/index.md)
+> 기출 답안: [기출문제 — AI 소프트웨어 테스트 기법 3가지: 메타모픽·뉴런 커버리지·안전 반경](../../exam/2026-12-15-ai-software-testing-metamorphic-neuron-coverage-safe-radius/index.md)
 
 > 함께 보기: [신경망 커버리지 척도](../../software-engineering/2026-12-16-neural-network-coverage-criteria/index.md) · [적대적 머신러닝 공격 분류](../../security/2026-10-13-adversarial-ml-attack-taxonomy/index.md)
 

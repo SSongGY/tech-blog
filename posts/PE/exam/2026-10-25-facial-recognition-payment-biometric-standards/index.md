@@ -121,7 +121,7 @@ verified: true
 
 > 개념 정리: [생체인식 템플릿 보호 (ISO/IEC 24745) — 바꿀 수 없는 인증정보를 갱신 가능하게 만드는 법](../../security/2026-10-29-biometric-template-protection-iso-iec-24745/index.md)
 >
-> 개념 정리: [제시공격 탐지 (PAD, ISO/IEC 30107) — 무엇을 재고 무엇을 재지 않는가](../../security/2026-10-30-presentation-attack-detection-iso-iec-30107/index.md)
+> 개념 정리: [제시공격 탐지 (PAD, ISO/IEC 30107) — 가짜 얼굴·지문을 가려내는 성능을 재는 기준](../../security/2026-10-30-presentation-attack-detection-iso-iec-30107/index.md)
 
 끝
 

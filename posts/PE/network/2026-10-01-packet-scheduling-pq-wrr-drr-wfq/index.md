@@ -160,7 +160,7 @@ DRR 논문은 저부하에서의 패킷 지연과 고부하에서의 처리량�
 - **DRR 요소 3개**: Quantum, DeficitCounter, ActiveList. 조건 **Quantum ≥ Max**, 오차 **Max 이하**.
 - WRR 불공정의 크기는 **Max/Min배**. 길이가 같으면 WRR·DRR·WFQ가 같은 몫을 준다.
 
-> 기출 답안: [기출문제 — FIFO와 WFQ(Weighted Fair Queuing) 비교](../../exam/2026-10-01-fifo-vs-weighted-fair-queuing/index.md)
+> 기출 답안: [기출문제 — 패킷 전송 순서를 정하는 두 방식, FIFO와 WFQ 비교](../../exam/2026-10-01-fifo-vs-weighted-fair-queuing/index.md)
 
 ## 참고 자료
 

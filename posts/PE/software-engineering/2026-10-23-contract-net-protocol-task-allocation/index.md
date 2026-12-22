@@ -173,7 +173,7 @@ FIPA(Foundation for Intelligent Physical Agents, 에이전트 간 통신 표준�
 - 고려사항 5가지: 부하에 따른 방향 전환, 상호 선택 유지, 공통 언어 전제,
   과업 크기, 만료 시각의 성격
 
-> 기출 답안: [기출문제 — 다중 에이전트 시스템이 기업 업무 구조에 미치는 영향](../../exam/2026-10-16-multi-agent-system-enterprise/index.md)
+> 기출 답안: [기출문제 — 다중 에이전트 시스템(MAS)의 정의와 단일 에이전트와의 비교, 도입 효과](../../exam/2026-10-16-multi-agent-system-enterprise/index.md)
 
 ## 참고 자료
 

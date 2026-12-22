@@ -187,7 +187,7 @@ Hainaut의 방법론은 역공학을 순공학의 역순으로 세운다. 순공
 
 > 기출 답안: [기출문제 — 소프트웨어 재공학의 개념·목적·절차와 역공학의 활용](../../exam/2026-10-30-software-reengineering-process-and-reverse-engineering/index.md)
 >
-> 상위 개념: [소프트웨어 재공학과 역공학](../2026-10-23-software-reengineering-reverse-engineering/index.md)
+> 상위 개념: [소프트웨어 재공학과 역공학 — 시스템을 바꾸는 활동과 바꾸지 않는 활동](../2026-10-23-software-reengineering-reverse-engineering/index.md)
 
 ## 참고 자료
 

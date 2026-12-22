@@ -201,11 +201,11 @@ desiredReplicas = ceil[ currentReplicas × ( currentMetricValue / desiredMetricV
 출렁임을 막는다. 도입할 때는 **자원 요청 설정, Metrics Server 같은 지표 파이프라인, 상태를 밖에 두는
 무상태 설계**가 전제되어야 HPA가 의미 있게 동작한다.
 
-> 개념 정리: [컨테이너와 가상머신 — 격리 수준의 차이](../../emerging-tech/2026-09-30-container-vs-vm-isolation/index.md)
+> 개념 정리: [컨테이너와 가상머신 — 무엇을 공유하고 어디에서 격리되는가](../../emerging-tech/2026-09-30-container-vs-vm-isolation/index.md)
 >
-> 개념 정리: [무중단 배포 전략 — 롤링·블루그린·카나리와 확장-축소 스키마 변경](../../software-engineering/2026-10-09-zero-downtime-deployment-expand-contract/index.md)
+> 개념 정리: [무중단 배포 전략 — 롤링·블루그린·카나리의 차이와 스키마를 나눠 바꾸는 순서](../../software-engineering/2026-10-09-zero-downtime-deployment-expand-contract/index.md)
 >
-> 개념 정리: [쿠버네티스 컨트롤러 패턴 — 선언적 상태와 조정 루프](../../emerging-tech/2026-11-18-kubernetes-controller-pattern-reconcile-loop/index.md)
+> 개념 정리: [쿠버네티스 컨트롤러 패턴 — 원하는 상태를 적어 두면 맞춰지는 원리](../../emerging-tech/2026-11-18-kubernetes-controller-pattern-reconcile-loop/index.md)
 
 끝
 

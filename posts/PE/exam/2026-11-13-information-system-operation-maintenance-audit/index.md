@@ -174,11 +174,11 @@ ITIL V3(IT 서비스 관리 모범 사례 모음)와 ISO/IEC 20000(IT 서비스 
 이 셋이 시스템 안에 남아 있지 않으면 감리는 면담과 문서 확인에 그치고, 점검항목이 묻는 "수행되고 있는가"에
 답할 근거가 사라진다.
 
-> 개념 정리: [정보시스템 감리 — 제3자 점검이 법으로 자리 잡은 구조](../../it-management/2026-09-21-information-system-audit/index.md)
+> 개념 정리: [정보시스템 감리 — 법이 정한 대상·절차·시점과 PMO와의 차이](../../it-management/2026-09-21-information-system-audit/index.md)
 >
-> 개념 정리: [ITSM과 ITIL 4 — 서비스 가치 시스템](../../it-management/2026-10-16-itsm-itil4-service-value-system/index.md)
+> 개념 정리: [ITSM과 ITIL 4 — 서비스 가치 시스템의 구성과 ITIL v3에서 바뀐 점](../../it-management/2026-10-16-itsm-itil4-service-value-system/index.md)
 >
-> 개념 정리: [소프트웨어 유지보수 유형과 유지보수 프로세스 — ISO/IEC/IEEE 14764:2022 가 4유형을 5+1 로 바꾼 지점](../../software-engineering/2026-11-03-software-maintenance-types-and-process-14764/index.md)
+> 개념 정리: [소프트웨어 유지보수 유형과 프로세스 — ISO/IEC/IEEE 14764:2022에서 4유형이 5유형과 긴급으로 나뉜 이유](../../software-engineering/2026-11-03-software-maintenance-types-and-process-14764/index.md)
 
 끝
 
@@ -206,4 +206,4 @@ ITIL V3(IT 서비스 관리 모범 사례 모음)와 ISO/IEC 20000(IT 서비스 
 - [한국지능정보사회진흥원(NIA), 정보시스템 운영 및 유지보수 감리 점검 가이드 Ver.2.0 (2018.3.29 공지)](https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99860&bcIdx=19572) — 가이드 목적과 체계, 운영·유지보수 정의, 감리대상 3가지, 점검분야·점검항목 표, 점검항목 해설의 참고자료(ITIL V3, ISO/IEC 20000)
 - [전자정부법(법률 제21394호, 2026.2.27. 일부개정) 제2조제14호 — 국가법령정보센터](https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%A0%95%EB%B6%80%EB%B2%95) — 정보시스템 감리의 정의
 - [정보시스템 감리기준(행정안전부고시) — 국가법령정보센터](https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%A0%95%EB%B3%B4%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B0%90%EB%A6%AC%EA%B8%B0%EC%A4%80) — 구축 감리의 요구정의·설계·종료 3단계. 운영·유지보수 가이드는 제2017-1호 당시 제24조에 따라 공지됐다
-- [정보시스템 감리 — 제3자 점검이 법으로 자리 잡은 구조](../../it-management/2026-09-21-information-system-audit/index.md) — 감리 정의·대상·절차를 조문 근거로 정리한 개념 글
+- [정보시스템 감리 — 법이 정한 대상·절차·시점과 PMO와의 차이](../../it-management/2026-09-21-information-system-audit/index.md) — 감리 정의·대상·절차를 조문 근거로 정리한 개념 글

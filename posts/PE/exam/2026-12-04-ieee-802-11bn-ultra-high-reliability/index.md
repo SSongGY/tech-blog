@@ -118,7 +118,7 @@ ELR·DRU·NPCA·DSO·SMD·DPS는 Samsung Research 글과 Rohde & Schwarz 백서 
 ④ **유선 백홀(backhaul, AP와 내부망을 잇는 구간)과 컨트롤러 부하를 함께 본다.** AP 간 협력과 이동 도메인은 AP끼리
 상태를 주고받아야 하므로 유선 구간의 지연과 컨트롤러 처리 능력이 무선 성능의 전제가 된다.
 
-> 개념 정리: [무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인](../../network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) · [Wi-Fi 7 다중 링크 동작(MLO) — 동기·비동기 다중 링크와 링크 간 간섭](../../network/2026-10-10-wi-fi-7-multi-link-operation-str-nstr/index.md) · [IEEE 802.11 DCF와 CSMA/CA — IFS·백오프·RTS/CTS](../../network/2026-10-04-ieee-802-11-dcf-csma-ca/index.md) · [기출문제 — Wi-Fi 7(IEEE 802.11be)](../2026-10-10-wi-fi-7-ieee-802-11be/index.md)
+> 개념 정리: [무선랜 다중 AP 협력(MAPC) — Wi-Fi 8에서 이웃 AP끼리 전송 시간·출력·빔을 맞추는 방법](../../network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) · [Wi-Fi 7 다중 링크 동작(MLO) — 동기·비동기 다중 링크와 링크 간 간섭](../../network/2026-10-10-wi-fi-7-multi-link-operation-str-nstr/index.md) · [IEEE 802.11 DCF와 CSMA/CA — 무선랜이 IFS·백오프·RTS/CTS로 충돌을 피하는 절차](../../network/2026-10-04-ieee-802-11-dcf-csma-ca/index.md) · [기출문제 — Wi-Fi 7(IEEE 802.11be)의 핵심 기술 6가지와 Wi-Fi 6과의 차이](../2026-10-10-wi-fi-7-ieee-802-11be/index.md)
 
 끝
 

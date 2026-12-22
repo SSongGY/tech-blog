@@ -154,7 +154,7 @@ verified: true
 정보시스템 쪽으로는 학습용데이터와 데이터센터 같은 자원을 국가가 구축하고, 설명 받을 권리와
 안전성 같은 신뢰 요건을 시스템에 반영하게 한다는 점이 핵심이다.
 
-> 개념 정리: [인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
+> 개념 정리: [인공지능 기본법과 EU AI법 비교 — 위험을 나누는 방식과 의무를 지는 주체](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
 
 끝
 

@@ -236,4 +236,4 @@ ORDER BY MIN(rn);
 - [SQLite — Window Functions: Introduction](https://www.sqlite.org/windowfunctions.html#introduction_to_window_functions) — 창 함수가 행을 묶지 않고 값을 붙인다는 설명
 - [SQLite — The WITH Clause](https://www.sqlite.org/lang_with.html) — CTE 문법과 구체화(materialization) 힌트
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — 실행계획 출력 읽는 법
-- 같은 저장소: [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md), [RANK와 DENSE_RANK — 동점 처리](../2026-10-06-rank-dense-rank-ties/index.md), [구성비와 반올림](../2026-11-20-sql-percent-of-total-rounding/index.md)
+- 같은 저장소: [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md), [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md), [구성비와 반올림](../2026-11-20-sql-percent-of-total-rounding/index.md)

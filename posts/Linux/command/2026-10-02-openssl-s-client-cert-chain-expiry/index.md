@@ -29,7 +29,7 @@ topic_id: lx-027
 
 이 글은 외부 사이트 대신 스크립트가 만든 **사설 CA(루트 → 중간 → 서버)** 와 `127.0.0.1`의 `openssl s_server`를 쓴다.
 중간 인증서를 빠뜨린 서버, 만료된 서버를 마음대로 만들 수 있어야 정상 출력과 고장 출력을 나란히 볼 수 있기 때문이다.
-TLS 핸드셰이크 메시지 자체는 [TLS 핸드셰이크에서 실제로 오가는 것](../../../Infra/tls/2026-09-21-tls-handshake-openssl/index.md)에서 다뤘다.
+TLS 핸드셰이크 메시지 자체는 [TLS 핸드셰이크에서 오가는 메시지를 openssl로 확인하는 방법](../../../Infra/tls/2026-09-21-tls-handshake-openssl/index.md)에서 다뤘다.
 
 ## 구조
 

@@ -211,7 +211,7 @@ Java·Python 밖의 대안도 답안에 한 줄 넣으면 비교가 선다.
 
 > 관련 기출 답안: [기출문제 — 프로그램 실행 시 메모리 4영역: 코드·데이터·힙·스택](../2026-10-30-process-memory-layout-code-data-heap-stack/index.md)
 >
-> 관련 개념 정리: [동적 메모리 할당기의 구조 — brk·mmap과 아레나](../../system/2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md)
+> 관련 개념 정리: [동적 메모리 할당기의 구조 — free해도 메모리가 줄지 않는 이유](../../system/2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md)
 
 > 개념 정리: [가비지 컬렉션 알고리즘 — 참조 계수·마크 앤 스윕·복사·세대별 수집](../../system/2026-11-29-garbage-collection-four-algorithms/index.md)
 

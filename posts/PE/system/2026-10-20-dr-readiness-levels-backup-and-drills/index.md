@@ -42,7 +42,7 @@ RTO·RPO의 정의에 이어 **그 시간을 무엇으로 달성할 것인가**�
 
 > RTO·RPO·MTD 세 값을 누가 어떤 순서로 정하는지는 앞 글에서 다뤘다.
 > 이 글은 그 값이 정해진 뒤의 이야기다.
-> [재해복구 전략 — RTO·RPO·MTD와 4가지 복구 방식](../2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
+> [재해복구 전략 — RTO·RPO·MTD를 정하는 순서와 4가지 복구 방식](../2026-10-02-disaster-recovery-mtd-rto-rpo-strategies/index.md)
 
 ## 등장 배경
 
@@ -213,7 +213,7 @@ NIST SP 800-84는 세 글자가 'TT&E'로 붙어 있어도 본문은 **교육 �
 - **TT&E = 시험·교육·훈련**: 시험은 시스템(**6항목**), 교육은 사람(**6항목**, 연 1회 이상),
   훈련은 계획(**도상 2 ·모의**). 서술 순서는 교육 → 훈련 → 시험.
 
-> 기출 답안: [기출문제 — 클라우드 네이티브 환경의 재해복구 전략 (RTO·RPO, Active-Active·Active-Passive·Pilot Light)](../../exam/2026-10-02-disaster-recovery-rto-rpo-strategies/index.md)
+> 기출 답안: [기출문제 — 클라우드 네이티브 환경의 재해복구 목표(RTO·RPO)와 복구 사이트 운영 방식 비교](../../exam/2026-10-02-disaster-recovery-rto-rpo-strategies/index.md)
 
 ## 참고 자료
 

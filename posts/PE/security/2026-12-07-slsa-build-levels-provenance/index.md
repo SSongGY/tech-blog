@@ -152,4 +152,4 @@ L2에서는 위조에 명시적인 "공격"이 필요해지고, L3에서는 대�
 - [SLSA v1.2 Source: Requirements](https://slsa.dev/spec/v1.2/source-requirements) — 소스 트랙 4레벨
 - [SLSA v1.2 What's new](https://slsa.dev/spec/v1.2/whats-new) — v1.1 대비 바뀐 점(소스 트랙 추가, 다중 트랙 구조)
 - [Announcing SLSA v1.2 (2025-11-24)](https://slsa.dev/blog/2025/11/announce-slsa-v1.2) — 발표일
-- 같은 저장소: [공급망 보안과 SBOM — 목록이 막는 것과 못 막는 것](../2026-10-12-sbom-supply-chain-limits/index.md), [DevSecOps와 CI/CD 파이프라인 공급망 보안](../2026-11-21-devsecops-cicd-supply-chain-security/index.md)
+- 같은 저장소: [공급망 보안과 SBOM — 소프트웨어 구성요소 목록만으로 막지 못하는 위협](../2026-10-12-sbom-supply-chain-limits/index.md), [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../2026-11-21-devsecops-cicd-supply-chain-security/index.md)

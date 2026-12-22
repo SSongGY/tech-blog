@@ -105,7 +105,7 @@ E(x)의 차수가 r 미만이라 G의 배수가 될 수 없기 때문이다. G�
 - 능력은 해밍 거리 d로 결정: **검출 d−1, 정정 ⌊(d−1)/2⌋**
 - 해밍 조건 **2ʳ ≥ m+r+1**, 확장 해밍은 **SECDED**
 
-> 기출 답안: [기출문제 — 데이터 통신의 오류 제어와 ARQ(정지-대기·Go-Back-N)](../../exam/2026-11-06-error-control-arq-stop-and-wait-go-back-n/index.md)
+> 기출 답안: [기출문제 — 데이터 통신의 오류 검출·정정과 정지-대기 ARQ, Go-Back-N ARQ 비교](../../exam/2026-11-06-error-control-arq-stop-and-wait-go-back-n/index.md)
 
 ## 참고 자료
 

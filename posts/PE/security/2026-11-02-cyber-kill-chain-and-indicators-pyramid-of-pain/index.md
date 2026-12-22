@@ -193,7 +193,7 @@ target, engage, assess)를 침입에 맞게 확장했다. 백서는 이 모형�
 - 한 문장으로 닫는다면: **공격자는 모든 단계를 통과해야 하고 방어자는 한 곳만 끊으면
   된다. 반복은 공격자의 부채다**
 
-> 기출 답안: [기출문제 — TTPs(전술·기법·절차)](../../exam/2026-10-26-ttps-tactics-techniques-procedures/index.md)
+> 기출 답안: [기출문제 — TTPs(전술·기법·절차)의 3계층과 침해지표와의 차이](../../exam/2026-10-26-ttps-tactics-techniques-procedures/index.md)
 
 ## 참고 자료
 

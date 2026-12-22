@@ -149,15 +149,15 @@ AX는 DX가 만든 데이터와 시스템 위에서 업무의 판단과 생성�
 >
 > 개념 정리: [ISO/IEC 42001:2023 인공지능 경영시스템](../2026-10-25-iso-iec-42001-ai-management-system/index.md)
 >
-> 개념 정리: [MLOps 파이프라인과 모델 드리프트 대응](../../emerging-tech/2026-10-15-mlops-pipeline-model-drift/index.md)
+> 개념 정리: [MLOps 파이프라인과 모델 드리프트 — 입력 감시와 성능 감시를 함께 두는 이유](../../emerging-tech/2026-10-15-mlops-pipeline-model-drift/index.md)
 >
-> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 체계](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
+> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
 >
-> 개념 정리: [업무 프로세스 재설계(BPR) — 원안과 AI 도입 이후](../../it-management/2026-09-21-bpr-reengineering-and-ai/index.md)
+> 개념 정리: [업무 프로세스 재설계(BPR) — 재설계 7원칙과 AI가 해결하는 범위](../../it-management/2026-09-21-bpr-reengineering-and-ai/index.md)
 >
-> 관련 답안: [기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
+> 관련 답안: [기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
 >
-> 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능](../2026-10-05-high-impact-ai-basic-act/index.md)
+> 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능: 정의, 활용 영역, 사업자의 안전성·신뢰성 확보 활동](../2026-10-05-high-impact-ai-basic-act/index.md)
 
 끝
 

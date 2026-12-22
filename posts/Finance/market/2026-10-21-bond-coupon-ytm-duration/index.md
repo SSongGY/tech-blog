@@ -176,7 +176,7 @@ def macaulay_duration(flows, ytm):
 
 전체 소스: [`code/`](code/) · 실행 기록: [`code/output.txt`](code/output.txt)
 
-> 같은 듀레이션 개념을 주식 쪽에 그대로 적용한 글: [금리가 바뀌면 무엇이 먼저 움직이는가](../2026-10-21-interest-rate-to-valuation/index.md)
+> 같은 듀레이션 개념을 주식 쪽에 그대로 적용한 글: [금리가 오를 때 회사마다 기업가치 하락 폭이 다른 이유](../2026-10-21-interest-rate-to-valuation/index.md)
 
 ## 실무에서 주의할 점
 

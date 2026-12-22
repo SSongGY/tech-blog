@@ -94,7 +94,7 @@ NHI는 사람이 로그인하지 않으므로 이상 징후도 사람이 먼저 
 기록을 모아 **평소와 다른 사용 패턴**을 탐지하는 감사 체계가 있어야 위 통제가 운영 중에도
 유지된다.
 
-> 개념 정리: [비인간 신원(NHI)과 워크로드 신원 관리](../../security/2026-09-28-non-human-identity-workload-identity/index.md)
+> 개념 정리: [비인간 신원(NHI)과 워크로드 신원 — 프로그램이 쓰는 키와 계정을 관리하는 방법](../../security/2026-09-28-non-human-identity-workload-identity/index.md)
 
 끝
 

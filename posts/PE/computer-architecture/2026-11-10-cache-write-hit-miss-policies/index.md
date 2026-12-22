@@ -96,7 +96,7 @@ Jouppi 의 쓰기 미스 절(§4)은 질문 세 개로 정책을 나눈다. **�
 - 읽어 오는 트래픽: **FoW ≥ invalidate ≥ {validate, around}**. 뒤의 둘은 방금 쓴 것을 읽는지, 옛 내용을 읽는지로 갈린다
 - WB 는 같은 워드에 쓰기가 반복될 때만 트래픽을 줄인다. 복사에서 FoW 는 1.5배 트래픽(대역 3분의 2)이다
 
-같은 주제를 답안 형태로 쓴 글: [기출문제 — 캐시 쓰기 정책과 캐시 일관성](../../exam/2026-11-10-cache-write-policy-and-coherence/index.md)
+같은 주제를 답안 형태로 쓴 글: [기출문제 — 캐시 쓰기 정책의 종류와 캐시 일관성 문제의 원인, 해결 방법](../../exam/2026-11-10-cache-write-policy-and-coherence/index.md)
 
 > 관련 개념 정리: [캐시 사상 방식 — 직접·완전 연관·집합 연관의 주소 비트 분할과 충돌 미스](../2026-11-08-cache-mapping-direct-associative-set/index.md)
 

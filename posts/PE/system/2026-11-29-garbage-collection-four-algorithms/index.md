@@ -144,7 +144,7 @@ HotSpot 안에서도 수집기를 고른다. JDK 25 튜닝 가이드는 Serial, 
 **④ 객체 수명 분포를 측정한다.** 세대별 수집은 가설이 맞을 때만 이득이다. 오래 사는 객체를 대량으로 만드는
 배치 작업에서는 젊은 세대에서 승격되는 비용만 는다. GC 로그나 `gc.get_count()`로 실제 분포를 보고 판단한다.
 
-> 기출 답안: [기출문제 — 동적 메모리 할당의 필요성, 메모리 누수의 문제, 언어별 해결 방안](../../exam/2026-11-28-dynamic-memory-allocation-leak-solutions/index.md)
+> 기출 답안: [기출문제 — 동적 메모리 할당의 필요성과 언어별 메모리 누수 해결 방안](../../exam/2026-11-28-dynamic-memory-allocation-leak-solutions/index.md)
 
 ## 정리
 
@@ -166,4 +166,4 @@ HotSpot 안에서도 수집기를 고른다. JDK 25 튜닝 가이드는 Serial, 
 - [C. J. Cheney, "A nonrecursive list compacting algorithm", *CACM* 13(11), 677–678 (1970)](https://doi.org/10.1145/362790.362798)
 - [H. Lieberman, C. Hewitt, "A real-time garbage collector based on the lifetimes of objects", *CACM* 26(6), 419–429 (1983)](https://doi.org/10.1145/358141.358147)
 - [D. Ungar, "Generation Scavenging: A non-disruptive high performance storage reclamation algorithm", SDE 1, 157–167 (1984)](https://doi.org/10.1145/800020.808261)
-- 같은 저장소: [기출문제 — 동적 메모리 할당의 필요성, 메모리 누수의 문제, 언어별 해결 방안](../../exam/2026-11-28-dynamic-memory-allocation-leak-solutions/index.md), [동적 메모리 할당기의 구조 — brk·mmap과 아레나](../2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md)
+- 같은 저장소: [기출문제 — 동적 메모리 할당의 필요성과 언어별 메모리 누수 해결 방안](../../exam/2026-11-28-dynamic-memory-allocation-leak-solutions/index.md), [동적 메모리 할당기의 구조 — free해도 메모리가 줄지 않는 이유](../2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md)

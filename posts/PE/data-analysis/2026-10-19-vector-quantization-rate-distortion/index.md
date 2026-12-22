@@ -232,9 +232,9 @@ k차원 분할, k차원 코드북(대표 벡터들의 모음), 그리고 분할�
 - **곱 양자화**: 코드북을 k<sup>D</sup>에서 m × k\*로 내리는 대신 부분공간을
   넘는 상관을 포기한다
 
-> 기출 답안: [기출문제 — 터보퀀트(TurboQuant) 벡터 양자화](../../exam/2026-10-14-turboquant-vector-quantization/index.md)
+> 기출 답안: [기출문제 — 터보퀀트(TurboQuant), 벡터를 더 적은 비트로 저장하는 양자화 기법](../../exam/2026-10-14-turboquant-vector-quantization/index.md)
 
-> 함께 보기: [근사 최근접 이웃 탐색과 HNSW 색인 — 정확한 답을 포기하고 얻는 것](../../database/2026-09-22-approximate-nearest-neighbor-hnsw/index.md)
+> 함께 보기: [근사 최근접 이웃 탐색과 HNSW 색인 — 고차원 벡터에서 정확한 탐색 대신 근사를 쓰는 이유](../../database/2026-09-22-approximate-nearest-neighbor-hnsw/index.md)
 
 ## 참고 자료
 

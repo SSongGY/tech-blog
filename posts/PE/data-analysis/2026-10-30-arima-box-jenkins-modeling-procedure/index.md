@@ -354,7 +354,7 @@ d=2를 쓰는데, d=2는 과대차분의 위험이 바로 따라온다.
 - **조건 2가지** — AR 근이 전부 단위원 밖이면 정상성, MA 근이 전부 단위원 밖이면 가역성
 - **계절 확장은 ARIMA(p,d,q)(P,D,Q)<sub>s</sub>** — 소문자 비계절, 대문자 계절
 
-> 기출 답안: [기출문제 — 자기회귀모형(AR)과 이동평균모형(MA)](../../exam/2026-10-26-autoregressive-and-moving-average-models/index.md)
+> 기출 답안: [기출문제 — 자기회귀모형(AR)과 이동평균모형(MA)의 차이와 차수 식별](../../exam/2026-10-26-autoregressive-and-moving-average-models/index.md)
 
 ## 참고 자료
 

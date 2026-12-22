@@ -134,9 +134,9 @@ NVLink로 먼저 목적지와 같은 레일의 GPU에 데이터를 옮긴 뒤 �
 - **InfiniBand 대 RoCE**: 크레딧 기반 무손실 + 서브넷 매니저 대 PFC 무손실 + IP 라우팅(UDP 4791).
 - 레일 최적화는 all-reduce에 유리, all-to-all에 불리 → NVLink로 레일을 맞춰 보내는 방식(PXN)으로 보완.
 
-> 기출 답안: [기출문제 — AI 슈퍼컴퓨팅 플랫폼](../../exam/2026-09-30-ai-supercomputing-platform/index.md)
+> 기출 답안: [기출문제 — AI 슈퍼컴퓨팅 플랫폼의 구성요소와 전통적 슈퍼컴퓨터·클라우드와의 차이](../../exam/2026-09-30-ai-supercomputing-platform/index.md)
 >
-> 함께 볼 개념: [LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬](../../system/2026-09-30-llm-parallelism-data-tensor-pipeline/index.md)
+> 함께 볼 개념: [LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬이 각각 나누는 것](../../system/2026-09-30-llm-parallelism-data-tensor-pipeline/index.md)
 
 ## 참고 자료
 

@@ -45,7 +45,7 @@ topic_id: fin-072
 | 왜곡을 확인했다 | 한정의견 (문단 7(a)) | 부적정의견 (문단 8) |
 | 증거를 얻지 못했다 | 한정의견 (문단 7(b)) | 의견거절 (문단 9) |
 
-이 표의 구조와 적정의견이 놓이는 자리는 [주석과 감사보고서 — 본문보다 중요한 자리](../../statements/2026-10-01-notes-and-audit-opinion/index.md)에서 다뤘다.
+이 표의 구조와 적정의견이 놓이는 자리는 [주석과 감사보고서 — 재무제표 본문 숫자에 나오지 않는 정보를 읽는 방법](../../statements/2026-10-01-notes-and-audit-opinion/index.md)에서 다뤘다.
 이 글은 그 다음, **그래서 어떤 절차가 따라붙는가**를 본다.
 
 ## 구조 — 의견거절은 감사인의 첫 수가 아니다
@@ -179,4 +179,4 @@ topic_id: fin-072
 - [IAASB, ISA 705 (Revised), Modifications to the Opinion in the Independent Auditor's Report](https://www.ifac.org/_flysystem/azure-private/publications/files/ISA-705-Revised_0.pdf) — 2016년 12월 15일 이후 종료되는 회계기간의 감사부터 적용. 문단 원문은 [IRBA 게재본](https://www.irba.co.za/upload/ISA-705-Revised.pdf)에서 확인했다 (제3자 전재)
 - [한국거래소 KIND, 유가증권시장 상장규정 일부개정규정안](https://kind.krx.co.kr/external/dst/notice/11337/(%EB%B6%99%EC%9E%842)%20%EC%9C%A0%EA%B0%80%EC%A6%9D%EA%B6%8C%EC%8B%9C%EC%9E%A5%20%EC%83%81%EC%9E%A5%EA%B7%9C%EC%A0%95%20%EC%9D%BC%EB%B6%80%EA%B0%9C%EC%A0%95%EA%B7%9C%EC%A0%95%EC%95%88.pdf) — 개정이유·신구조문대비표·부칙. 2025년 7월 1일 시행
 - [자본시장연구원 『자본시장 제도동향』 2026년 10월 — 한국거래소 규정](https://www.kcmi.re.kr/common/downloadw?fid=29206&fgu=002001&fty=004003) — 유가증권시장 상장규정의 이후 개정 경과
-- [주석과 감사보고서 — 본문보다 중요한 자리](../../statements/2026-10-01-notes-and-audit-opinion/index.md) — 감사의견 네 가지의 분류와 주석 읽는 법
+- [주석과 감사보고서 — 재무제표 본문 숫자에 나오지 않는 정보를 읽는 방법](../../statements/2026-10-01-notes-and-audit-opinion/index.md) — 감사의견 네 가지의 분류와 주석 읽는 법

@@ -16,7 +16,7 @@ topic_id: db-095
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`conflict-resolution`)
-> - [ON CONFLICT 다섯 가지 — ROLLBACK·ABORT·FAIL·IGNORE·REPLACE](../2026-10-19-on-conflict-five-resolutions/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [ON CONFLICT 다섯 가지 — 제약을 어긴 행이 나오면 어디까지 되돌리는가](../2026-10-19-on-conflict-five-resolutions/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며

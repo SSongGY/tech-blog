@@ -240,4 +240,4 @@ B는 행마다 인덱스로 "같은 고객의 나보다 늦은 주문"을 찾아
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `row_number()`의 정의
 - [SQLite — DELETE: Optional LIMIT and ORDER BY clauses](https://www.sqlite.org/lang_delete.html#optional_limit_and_order_by_clauses) — `SQLITE_ENABLE_UPDATE_DELETE_LIMIT`로 컴파일했을 때만 쓸 수 있는 문법
 - [SQLite — Core Functions: changes()](https://www.sqlite.org/lang_corefunc.html#changes) — 마지막 `INSERT`·`UPDATE`·`DELETE`가 바꾼 행 수
-- 같은 저장소: [중복 행 찾기와 지우기](../2026-10-13-sql-find-delete-duplicate-rows/index.md)(묶음마다 한 행만 남기는 경우), [다른 표를 보고 지우기 — DELETE와 IN·EXISTS](../2026-11-11-delete-using-other-table/index.md), [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md)
+- 같은 저장소: [중복 행 찾기와 지우기](../2026-10-13-sql-find-delete-duplicate-rows/index.md)(묶음마다 한 행만 남기는 경우), [DELETE JOIN이 없는 SQLite에서 다른 표를 기준으로 행을 지우는 방법 — IN과 EXISTS](../2026-11-11-delete-using-other-table/index.md), [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md)

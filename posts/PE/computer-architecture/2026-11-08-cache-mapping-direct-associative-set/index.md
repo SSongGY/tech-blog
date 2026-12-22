@@ -153,7 +153,7 @@ Drepper 는 최초·용량 실패를 메모리 전송 절(§3.5.2)에서, 충돌
 - **3C**: 최초 · 용량 · 충돌 — 연관도가 줄이는 것은 충돌뿐
 - 암기 단서: "**way 를 2배로 하면 S 는 1 빠지고 T 가 1 붙는다**"
 
-> 관련 개념: [메모리 계층과 캐시 일관성 — MESI](../../system/2026-10-13-memory-hierarchy-cache-coherence-mesi/index.md) · [TLB와 유효 메모리 접근 시간](../../system/2026-11-07-tlb-effective-access-time/index.md)
+> 관련 개념: [메모리 계층과 캐시 일관성 프로토콜 — MESI 네 상태와 전이](../../system/2026-10-13-memory-hierarchy-cache-coherence-mesi/index.md) · [TLB와 유효 메모리 접근 시간](../../system/2026-11-07-tlb-effective-access-time/index.md)
 
 ## 참고 자료
 

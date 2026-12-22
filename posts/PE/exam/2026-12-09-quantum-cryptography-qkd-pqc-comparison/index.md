@@ -205,9 +205,9 @@ QKD는 물리 채널에서 키 분배의 이론적 안전성을 얻는 대신 **
 양자 암호 기술의 선택은 "어느 쪽이 더 안전한가"가 아니라 **어느 구간에 무엇을 둘 것인가**의
 문제다.
 
-> 개념 정리: [양자 내성 암호(PQC)와 전환 전략](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
+> 개념 정리: [양자 내성 암호(PQC)와 전환 전략 — 양자컴퓨터가 나오기 전에 바꿔야 하는 이유](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
 >
-> 개념 정리: [양자키분배(QKD)와 QKD 네트워크](../../security/2026-12-11-qkd-bb84-qkd-network/index.md)
+> 개념 정리: [양자키분배(QKD) — BB84에서 도청이 드러나는 원리와 QKD 네트워크 구조](../../security/2026-12-11-qkd-bb84-qkd-network/index.md)
 
 끝
 

@@ -142,9 +142,9 @@ PFC는 포트마다 RTT+MTU 헤드룸 버퍼가 있어야 무손실이 된다.
 - **RoCEv2와 갈리는 3가지**: 무손실 전제 → 손실 허용, 흐름 ECMP → 패킷 스프레잉, QP 설정 → 첫 패킷 PDC
 - **선택 확장 3가지**: 패킷 트리밍(스위치) · LLR · CBFC(링크)
 
-> 기출 답안: [기출문제 — 대규모 AI 서비스용 데이터센터의 저지연·확장 기술과 DCI](../../exam/2026-12-21-ai-data-center-low-latency-scaling-dci/index.md)
+> 기출 답안: [기출문제 — AI 데이터센터의 저지연·확장 기술과 데이터센터 간 연결(DCI)](../../exam/2026-12-21-ai-data-center-low-latency-scaling-dci/index.md)
 >
-> 관련 개념: [GPU 클러스터 인터커넥트 — NVLink·InfiniBand·RoCE](../2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
+> 관련 개념: [GPU 클러스터 인터커넥트 — NVLink와 InfiniBand·RoCE가 나눠 맡는 연결 구간](../2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
 
 ## 참고 자료
 

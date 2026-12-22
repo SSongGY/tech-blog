@@ -114,7 +114,7 @@ BPF는 1993년 McCanne·Jacobson의 BSD 패킷 필터에서 나왔고, 리눅스
 ②가 실무에서 가장 무겁다. 백도어가 방화벽과 이력을 고친다는 것은 **사고 조사에 쓸 근거 자체가
 오염된다**는 뜻이다. 그래서 감염이 확인된 서버는 증거를 확보한 뒤 새로 세우는 것이 원칙이 된다.
 
-> 개념 정리: [사이버 킬체인과 침해지표(IoC) — 고통의 피라미드](../../security/2026-11-02-cyber-kill-chain-and-indicators-pyramid-of-pain/index.md)
+> 개념 정리: [사이버 킬체인과 고통의 피라미드 — 침입을 어느 단계에서 어떤 침해지표(IoC)로 막을 것인가](../../security/2026-11-02-cyber-kill-chain-and-indicators-pyramid-of-pain/index.md)
 
 ---
 
@@ -167,7 +167,7 @@ BPFDoor는 정상 패킷 캡처 기술인 BPF를 빌려 **포트를 열지 않�
 체계**, 그리고 **관리자 권한 탈취 자체를 막는 계정 관리**다. 한 번 감염된 서버는 그 서버가 보여 주는
 기록을 믿을 수 없으므로, 증거를 확보한 뒤 재구축하는 것을 원칙으로 둔다.
 
-> 개념 정리: [BPF와 eBPF — 소켓 필터에서 커널 안 범용 실행 환경으로](../../system/2026-11-17-bpf-ebpf-socket-filter-to-kernel-runtime/index.md)
+> 개념 정리: [BPF와 eBPF의 차이 — 소켓 필터와 커널 안 실행 환경](../../system/2026-11-17-bpf-ebpf-socket-filter-to-kernel-runtime/index.md)
 
 끝
 

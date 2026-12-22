@@ -117,11 +117,11 @@ IDEF1X는 관계를 둘로 나눈다. 자식이 **부모와의 연결로 식별�
   외래키 제약을 걸 수 없으므로, 참조 무결성을 **응용 계층의 보상 처리(이미 반영한 변경을 되돌리는 별도 작업)로 옮겨야 한다.**
   이때 "지켜진다"가 아니라 "언제까지 어긋날 수 있는가"를 설계값으로 정해 둔다
 
-> 개념 정리: [데이터 모델링 3단계 — 개념·논리·물리](../../database/2026-09-23-data-modeling-three-stages/index.md)
+> 개념 정리: [데이터 모델링 3단계 — 개념·논리·물리로 넘어갈 때 정하는 것](../../database/2026-09-23-data-modeling-three-stages/index.md)
 >
-> 개념 정리: [외래 키 — 참조 무결성과 ON DELETE](../../../Database/sql-basics/2026-10-01-sqlite-foreign-key-on-delete/index.md)
+> 개념 정리: [외래 키 — 주문이 남은 고객을 지울 때 ON DELETE가 하는 일](../../../Database/sql-basics/2026-10-01-sqlite-foreign-key-on-delete/index.md)
 >
-> 개념 정리: [무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의](../../database/2026-11-02-integrity-constraints-four-kinds/index.md)
+> 개념 정리: [무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의가 각각 막는 값](../../database/2026-11-02-integrity-constraints-four-kinds/index.md)
 
 끝
 

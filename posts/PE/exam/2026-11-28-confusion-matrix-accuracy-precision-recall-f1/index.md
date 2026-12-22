@@ -156,11 +156,11 @@ F_β(β>1이면 재현율 쪽)를 쓴다.
 나란히 내며, ③ 업무에서 FN과 FP 중 무엇이 비싼지를 정해 임계값을 조정해야 한다. 혼동행렬은 이 세 판단을
 하나의 표에서 가능하게 하는 도구이고, 지표 한 개로 결론짓지 않는 것이 핵심이다.
 
-> 개념 정리: [머신러닝 모델 평가 지표 — 혼동행렬에서 정밀도와 재현율이 갈리는 곳](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
+> 개념 정리: [머신러닝 모델 평가 지표 — 정확도가 높아도 쓸모없는 모델을 정밀도와 재현율로 가려내는 법](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
 
-> 개념 정리: [매튜스 상관계수(MCC)와 불균형 데이터의 분류 평가](../../data-analysis/2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md)
+> 개념 정리: [매튜스 상관계수(MCC) — 불균형 데이터에서 F1과 정확도가 놓치는 것을 재는 방법](../../data-analysis/2026-11-29-matthews-correlation-coefficient-imbalanced-evaluation/index.md)
 
-> 함께 보기: [기출문제 — 과적합과 과소적합의 원인과 해결](../2026-10-10-overfitting-underfitting-causes-remedies/index.md)
+> 함께 보기: [기출문제 — 과적합과 과소적합의 발생 원인과 해결 방안](../2026-10-10-overfitting-underfitting-causes-remedies/index.md)
 
 끝
 

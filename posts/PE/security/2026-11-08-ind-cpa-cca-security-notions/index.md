@@ -117,9 +117,9 @@ Bellare 등(§2.1)은 CCAi의 숫자 i를 **공격자가 복호 오라클을 쓸
 - **CCA2를 만드는 법** — 난수로 IND-CPA, 형식 검사(OAEP) 또는 재암호화 검사와 암묵적 거부(FO)로 복호 오라클을 무력화.
 - **암기 단서** — "**둘 곱하기 셋, 숫자는 오라클 단계 수, 기준은 CCA2.**"
 
-> 기출 답안: [기출문제 — 암호문 공격: 암호문 단독·기지 평문·선택 평문·선택 암호문](../../exam/2026-11-08-cryptanalysis-attack-models/index.md)
+> 기출 답안: [기출문제 — 암호문 공격의 4가지 모델: 암호문 단독·기지 평문·선택 평문·선택 암호문](../../exam/2026-11-08-cryptanalysis-attack-models/index.md)
 >
-> 함께 읽기: [양자 내성 암호(PQC)와 전환 전략](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
+> 함께 읽기: [양자 내성 암호(PQC)와 전환 전략 — 양자컴퓨터가 나오기 전에 바꿔야 하는 이유](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
 
 ## 참고 자료
 

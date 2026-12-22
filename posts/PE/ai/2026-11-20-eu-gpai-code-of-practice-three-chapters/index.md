@@ -135,9 +135,9 @@ AI법은 위험 기반 규제다. 고위험 AI **시스템**은 용도로 분류
 - **오픈소스 면제**는 (a)·(b)만, 시스템적 위험 모델은 면제 없음
 - 암기 단서: **"투·저·안 = 3·5·10"**
 
-> 기출 답안: [기출문제 — 범용 AI 위험관리 프레임워크](../../exam/2026-11-19-gpai-risk-management-framework/index.md)
+> 기출 답안: [기출문제 — 범용 AI 위험관리 프레임워크의 구성요소와 유사 프레임워크 비교](../../exam/2026-11-19-gpai-risk-management-framework/index.md)
 >
-> 관련 개념: [인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
+> 관련 개념: [인공지능 기본법과 EU AI법 비교 — 위험을 나누는 방식과 의무를 지는 주체](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
 >
 > 관련 개념: [프런티어 AI 안전 프레임워크](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
 

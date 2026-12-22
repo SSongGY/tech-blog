@@ -223,11 +223,11 @@ SaaS는 시스템을 소유하지 않고 쓰는 방식이라 ISP·감리 같은 
 SLA는 가용률·응답시간을 누가 어디서 재는지가 합의되어야 점검할 수 있다. 가이드라인이 2024년 2월판이고
 그 뒤 국가 정보보안 기본지침이 바뀌었을 수 있으므로, 실제 사업에서는 최신 지침으로 원칙 ①~⑤를 다시 대조해야 한다.
 
-> 관련 답안: [기출문제 — 공공 SLA와 정보시스템 등급제](../2026-10-14-public-sla-and-system-grade/index.md)
+> 관련 답안: [기출문제 — 공공 SLA(서비스수준협약)와 정보시스템 등급제의 등급별 적용방식](../2026-10-14-public-sla-and-system-grade/index.md)
 >
-> 개념 정리: [SLA·SLO·SLI와 서비스수준관리(SLM) — 재는 것, 목표, 그리고 계약](../../it-management/2026-10-19-sla-slo-sli-service-level-management/index.md)
+> 개념 정리: [SLA·SLO·SLI의 차이와 서비스수준관리(SLM) — 측정값·목표치·계약을 구분하는 기준](../../it-management/2026-10-19-sla-slo-sli-service-level-management/index.md)
 
-> 개념 정리: [클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인](../../security/2026-12-19-csap-cloud-security-certification-grades/index.md)
+> 개념 정리: [클라우드 보안인증(CSAP) 등급제와 국가정보원 도입요건 확인 — 공공기관이 민간 클라우드를 쓰기까지](../../security/2026-12-19-csap-cloud-security-certification-grades/index.md)
 
 끝
 

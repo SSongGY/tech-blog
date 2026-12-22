@@ -83,9 +83,9 @@ verified: true
 그 데이터는 **읽기와 쓰기 모두 잠긴다**(Oracle 19c 문서). 다른 사이트의 고장이 이 사이트의
 데이터 사용을 막는 것이다.
 
-> 개념 정리: [분산 데이터베이스 — 투명성 6가지](../../database/2026-09-23-distributed-database-transparency/index.md)
+> 개념 정리: [분산 데이터베이스의 투명성 6가지 — 응용에게 무엇을 숨기는가](../../database/2026-09-23-distributed-database-transparency/index.md)
 >
-> 개념 정리: [분산 데이터베이스 — CAP 정리와 BASE](../../database/2026-10-06-cap-theorem-base-pacelc/index.md)
+> 개념 정리: [CAP 정리와 BASE — 서버 사이 통신이 끊기면 일관성과 가용성 중 무엇을 지키는가](../../database/2026-10-06-cap-theorem-base-pacelc/index.md)
 
 끝
 

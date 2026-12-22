@@ -202,9 +202,9 @@ PMO는 지시한 근거를, 발주기관은 사업 종료 후에도 운영·개�
 쓸 때는 업무 목록이 겹치는 부분을 계약 단계에서 나누고, 관리·자문하는 자리와 판정하는 자리를
 섞지 않는 것이 전제다.
 
-> 개념 정리: [정보시스템 감리 — 제3자 점검이 법으로 자리 잡은 구조](../../it-management/2026-09-21-information-system-audit/index.md)
+> 개념 정리: [정보시스템 감리 — 법이 정한 대상·절차·시점과 PMO와의 차이](../../it-management/2026-09-21-information-system-audit/index.md)
 >
-> 기출 답안: [기출문제 — PMC와 PMO 비교](../2026-09-21-pmc-pmo/index.md)
+> 기출 답안: [기출문제 — PMC와 PMO 비교, 사업관리를 외부에 맡기는 두 방식](../2026-09-21-pmc-pmo/index.md)
 >
 > 개념 정리: [전자정부사업관리 위탁(PMO) — 위탁 3단계와 대상 사업 4가지](../../it-management/2026-11-24-egov-project-management-entrustment-pmo/index.md)
 

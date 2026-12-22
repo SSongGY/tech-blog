@@ -194,7 +194,7 @@ verified: true
 평가 가능한 단위로 쪼개 제시하는 역량이, 제안 측에서는 설계 산출물 수준의 기술 제안 역량이
 함께 요구된다.
 
-> 개념 정리: [정보화 사업 발주와 제안 평가](../../it-management/2026-11-01-it-procurement-rfp-and-proposal-evaluation/index.md)
+> 개념 정리: [정보화 사업 발주와 제안 평가 — 과업 범위를 정하는 기준 문서가 바뀌는 지점](../../it-management/2026-11-01-it-procurement-rfp-and-proposal-evaluation/index.md)
 >
 > 개념 정리: [협상에 의한 계약 — 기술능력평가와 가격평가 분리, 협상적격자 결정](../../it-management/2026-11-30-negotiated-contract-technical-price-evaluation/index.md)
 

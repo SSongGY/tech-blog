@@ -73,7 +73,7 @@ verified: true
 5. **근거 제시는 설계해야 생긴다.** 결합 구조는 어떤 문서를 참조했는지 들여다볼 수 있게 하지만, 원 논문 초록은 결정의 근거를
    제시하는 일을 여전히 남은 과제로 적는다. 서비스에서는 검색된 문서를 답과 함께 보여 주는 출처 표시를 따로 만든다
 
-> 개념 정리: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
+> 개념 정리: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
 
 끝
 

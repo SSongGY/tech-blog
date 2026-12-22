@@ -148,7 +148,7 @@ TDD 대역이나 끊김 없는 핸드오버가 필요한 서비스는 지원 여
 
 > 기출 답안: [기출문제 — 6G 이동통신의 서비스 특징, 성능 요구사항, 주파수 동향](../../exam/2026-12-06-6g-imt-2030-services-requirements-spectrum/index.md)
 >
-> 관련 개념: [통합 센싱·통신(ISAC)](../2026-12-08-isac-integrated-sensing-communication/index.md) · [5G 네트워크 슬라이싱](../2026-10-07-5g-network-slicing/index.md)
+> 관련 개념: [통합 센싱·통신(ISAC)](../2026-12-08-isac-integrated-sensing-communication/index.md) · [5G 네트워크 슬라이싱 — 물리망 하나를 여러 논리망으로 나누고 품질 약속을 지키는 방법](../2026-10-07-5g-network-slicing/index.md)
 
 ## 참고 자료
 

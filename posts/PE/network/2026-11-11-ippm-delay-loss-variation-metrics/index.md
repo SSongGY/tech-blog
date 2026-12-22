@@ -118,7 +118,7 @@ RFC 5481은 수신 버퍼 크기 산정처럼 대부분의 용도에 PDV를 권�
 
 > 관련 개념: [SLA 지표 설계와 측정 — 99.9%가 실제로 허용하는 장애 시간](../../it-management/2026-10-20-sla-metrics-design-and-measurement/index.md)
 
-> 기출 답안: [기출문제 — 전자상거래 시스템을 운영으로 넘길 때의 SLA: 구성요소·절차와 영역별 평가지표](../../exam/2026-11-11-sla-components-procedure-and-metrics/index.md)
+> 기출 답안: [기출문제 — 전자상거래 시스템을 운영으로 넘길 때 SLA의 구성요소와 수립 절차, 영역별 평가지표](../../exam/2026-11-11-sla-components-procedure-and-metrics/index.md)
 
 ## 참고 자료
 

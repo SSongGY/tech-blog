@@ -178,13 +178,13 @@ The Prompt Report는 프롬프트 기반 방어(지시 문구로 막기)만으�
 지식이 부족하면 RAG, 업무 처리가 필요하면 에이전트로 확장된다. 다만 프롬프트는 모델이 따르기를 기대하는
 지시일 뿐 강제가 아니므로, 권한·검증·비밀 관리는 프롬프트 밖의 시스템이 맡아야 한다.
 
-> 개념 정리: [프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)](../../emerging-tech/2026-12-10-prompt-engineering-components-technique-taxonomy/index.md)
+> 개념 정리: [프롬프트 엔지니어링 — 구성요소 6가지와 기법 6개 범주, 범주마다 다른 호출 비용](../../emerging-tech/2026-12-10-prompt-engineering-components-technique-taxonomy/index.md)
 >
-> 개념 정리: [컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술](../../emerging-tech/2026-09-29-context-engineering-token-curation/index.md)
+> 개념 정리: [컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법](../../emerging-tech/2026-09-29-context-engineering-token-curation/index.md)
 >
-> 개념 정리: [하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
+> 개념 정리: [하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
 >
-> 개념 정리: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
+> 개념 정리: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
 >
 > 개념 정리: [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../../security/2026-11-02-prompt-injection-defense-design/index.md)
 >
@@ -194,7 +194,7 @@ The Prompt Report는 프롬프트 기반 방어(지시 문구로 막기)만으�
 >
 > 관련 답안: [기출문제 — 프롬프트 엔지니어링과 하네스 엔지니어링 비교](../2026-09-28-prompt-vs-harness-engineering/index.md)
 >
-> 관련 답안: [기출문제 — 프롬프트 인젝션](../2026-10-27-prompt-injection/index.md)
+> 관련 답안: [기출문제 — 프롬프트 인젝션이 생기는 이유와 대응 방안](../2026-10-27-prompt-injection/index.md)
 
 끝
 

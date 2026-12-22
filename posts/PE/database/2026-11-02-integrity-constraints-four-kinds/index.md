@@ -207,7 +207,7 @@ PRIMARY KEY 하나뿐이다. CHECK도, UNIQUE도, 외래키도 널 앞에서는 
 - **미룰 수 있는 것은 개체와 참조뿐.** 기본값은 NOT DEFERRABLE INITIALLY IMMEDIATE
 - 네 갈래 분류는 표준의 규정이 아니라 통용되는 분류다. 답안에 개수를 쓰되 그 사실을 안다
 
-> 기출 답안: [기출문제 — 정보모델링의 참조 무결성](../../exam/2026-10-26-referential-integrity-information-modeling/index.md)
+> 기출 답안: [기출문제 — 정보모델링의 참조 무결성: 구성요소 5가지와 위반 시 참조 동작](../../exam/2026-10-26-referential-integrity-information-modeling/index.md)
 
 ## 참고 자료
 

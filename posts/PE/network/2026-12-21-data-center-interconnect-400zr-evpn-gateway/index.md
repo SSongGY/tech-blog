@@ -118,9 +118,9 @@ RFC 8365는 DCI를 GW를 쓰는 방식(§10.1)과 ASBR(자율 시스템 경계 �
 - **분리형 vs 통합형**: 경계가 필요하면 분리, 한 조직이면 통합
 - **AI용 DCI**: 5ns/m 전파 지연은 못 줄인다 → 깊은 버퍼 대신 거리 인지 혼잡 제어
 
-> 기출 답안: [기출문제 — 대규모 AI 서비스용 데이터센터의 저지연·확장 기술과 DCI](../../exam/2026-12-21-ai-data-center-low-latency-scaling-dci/index.md)
+> 기출 답안: [기출문제 — AI 데이터센터의 저지연·확장 기술과 데이터센터 간 연결(DCI)](../../exam/2026-12-21-ai-data-center-low-latency-scaling-dci/index.md)
 >
-> 관련 개념: [Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA](../2026-12-21-ultra-ethernet-transport-packet-spraying/index.md) · [네트워크 가상화 — VLAN과 VXLAN](../2026-10-28-network-virtualization-vlan-vxlan/index.md)
+> 관련 개념: [Ultra Ethernet Transport(UET) — AI 학습망에서 패킷 손실을 허용하고 여러 경로로 나눠 보내는 이유](../2026-12-21-ultra-ethernet-transport-packet-spraying/index.md) · [네트워크 가상화 — VLAN의 한계 3가지와 VXLAN 오버레이가 이를 푸는 방식](../2026-10-28-network-virtualization-vlan-vxlan/index.md)
 
 ## 참고 자료
 

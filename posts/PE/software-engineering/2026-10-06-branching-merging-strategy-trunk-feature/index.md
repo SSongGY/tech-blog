@@ -139,7 +139,7 @@ GitHub Flow는 GitHub 문서가 **6단계**로 적는다. 브랜치 생성 → �
 
 > 기출 답안: [기출문제 — 소프트웨어 형상관리의 절차, 기준선, 도구](../../exam/2026-10-06-software-configuration-management-baseline-tools/index.md)
 >
-> 개념 정리: [형상관리 — 4대 활동과 베이스라인](../2026-09-22-configuration-management-baseline/index.md)
+> 개념 정리: [형상관리 — 4대 활동과 승인된 상태를 정하는 베이스라인](../2026-09-22-configuration-management-baseline/index.md)
 
 ## 참고 자료
 

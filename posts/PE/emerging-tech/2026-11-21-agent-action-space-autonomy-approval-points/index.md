@@ -179,7 +179,7 @@ IMDA는 관여 단계의 근거로 컬럼비아대 나이트 연구소의 자율
 - **감독 3단계 — 지점 정의 → 승인자 교육·감사 → 자동 감시.** 감사 지표는 거부·수정 비율과 응답 시간, 마지막 안전장치는 기본 거부
 - **순서 한 줄** — 행동 공간을 먼저 줄이고, 남은 비가역 행동에만 승인 지점을 둔다
 
-> 기출 답안: [기출문제 — 에이전틱 AI(Agentic AI)](../../exam/2026-11-19-agentic-ai-components-autonomy-governance/index.md)
+> 기출 답안: [기출문제 — 에이전틱 AI(Agentic AI)의 정의와 구성요소, 위험과 통제 방안](../../exam/2026-11-19-agentic-ai-components-autonomy-governance/index.md)
 
 ## 참고 자료
 

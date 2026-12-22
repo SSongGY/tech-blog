@@ -166,7 +166,7 @@ IEEE 802.3cg 초안 Table 147–1의 데이터 부호 16개를 전수 검사했�
   잦으므로 극성 무관 부호가 유지보수 비용을 줄인다. 반대로 대역이 귀한 장거리 구간은
   천이를 덜 쓰는 부호와 블록 부호 조합이 맞다.
 
-> 기출 답안: [기출문제 — 차등 맨체스터(Differential Manchester) 부호화](../../exam/2026-09-23-differential-manchester-encoding/index.md)
+> 기출 답안: [기출문제 — 차등 맨체스터 부호화의 방법과 표준마다 다른 0·1 규약](../../exam/2026-09-23-differential-manchester-encoding/index.md)
 
 ## 정리
 

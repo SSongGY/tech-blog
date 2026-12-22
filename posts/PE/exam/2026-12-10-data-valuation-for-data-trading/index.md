@@ -235,7 +235,7 @@ Pei 서베이(§5.1)는 데이터 상품의 가격 전략을 **6가지**로 정�
 
 > 같은 제도를 평가 요인과 객관성 핵심변수 쪽에서 다룬 답안: [기출문제 — 데이터 가치평가의 평가 요인, 방법론, 객관성을 정하는 핵심변수](../2026-10-05-data-valuation-factors-methods/index.md)
 >
-> 데이터 자산화와 묶어 다룬 답안: [기출문제 — 데이터 가치평가와 데이터 자산화](../2026-10-15-data-valuation-and-assetization/index.md)
+> 데이터 자산화와 묶어 다룬 답안: [기출문제 — 데이터 가치평가의 세 접근법과 데이터 자산화의 핵심요소](../2026-10-15-data-valuation-and-assetization/index.md)
 >
 > 개념 정리: [데이터 가치평가 — 수익·원가·시장접근법과 데이터산업법 가치평가 제도](../../data-analysis/2026-10-05-data-valuation-income-cost-market-approach/index.md)
 >

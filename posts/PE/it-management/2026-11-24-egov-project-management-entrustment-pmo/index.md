@@ -128,9 +128,9 @@ PMO 조항은 2013년에 들어왔다. 법 제64조의2가 2013년 4월, 시행�
 
 > 기출 답안: [기출문제 — 정보시스템 감리의 법적 근거와 PMO의 정의·역할·대상 범위, 상주감리와의 비교](../../exam/2026-11-23-information-system-audit-law-and-pmo/index.md)
 >
-> 기출 답안: [기출문제 — PMC와 PMO 비교](../../exam/2026-09-21-pmc-pmo/index.md)
+> 기출 답안: [기출문제 — PMC와 PMO 비교, 사업관리를 외부에 맡기는 두 방식](../../exam/2026-09-21-pmc-pmo/index.md)
 >
-> 관련 개념: [정보시스템 감리 — 제3자 점검이 법으로 자리 잡은 구조](../2026-09-21-information-system-audit/index.md)
+> 관련 개념: [정보시스템 감리 — 법이 정한 대상·절차·시점과 PMO와의 차이](../2026-09-21-information-system-audit/index.md)
 
 ## 참고 자료
 

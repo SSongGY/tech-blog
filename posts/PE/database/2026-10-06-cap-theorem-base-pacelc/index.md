@@ -177,8 +177,8 @@ W+R>N인 조합은 전부 0이었다. 다만 Abadi는 R+W>N으로도 Gilbert·Ly
 - PACELC **4분류** — PA/EL, PC/EC, PA/EC, PC/EL
 - P를 못 버리는 이유: 네트워크의 성질이고, 늦은 메시지와 잃은 메시지가 구별되지 않는다. 그래서 선택은 **분할 시 C냐 A냐**다
 
-관련 글: [분산 데이터베이스 — 투명성 6가지](../2026-09-23-distributed-database-transparency/index.md),
-[트랜잭션 ACID와 2단계 커밋(2PC)](../2026-10-06-two-phase-commit-blocking-window/index.md)
+관련 글: [분산 데이터베이스의 투명성 6가지 — 응용에게 무엇을 숨기는가](../2026-09-23-distributed-database-transparency/index.md),
+[2단계 커밋(2PC) — 분산 트랜잭션의 원자성을 지키는 절차와 막히는 구간](../2026-10-06-two-phase-commit-blocking-window/index.md)
 
 ## 참고 자료
 

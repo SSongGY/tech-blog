@@ -191,7 +191,7 @@ n = 10에서 프로그램 하나를 더 넣자 처리율이 **1.3%로 떨어진�
 - 붕괴의 원인은 알고리즘이 아니라 **큰 T와 m의 곱**이다. 메모리 부족은
   프로세서의 남아돎으로 나타난다
 
-> 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
+> 기출 답안: [기출문제 — 가상메모리 관리기법과 단편화의 유형, 줄이는 방안](../../exam/2026-10-22-virtual-memory-management-fragmentation/index.md)
 >
 > 같이 보면 좋은 글: [페이지 교체와 벨레이디의 이상현상](../2026-10-12-page-replacement-belady-anomaly/index.md)
 

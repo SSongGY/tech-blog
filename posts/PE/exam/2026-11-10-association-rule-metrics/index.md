@@ -88,7 +88,7 @@ Agrawal·Imielinski·Swami(1993)는 이 문제를 **두 하위 문제**로 나�
 - **연관은 인과가 아니다.** 규칙은 동시 출현을 말할 뿐 X 때문에 Y를 샀다는 뜻이 아니다. 진열·
   묶음 할인 같은 조치의 효과는 A/B 테스트처럼 통제 실험으로 따로 확인한다
 
-> 함께 보기: [기출문제 — A/B 테스팅](../2026-11-09-ab-testing-online-controlled-experiments/index.md)
+> 함께 보기: [기출문제 — A/B 테스팅의 구성요소와 지표, 표본 크기와 결과를 판정하는 방법](../2026-11-09-ab-testing-online-controlled-experiments/index.md)
 
 > 개념 정리: [Apriori 알고리즘 — 빈발 항목집합 탐색과 후보 가지치기](../../data-analysis/2026-11-10-apriori-candidate-pruning/index.md)
 

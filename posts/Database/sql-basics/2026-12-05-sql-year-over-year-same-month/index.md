@@ -145,4 +145,4 @@ SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방
 - [SQLite 3.46.0 Release Notes](https://www.sqlite.org/releaselog/3_46_0.html) — `ceiling`·`floor` 수정자 추가
 - [SQLite — Window Functions](https://www.sqlite.org/windowfunctions.html) — `LAG(expr, offset)`가 파티션 안에서 offset 행 앞을 돌려준다는 정의
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — `SCAN`과 `SEARCH`를 읽는 법
-- 같은 저장소: [LAG와 LEAD](../2026-10-12-lag-lead-previous-next-row/index.md), [날짜·시간 저장과 계산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — 컬럼에 함수를 씌우면](../2026-10-15-expression-index-function-on-column/index.md), [generate_series로 빈 날짜 채우기](../2026-10-27-generate-series-virtual-table/index.md)
+- 같은 저장소: [LAG와 LEAD](../2026-10-12-lag-lead-previous-next-row/index.md), [날짜·시간 저장과 계산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — lower(email)처럼 함수를 씌운 조건도 인덱스로 찾는 방법](../2026-10-15-expression-index-function-on-column/index.md), [generate_series로 빈 날짜 채우기](../2026-10-27-generate-series-virtual-table/index.md)

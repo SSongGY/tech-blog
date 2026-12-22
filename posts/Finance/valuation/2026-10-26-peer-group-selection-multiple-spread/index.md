@@ -225,5 +225,5 @@ EBITDA도 순차입금도 그대로인데 주당가치가 38,000원에서 65,700
 - [한국거래소 상장공시시스템(KIND) — 합병 증권신고서의 상대가치 산정 근거](https://kind.krx.co.kr/external/2025/06/11/000595/20250611001639/10081.htm) — 위 조문이 실제 공시에서 어떻게 적용되는지, 유사회사 3사 미만이면 상대가치를 쓰지 않는다는 처리까지
 - [한국회계기준원 — 시행 중인 K-IFRS 기준서 목록](https://www.kasb.or.kr/front/board/ingAccountingList.do) — 제1113호 원문 발행처
 - [K-IFRS 제1113호 공정가치 측정 — 문단 62·81](https://accountingwiki.co.kr/standards/1113) (제3자 전재) — 세 가지 가치평가기법과 수준 2 투입변수의 정의
-- [SOTP — 사업부를 따로 평가해 더하는 법](../2026-10-26-sotp-sum-of-the-parts/index.md) — 여기서 고른 배수를 부문별로 나눠 쓸 때의 합산 순서
-- [PER — 이익 대비 주가를 재는 법](../2026-10-02-per-trailing-vs-forward/index.md) — 비교군을 맞춰도 분모로 삼은 이익의 기간이 어긋나면 배수가 어긋난다
+- [SOTP — 사업이 여럿인 회사를 부문별로 평가해 더하는 방법](../2026-10-26-sotp-sum-of-the-parts/index.md) — 여기서 고른 배수를 부문별로 나눠 쓸 때의 합산 순서
+- [PER — 같은 주가인데 배수가 여러 개 나오는 이유](../2026-10-02-per-trailing-vs-forward/index.md) — 비교군을 맞춰도 분모로 삼은 이익의 기간이 어긋나면 배수가 어긋난다

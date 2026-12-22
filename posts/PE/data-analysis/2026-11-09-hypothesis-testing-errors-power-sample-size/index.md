@@ -175,7 +175,7 @@ p-값은 H₀가 맞다고 할 때 관측값만큼 또는 그보다 극단적인
 - **암기 단서**: "효과 절반 → 표본 4배", "검정 20개 → 거짓 양성 64%".
 - **절차 5단계**: 가설 → α·검정력·δ → N → 통계량 → 판정.
 
-> 기출 답안: [기출문제 — A/B 테스팅](../../exam/2026-11-09-ab-testing-online-controlled-experiments/index.md)
+> 기출 답안: [기출문제 — A/B 테스팅의 구성요소와 지표, 표본 크기와 결과를 판정하는 방법](../../exam/2026-11-09-ab-testing-online-controlled-experiments/index.md)
 
 ## 참고 자료
 

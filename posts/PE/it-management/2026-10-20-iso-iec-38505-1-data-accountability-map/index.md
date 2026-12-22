@@ -200,9 +200,9 @@ IT 자산 관점의 질문("이 시스템을 도입할 것인가")으로는 필�
 - **정의 한 줄** — 거버넌스는 데이터를 다루는 일이 아니라 데이터의 **사용**을 평가·지시·감시하는 일
 - **판 표기** — 제2판 2026-08이 제1판 2017을 취소·대체했고, 개정 사유는 ISO/IEC 38500:2024 정렬이다
 
-> 기출 답안: [기출문제 — 데이터 가치평가와 데이터 자산화](../../exam/2026-10-15-data-valuation-and-assetization/index.md)
+> 기출 답안: [기출문제 — 데이터 가치평가의 세 접근법과 데이터 자산화의 핵심요소](../../exam/2026-10-15-data-valuation-and-assetization/index.md)
 
-> 함께 읽기: [데이터 거버넌스와 데이터 품질 관리 체계](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md) — 역할 4계층과 품질 차원 6가지
+> 함께 읽기: [데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md) — 역할 4계층과 품질 차원 6가지
 
 ## 참고 자료
 

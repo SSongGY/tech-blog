@@ -167,15 +167,15 @@ AI 데이터센터는 ISO/IEC 22237-1의 데이터센터 정의를 그대로 만
 **설계 단위와 IT·설비의 결합도**에 있고, 구현의 핵심은 여섯 계층을 따로 조달하는 것이
 아니라 전력 계통과 열 배출이라는 외부 제약 안에서 **한 시스템으로 설계**하는 데 있다.
 
-> 개념 정리: [데이터센터 액체 냉각 — 콜드플레이트·액침과 ASHRAE 시설수 온도 등급](../../system/2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
+> 개념 정리: [데이터센터 액체 냉각 방식과 ASHRAE 시설수 온도 등급](../../system/2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
 >
-> 개념 정리: [데이터센터 효율 지표 — PUE·WUE와 ISO/IEC 30134 시리즈](../../system/2026-10-08-data-center-pue-wue-iso-iec-30134/index.md)
+> 개념 정리: [데이터센터 전력·용수 효율 지표 — PUE·WUE와 ISO/IEC 30134](../../system/2026-10-08-data-center-pue-wue-iso-iec-30134/index.md)
 >
-> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink·InfiniBand·RoCE](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
+> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink와 InfiniBand·RoCE가 나눠 맡는 연결 구간](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
 >
-> 개념 정리: [LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬](../../system/2026-09-30-llm-parallelism-data-tensor-pipeline/index.md)
+> 개념 정리: [LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬이 각각 나누는 것](../../system/2026-09-30-llm-parallelism-data-tensor-pipeline/index.md)
 >
-> 함께 볼 답안: [기출문제 — AI 슈퍼컴퓨팅 플랫폼](../2026-09-30-ai-supercomputing-platform/index.md) · [기출문제 — 블록·파일·객체 스토리지와 AI](../2026-10-04-block-file-object-storage-ai/index.md)
+> 함께 볼 답안: [기출문제 — AI 슈퍼컴퓨팅 플랫폼의 구성요소와 전통적 슈퍼컴퓨터·클라우드와의 차이](../2026-09-30-ai-supercomputing-platform/index.md) · [기출문제 — 블록·파일·오브젝트 스토리지 비교와 AI 학습 데이터·서비스 인프라 활용](../2026-10-04-block-file-object-storage-ai/index.md)
 
 끝
 

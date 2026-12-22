@@ -190,7 +190,7 @@ W = 키의 비트 수, N·n = 항목 수다. 네 번째 행이 이 비교의 핵
 
 > 기출 답안: [기출문제 — 이진 탐색 트리와 라우팅 테이블 탐색 알고리즘의 상관관계](../../exam/2026-10-20-bst-and-routing-table-lookup/index.md)
 
-> 같이 읽을 글: [최장 접두사 일치와 포워딩 테이블 탐색](../../network/2026-10-25-longest-prefix-match-forwarding-lookup/index.md) — 트라이가 풀어 주는 그 조회 문제가 표준에 어떻게 정의돼 있는지
+> 같이 읽을 글: [최장 접두사 일치 — 포워딩 테이블에서 겹치는 경로 중 하나를 고르는 규칙](../../network/2026-10-25-longest-prefix-match-forwarding-lookup/index.md) — 트라이가 풀어 주는 그 조회 문제가 표준에 어떻게 정의돼 있는지
 
 ## 참고 자료
 

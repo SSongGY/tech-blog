@@ -205,15 +205,15 @@ TLS 1.2의 취약점은 대부분 **명세가 남겨 둔 선택지** — 정적 
 0-RTT는 재전송 위험을 감당할 수 있는 요청에만 연다. 2026년 7월 RFC 9846이 같은 버전 번호로 1.3 명세를 개정해
 키 공유값 재사용 금지, TLS 1.0·1.1 협상 금지 등을 명세 본문에 넣었다.
 
-> 관련 실습: [TLS 핸드셰이크에서 실제로 오가는 것](../../../Infra/tls/2026-09-21-tls-handshake-openssl/index.md)
+> 관련 실습: [TLS 핸드셰이크에서 오가는 메시지를 openssl로 확인하는 방법](../../../Infra/tls/2026-09-21-tls-handshake-openssl/index.md)
 >
-> 관련 실습: [인증서 체인을 직접 만들어 보면 검증 실패가 읽힌다](../../../Security/tls/2026-11-01-x509-chain-build-and-verify-failures/index.md)
+> 관련 실습: [인증서 검증 오류 번호는 각각 무엇이 틀렸다는 뜻인가 — openssl로 인증서 체인을 만들어 확인하기](../../../Security/tls/2026-11-01-x509-chain-build-and-verify-failures/index.md)
 >
 > 개념 정리: [TCP 3-way 핸드셰이크와 흐름·혼잡 제어](../../network/2026-09-28-tcp-handshake-flow-congestion-control/index.md)
 >
-> 개념 정리: [전방 비밀성(Forward Secrecy) — 임시 키 교환과 키 유출 피해 범위](../../security/2026-11-26-forward-secrecy-ephemeral-key-exchange/index.md)
+> 개념 정리: [전방 비밀성(Forward Secrecy) — 서버 개인키가 유출돼도 지난 통신이 풀리지 않는 조건](../../security/2026-11-26-forward-secrecy-ephemeral-key-exchange/index.md)
 >
-> 개념 정리: [AEAD 인증 암호 — MAC-then-Encrypt의 패딩 오라클에서 GCM까지](../../security/2026-11-26-aead-generic-composition-padding-oracle-gcm/index.md)
+> 개념 정리: [AEAD 인증 암호 — 암호화와 변조 검사(MAC)를 따로 엮으면 생기는 문제와 GCM](../../security/2026-11-26-aead-generic-composition-padding-oracle-gcm/index.md)
 
 끝
 

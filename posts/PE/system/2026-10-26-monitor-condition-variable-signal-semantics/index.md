@@ -221,7 +221,7 @@ Hoare 논문의 유계 버퍼 예제도 `if count = N then nonfull.wait` 형태�
   허용하고 `while` 루프를 요구한다
 - POSIX의 signal은 **"적어도 하나"**를 푼다. 정확히 하나가 아니다
 
-> 기출 답안: [기출문제 — 뮤텍스, 세마포어, 모니터](../../exam/2026-10-21-mutex-semaphore-monitor/index.md)
+> 기출 답안: [기출문제 — 뮤텍스, 세마포어, 모니터의 차이와 선택 기준](../../exam/2026-10-21-mutex-semaphore-monitor/index.md)
 
 ## 참고 자료
 

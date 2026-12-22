@@ -161,7 +161,7 @@ verified: true
 A/B 실험으로 다듬어지므로, 실험의 성공 지표에 **소비자의 이해와 선택의 자유**를 함께 두는
 것이 가장 앞단의 대응이다.
 
-> 관련 답안: [기출문제 — A/B 테스팅](../2026-11-09-ab-testing-online-controlled-experiments/index.md)
+> 관련 답안: [기출문제 — A/B 테스팅의 구성요소와 지표, 표본 크기와 결과를 판정하는 방법](../2026-11-09-ab-testing-online-controlled-experiments/index.md)
 
 끝
 

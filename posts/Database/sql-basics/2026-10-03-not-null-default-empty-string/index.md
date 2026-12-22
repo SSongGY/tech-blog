@@ -32,7 +32,7 @@ DEFAULT가 **언제** 들어가는지 세 가지 경우만 알면 한 번에 정
   **명시하지 않았을 때** 쓴다고 적는다. NULL을 적은 것도 값을 명시한 것이다.
 
 NOT NULL은 **막는** 규칙이고 DEFAULT는 **채우는** 규칙이다. 둘이 어느 순서로 작동하는지가 이 글의 내용이다.
-제약 네 가지를 한 번에 비교한 글은 [CREATE TABLE — 타입과 기본 제약조건](../2026-09-29-create-table-constraints-when-checked/index.md)에 있다.
+제약 네 가지를 한 번에 비교한 글은 [CREATE TABLE — 타입과 제약조건이 막는 값과 통과시키는 값](../2026-09-29-create-table-constraints-when-checked/index.md)에 있다.
 
 ## 구조
 

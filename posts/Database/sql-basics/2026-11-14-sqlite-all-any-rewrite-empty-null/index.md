@@ -153,4 +153,4 @@ note 는 행이 2개인데 가격이 있는 행은 1개고, MIN 은 3000 이다.
 - [SQLite — SQL Language Keywords](https://www.sqlite.org/lang_keywords.html) — SQLite 키워드 목록(ALL 은 있고 ANY 는 없다)
 - [SQLite — Built-in Aggregate Functions §min(X)](https://www.sqlite.org/lang_aggfunc.html#min_agg) — NULL 이 아닌 값이 없을 때만 NULL 을 돌려준다는 규칙
 - [SQLite — SQL Language Expressions §The EXISTS operator](https://www.sqlite.org/lang_expr.html#the_exists_operator) — EXISTS 가 늘 0 또는 1 이라는 규칙
-- [IN, EXISTS, NOT IN — 결과가 갈리는 지점](../2026-09-28-in-exists-not-in-null/index.md) — 같은 저장소에서 IN·NOT IN 의 NULL 함정을 다룬 글
+- [IN, EXISTS, NOT IN — NULL이 섞이면 NOT IN만 결과가 비는 이유](../2026-09-28-in-exists-not-in-null/index.md) — 같은 저장소에서 IN·NOT IN 의 NULL 함정을 다룬 글

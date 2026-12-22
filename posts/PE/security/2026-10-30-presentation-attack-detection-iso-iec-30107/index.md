@@ -195,7 +195,7 @@ ISO/IEC 30107-1이 두는 것이고, 답안 첫 줄에 그대로 쓸 수 있다.
 - 범위의 경계가 답안의 결론이다. **PAD는 캡처 장치 앞에서 일어나는 일만 본다.** 주입·모핑·
   저장 구간은 다른 통제가 맡는다.
 
-> 기출 답안: [기출문제 — 안면인식 결제 서비스](../../exam/2026-10-25-facial-recognition-payment-biometric-standards/index.md)
+> 기출 답안: [기출문제 — 안면인식 결제 서비스의 처리 5단계와 생체정보 보호 요구](../../exam/2026-10-25-facial-recognition-payment-biometric-standards/index.md)
 >
 > 함께 보기: [생체인식 템플릿 보호 (ISO/IEC 24745)](../2026-10-29-biometric-template-protection-iso-iec-24745/index.md) — 캡처를 통과한 뒤 저장되는 구간의 보호
 

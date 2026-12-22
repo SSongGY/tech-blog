@@ -170,9 +170,9 @@ MITRE ATLAS의 비용 수확(Cost Harvesting, AML.T0034) 등을 든다. 무제�
 - 한도는 토큰·비용 단위로, 확장은 비용 상한과 함께, 추출은 패턴으로 잡는다
 
 관련 개념 글: [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](../2026-12-01-system-prompt-leakage-controls-outside-llm/index.md) ·
-[과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화](../2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
+[과도한 에이전시(Excessive Agency) — AI 에이전트의 기능·권한·자율을 최소화하는 방법](../2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
 
-> 기출 답안: [기출문제 — OWASP Top 10 for LLM Applications 2025](../../exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md)
+> 기출 답안: [기출문제 — OWASP LLM Top 10(2025) 보안 위협과 기업의 활용 방안](../../exam/2026-12-01-owasp-top-10-for-llm-applications-2025/index.md)
 
 ## 참고 자료
 

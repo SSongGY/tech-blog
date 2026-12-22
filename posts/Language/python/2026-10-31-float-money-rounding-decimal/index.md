@@ -16,7 +16,7 @@ topic_id: gen-003
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`numeric-types`)
-> - [숫자 타입과 반올림 — 돈을 다룰 때](../../../Database/sql-basics/2026-10-01-sql-numeric-types-rounding-money/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [숫자 타입과 반올림 — 금액을 실수로 저장하면 계산이 어긋나는 이유](../../../Database/sql-basics/2026-10-01-sql-numeric-types-rounding-money/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며

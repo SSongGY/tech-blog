@@ -186,8 +186,8 @@ SR-12가 구성요소 폐기를 다룬다. 계약 종료 뒤 공급자에게 남
 - 계층별 산출물: Level 1·2는 **전략·정책·이행계획**, Level 3은 **시스템별 C-SCRM 계획**
 - SCM과 헷갈리지 않는다 — 효율이 아니라 **들여오는 기술의 사이버보안 위험**이다
 
-관련 개념 글: [공급망 보안과 SBOM — 목록이 막는 것과 못 막는 것](../2026-10-12-sbom-supply-chain-limits/index.md) ·
-[DevSecOps와 CI/CD 파이프라인 공급망 보안](../2026-11-21-devsecops-cicd-supply-chain-security/index.md)
+관련 개념 글: [공급망 보안과 SBOM — 소프트웨어 구성요소 목록만으로 막지 못하는 위협](../2026-10-12-sbom-supply-chain-limits/index.md) ·
+[DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../2026-11-21-devsecops-cicd-supply-chain-security/index.md)
 
 > 기출 답안: [기출문제 — 공급망 보안과 제로트러스트 기반 공급망 보안 아키텍처](../../exam/2026-11-30-supply-chain-security-zero-trust-architecture/index.md)
 

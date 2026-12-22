@@ -173,7 +173,7 @@ topic_id: pe-203
   **ISO/IEC 30136**이 맡는다.
 - 2011년 초판 대비 2022년 제2판의 요지는 **비가역성·비연결성의 명시적 강제**다.
 
-> 기출 답안: [기출문제 — 안면인식 결제 서비스](../../exam/2026-10-25-facial-recognition-payment-biometric-standards/index.md)
+> 기출 답안: [기출문제 — 안면인식 결제 서비스의 처리 5단계와 생체정보 보호 요구](../../exam/2026-10-25-facial-recognition-payment-biometric-standards/index.md)
 
 ## 참고 자료
 

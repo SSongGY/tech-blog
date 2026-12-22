@@ -118,8 +118,8 @@ SP 1270은 AI RMF 문서군의 하나로 발행됐고, AI RMF 1.0은 신뢰 가�
 
 > 이 대응표는 두 문서를 잇는 해석이다. NIST가 범주와 기능을 이런 표로 짝지어 제시한 것은 아니다.
 
-> 기출 답안: [기출문제 — 데이터분석에서 이상치와 편향](../../exam/2026-10-16-outlier-and-bias-in-data-analysis/index.md)
-> · [기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../../exam/2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
+> 기출 답안: [기출문제 — 데이터분석에서 이상치와 편향의 차이와 처리 방안](../../exam/2026-10-16-outlier-and-bias-in-data-analysis/index.md)
+> · [기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../../exam/2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
 
 ## 적용 시 고려사항
 

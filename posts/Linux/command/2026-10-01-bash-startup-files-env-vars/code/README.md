@@ -1,4 +1,4 @@
-# 예제 코드 — 환경변수와 셸 초기화 순서
+# 예제 코드 — bash가 시작할 때 읽는 초기화 파일의 순서와 환경변수를 두는 위치
 
 가짜 HOME(`/tmp/shinit/home`)에 `~/.bash_profile`·`~/.bash_login`·`~/.profile`·`~/.bashrc`·`~/.bash_logout` 등을 깔고,
 각 파일이 읽히면 `[읽음] ~/파일` 한 줄을 찍게 한 뒤 bash를 여러 방식으로 띄운다. 새 셸은 `env -i`로 빈 환경에서 띄운다.

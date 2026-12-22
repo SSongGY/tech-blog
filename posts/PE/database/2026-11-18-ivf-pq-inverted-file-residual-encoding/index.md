@@ -181,9 +181,9 @@ pgvector도 IVFFlat 색인을 테이블에 데이터가 들어간 뒤에 만들�
 - **식 2개**: 비용 `nlist + nprobe·N/nlist`, 최솟점 `√(nprobe·N)`. 실제 비용은 **불균형 계수** `nlist·Σnᵢ²/N²`만큼 늘어난다
 - **잔차를 쓰는 이유 2가지**: 노름이 작아 오차가 줄고, 조대 양자화기의 정보를 재사용한다
 
-> 기출 답안: [기출문제 — 벡터 데이터베이스의 HNSW와 IVF 색인 동작 원리](../../exam/2026-11-16-vector-db-hnsw-ivf-search-principles/index.md)
+> 기출 답안: [기출문제 — 벡터 데이터베이스가 가까운 벡터를 찾는 방법: HNSW와 IVF 색인의 동작 원리](../../exam/2026-11-16-vector-db-hnsw-ivf-search-principles/index.md)
 
-> 함께 보기: [근사 최근접 이웃 탐색과 HNSW 색인 — 정확한 답을 포기하고 얻는 것](../2026-09-22-approximate-nearest-neighbor-hnsw/index.md) · [벡터 양자화와 율-왜곡 이론 — 비트를 줄이면 무엇을 잃는가](../../data-analysis/2026-10-19-vector-quantization-rate-distortion/index.md)
+> 함께 보기: [근사 최근접 이웃 탐색과 HNSW 색인 — 고차원 벡터에서 정확한 탐색 대신 근사를 쓰는 이유](../2026-09-22-approximate-nearest-neighbor-hnsw/index.md) · [벡터 양자화와 율-왜곡 이론 — 비트를 줄이면 무엇을 잃는가](../../data-analysis/2026-10-19-vector-quantization-rate-distortion/index.md)
 
 ## 참고 자료
 

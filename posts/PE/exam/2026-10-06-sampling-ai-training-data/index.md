@@ -213,7 +213,7 @@ AAPOR 보고서는 비확률표본으로도 추론할 수는 있으나, 그 타�
 
 > 개념 정리: [인공지능 학습용 데이터 품질관리 (기출문제)](../2026-09-30-ai-training-data-quality-management/index.md)
 
-> 개념 정리: [부트스트랩 재표집 — 복원추출로 추정량의 분포를 세우는 절차](../../data-analysis/2026-09-22-bootstrap-resampling/index.md)
+> 개념 정리: [부트스트랩 재표집 — 표본 하나로 표준오차와 신뢰구간을 구하는 절차](../../data-analysis/2026-09-22-bootstrap-resampling/index.md)
 
 > 개념 정리: [표본추출 — 확률·비확률 표본설계와 포함확률·가중치](../../data-analysis/2026-10-06-sampling-design-inclusion-probability-weights/index.md)
 

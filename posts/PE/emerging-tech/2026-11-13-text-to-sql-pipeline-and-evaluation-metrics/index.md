@@ -165,9 +165,9 @@ QUERY PLAN
 - EM은 뜻이 같은 정답을 놓치고(거짓 음성), EX는 우연히 맞는 오답을 통과시킨다(거짓 양성) → **테스트 스위트**.
 - VES = EX × √(정답 시간 / 예측 시간). 결과가 같아도 느린 SQL을 깎는다.
 
-> 기출 답안: [기출문제 — TEXT2SQL의 개념과 활용 사례](../../exam/2026-11-12-text-to-sql-concept-and-use-cases/index.md)
+> 기출 답안: [기출문제 — 자연어 질문을 SQL로 바꾸는 TEXT2SQL의 개념과 활용 사례](../../exam/2026-11-12-text-to-sql-concept-and-use-cases/index.md)
 >
-> 관련 개념: [RAG 구성요소와 검색 품질 지표](../2026-10-14-rag-components-retrieval-metrics/index.md)
+> 관련 개념: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../2026-10-14-rag-components-retrieval-metrics/index.md)
 
 ## 참고 자료
 

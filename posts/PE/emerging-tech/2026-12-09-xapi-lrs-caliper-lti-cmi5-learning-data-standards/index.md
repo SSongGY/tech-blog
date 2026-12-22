@@ -150,7 +150,7 @@ xAPI와 Caliper는 같은 "주어–동사–목적어" 모양이지만 설계 �
 **⑤ 실행 보안은 LTI 1.3 이상으로.** LTI 1.1의 OAuth 1.0a 서명 방식은 1.3에서 OIDC·JWT로 바뀌었다(§2).
 신규 연동은 1.3으로 하고, 성적·명단이 필요하면 AGS·NRPS의 범위(scope)만큼만 권한을 준다.
 
-> 기출 답안: [기출문제 — AI 디지털교과서: 개념과 특징, 플랫폼 구조, 기능과 핵심 서비스](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md)
+> 기출 답안: [기출문제 — AI 디지털교과서의 특징과 플랫폼 구조, 핵심 서비스](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md)
 
 ## 정리
 
@@ -168,4 +168,4 @@ xAPI와 Caliper는 같은 "주어–동사–목적어" 모양이지만 설계 �
 - [1EdTech, Caliper Analytics 1.2 (2020-03-27)](https://www.imsglobal.org/spec/caliper/v1p2) — §2.1 Event, §3 Profiles, §4 JSON-LD, §5 Sensor API, §6 Endpoint
 - [1EdTech, Learning Tools Interoperability Core 1.3 (2019-04-16)](https://www.imsglobal.org/spec/lti/v1p3) — §2 보안 모델 변경, §3.1 Platform·Tool, §3.4 OpenID Connect
 - [1EdTech, LTI Deep Linking 2.0](https://www.imsglobal.org/spec/lti-dl/v2p0), [LTI Assignment and Grade Services 2.0](https://www.imsglobal.org/spec/lti-ags/v2p0), [LTI Names and Role Provisioning Services 2.0](https://www.imsglobal.org/spec/lti-nrps/v2p0) — 셋 다 2019-04-16
-- 같은 저장소: [멀티테넌트 SaaS의 테넌트 격리 모델과 요청-테넌트 매핑](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)
+- 같은 저장소: [멀티테넌트 SaaS — 고객 간 격리 모델과 요청이 어느 고객의 것인지 가려내는 방법](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)

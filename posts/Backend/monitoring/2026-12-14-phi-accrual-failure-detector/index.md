@@ -123,4 +123,4 @@ GC 정지(메모리를 회수하느라 프로그램이 멈추는 시간)처럼 �
 - [Akka 2.11.1 — Phi Accrual Failure Detector](https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html#failure-detector-threshold) — 임계값 기본값 8, 허용 정지 시간 설정
 - [Akka PhiAccrualFailureDetector.scala](https://github.com/akka/akka/blob/main/akka-remote/src/main/scala/akka/remote/PhiAccrualFailureDetector.scala) — 로지스틱 근사(1.5976, 0.070566), 허용 정지를 평균에 더함, 표준편차 하한
 - [Apache Cassandra FailureDetector.java](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/gms/FailureDetector.java) — `PHI_FACTOR = 1/ln10`, `t / mean`, 표본 1,000개
-- 같은 저장소: [지수가중 이동평균(EWMA) — 응답 시간 감시에서 α가 정하는 반응 속도와 잡음](../2026-11-19-ewma-alpha-response-noise/index.md), [재시도에 지수 백오프와 지터가 둘 다 필요한 이유](../../2026-10-06-retry-backoff-jitter/index.md), [타임아웃을 계층마다 다르게 줘야 하는 이유](../../2026-10-15-timeout-budget-per-layer/index.md)
+- 같은 저장소: [지수가중 이동평균(EWMA) — α 값에 따라 응답 시간 경보가 얼마나 늦고 얼마나 잘못 울리는가](../2026-11-19-ewma-alpha-response-noise/index.md), [재시도 간격을 늘려도 요청이 한꺼번에 몰리는 이유 — 지수 백오프와 지터](../../2026-10-06-retry-backoff-jitter/index.md), [타임아웃을 계층마다 다르게 줘야 하는 이유](../../2026-10-15-timeout-budget-per-layer/index.md)

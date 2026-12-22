@@ -273,13 +273,13 @@ AI 분석용 통합 플랫폼이라는 조건에서는 두 가지가 특히 무�
 원본이 갱신돼도 이전 상태가 남아야 학습을 재현할 수 있다. 이 둘은 메타데이터 시스템의 기능 가운데 구현 난도가
 높은 쪽에 속하므로, 도입 계획에 단계와 일정을 따로 잡아 적는다.
 
-> 개념 정리: [데이터 웨어하우스·데이터 레이크·레이크하우스](../../database/2026-10-06-dw-lake-lakehouse-schema-timing/index.md)
+> 개념 정리: [데이터 웨어하우스·데이터 레이크·레이크하우스 — 스키마를 언제 검사하느냐로 가르는 차이](../../database/2026-10-06-dw-lake-lakehouse-schema-timing/index.md)
 >
-> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 체계](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
+> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
 >
-> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
+> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그 — 데이터가 어디서 왔는지 자동으로 기록하는 방법](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
 >
-> 개념 정리: [람다 아키텍처와 카파 아키텍처](../../database/2026-10-14-lambda-vs-kappa-architecture/index.md)
+> 개념 정리: [람다 아키텍처와 카파 아키텍처 — 배치와 실시간 집계를 두 벌로 둘지 하나로 합칠지](../../database/2026-10-14-lambda-vs-kappa-architecture/index.md)
 
 끝
 

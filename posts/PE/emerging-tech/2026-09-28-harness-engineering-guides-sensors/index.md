@@ -148,7 +148,7 @@ Böckeler 글은 같은 문제가 여러 번 생기면 가이드와 센서를 �
 
 > 기출 답안: [기출문제 — 프롬프트 엔지니어링과 하네스 엔지니어링 비교](../../exam/2026-09-28-prompt-vs-harness-engineering/index.md)
 >
-> 관련 개념: [컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술](../2026-09-29-context-engineering-token-curation/index.md)
+> 관련 개념: [컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법](../2026-09-29-context-engineering-token-curation/index.md)
 
 ## 정리
 

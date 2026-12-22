@@ -171,4 +171,4 @@ U1과 U3의 로그인은 두 방법이 같았다. 갈린 것은 U2 하나다. �
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `lead(expr, offset, default)`, `lag(expr, offset, default)`가 파티션 안의 다음·이전 행 값을 돌려주고 그 행이 없으면 NULL
 - [SQLite — Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html) — 집계 함수가 NULL 입력을 건너뛰는 규칙, `count(X)`
 - [SQLite — Date And Time Functions](https://www.sqlite.org/lang_datefunc.html) — `julianday()`로 두 시각의 차이를 일 단위 실수로 구한다
-- 같은 저장소: [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [시간 간격으로 세션 나누기 — LAG로 끊는 자리를 찾고 누적 SUM으로 번호 붙이기](../2026-11-19-sql-sessionize-by-time-gap/index.md)(종료 이벤트가 아예 없을 때 시간 간격으로 세션을 자르는 글)
+- 같은 저장소: [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [클릭 기록을 30분 간격으로 끊어 세션 번호를 붙이는 방법 — LAG와 누적 SUM](../2026-11-19-sql-sessionize-by-time-gap/index.md)(종료 이벤트가 아예 없을 때 시간 간격으로 세션을 자르는 글)

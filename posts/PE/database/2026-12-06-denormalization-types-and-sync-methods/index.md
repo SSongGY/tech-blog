@@ -180,7 +180,7 @@ QUERY PLAN
 
 > 기출 답안: [기출문제 — 반정규화의 절차, 유형, 고려사항](../../exam/2026-12-05-denormalization-procedure-types-considerations/index.md)
 >
-> 관련 개념: [정규화 1NF부터 BCNF까지](../2026-09-23-normalization-1nf-to-bcnf/index.md)
+> 관련 개념: [정규화 1NF부터 BCNF까지 — 단계마다 어떤 함수 종속을 없애는가](../2026-09-23-normalization-1nf-to-bcnf/index.md)
 
 ## 참고 자료
 

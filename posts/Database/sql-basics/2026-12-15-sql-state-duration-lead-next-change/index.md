@@ -134,4 +134,4 @@ SQL에서도 `ORDER BY status`처럼 다른 컬럼을 기준으로 쓰면 같은
 - [SQLite — Window Functions](https://www.sqlite.org/windowfunctions.html) — PARTITION BY와 ORDER BY
 - [SQLite — Date And Time Functions](https://www.sqlite.org/lang_datefunc.html) — `unixepoch()`
 - [SQLite — sum() and total()](https://www.sqlite.org/lang_aggfunc.html#sumunc) — NULL이 아닌 값만 더한다
-- 같은 저장소: [LAG와 LEAD — 앞 행과 다음 행](../2026-10-12-lag-lead-previous-next-row/index.md), [시간 간격으로 세션 나누기](../2026-11-19-sql-sessionize-by-time-gap/index.md), [IS DISTINCT FROM](../2026-11-12-sql-is-distinct-from-null-safe-compare/index.md), [겹치는 구간 합치기](../2026-11-29-sql-merge-overlapping-intervals/index.md)
+- 같은 저장소: [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [시간 간격으로 세션 나누기](../2026-11-19-sql-sessionize-by-time-gap/index.md), [IS DISTINCT FROM](../2026-11-12-sql-is-distinct-from-null-safe-compare/index.md), [겹치는 구간 합치기](../2026-11-29-sql-merge-overlapping-intervals/index.md)

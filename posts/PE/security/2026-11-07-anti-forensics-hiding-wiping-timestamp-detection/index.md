@@ -168,9 +168,9 @@ NIST SP 800-82r3은 네트워크·컴퓨팅 장비가 이벤트를 기록하게 
 **의도를 성급히 단정하지 않는다.** 와이핑 도구나 암호화 프로그램은 정상 업무에도 쓰인다. 조사 보고서는
 단서와 결론을 구분해 쓰고, NIST IR 8354가 권하듯 **대안 가설을 검토하고 모순을 기록**한다(§4.7).
 
-> 기출 답안: [기출문제 — 디지털 포렌식의 아티팩트](../../exam/2026-11-07-digital-forensic-artifacts/index.md)
+> 기출 답안: [기출문제 — 디지털 포렌식에서 아티팩트의 정의와 식별·추출 방법](../../exam/2026-11-07-digital-forensic-artifacts/index.md)
 >
-> 함께 읽기: [디지털 포렌식 절차와 증거 무결성](../2026-09-28-digital-forensics-process-evidence-integrity/index.md)
+> 함께 읽기: [디지털 포렌식 절차와 증거 무결성 — 수집한 증거가 바뀌지 않았음을 증명하는 방법](../2026-09-28-digital-forensics-process-evidence-integrity/index.md)
 
 ## 정리
 

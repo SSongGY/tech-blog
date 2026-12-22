@@ -263,11 +263,11 @@ IPC는 **격리된 주소 공간을 유지한 채 협력 프로세스가 데이�
 출발점은 "어느 기법이 빠른가"가 아니라 **"공유 상태를 둘 것인가"** 이며, 둔다면 권고 잠금의 협조
 전제, 잠금 순서, 커널 지속 객체의 정리 절차까지 함께 정해야 일관성이 지켜진다.
 
-> 관련 기출 답안: [기출문제 — 뮤텍스, 세마포어, 모니터](../2026-10-21-mutex-semaphore-monitor/index.md)
+> 관련 기출 답안: [기출문제 — 뮤텍스, 세마포어, 모니터의 차이와 선택 기준](../2026-10-21-mutex-semaphore-monitor/index.md)
 >
-> 관련 개념 정리: [교착상태 4조건과 해결 기법](../../system/2026-10-12-deadlock-conditions-bankers-algorithm/index.md) · [모니터와 조건변수 — 두 가지 시그널 의미론](../../system/2026-10-26-monitor-condition-variable-signal-semantics/index.md)
+> 관련 개념 정리: [교착상태 4조건과 해결 기법](../../system/2026-10-12-deadlock-conditions-bankers-algorithm/index.md) · [모니터와 조건변수 — 대기를 if가 아니라 while로 쓰는 이유](../../system/2026-10-26-monitor-condition-variable-signal-semantics/index.md)
 >
-> 개념 정리: [프로세스 간 통신(IPC) — 공유 메모리와 메시지 전달 모델, 파이프·메시지 큐·공유 메모리 비교](../../system/2026-11-30-ipc-shared-memory-message-passing-models/index.md)
+> 개념 정리: [프로세스 간 통신(IPC) — 파이프·메시지 큐·공유 메모리 비교](../../system/2026-11-30-ipc-shared-memory-message-passing-models/index.md)
 
 끝
 

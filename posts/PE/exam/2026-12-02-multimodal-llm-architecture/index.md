@@ -88,11 +88,11 @@ Flamingo의 Perceiver Resampler가 가변 개수의 특징을 64개 토큰으로
 ③ **보안·개인정보**: 이미지 안의 글자로 지시를 숨기는 간접 프롬프트 주입, 사진 속 얼굴·문서의 개인정보 노출을
 입력 단계에서 걸러야 한다.
 
-> 함께 보기: [기출문제 — 트랜스포머와 MoE: 어텐션만으로 된 층과 FFN 자리를 나눠 맡는 전문가](../2026-11-08-transformer-and-mixture-of-experts/index.md)
+> 함께 보기: [기출문제 — 트랜스포머와 전문가 혼합(MoE)의 구성요소, 토큰당 연산량이 달라지는 이유](../2026-11-08-transformer-and-mixture-of-experts/index.md)
 
-> 함께 보기: [RLHF — 사람 피드백 강화학습의 SFT·보상 모델·PPO 3단계](../../emerging-tech/2026-10-13-rlhf-sft-reward-model-ppo/index.md)
+> 함께 보기: [RLHF(사람 피드백 강화학습) — 사람의 선호를 모델에 학습시키는 SFT·보상 모델·PPO 3단계](../../emerging-tech/2026-10-13-rlhf-sft-reward-model-ppo/index.md)
 
-> 개념 정리: [멀티모달 LLM 연결부 — 선형 투영·Q-Former·게이트 교차 어텐션](../../emerging-tech/2026-12-02-multimodal-llm-connector-projection-qformer-gated-xattn/index.md)
+> 개념 정리: [멀티모달 LLM에서 이미지 인코더와 LLM을 잇는 방법 — 선형 투영·Q-Former·게이트 교차 어텐션](../../emerging-tech/2026-12-02-multimodal-llm-connector-projection-qformer-gated-xattn/index.md)
 
 끝
 

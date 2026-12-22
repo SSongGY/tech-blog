@@ -148,7 +148,7 @@ MBR(minimum bounding rectangle, 도형을 감싸는 가장 작은 사각형) 값
 - 다음 키 규칙 **3가지**: 범위 키 잠금 · 다음 키 잠금 · 조회 S / 변경 X
 - 암기 단서 — **"조건은 비싸니 키로, 키 사이는 다음 키로"**. 대가는 범위 양끝의 거짓 충돌
 
-> 기출 답안: [기출문제 — 팬텀 충돌(Phantom Conflict)](../../exam/2026-12-04-phantom-conflict-predicate-locking/index.md)
+> 기출 답안: [기출문제 — 팬텀 충돌(Phantom Conflict)이 생기는 이유와 해결 기법](../../exam/2026-12-04-phantom-conflict-predicate-locking/index.md)
 >
 > 관련 개념: [충돌 직렬 가능성과 선행 그래프](../2026-11-08-conflict-serializability-precedence-graph/index.md) · [트랜잭션 ACID와 격리 수준](../2026-09-23-acid-and-isolation-levels/index.md)
 

@@ -125,7 +125,7 @@ KISA 제도소개의 표다. 모든 유형에 관리적·기술적 보호조치�
 - **유형 6개, 평가 3종, 유효기간 5년**
 - **2026.4 개편 발표**: 국정원 단일 검증, 민간은 ISMS로, 기존 인증 유효기간 인정, 2027년 하반기 시행
 
-> 기출 답안: [기출문제 — 공공부문 SaaS 이용 가이드라인](../../exam/2026-12-19-public-saas-guideline-security-review-sla/index.md) · 관련 개념: [ISMS-P 인증 — 3개 영역 인증기준과 의무 대상](../2026-10-07-isms-p-certification-three-domains/index.md)
+> 기출 답안: [기출문제 — 공공부문 SaaS 이용 시 위험 관리와 보안성 검토, 서비스 수준 협약(SLA)](../../exam/2026-12-19-public-saas-guideline-security-review-sla/index.md) · 관련 개념: [ISMS-P 인증 — 3개 영역 인증기준과 의무 대상](../2026-10-07-isms-p-certification-three-domains/index.md)
 
 ## 참고 자료
 

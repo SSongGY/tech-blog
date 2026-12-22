@@ -149,6 +149,6 @@ ROIC와 분해는 이렇게 나온다.
 - [K-IFRS 제1001호 재무제표 표시](https://accountingwiki.co.kr/standards/1001) (제3자 전재) — 문단 54 재무상태표에 표시하는 항목
 - [K-IFRS 제1116호 리스](https://accountingwiki.co.kr/standards/1116) (제3자 전재) — 사용권자산과 리스부채
 - [한국회계기준원](https://www.kasb.or.kr/front/board/ingAccountingList.do) — K-IFRS 기준서 원문 발행처
-- [ROE vs ROA — 자기자본이익률과 총자산이익률](../2026-10-01-roe-vs-roa/index.md) — 자본 구조가 ROE에 미치는 영향
-- [듀퐁 분해 — ROE의 세 요인](../2026-10-02-dupont-roe-three-factors/index.md) — 마진·회전율·레버리지로 나누는 방식
+- [수익성 비율 — ROE와 ROA는 무엇이 다른가](../2026-10-01-roe-vs-roa/index.md) — 자본 구조가 ROE에 미치는 영향
+- [듀폰 분석 — ROE가 어디서 나왔는지 세 요인으로 나눠 보는 방법](../2026-10-02-dupont-roe-three-factors/index.md) — 마진·회전율·레버리지로 나누는 방식
 - [WACC와 자본 구조](../../valuation/2026-10-15-wacc-capital-structure/index.md) — 자본비용을 구하는 방법

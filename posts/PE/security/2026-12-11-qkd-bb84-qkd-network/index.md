@@ -155,7 +155,7 @@ QKD 키가 끊길 때 쓸 대체 키 경로를 정해 둔다.
 - **QKDN 6계층** — QKDN 4(양자·키 관리·제어·관리) + 사용자망 2(서비스·관리), 장거리는 신뢰 노드.
 - **전제 둘** — 인증된 고전 채널, 물리적으로 보호된 신뢰 노드.
 
-> 기출 답안: [양자 암호 기술 — QKD와 PQC 비교](../../exam/2026-12-09-quantum-cryptography-qkd-pqc-comparison/index.md)
+> 기출 답안: [기출문제 — 양자키분배(QKD)와 양자내성암호(PQC)의 원리와 비교](../../exam/2026-12-09-quantum-cryptography-qkd-pqc-comparison/index.md)
 
 ## 참고 자료
 
@@ -163,4 +163,4 @@ QKD 키가 끊길 때 쓸 대체 키 경로를 정해 둔다.
 - [Shor, P. W. & Preskill, J., Simple proof of security of the BB84 quantum key distribution protocol, Phys. Rev. Lett. 85, 441 (2000)](https://arxiv.org/abs/quant-ph/0003004) — Protocol 3(BB84)의 오류 정정·키 추출, 키율 1 − 2H(δ), 11% 한계
 - [ITU-T Recommendation Y.3800 (10/2019), Overview on networks supporting quantum key distribution](https://www.itu.int/rec/T-REC-Y.3800-201910-I/en) — 용어 인용 절(§3.1.4)의 QKD 정의, 장거리 확장 방식(§6.2), 계층 구성(§8.2)
 - [ANSSI·BSI·NLNCSA·Swedish Armed Forces, Position Paper on Quantum Key Distribution (2024)](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4) — 인증 의존, 신뢰 노드, PQC 우선 권고
-- 같은 저장소: [양자 내성 암호(PQC)와 전환 전략](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
+- 같은 저장소: [양자 내성 암호(PQC)와 전환 전략 — 양자컴퓨터가 나오기 전에 바꿔야 하는 이유](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)

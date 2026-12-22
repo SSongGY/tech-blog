@@ -114,9 +114,9 @@ MAE는 둘 다 2다. 한 점에서 12를 틀린 모델 B는 RMSE가 두 배를 �
 정보시스템 관점에서는 지표를 **모델 개발 단계의 선택 기준**에 그치지 않고 **운영 감시 항목**으로 등록한다.
 배포 후 같은 지표를 같은 방식으로 계속 계산해야 데이터 분포가 바뀌어 성능이 떨어지는 것을 잡을 수 있다.
 
-> 개념 정리: [머신러닝 모델 평가 지표 — 혼동행렬에서 정밀도와 재현율이 갈리는 곳](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
+> 개념 정리: [머신러닝 모델 평가 지표 — 정확도가 높아도 쓸모없는 모델을 정밀도와 재현율로 가려내는 법](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
 >
-> 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
+> 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz·엘보로 군집 수를 정하는 방법과 한계](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
 >
 > 개념 정리: [회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유](../../data-analysis/2026-12-17-regression-metrics-mae-rmse-r2-mape/index.md)
 >

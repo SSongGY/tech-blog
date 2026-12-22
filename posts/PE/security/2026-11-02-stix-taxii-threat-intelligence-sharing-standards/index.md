@@ -244,7 +244,7 @@ TAXII는 **HTTPS(HTTP over TLS)** 위에서 도는 응용계층 프로토콜이�
 - 암기 단서로 묶으면 — **"19·2·5·6·2"**: SDO 19종, SRO 2종, 객체 5종류,
   패턴 어휘 6가지, 교환 모형 2가지
 
-> 기출 답안: [기출문제 — TTPs(전술·기법·절차)](../../exam/2026-10-26-ttps-tactics-techniques-procedures/index.md)
+> 기출 답안: [기출문제 — TTPs(전술·기법·절차)의 3계층과 침해지표와의 차이](../../exam/2026-10-26-ttps-tactics-techniques-procedures/index.md)
 
 ## 참고 자료
 

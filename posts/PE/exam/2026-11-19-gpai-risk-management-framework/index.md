@@ -107,13 +107,13 @@ Berkeley 프로파일은 최소 기대치로 지켜야 할 **우선 단계**를 
 | ③ 모델 가중치 보안 | 가중치가 유출되면 완화 조치가 무력해진다. 접근 통제·내부자 위협 대응을 보안 완화(⑥)로 따로 관리한다 |
 | ④ 하류 정보 제공과 사고 보고 | 모델을 통합하는 하류 제공자에게 역량·한계 정보를 넘기고(AI법 제53조 제1항), 하류에서 일어난 사고가 모델 개발자에게 돌아오는 보고 경로(⑨)를 만든다 |
 
-> 개념 정리: [프런티어 AI 안전 프레임워크 — 역량 임계치와 안전장치로 배포를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
+> 개념 정리: [프런티어 AI 안전 프레임워크 — 모델의 위험 역량을 재고 배포 여부를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
 >
-> 개념 정리: [인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
+> 개념 정리: [인공지능 기본법과 EU AI법 비교 — 위험을 나누는 방식과 의무를 지는 주체](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
 >
 > 개념 정리: [EU 범용 AI 행동강령 — 투명성·저작권·안전보안 3개 장](../../ai/2026-11-20-eu-gpai-code-of-practice-three-chapters/index.md)
 >
-> 관련 답안: [기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
+> 관련 답안: [기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
 
 끝
 

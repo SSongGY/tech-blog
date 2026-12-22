@@ -151,7 +151,7 @@ LOO는 p1·p2·p4를 모두 0으로 낸다. p1과 p2가 서로를, p3와 p4가 �
 - **LOO와의 차이**: 겹치는 점이 0이 되지 않고 몫을 나눠 갖는다
 - **함정 하나**: 복제본으로 몫이 커진다 — 배분 전에 중복부터 제거한다
 
-> 기출 답안: [기출문제 — 데이터 거래를 위한 데이터 가치평가: 재화·가치의 특징, 모델과 절차, 활용방안](../../exam/2026-12-10-data-valuation-for-data-trading/index.md)
+> 기출 답안: [기출문제 — 데이터 거래를 위한 데이터 가치평가 모델과 절차, 활용방안](../../exam/2026-12-10-data-valuation-for-data-trading/index.md)
 >
 > 같은 서베이의 가격 전략 쪽: [데이터 상품 가격 책정 — 버저닝·2부제·질의 기반 가격과 차익거래 방지](../2026-12-14-data-product-pricing-versioning-arbitrage-free/index.md)
 

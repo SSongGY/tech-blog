@@ -134,7 +134,7 @@ WBS는 **무엇을 만드는가**, 활동 목록은 **어떻게·언제 하는�
 - **계약 WBS는 사업 WBS의 연장으로만 만든다.** 핸드북은 수행사의 계약 WBS를 상위 요소의 확장으로 보고, 상위 요소
   범위를 벗어나는 작업을 넣지 못하게 한다. 수행사 시스템의 코드가 발주자 WBS로 그대로 올라와야 한다.
 
-> 기출 답안: [기출문제 — WBS 작성 방법](../../exam/2026-09-28-wbs-construction/index.md)
+> 기출 답안: [기출문제 — WBS(작업 분할 구조)의 작성 절차와 규칙](../../exam/2026-09-28-wbs-construction/index.md)
 >
 > 관련 개념: [형상관리와 기준선](../../software-engineering/2026-09-22-configuration-management-baseline/index.md)
 

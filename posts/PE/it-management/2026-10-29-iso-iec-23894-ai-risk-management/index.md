@@ -169,7 +169,7 @@ GOVERN은 23894의 5.2·5.3·5.4·5.6·6.1에, MAP은 5.4.1과 6.3·6.4.2·6.4.3
 - AI가 특별한 이유는 **새 위험·발현 위험을 만들고 기존 위험의 발생가능성을 바꾸기** 때문이다.
 - NIST AI RMF와는 NIST 발행 대조표로 기능 단위 대응이 되며, **6.2는 대응 항목이 없다.**
 
-> 기출 답안: [기출문제 — ISO/IEC 42001 인공지능 경영시스템](../../exam/2026-10-25-iso-iec-42001-ai-management-system/index.md)
+> 기출 답안: [기출문제 — ISO/IEC 42001:2023 인공지능 경영시스템의 요구사항과 부속서 구성](../../exam/2026-10-25-iso-iec-42001-ai-management-system/index.md)
 >
 > 함께 보기: [ISO 31000 위험관리 — 원칙 8가지, 프레임워크, 프로세스](../2026-10-29-iso-31000-risk-management-principles-framework-process/index.md)
 

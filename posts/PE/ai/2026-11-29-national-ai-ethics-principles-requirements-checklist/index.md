@@ -163,7 +163,7 @@ AI를 만드는 기업, 도입하는 공공기관, 쓰는 이용자가 같은 �
 - 점검표는 **관리**를, 개발 안내서는 **기술**을 본다. 둘 다 자율이고 해마다 판이 바뀐다
 
 > 기출 답안: [기출문제 — 국가 인공지능 윤리기준의 3대 원칙·10대 요건과 생성형 AI의 역기능](../../exam/2026-11-29-national-ai-ethics-standard-and-generative-ai-harms/index.md)
-> 관련 개념: [인공지능 기본법과 EU AI법 — 위험 기반 규제 구조 비교](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
+> 관련 개념: [인공지능 기본법과 EU AI법 비교 — 위험을 나누는 방식과 의무를 지는 주체](../../it-management/2026-10-05-korea-ai-basic-act-vs-eu-ai-act/index.md)
 
 ## 참고 자료
 

@@ -293,9 +293,9 @@ RPO 0이 요구되면 센터 간 동기 복제가 필요하고, 그 대가는 �
 전제로** 수용 범위를 합의한다. 구성 후에는 장애 주입 훈련으로 목표치를 실측해
 설계값과 운영값의 간격을 닫는다.
 
-> 개념 정리: [데이터베이스 이중화와 복제 방식](../../database/2026-10-27-database-replication-ha/index.md)
-> · [오픈소스 라이선스 컴플라이언스 — ISO/IEC 5230(OpenChain)과 라이선스 유형](../../it-management/2026-09-29-open-source-license-compliance-iso-5230/index.md)
-> · [이기종 DBMS 마이그레이션 — 자동 변환이 끊기는 자리와 정합성을 증명하는 방법](../../database/2026-11-03-heterogeneous-dbms-migration-schema-and-data-verification/index.md)
+> 개념 정리: [데이터베이스 이중화와 복제 방식 — 동기·반동기·비동기는 데이터 손실과 응답시간을 어떻게 바꾸는가](../../database/2026-10-27-database-replication-ha/index.md)
+> · [오픈소스 라이선스 컴플라이언스 — 라이선스 유형별 공개 의무와 ISO/IEC 5230 요구사항](../../it-management/2026-09-29-open-source-license-compliance-iso-5230/index.md)
+> · [이기종 DBMS 마이그레이션 — 자동으로 변환되지 않는 부분과 옮긴 데이터가 같다는 것을 증명하는 방법](../../database/2026-11-03-heterogeneous-dbms-migration-schema-and-data-verification/index.md)
 
 끝
 

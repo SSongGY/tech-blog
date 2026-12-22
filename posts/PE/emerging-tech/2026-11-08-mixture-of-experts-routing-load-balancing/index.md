@@ -103,9 +103,9 @@ MoE를 앙상블로 쓰면 틀린다. 전문가는 따로 학습된 모델이 �
 - **희소화가 낳은 문제 3가지** — 쏠림(손실로 대응) · 배치 축소(데이터+전문가 병렬로 대응) · 통신(all-to-all 2회, k = 1로 줄임)
 - **k의 흐름** — Shazeer 4 → GShard 2 → Switch 1 → Mixtral 2
 
-> 기출 답안: [기출문제 — 트랜스포머와 MoE: 어텐션만으로 된 층과 FFN 자리를 나눠 맡는 전문가](../../exam/2026-11-08-transformer-and-mixture-of-experts/index.md)
+> 기출 답안: [기출문제 — 트랜스포머와 전문가 혼합(MoE)의 구성요소, 토큰당 연산량이 달라지는 이유](../../exam/2026-11-08-transformer-and-mixture-of-experts/index.md)
 >
-> 함께 볼 글: [KV 캐시 — 트랜스포머 추론의 메모리 병목](../2026-10-19-kv-cache-transformer-inference/index.md)
+> 함께 볼 글: [KV 캐시 — 트랜스포머 추론에서 문맥이 길수록 메모리가 느는 이유](../2026-10-19-kv-cache-transformer-inference/index.md)
 
 ## 참고 자료
 

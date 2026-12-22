@@ -230,7 +230,7 @@ verified: true
 
 > 개념 정리: [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md)
 >
-> 개념 정리: [술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계](../../database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md)
+> 개념 정리: [술어 잠금과 다음 키 잠금 — 아직 없는 행이 끼어드는 팬텀을 막으려면 무엇을 잠가야 하는가](../../database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md)
 
 끝
 

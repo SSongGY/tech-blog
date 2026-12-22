@@ -88,7 +88,7 @@ topic_id: pe-232
 5. **결함 허용 장치 자체도 보호한다.** 논문은 결함 허용이 재귀적 개념이라고 적는다. 투표기 복제, 자기 검사 검사기, 복구용 프로그램과 데이터를 담는 안정 메모리가 그 예다
 6. **결함 처리 뒤에는 보수가 이어진다.** 격리된 결함을 제거하는 보수에는 외부 행위자가 참여해야 하고, 이것이 결함 허용과 보수를 가르는 기준이다
 
-> 기출 답안: [기출문제 — 가용성 보장: 결함 허용 시스템(FTS)과 고가용성(HA)의 구현 방법과 비교](../../exam/2026-11-03-fault-tolerant-system-vs-high-availability/index.md)
+> 기출 답안: [기출문제 — 가용성을 보장하는 결함 허용 시스템(FTS)과 고가용성(HA)의 구현 방법 비교](../../exam/2026-11-03-fault-tolerant-system-vs-high-availability/index.md)
 
 ![결함 허용 커버리지의 구성](fig/fault-tolerance-coverage.svg)
 

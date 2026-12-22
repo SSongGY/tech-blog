@@ -1,4 +1,4 @@
-# 예제 코드 — 트랜잭션 기본 — COMMIT, ROLLBACK, SAVEPOINT
+# 예제 코드 — 트랜잭션 기본 — COMMIT, ROLLBACK, SAVEPOINT로 저장하고 되돌리는 방법
 
 임시 폴더에 파일 DB를 만들고 두 연결(세션 A·B)을 열어, 계좌 표 `account`와 기록 표 `transfer_log`로
 트랜잭션 문장을 차례로 돌린다. 파이썬 표준 라이브러리만 쓴다.

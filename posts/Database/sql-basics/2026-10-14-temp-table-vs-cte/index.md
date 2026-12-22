@@ -16,7 +16,7 @@ topic_id: db-051
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`cte`)
-> - [CTE — WITH 절로 질의에 이름 붙이기](../2026-10-07-cte-with-clause/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [CTE — 두 번 쓰는 중간 결과에 WITH 절로 이름 붙이는 방법](../2026-10-07-cte-with-clause/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [Tibero 7 WITH 절 — 이름 붙인 부질의와 재귀 질의, SEARCH·CYCLE 절](../../tibero/2026-10-07-tibero7-with-clause-recursive-cte/index.md) — Tibero 7
 <!-- related:end -->
 
