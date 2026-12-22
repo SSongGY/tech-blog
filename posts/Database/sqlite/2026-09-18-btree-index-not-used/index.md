@@ -47,7 +47,7 @@ B-Tree 인덱스는 **키 값이 정렬된 상태로** 저장된 트리다. 탐�
 
 > **출처**: [SQLite — Query Planning](https://www.sqlite.org/queryplanner.html),
 > [SQLite — Indexes On Expressions](https://www.sqlite.org/expridx.html).
-> 그림 안의 수치(0.00ms / 16.88ms)는 이 글에서 직접 측정한 값이다.
+> 그림 안의 수치(0.00ms / 17.63ms)는 이 글에서 직접 측정한 값이다.
 
 ## 동작 원리
 
@@ -98,27 +98,27 @@ def run_case(
 | 케이스 | 인덱스 | 결과행 | ms | 실행계획 |
 |---|---|---:|---:|---|
 | ① 단일 컬럼 등치 | 사용 | 1 | 0.00 | `SEARCH ... USING COVERING INDEX ix_app_user_email (email=?)` |
-| ② 컬럼에 함수 적용 | **미사용** | 1 | 16.88 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
-| ③ 컬럼에 연산 적용 | **미사용** | 35,744 | 13.39 | `SCAN ... USING COVERING INDEX ix_app_user_status_created_at` |
-| ④ 접두 LIKE (기본) | **미사용** | 10 | 6.43 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
+| ② 컬럼에 함수 적용 | **미사용** | 1 | 17.63 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
+| ③ 컬럼에 연산 적용 | **미사용** | 35,744 | 13.02 | `SCAN ... USING COVERING INDEX ix_app_user_status_created_at` |
+| ④ 접두 LIKE (기본) | **미사용** | 10 | 5.80 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
 | ⑤ 접두 LIKE (`case_sensitive_like=ON`) | 사용 | 10 | 0.00 | `SEARCH ... (email>? AND email<?)` |
-| ⑥ 선행 와일드카드 LIKE | **미사용** | 2 | 9.20 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
-| ⑦ 복합 인덱스 선행 컬럼 사용 | 사용 | 1,711 | 0.38 | `SEARCH ... (status=? AND created_at>?)` |
-| ⑧ 복합 인덱스 선행 컬럼 생략 | 사용 | 35,744 | 8.61 | `SEARCH ... (ANY(status) AND created_at>?)` |
-| ⑨ 선택도가 낮은 등치 | 사용 | 139,855 | 37.26 | `SEARCH ... (status=?)` |
-| ⑩ 부정 조건 | **미사용** | 199,999 | 56.73 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
-| ⑪ OR 로 묶인 서로 다른 인덱스 | 사용 | 39,580 | 10.36 | `MULTI-INDEX OR` |
+| ⑥ 선행 와일드카드 LIKE | **미사용** | 2 | 9.29 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
+| ⑦ 복합 인덱스 선행 컬럼 사용 | 사용 | 1,711 | 0.39 | `SEARCH ... (status=? AND created_at>?)` |
+| ⑧ 복합 인덱스 선행 컬럼 생략 | 사용 | 35,744 | 8.89 | `SEARCH ... (ANY(status) AND created_at>?)` |
+| ⑨ 선택도가 낮은 등치 | 사용 | 139,855 | 39.31 | `SEARCH ... (status=?)` |
+| ⑩ 부정 조건 | **미사용** | 199,999 | 59.52 | `SCAN ... USING COVERING INDEX ix_app_user_email` |
+| ⑪ OR 로 묶인 서로 다른 인덱스 | 사용 | 39,580 | 10.53 | `MULTI-INDEX OR` |
 
 ### 결과 [B] `SELECT login_name` — 테이블 재접근 필요
 
 | 케이스 | 인덱스 | 결과행 | ms | 실행계획 |
 |---|---|---:|---:|---|
 | ① 단일 컬럼 등치 | 사용 | 1 | 0.00 | `SEARCH ... USING INDEX ix_app_user_email (email=?)` |
-| ② 컬럼에 함수 적용 | **미사용** | 1 | 17.95 | `SCAN app_user` |
+| ② 컬럼에 함수 적용 | **미사용** | 1 | 18.48 | `SCAN app_user` |
 | ⑦ 복합 인덱스 선행 컬럼 사용 | 사용 | 1,711 | 0.85 | `SEARCH ... (status=? AND created_at>?)` |
-| ⑧ 복합 인덱스 선행 컬럼 생략 | 사용 | 35,744 | 20.73 | `SEARCH ... (ANY(status) AND created_at>?)` |
-| ⑨ 선택도가 낮은 등치 | 사용 | **139,855** | **89.32** | `SEARCH ... (status=?)` |
-| ⑩ 부정 조건 | 미사용 | **199,999** | **62.10** | `SCAN app_user` |
+| ⑧ 복합 인덱스 선행 컬럼 생략 | 사용 | 35,744 | 21.75 | `SEARCH ... (ANY(status) AND created_at>?)` |
+| ⑨ 선택도가 낮은 등치 | 사용 | **139,855** | **99.26** | `SEARCH ... (status=?)` |
+| ⑩ 부정 조건 | 미사용 | **199,999** | **65.28** | `SCAN app_user` |
 
 (전체 11개 케이스는 스크립트를 직접 돌리면 나온다. 측정 환경은 SQLite 3.49.1, 각 케이스 5회 중 최솟값.)
 
@@ -126,7 +126,7 @@ def run_case(
 
 **1. 접두 LIKE가 인덱스를 못 탔다 (④ vs ⑤).**
 
-`LIKE 'user12345%'`는 앞이 고정이라 당연히 인덱스를 탈 것 같지만 `SCAN`이 찍혔다. SQLite의 `LIKE`는 기본적으로 ASCII 대소문자를 구분하지 않는데, 인덱스는 `BINARY` 콜레이션으로 정렬돼 있어서 둘의 순서가 일치하지 않는다. `PRAGMA case_sensitive_like = ON`을 주자 옵티마이저가 `LIKE`를 범위 조건 `email > ? AND email < ?`로 바꿔 인덱스를 탔다. 6.43ms → 0.00ms.
+`LIKE 'user12345%'`는 앞이 고정이라 당연히 인덱스를 탈 것 같지만 `SCAN`이 찍혔다. SQLite의 `LIKE`는 기본적으로 ASCII 대소문자를 구분하지 않는데, 인덱스는 `BINARY` 콜레이션으로 정렬돼 있어서 둘의 순서가 일치하지 않는다. `PRAGMA case_sensitive_like = ON`을 주자 옵티마이저가 `LIKE`를 범위 조건 `email > ? AND email < ?`로 바꿔 인덱스를 탔다. 5.80ms → 0.00ms.
 
 **콜레이션이 다르면 인덱스는 없는 것과 같다.** 이건 SQLite만의 이야기가 아니다. 컬럼과 인덱스, 비교 대상의 콜레이션이 어긋나면 어느 DB에서나 같은 일이 생긴다.
 
@@ -134,7 +134,7 @@ def run_case(
 
 `WHERE created_at >= ?`처럼 복합 인덱스의 선행 컬럼 `status`를 빼면 인덱스를 못 탄다고 알려져 있지만, 실행계획에는 `ANY(status) AND created_at>?`가 찍혔다. **스킵 스캔**이다. `status`의 서로 다른 값이 3개뿐이라, 옵티마이저가 세 값을 각각 대입해 범위 탐색 3번으로 처리했다.
 
-다만 "탔다"가 "빠르다"는 아니다. ⑦(0.38ms)과 ⑧(8.61ms)은 22배 차이고, [B]에서는 0.85ms 대 20.73ms로 24배다. 스킵 스캔은 선행 컬럼의 카디널리티가 낮을 때만 성립하고, 제대로 된 순서의 인덱스를 대신하지 못한다.
+다만 "탔다"가 "빠르다"는 아니다. ⑦(0.39ms)과 ⑧(8.89ms)은 22배 차이고, [B]에서는 0.85ms 대 21.75ms로 25배다. 스킵 스캔은 선행 컬럼의 카디널리티가 낮을 때만 성립하고, 제대로 된 순서의 인덱스를 대신하지 못한다.
 
 그리고 이 계획은 **통계에 전적으로 의존한다.** 같은 쿼리를 `ANALYZE` 유무만 바꿔 돌리면 이렇게 갈린다.
 
@@ -147,9 +147,9 @@ ANALYZE=False -> SCAN  app_user USING COVERING INDEX ix_app_user_status_created_
 
 **3. 인덱스를 타고도 풀스캔보다 느렸다 (⑨ vs ⑩, [B]).**
 
-[B]에서 ⑨는 139,855행을 인덱스로 찾아 89.32ms, ⑩은 199,999행을 풀스캔해 62.10ms다. **더 적은 행을 읽는데 더 느리다.** 인덱스로 찾은 행마다 rowid로 테이블에 되돌아가는 랜덤 접근이, 테이블을 순차로 훑는 것보다 비쌌기 때문이다.
+[B]에서 ⑨는 139,855행을 인덱스로 찾아 99.26ms, ⑩은 199,999행을 풀스캔해 65.28ms다. **더 적은 행을 읽는데 더 느리다.** 인덱스로 찾은 행마다 rowid로 테이블에 되돌아가는 랜덤 접근이, 테이블을 순차로 훑는 것보다 비쌌기 때문이다.
 
-같은 조건이 [A]에서는 37.26ms로 [B]의 절반 이하다. 차이는 오직 SELECT 목록 하나다. 컬럼 하나를 더 넣고 빼는 것이 계획의 유불리를 뒤집는다.
+같은 조건이 [A]에서는 39.31ms로 [B]의 절반 이하다. 차이는 오직 SELECT 목록 하나다. 컬럼 하나를 더 넣고 빼는 것이 계획의 유불리를 뒤집는다.
 
 ### 함수 조건을 되살리는 법
 
@@ -159,7 +159,7 @@ ANALYZE=False -> SCAN  app_user USING COVERING INDEX ix_app_user_status_created_
 CREATE INDEX ix_app_user_email_lower ON app_user(lower(email));
 ```
 
-재측정하면 `SEARCH app_user USING COVERING INDEX ix_app_user_email_lower (<expr>=?)`로 바뀌고 16.88ms → 0.00ms가 된다. 조건식과 인덱스 정의가 **문자 그대로 일치**해야 한다는 점만 주의하면 된다.
+재측정하면 `SEARCH app_user USING COVERING INDEX ix_app_user_email_lower (<expr>=?)`로 바뀌고 17.63ms → 0.00ms가 된다. 조건식과 인덱스 정의가 **문자 그대로 일치**해야 한다는 점만 주의하면 된다.
 
 > 이 절의 출력은 [`code/output.txt`](code/output.txt)에 수행 기록으로 남아 있다.
 

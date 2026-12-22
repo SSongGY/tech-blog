@@ -37,7 +37,7 @@
   <rect x="412" y="196" width="240" height="72" rx="6" fill="#fbeaea" stroke="#9d0208" stroke-width="1.5"/>
   <text x="426" y="222" font-size="13" font-weight="600" fill="#9d0208">SCAN</text>
   <text x="426" y="243" font-size="13" fill="#0f172a">리프 전체 200,000행 비교</text>
-  <text x="426" y="261" font-size="13" fill="#9d0208">16.88 ms</text>
+  <text x="426" y="261" font-size="13" fill="#9d0208">17.63 ms</text>
 
   <!-- fix note -->
   <rect x="676" y="86" width="180" height="182" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>

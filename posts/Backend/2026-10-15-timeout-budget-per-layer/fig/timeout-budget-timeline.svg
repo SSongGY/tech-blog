@@ -11,7 +11,7 @@
   <text x="20" y="86" font-size="13" font-weight="bold" fill="#1b2a27">① 계층마다 1,000ms</text>
   <rect x="180" y="70" width="665" height="28" rx="4" fill="#fdeaea" stroke="#9d0208" stroke-width="1.5"/>
   <text x="500" y="89" font-size="13" fill="#9d0208" text-anchor="middle">1,000ms 짜리 시도가 6번 이어진다  →</text>
-  <text x="180" y="118" font-size="13" fill="#4a5a56">DB 호출 6회 · 997ms 에 클라이언트가 끊었고, 서버 작업은 6,065ms 에 끝났다 (버려진 일 5,068ms)</text>
+  <text x="180" y="118" font-size="13" fill="#4a5a56">DB 호출 6회 · 1,004ms 에 클라이언트가 끊었고, 서버 작업은 6,065ms 에 끝났다 (버려진 일 5,061ms)</text>
 
   <!-- ② 예산 나누기 -->
   <text x="20" y="162" font-size="13" font-weight="bold" fill="#1b2a27">② 예산 ÷ 재시도 횟수</text>
