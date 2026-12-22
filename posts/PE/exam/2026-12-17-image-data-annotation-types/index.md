@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 이미지 데이터 어노테이션 유형과 기법"
+title: "기출문제 — 이미지 데이터 어노테이션(정답 라벨 붙이기)의 유형과 기법"
 date: 2026-12-17
 categories: [PE]
 subcategory: exam
