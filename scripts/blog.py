@@ -627,6 +627,40 @@ def cmd_recategorize(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_fill_body(args: argparse.Namespace) -> int:
+    """본문에 결과만 실린 블록에, code/output.txt 에서 그 결과를 낸 쿼리를 옮겨 넣는다.
+
+    결과 줄은 고치지 않는다. 기록과 맞춰지지 않는 블록은 사람이 보도록 알려만 준다.
+    """
+    import query_trace
+
+    posts = ([Path(p).resolve() / "index.md" for p in args.post]
+             or sorted(POSTS_DIR.rglob("index.md")))
+    total: collections.Counter = collections.Counter()
+    for path in posts:
+        record = path.parent / "code" / OUTPUT_NAME
+        if not record.exists():
+            continue
+        log = record.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8")
+        filled, stats = query_trace.fill_body(text, log)
+        total.update({kind: len(blocks) for kind, blocks in stats.items()})
+        if filled != text:
+            total["글"] += 1
+            if not args.dry_run:
+                path.write_text(filled, encoding="utf-8")
+        if stats["tied"]:
+            print(f"[직접 확인] {path.parent.relative_to(POSTS_DIR)} — "
+                  f"같은 결과가 기록에 여럿인 블록 {len(stats['tied'])}개")
+        if stats["mismatch"]:
+            print(f"[직접 확인] {path.parent.relative_to(POSTS_DIR)} — "
+                  f"기록과 맞지 않는 블록 {len(stats['mismatch'])}개")
+    print(f"글 {total['글']}편, 블록 {total['filled']}개에 쿼리를 넣었다. "
+          f"이미 있음 {total['has'] + total['shown']} · 낸 쿼리 없음 {total['none']} · "
+          f"직접 확인 {total['mismatch'] + total['tied']}")
+    return 0
+
+
 def post_dir_for(topic: dict, day: dt.date, slug: str) -> Path:
     """글이 들어갈 경로를 만든다.
 
@@ -2286,9 +2320,12 @@ def cmd_fill_queries(args: argparse.Namespace) -> int:
             return post_dir, "기록 없음", []
         text = record.read_text(encoding="utf-8")
         header, plain = query_trace.split_record(text)
+        command = example_command(code_dir) or ""
+        if args.refresh and command.startswith("python"):
+            # 넣어 둔 쿼리만 걷어 내고 다시 채운다. 결과 줄은 그대로다
+            header, plain = query_trace.strip_queries(header, plain)
         if query_trace.NOTE in header:
             return post_dir, "이미 있음", []
-        command = example_command(code_dir) or ""
         oracle = command.startswith("sqlplus")
         if not oracle and not (command.startswith("python")
                                and query_trace.uses_sqlite(code_dir)):
@@ -3154,7 +3191,13 @@ def main() -> int:
     p_fill.add_argument("post", nargs="*", help="글 폴더 (생략하면 전부)")
     p_fill.add_argument("--dry-run", action="store_true", help="쓰지 않고 결과만 본다")
     p_fill.add_argument("--jobs", type=int, default=1, help="동시에 돌릴 예제 수 (Oracle 은 1)")
+    p_fill.add_argument("--refresh", action="store_true", help="이미 채운 파이썬 기록의 쿼리를 다시 채운다")
     p_fill.set_defaults(func=cmd_fill_queries)
+
+    p_body = sub.add_parser("fill-body", help="본문 결과 블록에 그 결과를 낸 쿼리를 기록에서 옮긴다")
+    p_body.add_argument("post", nargs="*", help="글 폴더. 비우면 전부")
+    p_body.add_argument("--dry-run", action="store_true", help="쓰지 않고 센다")
+    p_body.set_defaults(func=cmd_fill_body)
 
     p_dbshow = sub.add_parser("sync-dbshow", help="references/dbshow.py 를 글 폴더에 복사·갱신")
     p_dbshow.add_argument("post", nargs="*", help="새로 넣을 글 폴더 (생략하면 기존 사본만 갱신)")

@@ -76,6 +76,10 @@ class _Connection(sqlite3.Connection):
     def cursor(self, factory=_Cursor):
         return super().cursor(factory)
 
+    def execute(self, sql, *args):
+        # 연결의 execute 는 C 안에서 커서를 바로 만들어 위의 _Cursor 를 거치지 않는다
+        return self.cursor().execute(sql, *args)
+
 
 def _connect(*args, **kwargs):
     if len(args) < 6:
