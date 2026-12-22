@@ -17,7 +17,7 @@ topic_id: gen-056
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`consistent-hashing`)
 > - [일관 해싱 — 서버를 하나 더했을 때 옮겨지는 키의 비율](../2026-11-07-consistent-hashing-key-movement/index.md) — Python 3.13.5
-> - [Jump 일관 해시 — 메모리 없이 키를 버킷에 나누고, 가운데 버킷은 뺄 수 없는 이유](../2026-11-17-jump-consistent-hash/index.md) — Python 3.13.5, Windows 11
+> - [Jump 일관 해시 — 표 없이 계산만으로 키를 나누고, 가운데 칸은 뺄 수 없는 이유](../2026-11-17-jump-consistent-hash/index.md) — Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며

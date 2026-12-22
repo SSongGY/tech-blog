@@ -595,15 +595,15 @@
 | 2026-11-24 | [ARC 캐시 — 순차 스캔 한 번에 LRU가 비워질 때 최근성과 빈도를 나눠 갖는 법](posts/Architecture/datastructure/2026-11-24-arc-cache-scan-resistance-vs-lru/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-11-22 | [t-digest — 꼬리 분위수가 정확한 이유는 척도 함수에 있다](posts/Architecture/datastructure/2026-11-22-t-digest-scale-function-tail-accuracy/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-11-21 | [CRC-32가 반드시 잡는 오류와 놓치는 오류](posts/Architecture/datastructure/2026-11-21-crc32-detects-and-misses/index.md) | 중급 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
-| 2026-11-20 | [Base64 — 3바이트를 4글자로 바꾸는 규칙과 패딩·URL 안전 변형](posts/Architecture/datastructure/2026-11-20-base64-padding-url-safe-rfc4648/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-20 | [Base64 — 3바이트를 4글자로 바꾸는 규칙과 도구마다 결과가 다른 이유](posts/Architecture/datastructure/2026-11-20-base64-padding-url-safe-rfc4648/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-19 | [지수가중 이동평균(EWMA) — 응답 시간 감시에서 α가 정하는 반응 속도와 잡음](posts/Backend/monitoring/2026-11-19-ewma-alpha-response-noise/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-11-18 | [MinHash와 LSH 밴딩 — 자카드 유사도를 서명 몇 개로 추정하기](posts/Architecture/datastructure/2026-11-18-minhash-lsh-banding-jaccard/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-11-17 | [Jump 일관 해시 — 메모리 없이 키를 버킷에 나누고, 가운데 버킷은 뺄 수 없는 이유](posts/Architecture/datastructure/2026-11-17-jump-consistent-hash/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-11-16 | [Roaring 비트맵 — 배열 컨테이너와 비트맵 컨테이너가 4096에서 갈리는 이유](posts/Architecture/datastructure/2026-11-16-roaring-bitmap-container-switch/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
-| 2026-11-15 | [Gorilla 시계열 압축 — 타임스탬프 delta-of-delta와 값 XOR 부호화](posts/Architecture/datastructure/2026-11-15-gorilla-time-series-compression/index.md) | 심화 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
-| 2026-11-14 | [가변 길이 정수 인코딩 — varint와 지그재그, 음수 하나가 10바이트가 되는 이유](posts/Architecture/datastructure/2026-11-14-varint-zigzag-encoding/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-18 | [비슷한 문서를 전부 비교하지 않고 찾는 방법 — MinHash와 LSH](posts/Architecture/datastructure/2026-11-18-minhash-lsh-banding-jaccard/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-11-17 | [Jump 일관 해시 — 표 없이 계산만으로 키를 나누고, 가운데 칸은 뺄 수 없는 이유](posts/Architecture/datastructure/2026-11-17-jump-consistent-hash/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-11-16 | [Roaring 비트맵 — 원소 4096개를 기준으로 저장 방식을 바꾸는 이유](posts/Architecture/datastructure/2026-11-16-roaring-bitmap-container-switch/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-15 | [Gorilla 시계열 압축 — 시각과 값을 직전 점과의 차이로 줄이는 방법](posts/Architecture/datastructure/2026-11-15-gorilla-time-series-compression/index.md) | 심화 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
+| 2026-11-14 | [가변 길이 정수 인코딩 — 음수 하나가 10바이트가 되는 이유](posts/Architecture/datastructure/2026-11-14-varint-zigzag-encoding/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-12 | [rsync가 파일 전체 대신 바뀐 부분만 보내는 원리](posts/Architecture/architecture/2026-11-12-rsync-rolling-checksum-delta-transfer/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
-| 2026-11-11 | [타이머 휠 — 수만 개의 타임아웃을 정렬 없이 거는 자료구조](posts/Architecture/datastructure/2026-11-11-timing-wheel-hashed-hierarchical/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-11 | [타이머 휠 — 시간 제한 수만 개를 정렬 없이 관리하는 자료구조](posts/Architecture/datastructure/2026-11-11-timing-wheel-hashed-hierarchical/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-10 | [칸 몇 개만으로 가장 자주 나오는 항목 찾기 — Misra-Gries와 Space-Saving](posts/Architecture/datastructure/2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-09 | [저수지 표본추출 — 길이를 모르는 데이터에서 k개를 고르게 뽑는 두 가지 방법](posts/Architecture/datastructure/2026-11-09-reservoir-sampling-algorithm-r-x/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-09 | [쿠쿠 필터 — 넣은 항목을 지울 수 있는 대신 끝까지 채울 수 없는 이유](posts/Architecture/datastructure/2026-11-09-cuckoo-filter-deletion-load-factor/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
@@ -1114,7 +1114,7 @@
 **`consistent-hashing`**
 
 - [일관 해싱 — 서버를 하나 더했을 때 옮겨지는 키의 비율](posts/Architecture/datastructure/2026-11-07-consistent-hashing-key-movement/index.md) — Python 3.13.5
-- [Jump 일관 해시 — 메모리 없이 키를 버킷에 나누고, 가운데 버킷은 뺄 수 없는 이유](posts/Architecture/datastructure/2026-11-17-jump-consistent-hash/index.md) — Python 3.13.5, Windows 11
+- [Jump 일관 해시 — 표 없이 계산만으로 키를 나누고, 가운데 칸은 뺄 수 없는 이유](posts/Architecture/datastructure/2026-11-17-jump-consistent-hash/index.md) — Python 3.13.5, Windows 11
 - [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](posts/Architecture/datastructure/2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) — Python 3.13.5
 
 **`constraints`**

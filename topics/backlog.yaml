@@ -7691,7 +7691,7 @@ topics:
     origin: manual
     status: done
   - id: gen-035
-    title: "타이머 휠 — 수만 개의 타임아웃을 정렬 없이 거는 자료구조"
+    title: "타이머 휠 — 시간 제한 수만 개를 정렬 없이 관리하는 자료구조"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -7823,7 +7823,7 @@ topics:
     origin: manual
     status: done
   - id: gen-037
-    title: "MinHash와 LSH 밴딩 — 자카드 유사도를 서명 몇 개로 추정하기"
+    title: "비슷한 문서를 전부 비교하지 않고 찾는 방법 — MinHash와 LSH"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -7900,7 +7900,7 @@ topics:
     origin: manual
     status: done
   - id: gen-038
-    title: "가변 길이 정수 인코딩 — varint와 지그재그, 음수 하나가 10바이트가 되는 이유"
+    title: "가변 길이 정수 인코딩 — 음수 하나가 10바이트가 되는 이유"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -7966,7 +7966,7 @@ topics:
     origin: manual
     status: done
   - id: gen-039
-    title: "Gorilla 시계열 압축 — 타임스탬프 delta-of-delta와 값 XOR 부호화"
+    title: "Gorilla 시계열 압축 — 시각과 값을 직전 점과의 차이로 줄이는 방법"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -8065,7 +8065,7 @@ topics:
     origin: manual
     status: done
   - id: gen-040
-    title: "Roaring 비트맵 — 배열 컨테이너와 비트맵 컨테이너가 4096에서 갈리는 이유"
+    title: "Roaring 비트맵 — 원소 4096개를 기준으로 저장 방식을 바꾸는 이유"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -8131,7 +8131,7 @@ topics:
     origin: manual
     status: done
   - id: gen-041
-    title: "Jump 일관 해시 — 메모리 없이 키를 버킷에 나누고, 가운데 버킷은 뺄 수 없는 이유"
+    title: "Jump 일관 해시 — 표 없이 계산만으로 키를 나누고, 가운데 칸은 뺄 수 없는 이유"
     category: Architecture
     subcategory: datastructure
     track: general
@@ -8340,7 +8340,7 @@ topics:
     origin: manual
     status: done
   - id: gen-043
-    title: "Base64 — 3바이트를 4글자로 바꾸는 규칙과 패딩·URL 안전 변형"
+    title: "Base64 — 3바이트를 4글자로 바꾸는 규칙과 도구마다 결과가 다른 이유"
     category: Architecture
     subcategory: datastructure
     track: general
