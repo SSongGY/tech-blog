@@ -16,7 +16,7 @@ topic_id: pe-010
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`transaction-isolation`)
-> - [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sqlite/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [Tibero 7 트랜잭션 격리 수준 — 지원 범위와 설정](../../../Database/tibero/2026-09-30-tibero7-transaction-isolation/index.md) — Tibero 7
 > - [기출문제 — 트랜잭션 격리 수준 4가지를 업무 사례로 설명하기](../../exam/2026-12-22-transaction-isolation-levels-case-studies/index.md) — Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, PostgreSQL 16 문서 13.2 Transaction Isolation (2026-12-22 확인), MySQL 8.4 Reference Manual 17.7.2.1 (2026-12-22 확인)
 <!-- related:end -->
@@ -33,7 +33,7 @@ PostgreSQL의 `REPEATABLE READ`로 올리지만 같은 일이 또 생긴다. 이
 
 > 실행 검증 없음. 개념 정리 글이며 정의와 표는 PostgreSQL 16 공식 문서와 Berenson 외(1995)
 > 원 논문을 근거로 했다. SQLite로 이상현상을 실제로 재현한 결과는
-> [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sqlite/2026-09-21-isolation-level-anomalies/index.md)에 있다.
+> [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md)에 있다.
 
 ## 정의
 
@@ -181,7 +181,7 @@ PostgreSQL의 `READ UNCOMMITTED`는 `READ COMMITTED`와 똑같이 동작하고, 
   8가지가 대응표의 열이다
 - 스냅숏 격리는 `REPEATABLE READ`와 우열이 없다. 팬텀을 막고 쓰기 스큐를 허용한다
 
-> 실행 사례: [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가 (SQLite 3.49.1)](../../../Database/sqlite/2026-09-21-isolation-level-anomalies/index.md)
+> 실행 사례: [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가 (SQLite 3.49.1)](../../../Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md)
 
 ## 참고 자료
 

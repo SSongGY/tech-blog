@@ -18,7 +18,7 @@ topic_id: tb-008
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`explain-plan`)
-> - [실행계획의 비용(cost)은 무엇을 세는 숫자인가](../../2026-09-30-optimizer-cost-stale-statistics/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [실행계획의 비용(cost)은 무엇을 세는 숫자인가](../../sql-basics/2026-09-30-optimizer-cost-stale-statistics/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [EXPLAIN QUERY PLAN 읽는 법 — 표를 전부 읽는지 일부만 읽는지 구분하기](../../sql-basics/2026-10-08-explain-query-plan-reading/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 

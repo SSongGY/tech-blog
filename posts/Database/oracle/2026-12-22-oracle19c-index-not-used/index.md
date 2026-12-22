@@ -18,7 +18,7 @@ topic_id: or-021
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`index-usage`)
-> - [B-Tree 인덱스를 못 타는 조건들](../../sqlite/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [B-Tree 인덱스를 못 타는 조건들](../../sql-basics/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5
 <!-- related:end -->
 
 ## 들어가며
@@ -131,7 +131,7 @@ END LOOP;
 
 ## 다른 환경에서는
 
-같은 11개 케이스의 결론을 나란히 둔다. SQLite 쪽 값은 [B-Tree 인덱스를 못 타는 조건들](../../sqlite/2026-09-18-btree-index-not-used/index.md)에서 가져왔다.
+같은 11개 케이스의 결론을 나란히 둔다. SQLite 쪽 값은 [B-Tree 인덱스를 못 타는 조건들](../../sql-basics/2026-09-18-btree-index-not-used/index.md)에서 가져왔다.
 
 | 케이스 | SQLite 3.49.1 | Oracle 19c | |
 |---|---|---|---|

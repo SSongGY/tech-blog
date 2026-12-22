@@ -535,6 +535,98 @@ def cmd_sync_titles(args: argparse.Namespace) -> int:
     return 0
 
 
+MD_LINK = re.compile(r"(?P<head>\]\()(?P<target>[^)\s#]+)(?P<tail>[^)]*\))")
+
+
+def cmd_recategorize(args: argparse.Namespace) -> int:
+    """글을 같은 카테고리의 다른 하위 분류로 옮기고, 경로가 적힌 자리를 모두 맞춘다.
+
+    폴더만 옮기면 그 글을 가리키던 링크와 그 글이 걸어 둔 링크가 양쪽 다 끊긴다.
+    옮기기 전 위치로 링크를 풀어 실제 파일을 찾은 뒤, 옮긴 위치에서 다시 상대경로로 적는다.
+    """
+    moves: dict[Path, Path] = {}
+    for item in args.post:
+        old = Path(item).resolve()
+        if not (old / "index.md").exists():
+            raise SystemExit(f"글 폴더가 아니다: {item}")
+        new = POSTS_DIR / old.relative_to(POSTS_DIR).parts[0] / args.to / old.name
+        if new.exists():
+            raise SystemExit(f"옮길 자리에 이미 있다: {new.relative_to(ROOT)}")
+        moves[old] = new
+
+    def moved(path: Path) -> Path:
+        for old, new in moves.items():
+            if path == old or old in path.parents:
+                return new / path.relative_to(old)
+        return path
+
+    # 링크는 옮기기 전 위치를 기준으로 풀어야 하므로 새 내용을 먼저 다 만든다
+    patched: dict[Path, str] = {}
+    links = 0
+    for path in sorted(POSTS_DIR.rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+
+        def relink_one(match: re.Match) -> str:
+            nonlocal links
+            target = match["target"]
+            if "://" in target or target.startswith("mailto:"):
+                return match.group(0)
+            full = Path(os.path.normpath(path.parent / target))
+            if not full.exists() or (moved(full) == full and moved(path) == path):
+                return match.group(0)
+            rel = os.path.relpath(moved(full), moved(path).parent).replace(os.sep, "/")
+            rel += "/" if target.endswith("/") else ""
+            if rel == target:
+                return match.group(0)
+            links += 1
+            return match["head"] + rel + match["tail"]
+
+        after = MD_LINK.sub(relink_one, text)
+        if path.name == "index.md" and path.parent in moves:
+            front = FRONTMATTER.match(after).group(0)
+            if re.search(r"^subcategory:", front, re.MULTILINE):
+                fixed = re.sub(r"^subcategory:.*$", f"subcategory: {args.to}", front,
+                               flags=re.MULTILINE)
+            else:
+                fixed = re.sub(r"^(categories:.*)$", rf"\1\nsubcategory: {args.to}", front,
+                               count=1, flags=re.MULTILINE)
+            after = fixed + after[len(front):]
+        if after != text:
+            patched[moved(path)] = after
+
+    topic_ids = set()
+    for old, new in moves.items():
+        front = FRONTMATTER.match((old / "index.md").read_text(encoding="utf-8")).group(0)
+        topic = re.search(r"^topic_id:\s*(\S+)", front, re.MULTILINE)
+        if topic:
+            topic_ids.add(topic.group(1))
+        new.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "mv", str(old), str(new)], cwd=ROOT, check=True)
+        record = new / "code" / OUTPUT_NAME
+        if record.exists():  # 머리말의 글 위치만 새 자리로 바꾼다. 결과는 그대로다
+            text = record.read_text(encoding="utf-8")
+            record.write_text(text.replace(str(old.relative_to(ROOT)),
+                                           str(new.relative_to(ROOT)), 1), encoding="utf-8")
+    for path, text in patched.items():
+        path.write_text(text, encoding="utf-8")
+
+    backlog = ROOT / "topics" / "backlog.yaml"
+    blocks = re.split(r"(?m)^(?=  - id: )", backlog.read_text(encoding="utf-8"))
+    for i, block in enumerate(blocks):
+        head = re.match(r"  - id: (\S+)", block)
+        if not head or head.group(1) not in topic_ids:
+            continue
+        if re.search(r"(?m)^    subcategory:", block):
+            blocks[i] = re.sub(r"(?m)^    subcategory:.*$", f"    subcategory: {args.to}", block)
+        else:
+            blocks[i] = re.sub(r"(?m)^(    category:.*)$", rf"\1\n    subcategory: {args.to}",
+                               block, count=1)
+    backlog.write_text("".join(blocks), encoding="utf-8")
+
+    print(f"글 {len(moves)}편을 {args.to} 로 옮기고 링크 {links}곳을 맞췄다. 이어서 relink, index 를 돌린다.")
+    return 0
+
+
 def post_dir_for(topic: dict, day: dt.date, slug: str) -> Path:
     """글이 들어갈 경로를 만든다.
 
@@ -3010,6 +3102,11 @@ def main() -> int:
     p_titles = sub.add_parser("sync-titles", help="고친 글 제목을 백로그·발행 목록·링크에 맞춘다")
     p_titles.add_argument("--base", default="HEAD", help="옛 제목을 읽을 git 시점 (기본 HEAD)")
     p_titles.set_defaults(func=cmd_sync_titles)
+
+    p_recat = sub.add_parser("recategorize", help="글을 다른 하위 분류로 옮기고 링크를 맞춘다")
+    p_recat.add_argument("post", nargs="+", help="글 폴더 경로")
+    p_recat.add_argument("--to", required=True, help="옮길 subcategory")
+    p_recat.set_defaults(func=cmd_recategorize)
 
     p_new = sub.add_parser("new", help="글 폴더 스캐폴딩")
     p_new.add_argument("topic_id")

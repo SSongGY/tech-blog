@@ -15,7 +15,7 @@ verified: true
 
 > **실행 검증 없음.** 개념 문제이므로 Berenson 외(1995) 원 논문과 PostgreSQL 16 공식 문서만
 > 근거로 정리했다. 이상 현상을 SQLite로 실제 재현한 결과는
-> [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sqlite/2026-09-21-isolation-level-anomalies/index.md)에 있다.
+> [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md)에 있다.
 
 기출문제에서 트랜잭션 격리 수준에 대해 두 가지를 묻는다. 격리 수준 4가지가 무엇인지,
 그리고 수준에 따라 어떤 이상 현상이 생길 수 있는지다. 네 이름과 더티 리드(커밋 전 값을
@@ -170,7 +170,7 @@ Berenson 외 Table 4에서 표준 4단계와 스냅숏 격리 행을 옮겼다. 
 
 > 개념 정리: [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md)
 >
-> 개념 정리: [MVCC는 왜 읽기 잠금을 없앴고 무엇을 대가로 치르는가 — SQLite WAL로 잰 비용](../../../Database/2026-09-28-mvcc-wal-long-reader-cost/index.md)
+> 개념 정리: [MVCC는 왜 읽기 잠금을 없앴고 무엇을 대가로 치르는가 — SQLite WAL로 잰 비용](../../../Database/sql-basics/2026-09-28-mvcc-wal-long-reader-cost/index.md)
 
 끝
 

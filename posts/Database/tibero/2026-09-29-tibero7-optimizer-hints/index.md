@@ -18,7 +18,7 @@ topic_id: tb-007
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`optimizer-hint`)
-> - [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](../../2026-10-07-optimizer-hint-three-checks/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](../../sql-basics/2026-10-07-optimizer-hint-three-checks/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 > **실행 검증 없음.** 이 글은 **Tibero 7.2.6 공개 매뉴얼**의 설명만 근거로 정리했다.

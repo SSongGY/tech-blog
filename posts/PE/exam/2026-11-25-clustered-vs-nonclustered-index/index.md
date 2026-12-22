@@ -168,7 +168,7 @@ PostgreSQL의 인덱스 전용 스캔은 행 가시성 정보가 힙에만 있�
 >
 > 관련 글: [커버링 인덱스 — 표를 찾아가지 않고 인덱스만 읽어 빨라지는 이유](../../../Database/sql-basics/2026-10-14-covering-index-no-table-lookup/index.md)
 >
-> 관련 글: [UUID v4와 v7을 기본키로 쓸 때의 차이 — 인덱스 공간과 커밋당 쓰는 페이지 수](../../../Database/sqlite/2026-11-06-uuid-v4-v7-primary-key-btree/index.md)
+> 관련 글: [UUID v4와 v7을 기본키로 쓸 때의 차이 — 인덱스 공간과 커밋당 쓰는 페이지 수](../../../Database/sql-basics/2026-11-06-uuid-v4-v7-primary-key-btree/index.md)
 
 끝
 

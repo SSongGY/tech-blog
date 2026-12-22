@@ -155,4 +155,4 @@ API에서 스노플레이크를 늘 문자열로 돌려준다고 적는 이유�
 - [Discord Developer Docs — Reference: Snowflakes](https://docs.discord.com/developers/reference) — 42비트 시각 표기, 2015 기준 시각, HTTP API에서 문자열로 주는 이유
 - [RFC 9562 — UUID Version 7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7) — 비교 대상인 시간순 UUID
 - [Python Tutorial — Floating-Point Arithmetic: Representation Error](https://docs.python.org/3/tutorial/floatingpoint.html#representation-error) — 배정밀도 실수의 53비트 정밀도
-- 같은 저장소: [UUID v4와 v7을 기본키로 넣으면](../../../Database/sqlite/2026-11-06-uuid-v4-v7-primary-key-btree/index.md)
+- 같은 저장소: [UUID v4와 v7을 기본키로 넣으면](../../../Database/sql-basics/2026-11-06-uuid-v4-v7-primary-key-btree/index.md)

@@ -25,7 +25,7 @@ topic_id: db-060
 같은 일이 다시 나왔을 때 원인을 처음부터 다시 찾게 된다.
 
 > NULL이 비교·집계·`GROUP BY`·`DISTINCT`에서 각각 어떻게 세어지는지는
-> [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](../../2026-10-03-null-index-group-unique-distinct/index.md)에
+> [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](../2026-10-03-null-index-group-unique-distinct/index.md)에
 > 따로 적었다. 이 글은 **인덱스를 타는 모양**만 본다.
 
 ## 개념 — NULL은 "모른다"는 표시다

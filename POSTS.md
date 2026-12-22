@@ -618,7 +618,7 @@
 | 2026-11-07 | [스킵 리스트 — 난수로 높이를 정해 균형을 맞추는 정렬 연결 리스트](posts/Architecture/datastructure/2026-11-07-skip-list-probabilistic-balance/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-07 | [HyperLogLog — 고유 방문자 수를 몇 KB로 세는 원리와 오차](posts/Architecture/datastructure/2026-11-07-hyperloglog-cardinality-error/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-07 | [일관 해싱 — 서버를 하나 더했을 때 옮겨지는 키의 비율](posts/Architecture/datastructure/2026-11-07-consistent-hashing-key-movement/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
-| 2026-11-06 | [UUID v4와 v7을 기본키로 쓸 때의 차이 — 인덱스 공간과 커밋당 쓰는 페이지 수](posts/Database/sqlite/2026-11-06-uuid-v4-v7-primary-key-btree/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
+| 2026-11-06 | [UUID v4와 v7을 기본키로 쓸 때의 차이 — 인덱스 공간과 커밋당 쓰는 페이지 수](posts/Database/sql-basics/2026-11-06-uuid-v4-v7-primary-key-btree/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-06 | [처리율 제한 네 가지 — 토큰 버킷·누출 버킷·고정 창·슬라이딩 창](posts/Backend/rate-limiting/2026-11-06-rate-limiting-four-algorithms/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-06 | [데이터가 늘 때 파이썬 list·bisect·set·dict 의 조회 시간은 어떻게 달라지는가](posts/Performance/algorithm/2026-11-06-python-search-linear-bisect-hash/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-06 | [Node.js 이벤트 루프 단계 — nextTick·Promise·setTimeout·setImmediate 의 실행 순서](posts/Language/node/2026-11-06-nodejs-event-loop-phase-order/index.md) | 중급 | Node.js 24.19.0, Windows 11 | 실행 검증 |
@@ -644,7 +644,7 @@
 | 2026-10-28 | [비밀번호 해시에 bcrypt·argon2를 쓰는 이유](posts/Security/2026-10-28-password-hashing-bcrypt-argon2/index.md) | 중급 | Python 3.13.5, bcrypt 5.0.0, argon2-cffi 25.1.0, Windows 11 | 실행 검증 |
 | 2026-10-27 | [이미 정렬된 데이터를 다시 정렬하면 왜 빠른가 — Timsort가 정렬된 구간을 찾아 쓰는 방식](posts/Performance/algorithm/2026-10-27-timsort-run-detection/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-27 | [서머타임 경계에서 사라지는 시각과 두 번 오는 시각](posts/Backend/datetime/2026-10-27-dst-missing-and-ambiguous-times/index.md) | 중급 | Python 3.13.5, tzdata 2026.5 (IANA 2026e), Windows 11 | 실행 검증 |
-| 2026-10-27 | [커밋 횟수에 따라 적재 시간이 달라지는 이유 — 같은 1만 건을 1회·100회·1만 회로 나눠 커밋하기](posts/Database/sqlite/2026-10-27-commit-batching-and-wal-size/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-10-27 | [커밋 횟수에 따라 적재 시간이 달라지는 이유 — 같은 1만 건을 1회·100회·1만 회로 나눠 커밋하기](posts/Database/sql-basics/2026-10-27-commit-batching-and-wal-size/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-26 | [서버가 죽으면 마지막 로그가 사라지는 이유 — write·flush·fsync 가 각각 보장하는 것](posts/Backend/storage/2026-10-26-write-buffer-flush-fsync/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-26 | [파이썬에서 스레드를 늘리면 빨라지는 작업과 그대로인 작업 — GIL의 영향 실측](posts/Performance/python/2026-10-26-gil-bound-and-unbound-workloads/index.md) | 심화 | Python 3.13.5, Windows 11, 논리 코어 20개 | 실행 검증 |
 | 2026-10-26 | [캐시 크기를 두 배로 늘리면 적중률은 얼마나 오르는가](posts/Performance/caching/2026-10-26-cache-size-hit-ratio-curve/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
@@ -662,24 +662,24 @@
 | 2026-10-15 | [p99 응답시간이 평균보다 훨씬 긴 이유 — 서버 이용률과 처리 시간의 흔들림](posts/Performance/2026-10-15-p99-queueing-theory-utilization/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-15 | [캐시가 만료되는 순간 원본에 요청이 몰리는 현상(캐시 스탬피드)을 막는 세 가지 방법](posts/Backend/2026-10-15-cache-stampede-three-strategies/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-14 | [커넥션 풀은 왜 크게 잡을수록 느려지는가](posts/Backend/2026-10-14-connection-pool-size-littles-law/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-10-13 | [파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용](posts/Database/2026-10-13-partition-pruning-global-index-cost/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-10-13 | [파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용](posts/Database/sql-basics/2026-10-13-partition-pruning-global-index-cost/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-13 | [낙관적 잠금과 비관적 잠금 — 충돌이 잦아질 때 처리 시간과 재시도가 어떻게 달라지는가](posts/Backend/2026-10-13-optimistic-vs-pessimistic-locking-crossover/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-12 | [HTTP Keep-Alive를 켜면 연결 수와 걸리는 시간이 얼마나 달라지는가](posts/Backend/2026-10-12-http-keep-alive-connection-count/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-08 | [서킷 브레이커의 3상태는 각각 어떤 장애를 막는가](posts/Backend/2026-10-08-circuit-breaker-three-states/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-10-07 | [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](posts/Database/2026-10-07-optimizer-hint-three-checks/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-10-07 | [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](posts/Database/sql-basics/2026-10-07-optimizer-hint-three-checks/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-06 | [재시도 간격을 늘려도 요청이 한꺼번에 몰리는 이유 — 지수 백오프와 지터](posts/Backend/2026-10-06-retry-backoff-jitter/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-06 | [멱등키(Idempotency Key)로 중복 결제를 막는 설계](posts/Backend/2026-10-06-idempotency-key-duplicate-payment/index.md) | 중급 | Python 3.13.5, SQLite 3.49.1, Windows 11 | 실행 검증 |
-| 2026-10-03 | [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](posts/Database/2026-10-03-null-index-group-unique-distinct/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-10-02 | [WAL은 왜 데이터 파일보다 먼저 쓰이는가](posts/Database/sqlite/2026-10-02-sqlite-wal-frames-before-data-file/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-10-01 | [N+1 쿼리는 왜 반복해서 생기고 어떻게 잡아내는가](posts/Database/2026-10-01-n-plus-one-query-detection/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-09-30 | [실행계획의 비용(cost)은 무엇을 세는 숫자인가](posts/Database/2026-09-30-optimizer-cost-stale-statistics/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-09-29 | [데드락은 어떻게 만들어지고 SQLite는 누구에게 BUSY를 돌려주는가](posts/Database/2026-09-29-sqlite-deadlock-busy-victim/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-09-29 | [커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용](posts/Database/sqlite/2026-09-29-keyset-vs-offset-crossover/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-09-28 | [MVCC는 왜 읽기 잠금을 없앴고 무엇을 대가로 치르는가 — SQLite WAL로 잰 비용](posts/Database/2026-09-28-mvcc-wal-long-reader-cost/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-09-21 | [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](posts/Database/sqlite/2026-09-21-isolation-level-anomalies/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
+| 2026-10-03 | [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](posts/Database/sql-basics/2026-10-03-null-index-group-unique-distinct/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-10-02 | [WAL은 왜 데이터 파일보다 먼저 쓰이는가](posts/Database/sql-basics/2026-10-02-sqlite-wal-frames-before-data-file/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-10-01 | [N+1 쿼리는 왜 반복해서 생기고 어떻게 잡아내는가](posts/Database/sql-basics/2026-10-01-n-plus-one-query-detection/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-09-30 | [실행계획의 비용(cost)은 무엇을 세는 숫자인가](posts/Database/sql-basics/2026-09-30-optimizer-cost-stale-statistics/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-09-29 | [데드락은 어떻게 만들어지고 SQLite는 누구에게 BUSY를 돌려주는가](posts/Database/sql-basics/2026-09-29-sqlite-deadlock-busy-victim/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-09-29 | [커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용](posts/Database/sql-basics/2026-09-29-keyset-vs-offset-crossover/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-09-28 | [MVCC는 왜 읽기 잠금을 없앴고 무엇을 대가로 치르는가 — SQLite WAL로 잰 비용](posts/Database/sql-basics/2026-09-28-mvcc-wal-long-reader-cost/index.md) | 심화 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-09-21 | [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](posts/Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [git bisect로 버그가 들어온 커밋을 자동으로 찾기](posts/Tooling/git/2026-09-18-git-bisect-run-automation/index.md) | 중급 | git 2.54.0.windows.1, Python 3.13.5 | 실행 검증 |
-| 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sqlite/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
-| 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
+| 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sql-basics/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
+| 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
 ## 기출문제 (exam) — 200편
 
@@ -1140,12 +1140,12 @@
 
 **`deadlock`**
 
-- [데드락은 어떻게 만들어지고 SQLite는 누구에게 BUSY를 돌려주는가](posts/Database/2026-09-29-sqlite-deadlock-busy-victim/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+- [데드락은 어떻게 만들어지고 SQLite는 누구에게 BUSY를 돌려주는가](posts/Database/sql-basics/2026-09-29-sqlite-deadlock-busy-victim/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [교착상태 4조건과 해결 기법](posts/PE/system/2026-10-12-deadlock-conditions-bankers-algorithm/index.md) — Python 3.13.5, Silberschatz·Galvin·Gagne, Operating System Concepts 10th ed. (2018) Ch.8 슬라이드 (S. Weiss 2020 개정판), Arpaci-Dusseau, Operating Systems: Three Easy Pieces v1.20 Ch.32
 
 **`explain-plan`**
 
-- [실행계획의 비용(cost)은 무엇을 세는 숫자인가](posts/Database/2026-09-30-optimizer-cost-stale-statistics/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+- [실행계획의 비용(cost)은 무엇을 세는 숫자인가](posts/Database/sql-basics/2026-09-30-optimizer-cost-stale-statistics/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [EXPLAIN QUERY PLAN 읽는 법 — 표를 전부 읽는지 일부만 읽는지 구분하기](posts/Database/sql-basics/2026-10-08-explain-query-plan-reading/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN](posts/Database/tibero/2026-09-30-tibero7-explain-plan-dbms-xplan/index.md) — Tibero 7
 
@@ -1173,7 +1173,7 @@
 **`index-usage`**
 
 - [Oracle 19c 인덱스를 못 타는 조건들 — SQLite와 같은 11가지를 나란히](posts/Database/oracle/2026-12-22-oracle19c-index-not-used/index.md) — Oracle 19c
-- [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5
+- [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5
 
 **`merge`**
 
@@ -1187,10 +1187,10 @@
 
 **`null-semantics`**
 
-- [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](posts/Database/2026-10-03-null-index-group-unique-distinct/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [COALESCE와 NULLIF — NULL을 다루는 두 함수](posts/Database/sql-basics/2026-09-28-coalesce-nullif-null-handling/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [COUNT(*)와 COUNT(컬럼)이 다른 값을 내는 이유](posts/Database/sql-basics/2026-10-02-count-star-vs-column-null/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [NULL 비교 — WHERE 컬럼 = NULL이 한 행도 찾지 못하는 이유](posts/Database/sql-basics/2026-10-02-null-comparison-three-valued-logic/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+- [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](posts/Database/sql-basics/2026-10-03-null-index-group-unique-distinct/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 
 **`numeric-types`**
 
@@ -1199,13 +1199,13 @@
 
 **`optimizer-hint`**
 
-- [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](posts/Database/2026-10-07-optimizer-hint-three-checks/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+- [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](posts/Database/sql-basics/2026-10-07-optimizer-hint-three-checks/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 옵티마이저 힌트 — 쓰는 문법과 적용됐는지 확인하는 방법](posts/Database/tibero/2026-09-29-tibero7-optimizer-hints/index.md) — Tibero 7
 
 **`row-limiting`**
 
 - [LIMIT과 OFFSET — 뒤쪽 페이지로 갈수록 느려지는 이유](posts/Database/sql-basics/2026-09-22-limit-offset-pagination/index.md) — SQLite 3.49.1, Python 3.13.5
-- [커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용](posts/Database/sqlite/2026-09-29-keyset-vs-offset-crossover/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+- [커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용](posts/Database/sql-basics/2026-09-29-keyset-vs-offset-crossover/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 페이징 — ROWNUM이 정렬보다 먼저 붙는 이유와 OFFSET·FETCH](posts/Database/tibero/2026-10-08-tibero7-rownum-paging/index.md) — Tibero 7
 
 **`sequence`**
@@ -1215,12 +1215,12 @@
 
 **`table-partitioning`**
 
-- [파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용](posts/Database/2026-10-13-partition-pruning-global-index-cost/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+- [파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용](posts/Database/sql-basics/2026-10-13-partition-pruning-global-index-cost/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/tibero/2026-09-23-tibero7-partition-table-types/index.md) — Tibero 7
 
 **`transaction-isolation`**
 
-- [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](posts/Database/sqlite/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
+- [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](posts/Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
 - [Tibero 7 트랜잭션 격리 수준 — 지원 범위와 설정](posts/Database/tibero/2026-09-30-tibero7-transaction-isolation/index.md) — Tibero 7
 - [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](posts/PE/database/2026-09-23-acid-and-isolation-levels/index.md) — PostgreSQL 16 문서, Berenson et al., SIGMOD 1995
 - [기출문제 — 트랜잭션 격리 수준 4가지를 업무 사례로 설명하기](posts/PE/exam/2026-12-22-transaction-isolation-levels-case-studies/index.md) — Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, PostgreSQL 16 문서 13.2 Transaction Isolation (2026-12-22 확인), MySQL 8.4 Reference Manual 17.7.2.1 (2026-12-22 확인)

@@ -16,7 +16,7 @@ topic_id: db-048
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`explain-plan`)
-> - [실행계획의 비용(cost)은 무엇을 세는 숫자인가](../../2026-09-30-optimizer-cost-stale-statistics/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [실행계획의 비용(cost)은 무엇을 세는 숫자인가](../2026-09-30-optimizer-cost-stale-statistics/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [Tibero 7 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN](../../tibero/2026-09-30-tibero7-explain-plan-dbms-xplan/index.md) — Tibero 7
 <!-- related:end -->
 

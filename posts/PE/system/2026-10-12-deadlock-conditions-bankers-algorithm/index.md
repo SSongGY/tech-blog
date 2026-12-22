@@ -16,7 +16,7 @@ topic_id: pe-068
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`deadlock`)
-> - [데드락은 어떻게 만들어지고 SQLite는 누구에게 BUSY를 돌려주는가](../../../Database/2026-09-29-sqlite-deadlock-busy-victim/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [데드락은 어떻게 만들어지고 SQLite는 누구에게 BUSY를 돌려주는가](../../../Database/sql-basics/2026-09-29-sqlite-deadlock-busy-victim/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며
@@ -205,7 +205,7 @@ P0의 요청을 그냥 승인했다고 하고 탐지 알고리즘을 두 번 돌
 - **은행원 알고리즘은 쓸 수 있는 곳이 좁다.** 최대 요구량을 미리 알아야 하고, 끝까지 가지 않을 최악을 가정해 요청을 거절한다.
   OSTEP은 이런 회피 방식이 실행할 작업과 필요한 락을 모두 아는 임베디드 시스템 같은 제한된 환경에서만 쓸모 있다고 적는다.
 - **DB는 탐지와 복구를 쓴다.** OSTEP은 많은 DB 시스템이 자원 그래프를 주기적으로 만들어 순환을 찾는다고 적는다. 실제 DB가 희생자를
-  골라 에러를 돌려주는 모습은 [SQLite의 BUSY 반환 글](../../../Database/2026-09-29-sqlite-deadlock-busy-victim/index.md)에서 돌려 봤다.
+  골라 에러를 돌려주는 모습은 [SQLite의 BUSY 반환 글](../../../Database/sql-basics/2026-09-29-sqlite-deadlock-busy-victim/index.md)에서 돌려 봤다.
   응용은 그 에러를 받으면 트랜잭션을 다시 시도하게 짜야 한다.
 - **탐지 주기는 비용과 진단 사이의 선택이다.** 교재는 탐지를 얼마나 자주 돌릴지가 교착 빈도와 롤백할 프로세스 수에 달렸고,
   드물게 돌리면 그래프에 순환이 여럿 생겨 어느 프로세스가 원인인지 가리기 어렵다고 적는다(슬라이드 8.44).

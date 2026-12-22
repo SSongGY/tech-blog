@@ -100,10 +100,9 @@ python scripts/blog.py lint     # 글 규칙 검사
 ```
 posts/
 ├─ Database/
-│  ├─ sql-basics/   ← DB 기본 문법 (track: basics)
+│  ├─ sql-basics/   ← SQLite로 돌린 글 전부 (기본 문법·인덱스·잠금)
 │  ├─ tibero/       ← 제품 시리즈 1순위
 │  ├─ oracle/       ← 제품 시리즈 2순위
-│  ├─ sqlite/2026-09-18-btree-index-not-used/
 │  └─ mariadb/
 ├─ Finance/         ← 주식·재무 (track: finance)
 │  └─ statements/, ratios/, valuation/, market/, disclosure/
@@ -139,7 +138,7 @@ python scripts/blog.py relink                          # 상호 링크 블록 �
 ```markdown
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`transaction-isolation`)
-> - [제목](../../sqlite/2026-09-20-.../index.md) — SQLite 3.49.1
+> - [제목](../../sql-basics/2026-09-20-.../index.md) — SQLite 3.49.1
 <!-- related:end -->
 ```
 

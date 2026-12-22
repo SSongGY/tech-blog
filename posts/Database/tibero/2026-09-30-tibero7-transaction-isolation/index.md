@@ -18,7 +18,7 @@ topic_id: tb-009
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`transaction-isolation`)
-> - [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../sqlite/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../sql-basics/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../../PE/database/2026-09-23-acid-and-isolation-levels/index.md) — PostgreSQL 16 문서, Berenson et al., SIGMOD 1995
 > - [기출문제 — 트랜잭션 격리 수준 4가지를 업무 사례로 설명하기](../../../PE/exam/2026-12-22-transaction-isolation-levels-case-studies/index.md) — Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, PostgreSQL 16 문서 13.2 Transaction Isolation (2026-12-22 확인), MySQL 8.4 Reference Manual 17.7.2.1 (2026-12-22 확인)
 <!-- related:end -->

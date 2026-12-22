@@ -19,7 +19,7 @@ topic_id: tb-016
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`row-limiting`)
 > - [LIMIT과 OFFSET — 뒤쪽 페이지로 갈수록 느려지는 이유](../../sql-basics/2026-09-22-limit-offset-pagination/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용](../../sqlite/2026-09-29-keyset-vs-offset-crossover/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용](../../sql-basics/2026-09-29-keyset-vs-offset-crossover/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 > **실행 검증 없음.** 이 글은 **Tibero 7.2.6 공개 매뉴얼**의 설명과 매뉴얼에 실린 예제만 근거로 정리했다.
@@ -163,7 +163,7 @@ WHERE rn BETWEEN 6 AND 10;
 
 같은 `row-limiting` 키로 SQLite 글 두 편이 있다:
 [LIMIT과 OFFSET](../../sql-basics/2026-09-22-limit-offset-pagination/index.md),
-[커서 기반 페이지네이션이 OFFSET을 이기는 지점](../../sqlite/2026-09-29-keyset-vs-offset-crossover/index.md).
+[커서 기반 페이지네이션이 OFFSET을 이기는 지점](../../sql-basics/2026-09-29-keyset-vs-offset-crossover/index.md).
 
 | | Tibero 7.2.6 (매뉴얼) | SQLite 3.49.1 (실행 확인) |
 |---|---|---|

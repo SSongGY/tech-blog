@@ -590,7 +590,7 @@ PATH에 있으면 실행 검증, 없으면 매뉴얼 근거다.
 ```markdown
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`transaction-isolation`)
-> - [제목](../../sqlite/2026-09-20-.../index.md) — SQLite 3.49.1
+> - [제목](../../sql-basics/2026-09-20-.../index.md) — SQLite 3.49.1
 <!-- related:end -->
 ```
 
@@ -606,7 +606,7 @@ PATH에 있으면 실행 검증, 없으면 매뉴얼 근거다.
 title: "글 제목"
 date: 2026-09-18
 categories: [Database]                          # 최상위 1개
-subcategory: sqlite                             # 제품·도구에 묶인 주제만
+subcategory: sql-basics                         # 아래 표를 본다
 tags: [index, btree, sqlite]                    # 3~6개, 소문자
 description: "한 줄 요약. 검색 결과에 노출되는 문장."
 difficulty: 중급                                 # 입문 | 중급 | 심화
@@ -617,6 +617,19 @@ verified: true                                  # 검증 완료 여부
 topic_id: db-001
 ---
 ```
+
+**Database 글은 `subcategory`를 반드시 적는다.** 무엇으로 돌렸는지로 나눈다.
+
+| `subcategory` | 무엇 |
+|---|---|
+| `sql-basics` | **SQLite로 돌린 글 전부.** 기본 문법뿐 아니라 인덱스·잠금·실행계획도 여기에 둔다 |
+| `tibero` · `oracle` · `mysql` · `postgresql` | 그 제품에서 돌린 글 |
+| `storage-engine` | DB 제품 없이 저장 구조만 다룬 글 |
+
+`sqlite` 분류를 따로 만들지 않는다. SQL 기본 글도 SQLite로 돌리므로 둘로 나누면 같은
+성격의 글이 갈린다. 수행한 DB와 버전은 `environment`가 말해 준다. 이미 쓴 글의 분류를
+바꿀 때는 `python scripts/blog.py recategorize <글 폴더> --to <분류>`를 쓴다. 폴더만
+옮기면 그 글을 가리키던 링크가 끊긴다.
 
 제품 시리즈 글 — `product`, `product_version`이 추가된다:
 

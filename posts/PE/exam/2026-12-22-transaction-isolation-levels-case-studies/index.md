@@ -16,7 +16,7 @@ verified: true
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`transaction-isolation`)
-> - [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sqlite/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [Tibero 7 트랜잭션 격리 수준 — 지원 범위와 설정](../../../Database/tibero/2026-09-30-tibero7-transaction-isolation/index.md) — Tibero 7
 > - [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md) — PostgreSQL 16 문서, Berenson et al., SIGMOD 1995
 <!-- related:end -->
@@ -24,7 +24,7 @@ verified: true
 > **실행 검증 없음.** 사례의 시간 순서표는 Berenson 외(1995)의 이상 현상 정의와 PostgreSQL 16·
 > MySQL 8.4 공식 문서에 적힌 동작을 근거로 구성했다. 사례의 금액·수량은 설명용으로 만든 값이다.
 > 이상 현상을 SQLite로 실제 재현한 결과는
-> [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sqlite/2026-09-21-isolation-level-anomalies/index.md)에 있다.
+> [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](../../../Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md)에 있다.
 
 이번 기출문제는 격리 수준 4가지를 **사례를 들어** 설명하라고 요구한다. 네 이름과 이상 현상
 세 가지를 표로 그리는 데서 멈추면 문항이 요구한 절반만 쓴 것이다. 점수는 **사례마다 두
