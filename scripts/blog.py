@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime as dt
+import itertools
 import json
 import os
 import platform
@@ -820,7 +821,9 @@ def copy_to_clipboard(text: str) -> bool:
 
 
 def find_post(slug: str) -> Path | None:
-    matches = sorted(POSTS_DIR.glob(f"**/*-{slug}/index.md"))
+    # slug 가 같은 글이 있을 때는 날짜까지 붙은 폴더 이름으로 가려 부른다
+    matches = (sorted(POSTS_DIR.glob(f"**/{slug}/index.md"))
+               or sorted(POSTS_DIR.glob(f"**/*-{slug}/index.md")))
     return matches[-1] if matches else None
 
 
@@ -1095,6 +1098,17 @@ def drop_code_links(text: str) -> tuple[str, list[str]]:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)) + "\n", dropped
 
 
+def soften_answer_label(text: str) -> str:
+    """블로그에서는 기출 답안을 "예상 답변"이라고 부른다.
+
+    공식 답안이 아닌데 "기출 답안"이라고 적으면 채점 기준처럼 읽힌다. 문제가 기출인 것은
+    사실이므로 "기출문제에서 …를 묻는다"는 두고, 답을 가리키는 말과 글 제목만 바꾼다.
+    """
+    # "예상 답변: [예상 답변 — 제목]" 처럼 겹치지 않게 앞에 이미 적힌 링크는 제목만 남긴다
+    text = re.sub(r"기출 답안(\*{0,2}): \[기출문제 — ", r"예상 답변\1: [", text)
+    return text.replace("기출 답안", "예상 답변").replace("기출문제 — ", "예상 답변 — ")
+
+
 def cmd_tistory(args: argparse.Namespace) -> int:
     """티스토리 마크다운 에디터에 그대로 붙여넣을 본문을 만든다."""
     source = find_post(args.slug)
@@ -1106,6 +1120,8 @@ def cmd_tistory(args: argparse.Namespace) -> int:
         return 1
     meta, text, figures, dead = prepared
     text, dropped = drop_code_links(unwrap_paragraphs(text))
+    text = soften_answer_label(text)
+    meta = {**meta, "title": soften_answer_label(str(meta["title"]))}
     cdn = args.images == "cdn"
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
@@ -1122,10 +1138,179 @@ def cmd_tistory(args: argparse.Namespace) -> int:
               if copy_to_clipboard(text) else "[주의] 클립보드 도구가 없어 파일만 만들었다.")
     print()
     print_publish_info(meta, "티스토리")
+    category = tistory_category(meta)
+    print(f"블로그 분류: {' > '.join(category) if category else '표에 없다 — TISTORY_CATEGORIES 에 넣는다'}")
     report_figures(source, figures, cdn, out.parent / source.parent.name)
     if not meta.get("verified"):
         print("\n경고: verified=false. 예제 코드 실행 검증이 끝나지 않았다.")
     return 0
+
+
+# --- 티스토리 이관 대장 ------------------------------------------------------
+#
+# 매일 새벽 1시 회차가 4편씩 옮긴다. 기술사 답안 2편과, 서로 다른 분류의 글 2편이다.
+# 답안은 최신 회차부터 써 왔으므로 오래된 글부터 옮기면 올해 시험이 먼저 나간다.
+
+TISTORY_LEDGER_PATH = ROOT / "topics" / "tistory.yaml"
+TISTORY_EXAM_PER_DAY = 2
+TISTORY_OTHER_PER_DAY = 2
+TISTORY_EXAM_CATEGORY = ("정보관리기술사", "예상 답변 만들기")
+
+# 저장소의 (최상위, subcategory) → 블로그의 (상위, 하위) 분류. subcategory 가 표에 없으면
+# "*" 를 쓴다. 블로그에 실제로 있는 분류 이름과 글자까지 같아야 한다.
+TISTORY_CATEGORIES = {
+    "Database": ("Database", {"sql-basics": "SQL 기본", "tibero": "Tibero",
+                              "oracle": "Oracle", "*": "SQLite"}),
+    "Architecture": ("Backend·Architecture", {"datastructure": "자료구조",
+                                              "algorithm": "자료구조", "*": "아키텍처"}),
+    "Backend": ("Backend·Architecture", {"*": "백엔드"}),
+    "Network": ("Backend·Architecture", {"*": "백엔드"}),
+    "Linux": ("Linux·Infra", {"*": "리눅스 명령"}),
+    "Infra": ("Linux·Infra", {"linux": "리눅스 명령", "*": "인프라"}),
+    "Finance": ("Finance", {"statements": "재무제표", "market": "시장",
+                            "valuation": "밸류에이션", "ratios": "비율", "disclosure": "공시"}),
+    "Language": ("개발 일반", {"*": "언어"}),
+    "Performance": ("개발 일반", {"*": "성능"}),
+    "Security": ("개발 일반", {"*": "보안"}),
+    "Tooling": ("개발 일반", {"*": "도구"}),
+    "PE": ("정보관리기술사", {
+        "exam": "예상 답변 만들기", "security": "보안", "software-engineering": "소프트웨어공학",
+        "data-analysis": "데이터 분석", "it-management": "IT 경영", "network": "네트워크",
+        "system": "시스템", "emerging-tech": "신기술", "database": "데이터베이스", "ai": "AI",
+        "computer-architecture": "컴퓨터 구조", "cloud": "클라우드"}),
+}
+
+
+def tistory_category(meta: dict) -> tuple[str, str] | None:
+    parent, children = TISTORY_CATEGORIES.get(str(meta["categories"][0]), ("", {}))
+    child = children.get(str(meta.get("subcategory") or ""), children.get("*"))
+    return (parent, child) if child else None
+
+
+def load_tistory_ledger() -> dict:
+    if not TISTORY_LEDGER_PATH.exists():
+        return {}
+    data = yaml.safe_load(TISTORY_LEDGER_PATH.read_text(encoding="utf-8"))
+    return (data.get("posted") or {}) if isinstance(data, dict) else {}
+
+
+def pick_tistory(waiting: list[tuple[str, tuple[str, str]]],
+                 posted: dict) -> list[tuple[str, tuple[str, str]]]:
+    """오늘 옮길 글. waiting 은 (폴더 이름, 분류)를 오래된 순으로 담는다."""
+    exam = [w for w in waiting if w[1] == TISTORY_EXAM_CATEGORY]
+    concept = [w for w in waiting if w[1][0] == "정보관리기술사" and w not in exam]
+    # 답안을 다 옮기면 같은 기술사 분류의 개념 글이 그 자리를 잇는다
+    chosen = (exam + concept)[:TISTORY_EXAM_PER_DAY]
+
+    # 나머지는 가장 오래 안 올린 상위 분류부터 한 편씩. 한 회차에 같은 분류가 둘 나오지 않는다
+    last: dict[str, str] = {}
+    for entry in posted.values():
+        parent = entry["category"].split(" > ")[0]
+        last[parent] = max(last.get(parent, ""), str(entry["posted_at"]))
+    first_of: dict[str, tuple[str, tuple[str, str]]] = {}
+    for item in waiting:
+        if item[1][0] != "정보관리기술사":
+            first_of.setdefault(item[1][0], item)
+    order = sorted(first_of, key=lambda parent: (last.get(parent, ""), parent))
+    return chosen + [first_of[parent] for parent in order[:TISTORY_OTHER_PER_DAY]]
+
+
+def cmd_tistory_next(args: argparse.Namespace) -> int:
+    """오늘 옮길 글을 고른다. 오늘 이미 옮긴 것이 있으면 남은 편수만 준다."""
+    posted = load_tistory_ledger()
+    tracked = tracked_posts()
+    waiting, paths = [], {}
+    for path in sorted(POSTS_DIR.rglob("index.md"), key=lambda p: p.parent.name):
+        if tracked is not None and path.relative_to(ROOT).as_posix() not in tracked:
+            continue
+        name = path.parent.name
+        front = FRONTMATTER.match(path.read_text(encoding="utf-8"))
+        if name in posted or front is None:
+            continue
+        category = tistory_category(yaml.safe_load(front.group(1)))
+        if category is None:
+            print(f"[주의] 블로그 분류를 모른다: {name}")
+            continue
+        waiting.append((name, category))
+        paths[name] = path
+
+    # 회차가 중간에 끊겨 다시 돌아도 하루 4편을 넘지 않도록, 오늘 것까지 넣고 골라 뺀다
+    today = dt.date.today().isoformat()
+    routine_today = [e for e in posted.values()
+                     if str(e["posted_at"]) == today and e.get("by") == "routine"]
+    exam_done = sum(e["category"].startswith("정보관리기술사") for e in routine_today)
+    other_done = len(routine_today) - exam_done
+    chosen = pick_tistory(waiting, posted)
+    exam = [c for c in chosen if c[1][0] == "정보관리기술사"]
+    other = [c for c in chosen if c not in exam]
+    chosen = (exam[:max(0, TISTORY_EXAM_PER_DAY - exam_done)]
+              + other[:max(0, TISTORY_OTHER_PER_DAY - other_done)])
+
+    print(f"티스토리 이관 — 올림 {len(posted):,}편 / 남음 {len(waiting):,}편, "
+          f"오늘 {len(routine_today)}편 옮김")
+    if not chosen:
+        print("오늘 옮길 글이 없다.")
+        return 0
+    for name, category in chosen:
+        print(f"\n  {name}")
+        print(f"    분류: {' > '.join(category)}")
+        print(f"    원고: {paths[name].relative_to(ROOT).as_posix()}")
+    return 0
+
+
+def cmd_tistory_done(args: argparse.Namespace) -> int:
+    source = find_post(args.slug)
+    if source is None:
+        print(f"posts/**/*-{args.slug}/index.md 를 찾을 수 없다.")
+        return 1
+    posted = load_tistory_ledger()
+    name = source.parent.name
+    if name in posted:
+        print(f"[주의] 이미 적혀 있다: {posted[name]['url']}")
+        return 1
+    meta = yaml.safe_load(FRONTMATTER.match(source.read_text(encoding="utf-8")).group(1))
+    posted[name] = {
+        "url": args.url, "posted_at": dt.date.today().isoformat(),
+        "category": " > ".join(tistory_category(meta) or (str(meta["categories"][0]),)),
+        "by": args.by,
+    }
+    body = yaml.safe_dump({"posted": posted}, allow_unicode=True, sort_keys=False)
+    TISTORY_LEDGER_PATH.write_text(
+        "# 티스토리로 옮긴 글의 대장. blog.py tistory-done 이 적는다. 손으로 고치지 않는다 —\n"
+        "# tistory-next 가 이 파일을 보고 다음 글을 고른다.\n" + body, encoding="utf-8")
+    print(f"적었다: {name} → {args.url} (모두 {len(posted):,}편)")
+    return 0
+
+
+def cmd_tistory_check(args: argparse.Namespace) -> int:
+    """본문의 SQL 블록을 이어 돌려 '실행 결과' 블록과 한 글자까지 같은지 본다 (SQLite 글)."""
+    source = find_post(args.slug)
+    if source is None:
+        print(f"posts/**/*-{args.slug}/index.md 를 찾을 수 없다.")
+        return 1
+    text = source.read_text(encoding="utf-8")
+    sql = "".join(re.findall(r"^```sql\n(.*?)^```$", text, re.S | re.M))
+    want = "".join(re.findall(r"^\*\*실행 결과\*\*\n\n```text\n(.*?)^```$", text, re.S | re.M))
+    if not sql or not want:
+        print("[건너뜀] SQL 블록과 '**실행 결과**' 블록이 짝지어 있지 않다.")
+        return 2
+    try:
+        done = subprocess.run(["sqlite3", "-table", "-nullvalue", "NULL"], timeout=60,
+                              input=sql.encode("utf-8"), stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"[NG] sqlite3 를 돌리지 못했다: {error}")
+        return 1
+    got = done.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+    if got == want:
+        print("[OK] 본문의 SQL 을 차례로 돌린 결과가 '실행 결과' 블록과 같다.")
+        return 0
+    print("[NG] 결과가 다르다. 처음 갈리는 줄:")
+    for mine, theirs in itertools.zip_longest(got.split("\n"), want.split("\n")):
+        if mine != theirs:
+            print(f"  돌린 값: {mine!r}\n  본문   : {theirs!r}")
+            break
+    return 1
 
 
 # --- 네이버 ------------------------------------------------------------------
@@ -3063,6 +3248,20 @@ def main() -> int:
                            help="cdn: 저장소 주소를 넣어 업로드 없이 (기본) / png: 구워서 직접 업로드")
     p_tistory.add_argument("--copy", action="store_true", help="변환본을 클립보드에 담는다")
     p_tistory.set_defaults(func=cmd_tistory)
+
+    p_tn = sub.add_parser("tistory-next", help="오늘 티스토리로 옮길 글 (기술사 2 + 다른 분류 2)")
+    p_tn.set_defaults(func=cmd_tistory_next)
+
+    p_td = sub.add_parser("tistory-done", help="티스토리에 올린 글을 대장에 적는다")
+    p_td.add_argument("slug")
+    p_td.add_argument("--url", required=True, help="올라간 글 주소")
+    p_td.add_argument("--by", choices=("routine", "hand"), default="routine",
+                      help="routine: 새벽 1시 회차 (하루 4편에 센다) / hand: 따로 요청받은 글")
+    p_td.set_defaults(func=cmd_tistory_done)
+
+    p_tc = sub.add_parser("tistory-check", help="본문 SQL 을 돌려 '실행 결과' 블록과 대조 (SQLite)")
+    p_tc.add_argument("slug")
+    p_tc.set_defaults(func=cmd_tistory_check)
 
     p_naver = sub.add_parser("naver", help="네이버용 변환 (마크다운 에디터가 없어 HTML 로)")
     p_naver.add_argument("slug")
