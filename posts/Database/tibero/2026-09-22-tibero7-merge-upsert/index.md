@@ -16,6 +16,11 @@ verified: true
 topic_id: tb-004
 ---
 
+<!-- related:start -->
+> **같은 기능을 다른 환경에서 다룬 글** (`merge`)
+> - [Oracle 19c MERGE 문 — UPDATE의 WHERE에 걸러진 행은 DELETE 판정도 받지 않는다](../../oracle/2026-12-22-oracle19c-merge-upsert/index.md) — Oracle 19c
+<!-- related:end -->
+
 > **실행 검증 완료.** 이 글의 출력은 **Tibero 7.2** 인스턴스에서 실제로 돌려 받은 것이다.
 > 버전은 `SELECT * FROM v$version`으로 확인했고 `PRODUCT_MAJOR 7`, `PRODUCT_MINOR 2`다.
 > 인용한 매뉴얼은 **7.2.6판**이라 인스턴스 버전과 다르니 섞어 읽지 않도록 주의한다.

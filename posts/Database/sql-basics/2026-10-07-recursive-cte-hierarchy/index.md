@@ -16,6 +16,7 @@ topic_id: db-041
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`hierarchical-query`)
+> - [Oracle 19c 계층 질의 — 조건을 WHERE에 두느냐 CONNECT BY에 두느냐](../../oracle/2026-12-22-oracle19c-connect-by-hierarchy/index.md) — Oracle 19c
 > - [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) — Tibero 7
 <!-- related:end -->
 

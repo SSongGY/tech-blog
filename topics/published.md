@@ -872,3 +872,6 @@
 | 2026-12-22 | pe-370 | PE | 온실가스 배출 산정 Scope 1·2·3 — GHG Protocol과 IFRS S2 |
 | 2026-12-22 | pe-371 | PE | 소프트웨어 탄소 집약도(SCI) — ISO/IEC 21031과 그린 소프트웨어 |
 | 2026-12-22 | or-001 | Database | Oracle 19c 시퀀스 — 생성, 캐시, 그리고 값이 튀는 순간 |
+| 2026-12-22 | or-002 | Database | Oracle 19c 계층 질의 — CONNECT BY와 순환 참조 |
+| 2026-12-22 | or-003 | Database | Oracle 19c 분석 함수 — 윈도우 절을 정확히 쓰는 법 |
+| 2026-12-22 | or-004 | Database | Oracle 19c MERGE 문 — UPSERT를 한 문장으로 |

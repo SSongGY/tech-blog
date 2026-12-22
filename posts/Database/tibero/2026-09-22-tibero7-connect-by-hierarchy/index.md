@@ -18,6 +18,7 @@ topic_id: tb-002
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`hierarchical-query`)
+> - [Oracle 19c 계층 질의 — 조건을 WHERE에 두느냐 CONNECT BY에 두느냐](../../oracle/2026-12-22-oracle19c-connect-by-hierarchy/index.md) — Oracle 19c
 > - [재귀 CTE — 조직도를 한 질의로 펴는 법](../../sql-basics/2026-10-07-recursive-cte-hierarchy/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 

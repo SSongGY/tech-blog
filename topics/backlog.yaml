@@ -1250,7 +1250,7 @@ topics:
     difficulty: 중급
     angle: "LEVEL·CONNECT_BY_ISCYCLE·NOCYCLE을 조직도 예제로"
     code: sql
-    status: todo
+    status: done
   - id: or-003
     title: "Oracle 19c 분석 함수 — 윈도우 절을 정확히 쓰는 법"
     category: Database
@@ -1263,7 +1263,7 @@ topics:
     difficulty: 중급
     angle: "ROWS와 RANGE의 차이가 결과를 어떻게 바꾸는지"
     code: sql
-    status: todo
+    status: done
   - id: or-004
     title: "Oracle 19c MERGE 문 — UPSERT를 한 문장으로"
     category: Database
@@ -1276,7 +1276,7 @@ topics:
     difficulty: 중급
     angle: "WHEN MATCHED/NOT MATCHED 조합과 DELETE 절까지"
     code: sql
-    status: todo
+    status: done
   - id: or-005
     title: "Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가"
     category: Database
