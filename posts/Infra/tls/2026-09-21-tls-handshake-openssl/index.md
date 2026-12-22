@@ -39,7 +39,16 @@ echo | openssl s_client -connect www.iana.org:443 -servername www.iana.org -brie
   환경에서는 이걸 빼면 엉뚱한 인증서가 온다
 - `-brief` — 협상 결과만 요약. 인증서 본문(PEM)을 찍지 않는다
 
+협상 결과에 해당하는 줄만 고르면 이렇다.
+
+```bash
+echo | openssl s_client -connect www.iana.org:443 -servername www.iana.org -brief 2>&1 |
+  grep -E 'Protocol version|Ciphersuite|Peer certificate|Verification|Negotiated'
 ```
+
+**실행 결과**
+
+```text
 Protocol version: TLSv1.3
 Ciphersuite: TLS_AES_256_GCM_SHA384
 Peer certificate: CN=www.iana.org
@@ -73,15 +82,17 @@ TLS 1.3은 `ClientHello`에 키 교환 재료(`key_share`)를 미리 실어 보�
 
 ```bash
 echo | openssl s_client -connect www.iana.org:443 -servername www.iana.org -msg 2>&1 |
-  grep -E '^(>>>|<<<).*(Hello|Certificate|Finished|EncryptedExtensions)'
+  grep -E '^(>>>|<<<).*(Hello|Certificate|Finished|EncryptedExtensions|KeyExchange|HelloDone|NewSessionTicket)'
 ```
 
-```
+**실행 결과**
+
+```text
 >>> TLS 1.3, Handshake [length 060b], ClientHello
 <<< TLS 1.3, Handshake [length 04ba], ServerHello
 <<< TLS 1.3, Handshake [length 000a], EncryptedExtensions
 <<< TLS 1.3, Handshake [length 09ab], Certificate
-<<< TLS 1.3, Handshake [length 004f], CertificateVerify
+<<< TLS 1.3, Handshake [length 004e], CertificateVerify
 <<< TLS 1.3, Handshake [length 0034], Finished
 >>> TLS 1.3, Handshake [length 0034], Finished
 ```
@@ -94,10 +105,25 @@ RFC 8446 Figure 1의 순서와 정확히 같다. `-tls1_2`를 붙이면
 `ServerHello`(1,210바이트)보다 크고, TLS 1.2로 내리면 같은 `ClientHello`가 207바이트다.
 왜 이렇게 큰지 키 교환 그룹을 바꿔 가며 재 봤다.
 
+```bash
+host=www.iana.org
+port=443
+
+for group in X25519MLKEM768 X25519 P-256; do
+  size=$(echo | openssl s_client -connect "$host:$port" -servername "$host" \
+           -groups "$group" -msg 2>&1 |
+         grep -m1 'ClientHello' | grep -oE 'length [0-9a-f]{4}' | cut -d' ' -f2)
+  # -msg는 길이를 16진수로 찍으므로 10진수로 바꿔 보여 준다.
+  printf '  %-16s ClientHello 0x%s = %d 바이트\n' "$group" "$size" "$((16#$size))"
+done
 ```
-X25519MLKEM768   ClientHello 0x05d1 = 1489 바이트
-X25519           ClientHello 0x0139 = 313 바이트
-P-256            ClientHello 0x015a = 346 바이트
+
+**실행 결과**
+
+```text
+  X25519MLKEM768   ClientHello 0x05d1 = 1489 바이트
+  X25519           ClientHello 0x0139 = 313 바이트
+  P-256            ClientHello 0x015a = 346 바이트
 ```
 
 기본 협상에서 잡힌 `X25519MLKEM768`은 X25519와 **ML-KEM-768을 합친 하이브리드 그룹**이다.
@@ -116,7 +142,9 @@ echo | openssl s_client -connect www.iana.org:443 -servername www.iana.org 2>&1 
   sed -n '/Certificate chain/,/^---/p' | grep -E '^ [0-9] s:|^   i:|^   v:'
 ```
 
-```
+**실행 결과**
+
+```text
  0 s:CN=www.iana.org
    i:C=US, O=Google Trust Services, CN=WE1
    v:NotBefore: Aug 21 20:51:32 2026 GMT; NotAfter: Nov 19 21:51:30 2026 GMT
@@ -140,17 +168,45 @@ TLS 1.3의 세션 티켓은 **핸드셰이크가 끝난 뒤에** 온다. 그래�
 끊으면 티켓을 받지 못한다. `-sess_out`을 붙여도 파일이 안 생긴다.
 요청을 보내고 연결을 몇 초 유지해야 티켓이 도착한다.
 
+```bash
+host=www.iana.org
+port=443
+ticket=$(mktemp)
+
+python -c "
+import sys, time
+sys.stdout.write('GET / HTTP/1.1\r\nHost: $host\r\nConnection: close\r\n\r\n')
+sys.stdout.flush()
+time.sleep(5)" |
+  openssl s_client -connect "$host:$port" -servername "$host" \
+    -sess_out "$ticket" -quiet >/dev/null 2>&1
 ```
-티켓 저장됨: 1786 바이트
--- 티켓 없이 새로 접속
-SSL handshake has read 3859 bytes and written 1632 bytes
+
+받은 티켓으로 다시 붙어, 티켓 없이 붙었을 때와 바이트 수를 비교한다.
+
+```bash
+echo "  티켓 저장됨: $(wc -c <"$ticket") 바이트"
+echo "  -- 티켓 없이 새로 접속"
+echo | openssl s_client -connect "$host:$port" -servername "$host" 2>&1 |
+  grep -E '^New,|^Reused,|handshake has read'
+echo "  -- 저장한 티켓으로 재접속"
+echo | openssl s_client -connect "$host:$port" -servername "$host" -sess_in "$ticket" 2>&1 |
+  grep -E '^New,|^Reused,|handshake has read'
+```
+
+**실행 결과**
+
+```text
+  티켓 저장됨: 1786 바이트
+  -- 티켓 없이 새로 접속
+SSL handshake has read 3860 bytes and written 1632 bytes
 New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
--- 저장한 티켓으로 재접속
+  -- 저장한 티켓으로 재접속
 SSL handshake has read 1307 bytes and written 1887 bytes
 Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
 ```
 
-받는 바이트는 3,859 → 1,307로 줄었다. 인증서 체인을 다시 안 받기 때문이다.
+받는 바이트는 3,860 → 1,307로 줄었다. 인증서 체인을 다시 안 받기 때문이다.
 그런데 **보내는 바이트는 1,632 → 1,887로 늘었다.** 티켓이 `ClientHello`에 실려 나가서다.
 "세션 재사용은 트래픽을 줄인다"고만 알고 있으면 이 방향은 예상 밖이다.
 업링크가 좁은 회선이나 요금이 상행 트래픽에 붙는 환경에서는 이 증가가 의미를 가진다.
@@ -177,7 +233,7 @@ Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
 - `-msg`는 오간 핸드셰이크 메시지를 순서대로 찍는다. RFC 8446 Figure 1과 대조해 읽으면 된다.
 - TLS 1.3은 1-RTT(왕복 한 번)이고 서버 인증서까지 암호화한다. TLS 1.2는 2-RTT이고 인증서가 평문이다.
 - 기본 협상에서 X25519MLKEM768이 잡히면서 ClientHello가 313 → 1,489바이트로 커졌다.
-- 세션 재사용은 받는 바이트를 3,859 → 1,307로 줄이는 대신 보내는 바이트를 1,632 → 1,887로 늘렸다.
+- 세션 재사용은 받는 바이트를 3,860 → 1,307로 줄이는 대신 보내는 바이트를 1,632 → 1,887로 늘렸다.
 
 ## 참고 자료
 
