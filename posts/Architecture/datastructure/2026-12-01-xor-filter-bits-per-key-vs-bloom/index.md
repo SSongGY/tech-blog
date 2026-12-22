@@ -186,4 +186,4 @@ k를 최적값으로 골랐으므로, 이 차이는 설정이 아니라 구조�
 
 - [Graf, Lemire — Xor Filters: Faster and Smaller Than Bloom and Cuckoo Filters (arXiv:1912.08258v3, 2020-01-27)](https://arxiv.org/abs/1912.08258) — §3 Table 1(배열 크기), Algorithm 1~4(조회·구성·매핑·할당), §3.2(성공 확률, 개수와 XOR로 집합 대신하기), §3.3(9.84비트, xor+), §3.4·그림 2(블룸 1.44·log2(1/ε), Xor 1.23·log2(1/ε)), Algorithm 5(해시), §4.2(구성 속도)
 - [FastFilter/xor_singleheader](https://github.com/FastFilter/xor_singleheader) — 논문이 든 C 구현
-- 같은 저장소: [블룸 필터를 직접 만들어 오탐률 수식과 맞춰 보기](../2026-11-03-bloom-filter-false-positive-rate/index.md), [쿠쿠 필터 — 지울 수 있는 근사 집합과 적재율의 벽](../2026-11-09-cuckoo-filter-deletion-load-factor/index.md)
+- 같은 저장소: [블룸 필터가 없는 값을 있다고 답하는 비율 — 수식과 실측 비교](../2026-11-03-bloom-filter-false-positive-rate/index.md), [쿠쿠 필터 — 넣은 항목을 지울 수 있는 대신 끝까지 채울 수 없는 이유](../2026-11-09-cuckoo-filter-deletion-load-factor/index.md)

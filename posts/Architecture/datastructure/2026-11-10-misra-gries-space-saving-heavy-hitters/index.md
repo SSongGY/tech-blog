@@ -1,5 +1,5 @@
 ---
-title: "Misra-Gries와 Space-Saving — 칸 m개로 상위 빈도 항목 찾기와 오차 상한"
+title: "칸 몇 개만으로 가장 자주 나오는 항목 찾기 — Misra-Gries와 Space-Saving"
 date: 2026-11-10
 categories: [Architecture]
 subcategory: datastructure
@@ -16,12 +16,14 @@ topic_id: gen-034
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`frequency-estimation`)
-> - [Count-Min Sketch — 고정 메모리로 빈도를 세고 과대 추정의 상한을 보장하는 법](../2026-11-08-count-min-sketch-frequency-error-bound/index.md) — Python 3.13.5, Windows 11
+> - [Count-Min Sketch — 정해진 메모리로 횟수를 세고 오차의 상한을 지키는 방법](../2026-11-08-count-min-sketch-frequency-error-bound/index.md) — Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며
 
-로그 수집기에서 "지금 가장 많이 들어오는 URL 상위 20개"를 대시보드에 띄우는 일은 흔하다. 처음에는 URL 을 키로 하는 해시 맵에 횟수를 더하고, 주기마다 정렬해 위에서 20개를 자른다. 그런데 고유 URL 이 쿼리 문자열까지 붙어 수백만 개가 되면 맵이 그만큼 커지고, 정렬도 매번 수백만 개를 한다. 보고 싶은 것은 20개인데 한 번 왔다 간 키 수백만 개를 기억하는 비용을 치르는 셈이다. [Count-Min Sketch](../2026-11-08-count-min-sketch-frequency-error-bound/index.md)는 메모리를 고정하지만 키를 주고 물어야 횟수를 답하는 구조라, 어떤 키가 상위인지는 따로 기억해야 한다. 키 자체를 칸 몇 개에만 두는 방법이 있다.
+이번 글에서는 칸 몇 개만 두고 가장 자주 나오는 항목을 찾는 두 알고리즘, Misra-Gries 와 Space-Saving 을 다룬다.
+
+다음 상황을 가정해 보자. 로그 수집기에 들어오는 요청 가운데 "지금 가장 많이 들어오는 URL 상위 20개"를 현황판에 띄워야 한다. 처음에는 URL 을 키로 하는 해시 맵에 횟수를 더하고, 주기마다 정렬해 위에서 20개를 자른다. 그런데 고유 URL 이 쿼리 문자열까지 붙어 수백만 개가 되면 맵이 그만큼 커지고, 정렬도 매번 수백만 개를 한다. 보고 싶은 것은 20개인데 한 번 왔다 간 키 수백만 개를 기억하는 비용을 치르는 셈이다. [Count-Min Sketch](../2026-11-08-count-min-sketch-frequency-error-bound/index.md)는 메모리를 고정하지만 키를 주고 물어야 횟수를 답하는 구조라, 어떤 키가 상위인지는 따로 기억해야 한다. 키 자체를 칸 몇 개에만 두는 방법이 있다.
 
 ## 개념
 

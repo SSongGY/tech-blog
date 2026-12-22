@@ -1,5 +1,5 @@
 ---
-title: "Count-Min Sketch — 고정 메모리로 빈도를 세고 과대 추정의 상한을 보장하는 법"
+title: "Count-Min Sketch — 정해진 메모리로 횟수를 세고 오차의 상한을 지키는 방법"
 date: 2026-11-08
 categories: [Architecture]
 subcategory: datastructure
@@ -16,12 +16,14 @@ topic_id: gen-029
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`frequency-estimation`)
-> - [Misra-Gries와 Space-Saving — 칸 m개로 상위 빈도 항목 찾기와 오차 상한](../2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) — Python 3.13.5, Windows 11
+> - [칸 몇 개만으로 가장 자주 나오는 항목 찾기 — Misra-Gries와 Space-Saving](../2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) — Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며
 
-API 게이트웨이에서 "지난 한 시간 동안 가장 많이 호출한 클라이언트"를 보여 달라는 요청은 흔하다. 처음에는 클라이언트 ID 를 키로 하는 해시 맵에 횟수를 더한다. 그런데 키가 IP·URL·사용자 조합으로 늘면 고유 키가 수천만 개가 되고, 시간대별로 맵을 따로 두면 그 배수가 된다. 아래 실측에서 고유 키 6만 4천 개짜리 파이썬 `Counter` 하나가 2.5MiB 를 썼다. 정작 보고 싶은 것은 상위 몇십 개의 대략적인 횟수인데, 이를 위해 한 번 왔다 간 키 수만 개까지 정확히 기억하고 있는 셈이다.
+이번 글에서는 정해진 크기의 메모리만 쓰고 항목별 횟수를 추정하는 Count-Min Sketch 를 다룬다. 스케치(sketch)는 자료 전체 대신 들고 있는 작은 요약본을 가리킨다.
+
+다음 상황을 가정해 보자. API 요청이 모두 거쳐 가는 관문 서버를 운영하는데, "지난 한 시간 동안 가장 많이 호출한 클라이언트"를 보여 달라는 요청이 들어온다. 처음에는 클라이언트 ID 를 키로 하는 해시 맵에 횟수를 더한다. 그런데 키가 IP·URL·사용자 조합으로 늘면 고유 키가 수천만 개가 되고, 시간대별로 맵을 따로 두면 그 배수가 된다. 아래 실측에서 고유 키 6만 4천 개짜리 파이썬 `Counter` 하나가 2.5MiB 를 썼다. 정작 보고 싶은 것은 상위 몇십 개의 대략적인 횟수인데, 이를 위해 한 번 왔다 간 키 수만 개까지 정확히 기억하고 있는 셈이다.
 
 ## 개념
 

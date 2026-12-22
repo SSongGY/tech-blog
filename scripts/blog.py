@@ -400,6 +400,62 @@ def cmd_relink(args: argparse.Namespace) -> int:
     return 0
 
 
+TITLE_LINE = re.compile(r'^title:\s*"(.*)"\s*$', re.MULTILINE)
+
+
+def titles_at(base: str) -> dict[str, str]:
+    """git 의 base 시점에 각 글이 달고 있던 제목. 키는 저장소 기준 경로."""
+    result = subprocess.run(
+        ["git", "grep", "-E", "^title:", base, "--", "posts/**/index.md"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True,
+    )
+    found: dict[str, str] = {}
+    for line in result.stdout.splitlines():
+        _, path, rest = line.split(":", 2)
+        match = TITLE_LINE.match(rest)
+        if match:
+            found.setdefault(path, match.group(1))
+    return found
+
+
+def cmd_sync_titles(args: argparse.Namespace) -> int:
+    """글 제목을 고친 뒤, 같은 제목이 적힌 다른 자리를 새 제목으로 맞춘다.
+
+    제목은 백로그·발행 목록·다른 글의 링크·예제 README 에도 적힌다. 손으로 맞추면
+    빠뜨린다. 본문에 우연히 같은 문구가 있을 수 있으므로 제목이 놓이는 모양일 때만 바꾼다.
+    """
+    renamed = {}
+    for path, old in titles_at(args.base).items():
+        full = ROOT / path
+        if not full.exists():
+            continue
+        match = TITLE_LINE.search(full.read_text(encoding="utf-8"))
+        if match and match.group(1) != old:
+            renamed[old] = match.group(1)
+    if not renamed:
+        print("바뀐 제목이 없다.")
+        return 0
+
+    # 한 번에 훑어 치환한다. 차례로 하면 새 제목이 다른 글의 옛 제목일 때 두 번 바뀐다.
+    names = "|".join(re.escape(old) for old in sorted(renamed, key=len, reverse=True))
+    pattern = re.compile(
+        rf'(?P<head>\[|^\s*title:\s*["\']?|\| |^# 예제 코드 — |^# )(?P<old>{names})'
+        rf'(?=\]\(|["\']?\s*$| \|)',
+        re.MULTILINE,
+    )
+    targets = [ROOT / "topics" / "backlog.yaml", ROOT / "topics" / "published.md"]
+    targets += sorted(POSTS_DIR.rglob("index.md")) + sorted(POSTS_DIR.rglob("code/README.md"))
+    changed = 0
+    for path in targets:
+        text = path.read_text(encoding="utf-8")
+        patched = pattern.sub(lambda m: m["head"] + renamed[m["old"]], text)
+        if patched != text:
+            path.write_text(patched, encoding="utf-8")
+            changed += 1
+    print(f"제목 {len(renamed)}개 변경 · 파일 {changed}개를 맞췄다. 이어서 index 를 돌린다.")
+    return 0
+
+
 def post_dir_for(topic: dict, day: dt.date, slug: str) -> Path:
     """글이 들어갈 경로를 만든다.
 
@@ -2707,6 +2763,10 @@ def main() -> int:
 
     p_relink = sub.add_parser("relink", help="같은 feature 글끼리 상호 링크 블록 재생성")
     p_relink.set_defaults(func=cmd_relink)
+
+    p_titles = sub.add_parser("sync-titles", help="고친 글 제목을 백로그·발행 목록·링크에 맞춘다")
+    p_titles.add_argument("--base", default="HEAD", help="옛 제목을 읽을 git 시점 (기본 HEAD)")
+    p_titles.set_defaults(func=cmd_sync_titles)
 
     p_new = sub.add_parser("new", help="글 폴더 스캐폴딩")
     p_new.add_argument("topic_id")

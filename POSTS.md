@@ -602,17 +602,17 @@
 | 2026-11-16 | [Roaring 비트맵 — 배열 컨테이너와 비트맵 컨테이너가 4096에서 갈리는 이유](posts/Architecture/datastructure/2026-11-16-roaring-bitmap-container-switch/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-15 | [Gorilla 시계열 압축 — 타임스탬프 delta-of-delta와 값 XOR 부호화](posts/Architecture/datastructure/2026-11-15-gorilla-time-series-compression/index.md) | 심화 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
 | 2026-11-14 | [가변 길이 정수 인코딩 — varint와 지그재그, 음수 하나가 10바이트가 되는 이유](posts/Architecture/datastructure/2026-11-14-varint-zigzag-encoding/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
-| 2026-11-12 | [rsync의 롤링 체크섬 — 파일 전체를 보내지 않고 바뀐 부분만 보내는 원리](posts/Architecture/architecture/2026-11-12-rsync-rolling-checksum-delta-transfer/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-12 | [rsync가 파일 전체 대신 바뀐 부분만 보내는 원리](posts/Architecture/architecture/2026-11-12-rsync-rolling-checksum-delta-transfer/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-11 | [타이머 휠 — 수만 개의 타임아웃을 정렬 없이 거는 자료구조](posts/Architecture/datastructure/2026-11-11-timing-wheel-hashed-hierarchical/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
-| 2026-11-10 | [Misra-Gries와 Space-Saving — 칸 m개로 상위 빈도 항목 찾기와 오차 상한](posts/Architecture/datastructure/2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-11-09 | [저수지 표본추출 — 길이를 모르는 스트림에서 k개를 고르게 뽑는 Algorithm R과 X](posts/Architecture/datastructure/2026-11-09-reservoir-sampling-algorithm-r-x/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
-| 2026-11-09 | [쿠쿠 필터 — 지울 수 있는 근사 집합과 적재율의 벽](posts/Architecture/datastructure/2026-11-09-cuckoo-filter-deletion-load-factor/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-11-10 | [칸 몇 개만으로 가장 자주 나오는 항목 찾기 — Misra-Gries와 Space-Saving](posts/Architecture/datastructure/2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-11-09 | [저수지 표본추출 — 길이를 모르는 데이터에서 k개를 고르게 뽑는 두 가지 방법](posts/Architecture/datastructure/2026-11-09-reservoir-sampling-algorithm-r-x/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-09 | [쿠쿠 필터 — 넣은 항목을 지울 수 있는 대신 끝까지 채울 수 없는 이유](posts/Architecture/datastructure/2026-11-09-cuckoo-filter-deletion-load-factor/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-08 | [LSM 트리 쓰기 증폭 — 크기 계층 압축과 레벨 압축을 직접 세어 보기](posts/Database/storage-engine/2026-11-08-lsm-compaction-write-amplification/index.md) | 심화 | Python 3.13.5, RocksDB wiki (Leveled-Compaction 2023-11, Universal-Compaction 2023-06) | 실행 검증 |
-| 2026-11-08 | [허프만 부호를 직접 만들어 엔트로피 하한과 zlib에 맞대 보기](posts/Architecture/datastructure/2026-11-08-huffman-code-entropy-vs-zlib/index.md) | 중급 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
-| 2026-11-08 | [Count-Min Sketch — 고정 메모리로 빈도를 세고 과대 추정의 상한을 보장하는 법](posts/Architecture/datastructure/2026-11-08-count-min-sketch-frequency-error-bound/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-11-07 | [스킵 리스트 — 난수로 레벨을 정해 균형을 맞추는 정렬 연결 리스트](posts/Architecture/datastructure/2026-11-07-skip-list-probabilistic-balance/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-08 | [허프만 부호로 데이터를 어디까지 줄일 수 있는가 — 이론상 하한과 zlib 비교](posts/Architecture/datastructure/2026-11-08-huffman-code-entropy-vs-zlib/index.md) | 중급 | Python 3.13.5, zlib 1.3.1 | 실행 검증 |
+| 2026-11-08 | [Count-Min Sketch — 정해진 메모리로 횟수를 세고 오차의 상한을 지키는 방법](posts/Architecture/datastructure/2026-11-08-count-min-sketch-frequency-error-bound/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-11-07 | [스킵 리스트 — 난수로 높이를 정해 균형을 맞추는 정렬 연결 리스트](posts/Architecture/datastructure/2026-11-07-skip-list-probabilistic-balance/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-07 | [HyperLogLog — 고유 방문자 수를 몇 KB로 세는 원리와 오차](posts/Architecture/datastructure/2026-11-07-hyperloglog-cardinality-error/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-11-07 | [일관 해싱 — 노드를 하나 더했을 때 옮겨지는 키의 비율](posts/Architecture/datastructure/2026-11-07-consistent-hashing-key-movement/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
+| 2026-11-07 | [일관 해싱 — 서버를 하나 더했을 때 옮겨지는 키의 비율](posts/Architecture/datastructure/2026-11-07-consistent-hashing-key-movement/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-06 | [UUID v4와 v7을 기본키로 넣으면 — 무작위 키가 B-Tree에 남기는 흔적](posts/Database/sqlite/2026-11-06-uuid-v4-v7-primary-key-btree/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-06 | [처리율 제한 네 가지 — 토큰 버킷·누출 버킷·고정 창·슬라이딩 창](posts/Backend/rate-limiting/2026-11-06-rate-limiting-four-algorithms/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-11-06 | [파이썬 dict 조회가 리스트 탐색을 이기는 지점 — 선형·이진·해시 탐색 실측](posts/Performance/algorithm/2026-11-06-python-search-linear-bisect-hash/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
@@ -625,11 +625,11 @@
 | 2026-11-03 | [대칭키와 공개키의 속도 차이는 몇 배인가 — openssl speed 로 직접 재기](posts/Security/crypto/2026-11-03-openssl-speed-symmetric-vs-public-key/index.md) | 중급 | OpenSSL 3.5.6, GNU bash 5.3.9, GNU Awk 5.4.0 | 실행 검증 |
 | 2026-11-03 | [자바 HashMap 이 연결 리스트를 버리고 트리로 바뀌는 순간 — 그리고 트리가 막지 못하는 것](posts/Language/java/2026-11-03-java-hashmap-treeify-threshold/index.md) | 심화 | Java 1.8.0_491 (HotSpot 25.491-b10), javac 1.8.0_202, Windows 11 | 실행 검증 |
 | 2026-11-03 | [git 은 파일을 어떻게 저장하는가 — blob·tree·commit 을 cat-file 로 뜯어본다](posts/Tooling/git/2026-11-03-git-object-model-blob-tree-commit/index.md) | 중급 | git 2.54.0.windows.1, GNU bash 5.3.9, sha1sum (GNU coreutils) 8.32 | 실행 검증 |
-| 2026-11-03 | [블룸 필터를 직접 만들어 오탐률 수식과 맞춰 보기](posts/Architecture/datastructure/2026-11-03-bloom-filter-false-positive-rate/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-11-03 | [블룸 필터가 없는 값을 있다고 답하는 비율 — 수식과 실측 비교](posts/Architecture/datastructure/2026-11-03-bloom-filter-false-positive-rate/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-11-01 | [인증서 체인을 직접 만들어 보면 검증 실패가 읽힌다](posts/Security/tls/2026-11-01-x509-chain-build-and-verify-failures/index.md) | 중급 | OpenSSL 3.5.6 7 Apr 2026, GNU bash 5.3.9(1)-release (x86_64-pc-cygwin), Windows 11 | 실행 검증 |
 | 2026-10-31 | [플레임 그래프를 제대로 읽는 법 — 폭과 높이가 각각 무엇인가](posts/Tooling/2026-10-31-reading-flame-graphs/index.md) | 심화 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-31 | [0.1 + 0.2 로 끝나지 않는다 — 금액 계산이 실제로 틀어지는 자리](posts/Language/python/2026-10-31-float-money-rounding-decimal/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-10-30 | [모놀리스를 쪼개기 전에 — 커밋 이력에서 경계를 찾아낸다](posts/Architecture/2026-10-30-find-service-boundaries-from-cochange/index.md) | 중급 | Python 3.13.5, git 2.54.0.windows.1 | 실행 검증 |
+| 2026-10-30 | [커밋 이력으로 서비스를 나눌 경계를 찾는 방법](posts/Architecture/2026-10-30-find-service-boundaries-from-cochange/index.md) | 중급 | Python 3.13.5, git 2.54.0.windows.1 | 실행 검증 |
 | 2026-10-30 | [글자가 깨지는 세 가지 경로 — 인코딩·디코딩을 바이트로 따라가기](posts/Language/python/2026-10-30-encoding-decoding-byte-trace/index.md) | 중급 | Python 3.13.5, Unicode 15.1.0 (unicodedata), Windows 11 | 실행 검증 |
 | 2026-10-29 | [사가 패턴에서 보상 트랜잭션이 깨지는 네 지점](posts/Architecture/2026-10-29-saga-compensating-transaction/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-10-29 | [파이썬 딕셔너리는 언제 커지는가 — 리사이즈 지점과 해시 충돌 실측](posts/Language/python/2026-10-29-python-dict-resize-and-hash-collision/index.md) | 중급 | Python 3.13.5 (CPython), Windows 11 | 실행 검증 |
@@ -1113,7 +1113,7 @@
 
 **`consistent-hashing`**
 
-- [일관 해싱 — 노드를 하나 더했을 때 옮겨지는 키의 비율](posts/Architecture/datastructure/2026-11-07-consistent-hashing-key-movement/index.md) — Python 3.13.5
+- [일관 해싱 — 서버를 하나 더했을 때 옮겨지는 키의 비율](posts/Architecture/datastructure/2026-11-07-consistent-hashing-key-movement/index.md) — Python 3.13.5
 - [Jump 일관 해시 — 메모리 없이 키를 버킷에 나누고, 가운데 버킷은 뺄 수 없는 이유](posts/Architecture/datastructure/2026-11-17-jump-consistent-hash/index.md) — Python 3.13.5, Windows 11
 - [랑데부 해싱(HRW) — 노드가 빠질 때 그 노드의 키만 옮겨 가는 이유](posts/Architecture/datastructure/2026-12-04-rendezvous-hashing-hrw-key-movement/index.md) — Python 3.13.5
 
@@ -1146,8 +1146,8 @@
 
 **`frequency-estimation`**
 
-- [Count-Min Sketch — 고정 메모리로 빈도를 세고 과대 추정의 상한을 보장하는 법](posts/Architecture/datastructure/2026-11-08-count-min-sketch-frequency-error-bound/index.md) — Python 3.13.5, Windows 11
-- [Misra-Gries와 Space-Saving — 칸 m개로 상위 빈도 항목 찾기와 오차 상한](posts/Architecture/datastructure/2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) — Python 3.13.5, Windows 11
+- [Count-Min Sketch — 정해진 메모리로 횟수를 세고 오차의 상한을 지키는 방법](posts/Architecture/datastructure/2026-11-08-count-min-sketch-frequency-error-bound/index.md) — Python 3.13.5, Windows 11
+- [칸 몇 개만으로 가장 자주 나오는 항목 찾기 — Misra-Gries와 Space-Saving](posts/Architecture/datastructure/2026-11-10-misra-gries-space-saving-heavy-hitters/index.md) — Python 3.13.5, Windows 11
 
 **`gaps-and-islands`**
 

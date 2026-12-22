@@ -1,5 +1,5 @@
 ---
-title: "쿠쿠 필터 — 지울 수 있는 근사 집합과 적재율의 벽"
+title: "쿠쿠 필터 — 넣은 항목을 지울 수 있는 대신 끝까지 채울 수 없는 이유"
 date: 2026-11-09
 categories: [Architecture]
 subcategory: datastructure
@@ -15,8 +15,10 @@ topic_id: gen-033
 
 ## 들어가며
 
-세션 차단 목록이나 캐시 앞단의 "이 키가 있을 수 있는가" 검사에 블룸 필터를 붙여 쓰다 보면, 언젠가
-**항목을 빼야 하는** 날이 온다. 차단이 풀린 사용자, 만료된 키, 지워진 행이다. 블룸 필터는 비트를
+이번 글에서는 블룸 필터와 달리 넣은 항목을 지울 수 있는 쿠쿠 필터(cuckoo filter)를 다룬다.
+
+다음 상황을 가정해 보자. 로그인 서버에서 차단된 사용자인지를 블룸 필터로 먼저 걸러 왔는데, 차단이 풀린
+사용자를 목록에서 **빼 달라는** 요청이 들어온다. 블룸 필터는 비트를
 내리면 다른 항목이 함께 쓰는 비트까지 내려가므로 지울 수 없다. 그래서 보통은 남은 항목 전체로 필터를
 주기적으로 다시 만든다. 항목이 1,000만 개면 지울 것이 하나여도 1,000만 번 해시를 다시 돌린다.
 
@@ -173,4 +175,4 @@ b=4 기준 적재율 95% 아래로 잡고, 실패하면 더 큰 표로 옮기는
 ## 참고 자료
 
 - [Fan, B., Andersen, D. G., Kaminsky, M., Mitzenmacher, M. D., Cuckoo Filter: Practically Better Than Bloom, CoNEXT 2014](https://www.cs.cmu.edu/~dga/papers/cuckoo-conext2014.pdf) — §3 Algorithm 1~3, §4 Figure 2, §5.1 식 4~7, Table 2
-- [블룸 필터를 직접 만들어 오탐률 수식과 맞춰 보기](../2026-11-03-bloom-filter-false-positive-rate/index.md) — 같은 저장소의 블룸 필터 실측
+- [블룸 필터가 없는 값을 있다고 답하는 비율 — 수식과 실측 비교](../2026-11-03-bloom-filter-false-positive-rate/index.md) — 같은 저장소의 블룸 필터 실측

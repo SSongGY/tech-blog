@@ -112,4 +112,4 @@ Gorilla 는 Facebook 이 모니터링 데이터를 메모리에 두려고 만든
 - [Pelkonen et al., Gorilla: A Fast, Scalable, In-Memory Time Series Database, PVLDB 8(12), 2015](https://www.vldb.org/pvldb/vol8/p1816-teller.pdf) — §4.1 압축 방식과 Figure 2 예시, §4.1.1 시각 범위와 96% 통계, §4.1.2 값 부호화와 51%·30%·19% 통계, Figure 6 블록 크기와 1.37바이트
 - [Python 3.13 — struct](https://docs.python.org/3.13/library/struct.html) — double 을 64비트 정수로 바꾼 `>d`·`>Q` 형식
 - [varint 와 지그재그 부호화](../2026-11-14-varint-zigzag-encoding/index.md) — 같은 저장소에서 작은 정수를 짧게 적는 다른 방식을 다룬 글
-- [허프만 부호를 직접 만들어 엔트로피 하한과 zlib에 맞대 보기](../2026-11-08-huffman-code-entropy-vs-zlib/index.md) — 같은 저장소에서 zlib 의 바탕이 되는 부호를 다룬 글
+- [허프만 부호로 데이터를 어디까지 줄일 수 있는가 — 이론상 하한과 zlib 비교](../2026-11-08-huffman-code-entropy-vs-zlib/index.md) — 같은 저장소에서 zlib 의 바탕이 되는 부호를 다룬 글
