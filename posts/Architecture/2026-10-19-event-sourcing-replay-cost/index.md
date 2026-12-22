@@ -66,24 +66,46 @@ topic_id: arch-002
 
 전체 소스: [`code/`](code/) · 돌린 기록은 [`code/output.txt`](code/output.txt)에 있다.
 
-계좌 20개에 각각 2만 건, 모두 40만 건을 인메모리 SQLite에 넣고 쟀다.
+계좌 20개에 각각 2만 건, 모두 40만 건을 인메모리 SQLite에 넣고 쟀다. 아래 화면에서 `>> `로
+시작하는 줄이 수행한 쿼리이고, 그 아래가 결과다. 한 지점마다 예열 1회를 하고 7회를 재서 가장 짧은
+시간을 썼으므로 같은 쿼리가 여덟 번씩 나간다. 기록은 반복되는 쿼리를 줄여 적는다.
 
 ### 복원 비용은 이벤트 수에 비례한다
 
 ```text
   적용 이벤트 수   복원 시간(ms)   이벤트당(마이크로초)   잔액
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version <= 2500 ORDER BY version
+>> -- 위 문장을 8번 수행
            2,500             3.3                  1.335   250,000
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version <= 5000 ORDER BY version
+>> -- 위 문장을 8번 수행
            5,000             6.5                  1.302   500,000
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version <= 10000 ORDER BY version
+>> -- 위 문장을 4번 수행
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
           10,000            12.8                  1.276   1,000,000
+>> -- 위와 같은 문장을 값만 바꿔 8번 더
           20,000            26.6                  1.330   2,000,000
 ```
+
+복원은 계좌 하나의 이벤트를 순서대로 읽어 하나씩 적용하는 일이고, 지점마다 바뀌는 것은
+`version <=` 뒤의 숫자뿐이다.
 
 이벤트당 비용이 1.28~1.34마이크로초로 거의 움직이지 않는다. 그래서 총 복원 시간이 이벤트 수를
 그대로 따라간다. 여덟 배가 되면 여덟 배다.
 
 ### 스냅샷은 복원을 상수로 만들지 않는다
 
-1만 건마다 스냅샷을 둔 뒤 복원 지점을 옮겨 가며 쟀다.
+1만 건마다 스냅샷을 둔 뒤 복원 지점을 옮겨 가며 쟀다. 스냅샷이 있으면 복원 한 번에 쿼리가 두 개
+나간다. 가장 가까운 스냅샷을 찾는 쿼리와, 그 뒤에 일어난 이벤트만 읽는 쿼리다. 12,500 지점은 이렇다.
+
+```text
+>> SELECT version, state FROM snapshot WHERE aggregate_id = 'acct-000' AND version <= 12500 ORDER BY version DESC LIMIT 1
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version > 10000 AND version <= 12500 ORDER BY version
+          12,500             3.3                         2,500
+```
+
+나머지 지점도 숫자만 바꾼 같은 쿼리다. 네 지점의 결과를 모으면 다음과 같다.
 
 ```text
   복원 지점 버전   복원 시간(ms)   스냅샷 뒤로 적용한 이벤트 수
@@ -104,13 +126,18 @@ topic_id: arch-002
 ### 읽기 모델 재구축은 스냅샷이 줄여 주지 않는다
 
 ```text
+>> SELECT COUNT(*) FROM event_log
+>> SELECT COUNT(*) FROM snapshot
+>> SELECT aggregate_id, event_type, payload FROM event_log ORDER BY seq
+>> -- 위 문장을 8번 수행
   저장소 전체 이벤트  400,000건
   보관 중인 스냅샷    40개
   재구축이 읽은 이벤트 400,000건  (= 전체의 100%)
+  재구축 시간         1,474.6ms
   살아난 계좌 수      20개
 ```
 
-스냅샷 40개가 있어도 읽은 건수가 한 건도 줄지 않는다. 야간 배치가 느려지는 현상이 스냅샷
+재구축 쿼리에는 `WHERE`가 없다. 스냅샷 40개가 있어도 읽은 건수가 한 건도 줄지 않는다. 야간 배치가 느려지는 현상이 스냅샷
 도입 뒤에도 그대로인 이유가 이것이다. 재구축 비용을 줄이려면 스냅샷이 아니라 **투영 단위의
 체크포인트**(어디까지 반영했는지 기록해 두고 그 뒤부터 이어 읽는 것)가 필요하다.
 
@@ -120,14 +147,24 @@ topic_id: arch-002
 v2는 `amount` 정수에 담는다.
 
 ```text
+>> INSERT INTO event_log (seq, aggregate_id, version, event_type, schema_ver, payload) VALUES (400001, 'acct-legacy', 1, 'Deposited', 1, '{"amount_str": "500"}')
+>> INSERT INTO event_log (seq, aggregate_id, version, event_type, schema_ver, payload) VALUES (400002, 'acct-legacy', 2, 'Withdrawn', 1, '{"amount_str": "200"}')
+>> INSERT INTO event_log (seq, aggregate_id, version, event_type, schema_ver, payload) VALUES (400003, 'acct-legacy', 3, 'Deposited', 2, '{"amount": 300}')
+>> COMMIT
+>> SELECT version, schema_ver, payload FROM event_log WHERE aggregate_id = 'acct-legacy' ORDER BY version
   acct-legacy 의 이벤트 (v1 2건 + v2 1건)
     v1  version=1  {"amount_str": "500"}
     v1  version=2  {"amount_str": "200"}
     v2  version=3  {"amount": 300}
 
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   업캐스터 없이 복원: KeyError 'amount' — 옛 이벤트를 해석하지 못한다
+>> SELECT event_type, schema_ver, payload FROM event_log WHERE aggregate_id = 'acct-legacy' AND version <= 3 ORDER BY version
   업캐스터를 끼운 복원: 잔액 600 (500 - 200 + 300 = 600 과 일치)
 ```
+
+업캐스터 없는 복원은 첫 절과 같은 쿼리(`SELECT event_type, payload …`)로 읽는다. 업캐스터를 끼운 쪽은
+어느 버전 형식인지 알아야 하므로 `schema_ver`를 같이 읽는다.
 
 이벤트는 불변이라 v1 레코드는 **지워지지 않는다.** 따라서 v1을 아는 변환 코드도 그 이벤트가
 저장소에 남아 있는 한 계속 유지해야 한다. 스키마를 세 번 바꾸면 업캐스터가 세 개 쌓이고,
@@ -136,7 +173,10 @@ v2는 `amount` 정수에 담는다.
 
 ### 측정의 잡음
 
+첫 절에서 잰 20,000건 복원을 같은 쿼리로 맨 끝에서 한 번 더 쟀다.
+
 ```text
+>> -- 위와 같은 문장을 값만 바꿔 8번 더
   1절의 20,000건 복원을 맨 끝에서 다시 재면  71.2ms
 ```
 
