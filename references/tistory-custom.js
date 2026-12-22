@@ -8,10 +8,11 @@
    자기 코드를 끼워 넣는다. 주석에 그 태그를 적었다가 스크립트가 중간에서 잘렸다.
 
    티스토리는 본문을 HTML 로 바꿔 넣어 줄 뿐이라 목차·복사 버튼 같은 것은
-   본문이 그려진 뒤 스크립트가 붙여야 한다. 하는 일은 세 가지다.
+   본문이 그려진 뒤 스크립트가 붙여야 한다. 하는 일은 네 가지다.
      1. 소제목(h2·h3)이 3개 이상이면 본문 맨 위에 목차를 만든다
      2. 코드블록 오른쪽 위에 복사 버튼을 단다
      3. 표를 감싸 좁은 화면에서 표 안에서만 가로로 밀리게 한다
+     4. 사이드바의 분류 목록을 접고 펴는 트리로 만든다 (모든 화면)
    ================================================================= */
 (function () {
   'use strict';
@@ -100,9 +101,118 @@
     });
   }
 
+  // ----- 사이드바 카테고리 트리 -------------------------------------
+  // 티스토리가 그려 주는 분류 목록에 세 가지를 더한다: 하위 분류를 접고 펴는
+  // 화살표, 접어 둔 상태 기억, 지금 보고 있는 분류 표시.
+  // 목록 자체(ul.tt_category > li > ul.category_list > li > ul.sub_category_list)는
+  // 티스토리가 만든 것을 그대로 쓴다.
+
+  var TREE_STATE_KEY = 'dd-tree-closed';
+
+  function readClosedBranches() {
+    try { return JSON.parse(localStorage.getItem(TREE_STATE_KEY)) || []; } catch (e) { return []; }
+  }
+
+  function writeClosedBranches(keys) {
+    try { localStorage.setItem(TREE_STATE_KEY, JSON.stringify(keys)); } catch (e) { /* 저장이 막힌 브라우저 */ }
+  }
+
+  // 글 수 표시(c_cnt)를 뺀 분류 이름
+  function categoryLabel(link) {
+    var clone = link.cloneNode(true);
+    var count = clone.querySelector('.c_cnt');
+    if (count) count.parentNode.removeChild(count);
+    return clone.textContent.trim();
+  }
+
+  // 분류 화면이면 주소에서, 글 화면이면 제목 위 분류 이름("상위/하위")에서 읽는다
+  function currentCategory() {
+    var path = decodeURIComponent(location.pathname).replace(/\/$/, '');
+    if (path.indexOf('/category') === 0) return { path: path };
+    var badge = document.querySelector('.post-cover .category');
+    return badge ? { label: badge.textContent.trim() } : {};
+  }
+
+  function buildCategoryTree() {
+    var nav = document.querySelector('#aside nav.category');
+    if (!nav) return;
+    nav.classList.add('dd-tree');
+
+    var here = currentCategory();
+    var closed = readClosedBranches();
+
+    function isHere(link, fullLabel) {
+      if (here.path) return decodeURIComponent(link.pathname).replace(/\/$/, '') === here.path;
+      return !!here.label && here.label === fullLabel;
+    }
+
+    function mark(link, on) {
+      link.classList.toggle('dd-active', on);
+      if (on) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+    }
+
+    var allLink = nav.querySelector('a.link_tit');
+    if (allLink) mark(allLink, here.path === '/category');
+
+    Array.prototype.forEach.call(nav.querySelectorAll('.category_list > li'), function (item) {
+      var link = item.querySelector('a.link_item');
+      if (!link) return;
+      var label = categoryLabel(link);
+      var key = link.getAttribute('href');
+      mark(link, isHere(link, label));
+
+      var children = item.querySelector('ul');
+      if (!children) return;
+
+      var holdsHere = false;
+      Array.prototype.forEach.call(children.querySelectorAll('a'), function (sub) {
+        var on = isHere(sub, label + '/' + categoryLabel(sub));
+        mark(sub, on);
+        if (on) holdsHere = true;
+      });
+
+      item.classList.add('dd-branch');
+      var row = link.parentNode;
+      var toggle;
+      if (row.classList.contains('dd-tree-row')) {
+        toggle = row.querySelector('.dd-tree-toggle');
+      } else {
+        row = document.createElement('div');
+        row.className = 'dd-tree-row';
+        item.insertBefore(row, link);
+        row.appendChild(link);
+        toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'dd-tree-toggle';
+        toggle.addEventListener('click', function () {
+          var nowOpen = item.classList.contains('dd-closed');
+          setOpen(nowOpen);
+          var keys = readClosedBranches().filter(function (k) { return k !== key; });
+          if (!nowOpen) keys.push(key);
+          writeClosedBranches(keys);
+        });
+        row.appendChild(toggle);
+      }
+
+      function setOpen(open) {
+        item.classList.toggle('dd-closed', !open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', label + (open ? ' 접기' : ' 펼치기'));
+      }
+
+      // 지금 보고 있는 분류가 들어 있는 가지는 접어 뒀어도 편다
+      setOpen(holdsHere || closed.indexOf(key) === -1);
+    });
+  }
+
+  // 스킨을 손볼 때 콘솔에서 트리를 다시 그려 보는 용도
+  window.ddRebuildCategoryTree = buildCategoryTree;
+
   function enhance() {
+    buildCategoryTree();  // 사이드바는 모든 화면에 있다
+
     var root = document.querySelector('#article-view .contents_style');
-    if (!root) return;  // 글 화면이 아니면 아무것도 하지 않는다
+    if (!root) return;  // 아래는 글 화면에서만 한다
     buildToc(root);
     addCopyButtons(root);
     wrapTables(root);

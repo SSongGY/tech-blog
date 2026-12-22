@@ -248,4 +248,169 @@
   margin: 0;
 }
 
+/* ----- 왼쪽 카테고리 트리 ------------------------------------------
+   사이드바를 왼쪽에 두는 것은 스킨 설정(사이드바 위치)이 한다. 여기서는 분류
+   목록의 모양과, 본문을 내려도 사이드바가 따라오게 하는 것만 맡는다.
+
+   치수는 문서형 사이트들이 공통으로 쓰는 값을 따랐다 (Docusaurus·VitePress 를
+   직접 재 봤다): 한 줄 높이 32px, 안쪽 여백 6px 안팎, 모서리 4~6px, 하위 항목은
+   들여쓰고 왼쪽에 가는 줄, 현재 위치는 포인트 색 글씨와 옅은 배경.
+   'dd-' 클래스는 tistory-custom.js 가 붙인다. */
+
+/* 본문과 따로 스크롤 — 767px 이하에서는 스킨이 사이드바를 서랍으로 바꾸므로 건드리지 않는다 */
+@media screen and (min-width: 768px) {
+  #aside.sidebar {
+    position: sticky;
+    /* 스킨이 위에 80px 을 비워 두는데, 붙은 뒤에는 절반만 남긴다 */
+    top: -40px;
+    max-height: calc(100vh + 40px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  /* 스크롤 막대는 마우스를 올렸을 때만 보인다 */
+  #aside.sidebar:hover {
+    scrollbar-color: #d5d9de transparent;
+  }
+}
+
+#aside .dd-tree {
+  margin-bottom: 40px;
+}
+
+/* '분류 전체보기' — 트리의 머리말로 쓴다 */
+#aside .dd-tree a.link_tit {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0 10px;
+  color: #8a9099;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#aside .dd-tree a.link_tit:hover,
+#aside .dd-tree a.link_tit.dd-active {
+  color: #2d6a4f;
+}
+
+#aside .dd-tree .category_list {
+  padding-top: 0;
+}
+
+#aside .dd-tree .category_list > li {
+  margin: 0 0 2px;
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+#aside .dd-tree .dd-tree-row {
+  display: flex;
+  align-items: center;
+}
+
+#aside .dd-tree a.link_item,
+#aside .dd-tree a.link_sub_item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #333;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+#aside .dd-tree a.link_item:hover,
+#aside .dd-tree a.link_sub_item:hover {
+  background: #f3f5f7;
+  color: #111;
+}
+
+#aside .dd-tree a.dd-active,
+#aside .dd-tree a.dd-active:hover {
+  background: #eef5f1;
+  color: #2d6a4f;
+  font-weight: 700;
+}
+
+/* 하위 분류 — 들여쓰고 왼쪽에 가는 줄 */
+#aside .dd-tree .category_list > li > ul {
+  margin: 2px 0 8px 14px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid #e3e6ea;
+  overflow: visible;
+}
+
+#aside .dd-tree .category_list > li > ul > li {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* 스킨이 하위 항목마다 그리는 짧은 세로줄은 위의 한 줄로 대신한다 */
+#aside .dd-tree .category_list > li > ul > li::before {
+  content: none;
+}
+
+#aside .dd-tree a.link_sub_item {
+  color: #555;
+}
+
+#aside .dd-tree .dd-closed > ul {
+  display: none;
+}
+
+/* 접고 펴는 화살표 — 펼쳤을 때 아래, 접었을 때 오른쪽을 가리킨다 */
+#aside .dd-tree .dd-tree-toggle {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8a9099;
+  cursor: pointer;
+}
+
+#aside .dd-tree .dd-tree-toggle:hover {
+  background: #f3f5f7;
+  color: #333;
+}
+
+#aside .dd-tree .dd-tree-toggle::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px auto 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+#aside .dd-tree .dd-closed > .dd-tree-row .dd-tree-toggle::before {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+
+/* 글 수 — 블로그 설정에서 켜면 이름 오른쪽 끝에 작게 */
+#aside .dd-tree .c_cnt {
+  margin-left: auto;
+  padding-left: 8px;
+  color: #9aa0a6;
+  font-size: 12px;
+  font-weight: 400;
+}
+
 /* ===== Daily Devnote 끝 ===== */
