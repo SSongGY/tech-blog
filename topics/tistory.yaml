@@ -1,0 +1,13 @@
+# 티스토리로 옮긴 글의 대장. blog.py tistory-done 이 적는다. 손으로 고치지 않는다 —
+# tistory-next 가 이 파일을 보고 다음 글을 고른다.
+posted:
+  2026-10-19-event-sourcing-replay-cost:
+    url: https://daily-devnote.tistory.com/1
+    posted_at: '2026-12-22'
+    category: Backend·Architecture > 아키텍처
+    by: hand
+  2026-09-30-sql-string-functions-basics:
+    url: https://daily-devnote.tistory.com/2
+    posted_at: '2026-12-22'
+    category: Database > SQL 기본
+    by: hand

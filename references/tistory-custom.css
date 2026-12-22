@@ -213,7 +213,7 @@
   scroll-margin-top: 24px;
 }
 
-/* 코드 복사 버튼 — 여백은 감싼 상자가 갖고, 버튼은 마우스를 올렸을 때만 보인다 */
+/* 코드 복사 버튼 — 여백은 감싼 상자가 갖는다. 따라 칠 블록이라는 표시이므로 늘 보인다 */
 #article-view .contents_style .dd-code {
   position: relative;
   margin: 1.2em 0 1.5em;
@@ -236,20 +236,50 @@
   font-size: 12px;
   line-height: 1.7;
   cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s;
 }
 
-#article-view .contents_style .dd-code:hover .dd-copy,
-#article-view .contents_style .dd-copy:focus {
-  opacity: 1;
+#article-view .contents_style .dd-copy:hover {
+  border-color: #2d6a4f;
+  color: #2d6a4f;
 }
 
-/* 마우스가 없는 기기에서는 올려 볼 수 없으니 늘 보인다 */
-@media (hover: none) {
-  #article-view .contents_style .dd-copy {
-    opacity: 0.85;
-  }
+/* 실행 결과 — 위의 쿼리 블록과 한눈에 갈리게 터미널처럼 어둡게 그린다.
+   제목 줄과 블록이 붙어 상자 하나로 보인다. 복사 버튼은 없다 */
+#article-view .contents_style p.dd-term-title {
+  margin: 1.2em 0 0 !important;
+  padding: 5px 14px !important;
+  border-radius: 6px 6px 0 0;
+  background: #343a43;
+  color: #c3cad3;
+  font-size: 12.5px !important;
+  line-height: 1.7 !important;
+}
+
+#article-view .contents_style p.dd-term-title b,
+#article-view .contents_style p.dd-term-title strong {
+  color: inherit;
+  font-weight: 600;
+}
+
+#article-view .contents_style pre.dd-term {
+  margin: 0 0 1.5em !important;
+  border-color: #1f242b;
+  border-radius: 0 0 6px 6px;
+  background: #1f242b !important;
+}
+
+#article-view .contents_style pre.dd-term code {
+  border: 0 !important;
+  background: #1f242b !important;
+  color: #dbe1e8 !important;
+}
+
+/* 결과 표에 코드 강조색이 섞이면 터미널 화면으로 안 보인다 */
+#article-view .contents_style pre.dd-term code span {
+  color: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  background: none !important;
 }
 
 /* 넓은 표 — 좁은 화면에서 글 전체가 아니라 표 안에서만 가로로 밀린다 */

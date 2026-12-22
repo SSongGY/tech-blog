@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1070편** · 갱신 2026-12-22
+총 **1071편** · 갱신 2026-12-22
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -652,7 +652,7 @@
 | 2026-10-23 | [파이썬 제너레이터는 메모리를 얼마나 아끼고 언제 느려지는가 — tracemalloc 으로 재기](posts/Performance/python/2026-10-23-generator-memory-tracemalloc/index.md) | 중급 | Python 3.13.5, CPython 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-23 | [압축 알고리즘 고르기 — gzip·bzip2·lzma 를 같은 데이터로 대조](posts/Performance/compression/2026-10-23-compression-gzip-bzip2-lzma/index.md) | 중급 | Python 3.13.5, zlib 1.3.1, Windows 11 | 실행 검증 |
 | 2026-10-21 | [Java 8 GC 로그에서 할당률과 승격률을 구해 다음 Full GC까지 남은 시간을 계산하는 방법](posts/Performance/java/2026-10-21-java8-gc-log-allocation-promotion-rate/index.md) | 심화 | Java 1.8.0_491 (HotSpot 25.491-b10), javac 1.8.0_202, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-10-19 | [이벤트 소싱에서 복원 비용이 늘어나는 지점](posts/Architecture/2026-10-19-event-sourcing-replay-cost/index.md) | 심화 | Python 3.13.5, SQLite 3.49.1, Windows 11 | 실행 검증 |
+| 2026-10-19 | [이벤트 소싱에서 복원 비용이 늘어나는 지점](posts/Architecture/2026-10-19-event-sourcing-replay-cost/index.md) | 심화 | SQLite 3.55.0, Windows 11 | 실행 검증 |
 | 2026-10-17 | [주문은 저장됐는데 이벤트가 사라지는 이유 — 아웃박스 패턴으로 되살리는 방법](posts/Backend/kafka/2026-10-17-outbox-pattern-dual-write-loss/index.md) | 심화 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-10-16 | [SQL 인젝션은 이스케이프가 아니라 바인딩으로 막는다](posts/Security/2026-10-16-sql-injection-binding-not-escaping/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-10-16 | [git rebase와 merge가 만드는 히스토리의 차이](posts/Tooling/git/2026-10-16-git-rebase-merge-history/index.md) | 입문 | git 2.54.0.windows.1 | 실행 검증 |
@@ -681,11 +681,12 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sql-basics/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 200편
+## 기출문제 (exam) — 201편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-22 | [기출문제 — 트랜잭션 격리 수준 4가지를 업무 사례로 설명하기](posts/PE/exam/2026-12-22-transaction-isolation-levels-case-studies/index.md) | 중급 | Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, PostgreSQL 16 문서 13.2 Transaction Isolation (2026-12-22 확인), MySQL 8.4 Reference Manual 17.7.2.1 (2026-12-22 확인) | 문서 근거 |
+| 2026-12-22 | [기출문제 — 운영 중인 애플리케이션의 배포 전략과 테스트 전략](posts/PE/exam/2026-12-22-running-application-deployment-and-testing-strategies/index.md) | 중급 | Kubernetes Deployment 문서 (2026-11-28 수정), Google SRE Workbook (2018), Azure Well-Architected OE:11 (2026-12-18 갱신), Microsoft Engineering Fundamentals Playbook, Shadow Testing (2024-09-17), Istio 1.32 문서, Hodgson, Feature Toggles (2017-10-09) | 문서 근거 |
 | 2026-12-21 | [기출문제 — ESG 경영의 목표와 주요 지표, 이를 지원하는 정보기술](posts/PE/exam/2026-12-21-esg-management-indicators-it/index.md) | 중급 | IFRS S1·S2 (ISSB, 2023-06 발행, 2024-01-01 시행), IFRS S2 GHG 배출 공시 개정 (2025-12, 2027-01-01 시행), GHG Protocol Corporate Standard (2004 개정판), Scope 3 Standard (2011), K-ESG 가이드라인 v1.0 (산업통상자원부, 2021-12-01), IFRS Sustainability Disclosure Taxonomy 2024 (2024-04-30), GSF SCI Specification 1.1.0 · ISO/IEC 21031:2024, ISO/IEC 30134-2:2026 | 문서 근거 |
 | 2026-12-21 | [기출문제 — AI 데이터센터의 저지연·확장 기술과 데이터센터 간 연결(DCI)](posts/PE/exam/2026-12-21-ai-data-center-low-latency-scaling-dci/index.md) | 심화 | NVIDIA DGX SuperPOD Reference Architecture H100 · GB200 (2025-11 갱신), UEC Specification 1.0 (2025-06-11), UALink 200G 1.0 Specification (2025-04-08), OIF-400ZR-03.0 (2024-10-08), RFC 9014 (2021-05), Gangidi et al., RDMA over Ethernet for Distributed AI Training at Meta Scale, SIGCOMM 2024, Gemini Team, Gemini: A Family of Highly Capable Multimodal Models (arXiv 2312.11805, 2023-12) | 문서 근거 |
 | 2026-12-20 | [기출문제 — IT 거버넌스의 구성요소, 효과 측정 지표와 측정 방법론](posts/PE/exam/2026-12-20-it-governance-components-metrics-assessment/index.md) | 중급 | ISO/IEC 38500:2024 (제3판, 2024-02), ISO/IEC 38500:2015 (제2판, 2015-02-15), ISO/IEC 38503:2022 (제1판, 2022-01), COBIT 2019, ITGI Board Briefing on IT Governance 2nd ed. (2003), Van Grembergen, The Balanced Scorecard and IT Governance (2000) | 문서 근거 |

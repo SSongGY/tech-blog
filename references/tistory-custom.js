@@ -10,7 +10,7 @@
    티스토리는 본문을 HTML 로 바꿔 넣어 줄 뿐이라 목차·복사 버튼 같은 것은
    본문이 그려진 뒤 스크립트가 붙여야 한다. 하는 일은 네 가지다.
      1. 소제목(h2·h3)이 3개 이상이면 본문 맨 위에 목차를 만든다
-     2. 코드블록 오른쪽 위에 복사 버튼을 단다
+     2. 코드블록 오른쪽 위에 복사 버튼을 달고, 실행 결과 블록은 터미널 모양으로 바꾼다
      3. 표를 감싸 좁은 화면에서 표 안에서만 가로로 밀리게 한다
      4. 사이드바의 분류 목록을 접고 펴는 트리로 만든다 (모든 화면)
      5. 글 목록의 요약 앞에 붙어 나오는 첫 소제목을 뗀다 (홈·분류 화면)
@@ -72,8 +72,19 @@
     root.insertBefore(box, root.firstChild);
   }
 
+  // "실행 결과" 한 줄 바로 아래의 코드블록을 터미널 모양으로 바꾼다. 티스토리가 코드블록의
+  // 언어 이름을 제 마음대로 추측해 붙이므로 언어로는 결과인지 알 수 없다
+  function markResults(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('p'), function (title) {
+      var pre = title.nextElementSibling;
+      if (title.textContent.trim() !== '실행 결과' || !pre || pre.tagName !== 'PRE') return;
+      title.classList.add('dd-term-title');
+      pre.classList.add('dd-term');
+    });
+  }
+
   function addCopyButtons(root) {
-    Array.prototype.forEach.call(root.querySelectorAll('pre'), function (pre) {
+    Array.prototype.forEach.call(root.querySelectorAll('pre:not(.dd-term)'), function (pre) {
       var wrap = document.createElement('div');
       wrap.className = 'dd-code';
       pre.parentNode.insertBefore(wrap, pre);
@@ -260,6 +271,7 @@
     var root = document.querySelector('#article-view .contents_style');
     if (!root) return;  // 아래는 글 화면에서만 한다
     buildToc(root);
+    markResults(root);
     addCopyButtons(root);
     wrapTables(root);
     addProgressBar(root);
