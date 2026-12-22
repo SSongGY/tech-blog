@@ -2,7 +2,7 @@
 """기술 블로그 운영 CLI.
 
 사용법:
-    python scripts/blog.py pick              # 오늘 쓸 주제 선정 (하루 2편)
+    python scripts/blog.py pick              # 오늘 쓸 주제 선정 (하루 1편)
     python scripts/blog.py new <id> <slug>   # 글 폴더 스캐폴딩
     python scripts/blog.py related [feature] # 같은 기능으로 쓴 글 목록
     python scripts/blog.py relink            # 같은 기능 글끼리 상호 링크 재생성
@@ -65,22 +65,20 @@ DIFFICULTIES = ("입문", "중급", "심화")
 
 TRACKS = ("basics", "product", "pe", "linux", "general")
 
-# 작성 회차는 하루 2편. DB문법 1 + 두 번째 자리 1
-# 두 번째 자리는 기술사 개념(pe)과 그 외 트랙이 하루씩 번갈아 가져간다. 그 외 날에는
-# ROTATING_TRACKS 중 지금까지 가장 적게 쓴 트랙이 쓴다.
-FIXED_TRACKS = {"basics": 1}
+# 작성 회차는 하루 1편. DB문법 → 기술사 개념 → 그 외가 사흘 주기로 돌아간다.
+# 그 외 날에는 ROTATING_TRACKS 중 지금까지 가장 적게 쓴 트랙이 쓴다.
+DAILY_ROTATION = ("basics", "pe", None)  # None 이 그 외 날이다
 ROTATING_TRACKS = ("product", "linux", "general")
-POSTS_PER_DAY = sum(FIXED_TRACKS.values()) + 1
+POSTS_PER_DAY = 1
 
-# 하루 5편 — 기출 2(02·15시에 1편씩) + 작성 2(19시) + 금융 1(21시).
-# 개념 루틴(04시)은 쉰다. 다시 켜면 CONCEPT_RUNS_PER_DAY 를 1로 돌린다.
+# 하루 2편 — 기출 1(02시) + 작성 1(19시).
+# 개념 루틴(04시)과 금융 루틴(21시)은 쉰다. 다시 켜면 아래 숫자를 1로 돌린다.
 # status 의 잔량 계산이 이 숫자를 쓰므로, 스케줄을 바꾸면 여기도 같이 고친다.
 DAILY_RUNS_PER_DAY = 1
 CONCEPT_RUNS_PER_DAY = 0
 CONCEPT_POSTS_PER_DAY = 2 * CONCEPT_RUNS_PER_DAY
-EXAM_RUNS_PER_DAY = 2
-# 금융 회차(21시)는 하루 한 번, 회차당 1편. 트랙 배분과는 무관하다.
-FINANCE_POSTS_PER_DAY = 1
+EXAM_RUNS_PER_DAY = 1
+FINANCE_POSTS_PER_DAY = 0
 
 
 TRACK_LABEL = {
@@ -110,20 +108,19 @@ def count_done(data: dict, track: str) -> int:
 
 
 def daily_plan(data: dict, today: dt.date | None = None) -> dict[str, int]:
-    """오늘의 트랙별 편수를 정한다. 합은 항상 POSTS_PER_DAY(2편)다.
+    """오늘의 트랙별 편수를 정한다. 합은 항상 POSTS_PER_DAY(1편)다.
 
-    DB문법은 고정이고, 두 번째 자리는 기술사 개념과 그 외 트랙이 하루씩 번갈아 쓴다.
+    DB문법, 기술사 개념, 그 외 트랙이 하루씩 돌아가며 쓴다.
     남은 주제가 없는 트랙은 후보에서 빠지므로, 한 트랙이 소진돼도 편수는 줄지 않는다.
     """
     plan = {track: 0 for track in TRACKS}
 
-    for track, count in FIXED_TRACKS.items():
-        plan[track] = min(count, count_todo(data, track))
-
     # 날짜로 가른다. 발행 수로 고르면 글이 가장 많은 pe 차례가 영영 오지 않아
     # 기출 답안에서 나온 개념이 백로그에 쌓이기만 한다
-    if (today or dt.date.today()).toordinal() % 2 == 0 and count_todo(data, "pe"):
-        plan["pe"] = 1
+    turn = (today or dt.date.today()).toordinal() % len(DAILY_ROTATION)
+    track_today = DAILY_ROTATION[turn]
+    if track_today and count_todo(data, track_today):
+        plan[track_today] = 1
 
     slots = POSTS_PER_DAY - sum(plan.values())
     for _ in range(slots):
@@ -131,7 +128,7 @@ def daily_plan(data: dict, today: dt.date | None = None) -> dict[str, int]:
             track for track in ROTATING_TRACKS
             if count_todo(data, track) > plan[track]
         ]
-        if not candidates:  # 고정 트랙에서 남은 자리를 메운다
+        if not candidates:  # 그 외 트랙이 다 떨어지면 남은 트랙에서 메운다
             candidates = [t for t in TRACKS if count_todo(data, t) > plan[t]]
         if not candidates:
             break
@@ -1279,12 +1276,12 @@ def cmd_tistory(args: argparse.Namespace) -> int:
 
 # --- 티스토리 이관 대장 ------------------------------------------------------
 #
-# 매일 새벽 1시 회차가 4편씩 옮긴다. 기술사 답안 2편과, 서로 다른 분류의 글 2편이다.
+# 매일 새벽 1시 회차가 2편씩 옮긴다. 기술사 답안 1편과, 다른 분류의 글 1편이다.
 # 답안은 최신 회차부터 써 왔으므로 오래된 글부터 옮기면 올해 시험이 먼저 나간다.
 
 TISTORY_LEDGER_PATH = ROOT / "topics" / "tistory.yaml"
-TISTORY_EXAM_PER_DAY = 2
-TISTORY_OTHER_PER_DAY = 2
+TISTORY_EXAM_PER_DAY = 1
+TISTORY_OTHER_PER_DAY = 1
 TISTORY_EXAM_CATEGORY = ("정보관리기술사", "예상 답변 만들기")
 
 # 저장소의 (최상위, subcategory) → 블로그의 (상위, 하위) 분류. subcategory 가 표에 없으면
@@ -1365,7 +1362,7 @@ def cmd_tistory_next(args: argparse.Namespace) -> int:
         waiting.append((name, category))
         paths[name] = path
 
-    # 회차가 중간에 끊겨 다시 돌아도 하루 4편을 넘지 않도록, 오늘 것까지 넣고 골라 뺀다
+    # 회차가 중간에 끊겨 다시 돌아도 하루 편수를 넘지 않도록, 오늘 것까지 넣고 골라 뺀다
     today = dt.date.today().isoformat()
     routine_today = [e for e in posted.values()
                      if str(e["posted_at"]) == today and e.get("by") == "routine"]
@@ -1996,15 +1993,17 @@ def cmd_status(args: argparse.Namespace) -> int:
     total_done = core_done + general_done
     ratio = core_done / total_done if total_done else 0.0
 
-    plan = daily_plan(data)
-    # daily_plan 은 한 회차분이다. 개념 루틴이 켜져 있으면 pe 를 더 가져간다.
-    # 두 번째 자리는 날마다 바뀌므로 일수는 오늘 편성으로 어림한 값이다.
-    per_day = {track: need * DAILY_RUNS_PER_DAY for track, need in plan.items()}
+    # 쓸 트랙이 날마다 바뀌므로 한 주기의 편성을 하루 평균으로 낸다.
+    # 개념 루틴이 켜져 있으면 pe 를 더 가져간다.
+    cycle = len(DAILY_ROTATION)
+    plans = [daily_plan(data, dt.date.today() + dt.timedelta(days=i)) for i in range(cycle)]
+    per_day = {track: sum(p[track] for p in plans) * DAILY_RUNS_PER_DAY / cycle
+               for track in TRACKS}
     per_day["pe"] = per_day.get("pe", 0) + CONCEPT_POSTS_PER_DAY
     # finance 는 daily_plan 밖에 있다. 제 루틴이 따로 돈다.
     per_day["finance"] = FINANCE_POSTS_PER_DAY
     total_per_day = sum(per_day.values())
-    print(f"백로그   : 전체 {len(topics)}편 (하루 {total_per_day}편 기준)")
+    print(f"백로그   : 전체 {len(topics)}편 (하루 {total_per_day:g}편 기준, 기출 답안 제외)")
     for status in ("todo", "writing", "blocked", "done"):
         count = by_status.get(status, 0)
         hint = "  ← 무인 회차가 건너뛴다. blog.py blocked" if status == "blocked" and count else ""
@@ -2015,9 +2014,12 @@ def cmd_status(args: argparse.Namespace) -> int:
         remaining = sum(
             1 for t in topics if t["status"] == "todo" and track_of(t) == track
         )
+        if not need:
+            print(f"  {track:8s} todo {remaining:3d}개 · 이번 주기에는 차례가 없다")
+            continue
         flag = "  ← 보충 필요" if remaining <= data["meta"]["low_watermark"] else ""
-        print(f"  {track:8s} todo {remaining:3d}개 · 하루 {need}편 → 약 "
-              f"{remaining // need if need else 0}일분{flag}")
+        print(f"  {track:8s} todo {remaining:3d}개 · 하루 {need:.1f}편 → 약 "
+              f"{round(remaining / need)}일분{flag}")
 
     print(
         f"\n일반 트랙 비율: core {core_done} / general {general_done} "
@@ -3388,14 +3390,14 @@ def main() -> int:
     p_tistory.add_argument("--copy", action="store_true", help="변환본을 클립보드에 담는다")
     p_tistory.set_defaults(func=cmd_tistory)
 
-    p_tn = sub.add_parser("tistory-next", help="오늘 티스토리로 옮길 글 (기술사 2 + 다른 분류 2)")
+    p_tn = sub.add_parser("tistory-next", help="오늘 티스토리로 옮길 글 (기술사 1 + 다른 분류 1)")
     p_tn.set_defaults(func=cmd_tistory_next)
 
     p_td = sub.add_parser("tistory-done", help="티스토리에 올린 글을 대장에 적는다")
     p_td.add_argument("slug")
     p_td.add_argument("--url", required=True, help="올라간 글 주소")
     p_td.add_argument("--by", choices=("routine", "hand"), default="routine",
-                      help="routine: 새벽 1시 회차 (하루 4편에 센다) / hand: 따로 요청받은 글")
+                      help="routine: 새벽 1시 회차 (하루 2편에 센다) / hand: 따로 요청받은 글")
     p_td.set_defaults(func=cmd_tistory_done)
 
     p_tc = sub.add_parser("tistory-check", help="본문 SQL 을 돌려 '실행 결과' 블록과 대조 (SQLite)")
@@ -3519,7 +3521,7 @@ def main() -> int:
     p_concepts.set_defaults(func=cmd_pick_concepts)
 
     p_finance = sub.add_parser("pick-finance", help="금융 회차가 쓸 주식·재무 주제")
-    p_finance.add_argument("--count", type=int, default=FINANCE_POSTS_PER_DAY)
+    p_finance.add_argument("--count", type=int, default=1)
     p_finance.set_defaults(func=cmd_pick_finance)
 
     p_exam_pick = sub.add_parser("exam-pick", help="다음에 풀 기출문제 (한 회차에 1문제)")

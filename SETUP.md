@@ -55,9 +55,9 @@ python scripts/blog.py lint      # 기존 글이 전부 [OK] 여야 한다
 |---|---|
 | `CLAUDE.md` | 글쓰기 규칙 전부 — 트랙, 톤, 도식, 출처 등급, 기출 답안 형식 |
 | `.claude/commands/blog-daily.md` | 19시 회차 절차 |
-| `.claude/commands/exam-daily.md` | 2시·15시 기출 답안 절차 |
+| `.claude/commands/exam-daily.md` | 2시 기출 답안 절차 |
 | `.claude/commands/concept-daily.md` | 개념 정리 절차 (지금은 쉰다) |
-| `.claude/commands/finance-daily.md` | 21시 주식·재무 절차 |
+| `.claude/commands/finance-daily.md` | 주식·재무 절차 (지금은 쉰다) |
 | `references/naming-conventions.md` | 언어별 변수명 규칙 |
 | `OPERATIONS.md` | 운영 전반 — 구조, 명령어, 발행 절차 |
 
@@ -82,12 +82,11 @@ cp .claude/settings.example.json .claude/settings.json
 작업 프롬프트에 **절대경로가 박혀 있으니 새 PC 경로로 바꿔서** 등록한다.
 
 ```
-01:00  tech-blog-tistory     티스토리로 4편 옮기기
+01:00  tech-blog-tistory     티스토리로 2편 옮기기
 02:00  tech-blog-exam        기출 답안 1편
-15:00  tech-blog-exam        기출 답안 1편
-19:00  tech-blog-daily       2편
-21:00  tech-blog-finance     주식·재무 1편
+19:00  tech-blog-daily       1편
 쉼     tech-blog-concept     개념 정리 (2026-12-22부터 꺼 둠)
+쉼     tech-blog-finance     주식·재무 (2026-12-22부터 꺼 둠)
 매시 30분  tech-blog-healthcheck 멈춘 회차 감시 (9시대엔 하루치 점검)
 ```
 

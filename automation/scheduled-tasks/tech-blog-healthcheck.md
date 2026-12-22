@@ -12,17 +12,17 @@ description: 매시 30분에 멈춘 회차를 찾아 세우고 보류로 빼둔�
 
 **저장소를 고치지 않는다.** 치울 것이 있으면 명령만 알려 준다.
 
-## 점검 대상 — 루틴 4개
+## 점검 대상 — 루틴 3개
 
 | 작업 | 시각 | 편수 |
 |---|---|---|
-| `tech-blog-daily` | 19:00 | 회차당 2편 |
-| `tech-blog-exam` | 02:00 · 15:00 | 회차당 1편 |
-| `tech-blog-finance` | 21:00 | 회차당 1편 (주식·재무, 별도 트랙) |
-| `tech-blog-tistory` | 01:00 | 새 글은 쓰지 않는다. 써 둔 글 4편을 티스토리로 옮긴다 |
+| `tech-blog-daily` | 19:00 | 1편 |
+| `tech-blog-exam` | 02:00 | 1편 |
+| `tech-blog-tistory` | 01:00 | 새 글은 쓰지 않는다. 써 둔 글 2편을 티스토리로 옮긴다 |
 
-**글을 쓰는 회차는 하루 4회, 총 5편.** 기출만 두 번이고 나머지는 한 번씩이다.
-`tech-blog-concept`(04:00)는 사용자가 2026-12-22에 **꺼 두었다.** 꺼져 있는 것이 정상이다.
+**글을 쓰는 회차는 하루 2회, 총 2편.**
+`tech-blog-concept`(04:00)와 `tech-blog-finance`(21:00)는 사용자가 2026-12-22에
+**꺼 두었다.** 꺼져 있는 것이 정상이다.
 저장소: `D:\workspace\claude\tech_blog`
 
 ---
@@ -30,7 +30,7 @@ description: 매시 30분에 멈춘 회차를 찾아 세우고 보류로 빼둔�
 ## 1. 멈춘 회차 찾기 (매시)
 
 `mcp__scheduled-tasks__list_task_runs`를 `tech-blog-daily`, `tech-blog-exam`,
-`tech-blog-finance`, `tech-blog-tistory` **각각에 대해** `limit: 1`로 부른다.
+`tech-blog-tistory` **각각에 대해** `limit: 1`로 부른다.
 
 가장 최근 실행이 `status: running` 이면서 **아래 둘 중 하나라도** 해당하면
 멈춘 것으로 본다.
@@ -154,10 +154,10 @@ python scripts/blog.py recent 3
 
 ## 3. 실행 이력 확인 (오전 9시대)
 
-오전 9시에 보는 시점에서는 **어제 15·19·21시**와 **오늘 1·2시** 회차가
-모두 끝나 있어야 한다. 다섯 회차다.
+오전 9시에 보는 시점에서는 **어제 19시**와 **오늘 1·2시** 회차가
+모두 끝나 있어야 한다. 세 회차다.
 
-`mcp__scheduled-tasks__list_scheduled_tasks`로 위 네 작업의 `enabled`·`nextRunAt`·`lastRunAt`을 본다.
+`mcp__scheduled-tasks__list_scheduled_tasks`로 위 세 작업의 `enabled`·`nextRunAt`·`lastRunAt`을 본다.
 **돌아온 taskId 목록과 `automation/scheduled-tasks/`의 파일 목록이 같은지도 본다.**
 어느 한쪽에만 있으면 보고한다 — 작업을 지웠는데 사본이 남았거나, 사본만 있고
 등록이 안 된 것이다. `tasks-diff`는 파일만 비교해서 이 경우를 잡지 못한다.
@@ -166,9 +166,8 @@ python scripts/blog.py recent 3
 |---|---|
 | 최근 회차가 전부 `succeeded` | 정상. 4번으로 |
 | `status: failed` | **문제.** error 내용과 함께 보고 |
-| `enabled: false` | **문제.** 작업이 꺼져 있다고 보고. 단 `tech-blog-concept`는 꺼져 있는 것이 정상 |
-| `exam` 마지막 실행이 **15시간** 넘게 없음 | **문제.** 하루 2회이므로 한 회차를 빠뜨린 것 |
-| `daily`·`finance`·`tistory` 마지막 실행이 **26시간** 넘게 없음 | **문제.** 하루 1회이므로 그날 회차를 빠뜨린 것 |
+| `enabled: false` | **문제.** 작업이 꺼져 있다고 보고. 단 `tech-blog-concept`·`tech-blog-finance`는 꺼져 있는 것이 정상 |
+| `daily`·`exam`·`tistory` 마지막 실행이 **26시간** 넘게 없음 | **문제.** 하루 1회이므로 그날 회차를 빠뜨린 것 |
 | `nextRunAt`이 **모레 이후** | 확인 필요. 아래 주의를 먼저 읽는다 |
 
 앱이 꺼져 있어 밀린 정도는 문제로 보지 않되, 위 한계를 넘으면 알린다.
@@ -201,16 +200,17 @@ git rev-parse HEAD origin/main
   **직접 맞추지 않는다** — 어느 쪽이 맞는지는 사용자가 정한다
 - 워킹트리에 커밋 안 된 변경이 남아 있으면 **문제**
 - `HEAD`와 `origin/main` 해시가 다르면 **푸시가 안 된 것.** 문제로 보고
-- 최근 24시간 글이 **5편보다 적으면** 그 사실과 회차별 편수를 보고
+- 최근 24시간 글이 **2편보다 적으면** 그 사실과 회차별 편수를 보고
 - 트랙별 `todo` 잔량이 `low_watermark`(10) 이하인 트랙이 있으면 알려준다.
-  **`basics`·`linux`·`finance`를 특히 본다** — 이 둘은 기출 회차가 채워 주지 않아 먼저 마른다
+  **`basics`·`linux`를 특히 본다** — 이 둘은 기출 회차가 채워 주지 않아 먼저 마른다.
+  `finance`는 회차가 쉬므로 0개여도 문제가 아니다
 - `exam-status`에 `skipped`가 늘었으면 어느 문제를 왜 건너뛰었는지 알려준다
 - `verification: manual-only` 글이 쌓여 있으면 편수를 알려준다
 
 ## 5. 보고 (오전 9시대)
 
 **문제가 없으면 한 줄로 끝낸다.**
-예: `정상 — 어제 15·19·21시와 오늘 1·2시 회차 모두 완료, 5편, lint 통과, 푸시됨`
+예: `정상 — 어제 19시와 오늘 1·2시 회차 모두 완료, 2편, lint 통과, 푸시됨`
 
 여기에 쓴 글 제목만 덧붙인다. 사용자가 무엇이 쌓였는지 알 수 있게.
 

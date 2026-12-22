@@ -6,10 +6,10 @@
 
 | 파일 | taskId | cron | 하는 일 |
 |---|---|---|---|
-| `tech-blog-daily.md` | `tech-blog-daily` | `0 19 * * *` | 기술 글 2편 |
-| `tech-blog-exam.md` | `tech-blog-exam` | `0 2,15 * * *` | 기출 답안, 회차당 1편 |
-| `tech-blog-finance.md` | `tech-blog-finance` | `0 21 * * *` | 주식·재무 1편 |
-| `tech-blog-tistory.md` | `tech-blog-tistory` | `48 0 * * *` | 써 둔 글 4편을 티스토리로 옮긴다 (01시에 뜬다) |
+| `tech-blog-daily.md` | `tech-blog-daily` | `0 19 * * *` | 기술 글 1편 |
+| `tech-blog-exam.md` | `tech-blog-exam` | `0 2 * * *` | 기출 답안 1편 |
+| `tech-blog-finance.md` | `tech-blog-finance` | `0 21 * * *` | **꺼 둠** (2026-12-22). 주식·재무 1편 |
+| `tech-blog-tistory.md` | `tech-blog-tistory` | `48 0 * * *` | 써 둔 글 2편을 티스토리로 옮긴다 (01시에 뜬다) |
 | `tech-blog-healthcheck.md` | `tech-blog-healthcheck` | `30 * * * *` | 점검만. 저장소 수정 금지 |
 | `tech-blog-concept.md` | `tech-blog-concept` | `0 4 * * *` | **꺼 둠** (2026-12-22). 개념 글 2편 |
 
@@ -63,6 +63,6 @@ done
 
 **네 작업이 같은 저장소에 쓴다.** 그래서 각 프롬프트에 "다른 회차가 `running`이면
 저장소를 건드리지 않는다"가 들어 있다. 시각을 바꿀 때 회차가 겹치지 않게 간격을 둔다.
-2편 쓰는 데도, 기출 답안 하나에도 30분 안팎 걸린다.
+기출 답안 하나에 30분 안팎 걸린다.
 
 **앱이 켜져 있어야 돈다.** 앱이 꺼져 있던 시각의 회차는 다음 실행 때 밀려서 돈다.
