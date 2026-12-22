@@ -418,12 +418,55 @@ def titles_at(base: str) -> dict[str, str]:
     return found
 
 
+def sync_topic_titles() -> int:
+    """백로그와 발행 목록의 제목을 topic_id 로 찾아 글의 현재 제목에 맞춘다.
+
+    글을 쓰면서 제목을 다듬으면 목록에는 처음 정한 제목이 남는다. 옛 제목 문구로
+    찾아서는 이런 줄이 걸리지 않으므로 번호로 찾는다. 바꾼 줄 수를 돌려준다.
+    """
+    titles: dict[str, str] = {}
+    for path in POSTS_DIR.rglob("index.md"):
+        front = FRONTMATTER.match(path.read_text(encoding="utf-8"))
+        if not front:
+            continue
+        title = TITLE_LINE.search(front.group(0))
+        topic = re.search(r"^topic_id:\s*(\S+)", front.group(0), re.MULTILINE)
+        if title and topic:
+            titles[topic.group(1)] = title.group(1)
+
+    count = 0
+
+    def replace(match: re.Match) -> str:
+        nonlocal count
+        new = titles.get(match["id"])
+        if new is None or new == match["title"]:
+            return match.group(0)
+        count += 1
+        return f'{match["head"]}{new}{match["tail"]}'
+
+    rules = [
+        (ROOT / "topics" / "backlog.yaml",
+         r'(?P<head>^\s*- id: (?P<id>\S+)\n\s*title: ")(?P<title>.*)(?P<tail>"\s*)$'),
+        (PUBLISHED_PATH,
+         r"(?P<head>^\| \S+ \| (?P<id>\S+) \| [^|]+ \| )(?P<title>.*)(?P<tail> \|)$"),
+    ]
+    for path, rule in rules:
+        text = path.read_text(encoding="utf-8")
+        patched = re.sub(rule, replace, text, flags=re.MULTILINE)
+        if patched != text:
+            path.write_text(patched, encoding="utf-8")
+    return count
+
+
 def cmd_sync_titles(args: argparse.Namespace) -> int:
     """글 제목을 고친 뒤, 같은 제목이 적힌 다른 자리를 새 제목으로 맞춘다.
 
     제목은 백로그·발행 목록·다른 글의 링크·예제 README 에도 적힌다. 손으로 맞추면
     빠뜨린다. 본문에 우연히 같은 문구가 있을 수 있으므로 제목이 놓이는 모양일 때만 바꾼다.
     """
+    by_topic = sync_topic_titles()
+    print(f"topic_id 로 백로그·발행 목록의 제목 {by_topic}곳을 맞췄다.")
+
     renamed = {}
     for path, old in titles_at(args.base).items():
         full = ROOT / path
@@ -431,6 +474,8 @@ def cmd_sync_titles(args: argparse.Namespace) -> int:
             continue
         match = TITLE_LINE.search(full.read_text(encoding="utf-8"))
         if match and match.group(1) != old:
+            if renamed.get(old, match.group(1)) != match.group(1):
+                print(f"[주의] 옛 제목이 같은 글이 둘 이상이다: {old}")
             renamed[old] = match.group(1)
     if not renamed:
         print("바뀐 제목이 없다.")
