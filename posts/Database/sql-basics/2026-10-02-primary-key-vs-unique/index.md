@@ -1,5 +1,5 @@
 ---
-title: "기본 키와 UNIQUE 제약"
+title: "기본 키와 UNIQUE 제약 — 중복과 NULL을 다루는 방식의 차이"
 date: 2026-10-02
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-024
 
 ## 들어가며
 
-회원 표를 만들면서 회원 코드에는 `PRIMARY KEY`, 이메일에는 `UNIQUE`를 붙여 둔다. 둘 다 "겹치면 안 된다"는
+이번 글에서는 값이 겹치지 않게 막는 두 제약, 기본 키와 `UNIQUE`가 어디서 다른지를 다룬다.
+
+다음 상황을 가정해 보자. SQLite로 회원 표를 만들면서 회원 코드에는 `PRIMARY KEY`, 이메일에는 `UNIQUE`를 붙여 둔다. 둘 다 "겹치면 안 된다"는
 뜻이니 어느 쪽을 써도 비슷하다고 여기고 넘어간다. 그러다 회원 한 명을 지우려고 `WHERE member_code = ?`를
 돌렸는데 지울 행을 찾지 못한다. 열어 보면 회원 코드가 비어 있는 행이 두 개 있다. 기본 키인데도 그렇다.
 보통은 입력 코드를 의심하며 한 줄씩 따라가지만, 원인은 표 정의에 있다. 두 제약의 차이 세 가지를 알면
@@ -57,8 +59,8 @@ SQLite는 기본 키와 UNIQUE를 **같은 방식으로** 지킨다. 매뉴얼�
 적는다. 그래서 다음 넷 중 하나가 아니면 기본 키 컬럼에 NULL이 들어간다.
 
 1. `INTEGER PRIMARY KEY` 컬럼
-2. `WITHOUT ROWID` 표
-3. `STRICT` 표
+2. `WITHOUT ROWID` 표 (SQLite가 매기는 행 번호 없이 기본 키로 행을 저장하는 표)
+3. `STRICT` 표 (컬럼에 적은 타입과 맞지 않는 값을 거부하는 표)
 4. 컬럼에 `NOT NULL`을 붙인 경우
 
 1번은 사정이 다르다. 타입을 정확히 `INTEGER`로 쓴 기본 키는 SQLite가 행마다 매기는 번호(rowid)의
