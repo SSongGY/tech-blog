@@ -1060,6 +1060,41 @@ def unwrap_paragraphs(text: str) -> str:
     return "\n".join(out) + "\n"
 
 
+CODE_LINK = r"\[[^\]]*\]\([^)]*/code(?:/[^)]*)?\)"
+CODE_LINK_ASIDE = re.compile(rf"\s*\((?:{CODE_LINK})(?:\s*[,·]\s*(?:{CODE_LINK}))*\)")
+SENTENCE_GAP = re.compile(r"(?<=[.!?])\s+")
+
+
+def drop_code_links(text: str) -> tuple[str, list[str]]:
+    """저장소 code/ 를 가리키는 안내를 뺀 본문과, 통째로 뺀 문장들.
+
+    블로그 글은 그 안의 쿼리만 복사해 따라 할 수 있어야 하므로 저장소로 보내지 않는다.
+    괄호로 덧붙인 링크는 괄호째, "전체 소스: …" 같은 안내는 문장째 뺀다. 링크만 떼면
+    "전체 소스:" 가 남는다. 문단을 한 줄로 이은 뒤에 불러야 문장이 온전하다.
+    """
+    out: list[str] = []
+    dropped: list[str] = []
+    in_fence = False
+    for line in text.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            in_fence = not in_fence
+        if in_fence or not re.search(CODE_LINK, line):
+            out.append(line)
+            continue
+        line = CODE_LINK_ASIDE.sub("", line)
+        if line.lstrip().startswith("|"):
+            # 표의 칸은 지우면 열이 어긋난다. 글자는 두고 링크만 푼다
+            out.append(re.sub(CODE_LINK, lambda m: m.group(0)[1:].split("](")[0], line))
+            continue
+        kept = []
+        for sentence in SENTENCE_GAP.split(line):
+            (dropped if re.search(CODE_LINK, sentence) else kept).append(sentence)
+        if kept:
+            out.append(" ".join(kept))
+    # 문단이 통째로 빠진 자리에 빈 줄이 겹쳐 남는다
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)) + "\n", dropped
+
+
 def cmd_tistory(args: argparse.Namespace) -> int:
     """티스토리 마크다운 에디터에 그대로 붙여넣을 본문을 만든다."""
     source = find_post(args.slug)
@@ -1070,7 +1105,7 @@ def cmd_tistory(args: argparse.Namespace) -> int:
     if prepared is None:
         return 1
     meta, text, figures, dead = prepared
-    text = unwrap_paragraphs(text)
+    text, dropped = drop_code_links(unwrap_paragraphs(text))
     cdn = args.images == "cdn"
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
@@ -1079,7 +1114,9 @@ def cmd_tistory(args: argparse.Namespace) -> int:
 
     print(f"변환 완료: {out.relative_to(ROOT)}")
     if dead:
-        print(f"  상대 경로 링크 {dead}개를 저장소 주소로 바꿨다 (code/, 다른 글).")
+        print(f"  상대 경로 링크 {dead}개 — 다른 글은 저장소 주소로 바꾸고 code/ 는 뺐다.")
+    for sentence in dropped:
+        print(f"  뺀 문장: {sentence[:90]}")
     if args.copy:
         print("클립보드에 담았다. 에디터에서 붙여넣기만 하면 된다."
               if copy_to_clipboard(text) else "[주의] 클립보드 도구가 없어 파일만 만들었다.")
