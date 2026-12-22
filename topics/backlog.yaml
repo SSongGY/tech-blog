@@ -10576,3 +10576,25 @@ topics:
     code: python
     origin: manual
     status: done
+  - id: pe-372
+    title: "섀도 테스트(트래픽 미러링)"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "운영 요청 사본을 새 버전에 보내 응답을 비교하는 구조와, 쓰기 요청이 두 번 수행되는 문제를 막는 방법. 카나리·다크 론칭과 비교"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-373
+    title: "기능 토글(Feature Toggle)의 4가지 유형과 수명 관리"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "릴리스·실험·운영·권한 토글을 수명과 판정 빈도로 구분하고, 남은 토글을 제거하는 기준"
+    code: none
+    origin: exam
+    status: todo
