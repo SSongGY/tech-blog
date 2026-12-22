@@ -1226,12 +1226,12 @@ topics:
     code: none
     status: done
   - id: or-001
-    title: "Oracle 19c·21c 시퀀스 — 생성, 캐시, 그리고 값이 튀는 순간"
+    title: "Oracle 19c 시퀀스 — 생성, 캐시, 그리고 값이 튀는 순간"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: sequence
     tags: [oracle, sequence, sql]
     difficulty: 입문
@@ -1239,12 +1239,12 @@ topics:
     code: sql
     status: todo
   - id: or-002
-    title: "Oracle 19c·21c 계층 질의 — CONNECT BY와 순환 참조"
+    title: "Oracle 19c 계층 질의 — CONNECT BY와 순환 참조"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: hierarchical-query
     tags: [oracle, hierarchical-query, sql]
     difficulty: 중급
@@ -1252,12 +1252,12 @@ topics:
     code: sql
     status: todo
   - id: or-003
-    title: "Oracle 19c·21c 분석 함수 — 윈도우 절을 정확히 쓰는 법"
+    title: "Oracle 19c 분석 함수 — 윈도우 절을 정확히 쓰는 법"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: window-function
     tags: [oracle, window-function, sql]
     difficulty: 중급
@@ -1265,12 +1265,12 @@ topics:
     code: sql
     status: todo
   - id: or-004
-    title: "Oracle 19c·21c MERGE 문 — UPSERT를 한 문장으로"
+    title: "Oracle 19c MERGE 문 — UPSERT를 한 문장으로"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: merge
     tags: [oracle, merge, sql]
     difficulty: 중급
@@ -1278,12 +1278,12 @@ topics:
     code: sql
     status: todo
   - id: or-005
-    title: "Oracle 19c·21c 파티션 테이블 — 종류별로 언제 쓰는가"
+    title: "Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: table-partitioning
     tags: [oracle, table-partitioning, sql]
     difficulty: 심화
@@ -1291,12 +1291,12 @@ topics:
     code: sql
     status: todo
   - id: or-006
-    title: "Oracle 19c·21c 인덱스 종류 — B-Tree 말고 무엇이 있는가"
+    title: "Oracle 19c 인덱스 종류 — B-Tree 말고 무엇이 있는가"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: index-types
     tags: [oracle, index-types, sql]
     difficulty: 중급
@@ -1304,12 +1304,12 @@ topics:
     code: sql
     status: todo
   - id: or-007
-    title: "Oracle 19c·21c 옵티마이저 힌트 — 문법과 적용 확인"
+    title: "Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: optimizer-hint
     tags: [oracle, optimizer-hint, sql]
     difficulty: 심화
@@ -1317,12 +1317,12 @@ topics:
     code: sql
     status: todo
   - id: or-008
-    title: "Oracle 19c·21c 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN"
+    title: "Oracle 19c 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: explain-plan
     tags: [oracle, explain-plan, sql]
     difficulty: 중급
@@ -1330,12 +1330,12 @@ topics:
     code: sql
     status: todo
   - id: or-009
-    title: "Oracle 19c·21c 트랜잭션 격리 수준 — 지원 범위와 설정"
+    title: "Oracle 19c 트랜잭션 격리 수준 — 지원 범위와 설정"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: transaction-isolation
     tags: [oracle, transaction-isolation, sql]
     difficulty: 중급
@@ -1343,12 +1343,12 @@ topics:
     code: sql
     status: todo
   - id: or-010
-    title: "Oracle 19c·21c PL/SQL — 저장 프로시저 기본 문법"
+    title: "Oracle 19c PL/SQL — 저장 프로시저 기본 문법"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: stored-procedure
     tags: [oracle, stored-procedure, sql]
     difficulty: 입문
@@ -1356,12 +1356,12 @@ topics:
     code: sql
     status: todo
   - id: or-011
-    title: "Oracle 19c·21c 외부 테이블 — 파일을 테이블처럼 읽기"
+    title: "Oracle 19c 외부 테이블 — 파일을 테이블처럼 읽기"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: external-table
     tags: [oracle, external-table, sql]
     difficulty: 중급
@@ -1369,12 +1369,12 @@ topics:
     code: sql
     status: todo
   - id: or-012
-    title: "Oracle 19c·21c 딕셔너리 뷰 — 무엇을 어디서 찾는가"
+    title: "Oracle 19c 딕셔너리 뷰 — 무엇을 어디서 찾는가"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: system-catalog
     tags: [oracle, system-catalog, sql]
     difficulty: 입문
@@ -1382,12 +1382,12 @@ topics:
     code: sql
     status: todo
   - id: or-013
-    title: "Oracle 19c·21c LOB — CLOB/BLOB 저장과 조회"
+    title: "Oracle 19c LOB — CLOB/BLOB 저장과 조회"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: lob
     tags: [oracle, lob, sql]
     difficulty: 중급
@@ -1395,12 +1395,12 @@ topics:
     code: sql
     status: todo
   - id: or-014
-    title: "Oracle 19c·21c 날짜·시간 타입 — DATE와 TIMESTAMP의 차이"
+    title: "Oracle 19c 날짜·시간 타입 — DATE와 TIMESTAMP의 차이"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: datetime-types
     tags: [oracle, datetime-types, sql]
     difficulty: 입문
@@ -1408,12 +1408,12 @@ topics:
     code: sql
     status: todo
   - id: or-015
-    title: "Oracle 19c·21c WITH 절 — CTE와 재귀 질의"
+    title: "Oracle 19c WITH 절 — CTE와 재귀 질의"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: cte
     tags: [oracle, cte, sql]
     difficulty: 중급
@@ -1421,12 +1421,12 @@ topics:
     code: sql
     status: todo
   - id: or-016
-    title: "Oracle 19c·21c 페이징 — ROWNUM과 FETCH FIRST"
+    title: "Oracle 19c 페이징 — ROWNUM과 FETCH FIRST"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: row-limiting
     tags: [oracle, row-limiting, sql]
     difficulty: 중급
@@ -1434,12 +1434,12 @@ topics:
     code: sql
     status: todo
   - id: or-017
-    title: "Oracle 19c·21c 제약조건 — 종류와 검증 시점"
+    title: "Oracle 19c 제약조건 — 종류와 검증 시점"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: constraints
     tags: [oracle, constraints, sql]
     difficulty: 입문
@@ -1447,12 +1447,12 @@ topics:
     code: sql
     status: todo
   - id: or-018
-    title: "Oracle 19c·21c 머티리얼라이즈드 뷰 — 갱신 방식 고르기"
+    title: "Oracle 19c 머티리얼라이즈드 뷰 — 갱신 방식 고르기"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: materialized-view
     tags: [oracle, materialized-view, sql]
     difficulty: 심화
@@ -1460,12 +1460,12 @@ topics:
     code: sql
     status: todo
   - id: or-019
-    title: "Oracle 19c·21c 시노님 — 공용과 전용의 차이"
+    title: "Oracle 19c 시노님 — 공용과 전용의 차이"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: synonym
     tags: [oracle, synonym, sql]
     difficulty: 입문
@@ -1473,12 +1473,12 @@ topics:
     code: sql
     status: todo
   - id: or-020
-    title: "Oracle 19c·21c 권한과 롤 — GRANT 체계 정리"
+    title: "Oracle 19c 권한과 롤 — GRANT 체계 정리"
     category: Database
     subcategory: oracle
     track: product
     product: Oracle
-    product_version: "19c·21c"
+    product_version: "19c"
     feature: privileges
     tags: [oracle, privileges, sql]
     difficulty: 중급
