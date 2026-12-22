@@ -28,7 +28,9 @@ topic_id: tb-008
 
 ## 들어가며
 
-느린 쿼리를 받아 들고 계획부터 보자며 `EXPLAIN PLAN`을 돌린다. 계획에는 인덱스 범위 스캔이 나오고 예측 건수도 작다.
+이번 글에서는 Tibero 7에서 실행 계획을 보는 세 가지 방법과, 각각이 무엇을 보여 주는지를 다룬다.
+
+다음 상황을 가정해 보자. 느린 쿼리를 받아 들고 계획부터 보자며 `EXPLAIN PLAN`을 돌린다. 계획에는 인덱스 범위 스캔이 나오고 예측 건수도 작다.
 그런데 실제로 돌리면 여전히 느리다. 다음으로 `DISPLAY_CURSOR`로 실제 수행 계획을 열어 보니 노드마다 Rows가 전부 0이다.
 여기서 대개 "통계가 이상하다"며 통계를 다시 모으고, 같은 확인을 서너 번 되풀이한다. 원인은 통계가 아니라
 **수행 정보를 모으는 파라미터가 꺼져 있던 것**일 수 있다. 세 경로가 각각 무엇을 보여주는지 모르면, 도구의 한계를
@@ -48,7 +50,7 @@ Tibero 7.2.6 매뉴얼에서 계획을 보는 경로는 세 갈래다.
 쓰기 권한이 있어야 하고, `INTO`로 지정한 표는 실행 전에 있어야 한다. `AUTOTRACE`는 DBA 권한이나 `PLUSTRACE` 롤이
 있어야 쓸 수 있고, 롤을 만드는 스크립트는 `$TB_HOME/scripts/plustrace.sql`이다.
 
-`DBMS_XPLAN`에는 함수가 넷 있다. 위 둘에 더해 TPR 저장소의 계획을 읽는 `DISPLAY_TPR`, 직접 호출할 수 없는 내부용
+`DBMS_XPLAN`에는 함수가 넷 있다. 위 둘에 더해 TPR(Tibero Performance Repository, 성능 정보를 모아 두는 기능) 저장소의 계획을 읽는 `DISPLAY_TPR`, 직접 호출할 수 없는 내부용
 `DISPLAY_INTERNAL`이다.
 
 ## 구조
@@ -67,7 +69,7 @@ Tibero 7.2.6 매뉴얼에서 계획을 보는 경로는 세 갈래다.
 두 함수는 "어느 문장의 계획인가"를 정하는 방식이 다르다.
 
 - **`DISPLAY`**: `EXPLAIN PLAN FOR`로 수행한 SQL 중 **가장 나중의 것**을 조회한다. 인자는 형식 하나뿐이다
-- **`DISPLAY_CURSOR`**: Physical Plan Cache에 있는 계획을 `SQL_ID`로 찾는다. `in_sql_id`를 생략하면 `V$SESSION`의
+- **`DISPLAY_CURSOR`**: Physical Plan Cache(수행한 SQL의 실행 계획을 담아 두는 캐시)에 있는 계획을 `SQL_ID`로 찾는다. `in_sql_id`를 생략하면 `V$SESSION`의
   `PREV_SQL_ID`·`PREV_CHILD_NUMBER`, 즉 **현재 세션에서 직전에 수행한 쿼리**를 본다. `in_child_no`를 생략하면
   그 `SQL_ID`와 맞는 계획을 전부 보여준다
 
