@@ -1083,7 +1083,21 @@ def lint_examples(meta: dict, path: Path) -> list[str]:
     command = example_command(code_dir)
     if not command:
         return [f"code/README.md 에서 실행 명령을 찾을 수 없다 ('## 실행' 절이나 bash 블록)"]
-    if shutil.which(command.split()[0]) is None:
+    executable = command.split()[0]
+    if executable == "sqlplus":
+        # sqlplus 는 로컬에 없어도 원격 설정이 있으면 돌아간다. 설정이 있는 환경에서는
+        # 기록이 없는 것을 그냥 둘 이유가 없으므로 걸고, 없으면 넘어간다.
+        try:
+            import oracle_runner
+            if oracle_runner.load_target() is None:
+                return []
+        except Exception:
+            return []
+        return [
+            f"executed 인데 code/{OUTPUT_NAME} 이 없다 — blog.py run-example 로 남긴다"
+            " (원격 Oracle 설정이 있다)"
+        ]
+    if shutil.which(executable) is None:
         return []  # 이 환경에 없는 도구다. 있는 곳에서 run-example 을 돌린다
     return [f"executed 인데 code/{OUTPUT_NAME} 이 없다 — blog.py run-example 로 남긴다"]
 
@@ -1818,6 +1832,71 @@ def example_command(code_dir: Path) -> str | None:
     return None
 
 
+def run_oracle_example(post_dir: Path, code_dir: Path, command: str) -> int:
+    """원격 Oracle 에서 돌리고 같은 형식으로 code/output.txt 를 남긴다.
+
+    로컬 실행과 머리말을 맞춘다. 두 기록이 다른 모양이면 §3 의 '본문 숫자를
+    기록에 맞춘다' 검사가 글마다 다르게 걸린다.
+    """
+    import oracle_runner  # 설정이 없는 환경에서도 blog.py 가 떠야 하므로 여기서 들인다
+
+    try:
+        target = oracle_runner.load_target()
+    except oracle_runner.OracleRunError as error:
+        print(f"[건너뜀] {post_dir}\n  {error}")
+        return 2
+    if target is None:
+        print(f"[건너뜀] {post_dir}")
+        print(f"  sqlplus 가 PATH 에 없고 {oracle_runner.CONFIG_PATH} 도 없다.")
+        print("  원격 인스턴스를 적어 두면 이 글을 executed 로 쓸 수 있다.")
+        return 2
+
+    print(f"[원격 실행] {post_dir}\n  $ {command}")
+    started = dt.datetime.now()
+    try:
+        result = oracle_runner.run_example(code_dir, command)
+    except (oracle_runner.OracleRunError, subprocess.SubprocessError) as error:
+        print(f"[실패] {post_dir}\n  {error}")
+        return 1
+    elapsed = (dt.datetime.now() - started).total_seconds()
+
+    meta = read_meta(post_dir / "index.md") or {}
+    declared = meta.get("environment") or []
+    # 접속 지점(호스트·IP·컨테이너 이름)은 머리말에 쓰지 않는다 — 공개 저장소다 (§6).
+    lines_out = [
+        "# 이 파일은 예제를 실제로 돌린 기록이다.",
+        "# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.",
+        "#",
+        f"# 글        : {post_dir.relative_to(ROOT) if post_dir.is_relative_to(ROOT) else post_dir}",
+        f"# 명령      : {command}",
+        f"# 수행 시각 : {started:%Y-%m-%d %H:%M} ({dt.datetime.now().astimezone().tzname()})",
+        f"# 소요      : {elapsed:.1f}초",
+        "# 실행 환경 : 원격 Oracle 인스턴스 (접속 지점은 기록하지 않는다)",
+    ]
+    if result.banner:
+        lines_out.append(f"#             {result.banner}")
+    if declared:
+        lines_out.append(f"# 선언 환경 : {', '.join(str(v) for v in declared)}")
+    lines_out += [
+        f"# 올린 파일 : {', '.join(result.uploaded)}",
+        f"# 종료 코드 : {result.returncode}",
+        "", "",
+    ]
+    (code_dir / OUTPUT_NAME).write_text(
+        "\n".join(lines_out) + result.output.rstrip() + "\n", encoding="utf-8"
+    )
+
+    print(f"  종료 코드 {result.returncode} · {result.output.count(chr(10))}줄 "
+          f"-> {code_dir/OUTPUT_NAME}")
+    if result.container_was_down:
+        print("  컨테이너는 내려가 있던 상태로 되돌렸다.")
+    errors = sorted(set(re.findall(r"ORA-\d+", result.output)))
+    if errors:
+        print(f"  출력에 오류 코드가 있다: {', '.join(errors)}")
+        print("  일부러 일으킨 것인지 code/README.md 와 대조한다.")
+    return 0
+
+
 def cmd_run_example(args: argparse.Namespace) -> int:
     post_dir = Path(args.post)
     code_dir = post_dir / "code"
@@ -1832,6 +1911,10 @@ def cmd_run_example(args: argparse.Namespace) -> int:
         )
 
     executable = command.split()[0]
+    # sqlplus 는 이 PC 에 없다. 원격 인스턴스 설정이 있으면 거기서 돌린다.
+    # 설정이 없을 때만 기존처럼 건너뛴다 — 그 환경에서는 manual-only 가 맞다.
+    if executable == "sqlplus":
+        return run_oracle_example(post_dir, code_dir, command)
     if shutil.which(executable) is None:
         print(f"[건너뜀] {post_dir}")
         print(f"  '{executable}' 가 PATH에 없다. 이 환경에서는 돌릴 수 없다.")

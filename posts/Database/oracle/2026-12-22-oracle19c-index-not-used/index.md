@@ -13,7 +13,7 @@ feature: index-usage
 environment: ["Oracle Database 19c Enterprise Edition 19.3.0.0.0"]
 verification: executed
 verified: true
-topic_id: or-002
+topic_id: or-021
 ---
 
 <!-- related:start -->
@@ -114,20 +114,20 @@ END LOOP;
 | 케이스 | 결과행 | ms | 실행계획 |
 |---|---:|---:|---|
 | ① 단일 컬럼 등치 | 1 | 0.02 | `INDEX RANGE SCAN` + `TABLE ACCESS BY INDEX ROWID BATCHED` |
-| ② 컬럼에 함수 적용 | 1 | 36.75 | **`TABLE ACCESS FULL`** |
-| ③ 컬럼에 연산 적용 | 35,340 | 90.78 | **`TABLE ACCESS FULL`** |
+| ② 컬럼에 함수 적용 | 1 | 37.05 | **`TABLE ACCESS FULL`** |
+| ③ 컬럼에 연산 적용 | 35,340 | 92.71 | **`TABLE ACCESS FULL`** |
 | ④ 접두 LIKE | 10 | 0.05 | `INDEX RANGE SCAN` |
-| ⑤ 접두 LIKE (`NLS_COMP=LINGUISTIC`) | 10 | 56.07 | **`TABLE ACCESS FULL`** |
-| ⑥ 선행 와일드카드 LIKE | 2 | 46.96 | **`TABLE ACCESS FULL`** |
-| ⑦ 복합 인덱스 선행 컬럼 사용 | 2,850 | 14.80 | `HASH JOIN` + `INDEX RANGE SCAN` + `INDEX FAST FULL SCAN` |
-| ⑧ 복합 인덱스 선행 컬럼 생략 | 35,625 | 77.03 | **`TABLE ACCESS FULL`** |
-| ⑨ 선택도가 낮은 등치 | 140,000 | 285.72 | **`TABLE ACCESS FULL`** |
-| ⑩ 부정 조건 | 199,999 | 404.19 | **`TABLE ACCESS FULL`** |
-| ⑪ OR 로 묶인 서로 다른 인덱스 | 40,001 | 90.57 | **`TABLE ACCESS FULL`** |
+| ⑤ 접두 LIKE (`NLS_COMP=LINGUISTIC`) | 10 | 56.41 | **`TABLE ACCESS FULL`** |
+| ⑥ 선행 와일드카드 LIKE | 2 | 47.49 | **`TABLE ACCESS FULL`** |
+| ⑦ 복합 인덱스 선행 컬럼 사용 | 2,850 | 14.95 | `HASH JOIN` + `INDEX RANGE SCAN` + `INDEX FAST FULL SCAN` |
+| ⑧ 복합 인덱스 선행 컬럼 생략 | 35,625 | 79.03 | **`TABLE ACCESS FULL`** |
+| ⑨ 선택도가 낮은 등치 | 140,000 | 291.25 | **`TABLE ACCESS FULL`** |
+| ⑩ 부정 조건 | 199,999 | 414.61 | **`TABLE ACCESS FULL`** |
+| ⑪ OR 로 묶인 서로 다른 인덱스 | 40,001 | 93.21 | **`TABLE ACCESS FULL`** |
 
 (계획 칸은 `DBMS_XPLAN.DISPLAY` 가 찍은 `Operation` 값이다. 전체 트리는 기록에 그대로 있다.)
 
-`SELECT login_name`으로 바꿔 표 재접근이 필요하게 만들어도 **계획은 하나도 바뀌지 않았다.** ⑨는 285.72ms에서 283.80ms, ⑩은 404.19ms에서 407.40ms로 시간만 움직였다. 이미 표를 통째로 읽고 있었으므로 뽑는 컬럼이 늘어도 할 일이 같다.
+`SELECT login_name`으로 바꿔 표 재접근이 필요하게 만들어도 **계획은 하나도 바뀌지 않았다.** ⑨는 291.25ms에서 291.26ms, ⑩은 414.61ms에서 417.64ms로 시간만 움직였다. 이미 표를 통째로 읽고 있었으므로 뽑는 컬럼이 늘어도 할 일이 같다.
 
 ## 다른 환경에서는
 
@@ -155,7 +155,7 @@ END LOOP;
 
 ## 실무에서 주의할 점
 
-**비교 규칙을 세션에서 바꾸면 인덱스가 통째로 무력해진다.** `NLS_COMP = LINGUISTIC`은 대소문자를 무시한 검색을 쉽게 해 주지만, 그 세션의 모든 문자열 비교가 일반 인덱스와 어긋난다. ⑤가 0.05ms에서 56.07ms로 간 것이 그 값이다. 이 설정을 쓸 거라면 `NLSSORT` 기반 함수 기반 인덱스를 따로 만들어야 한다.
+**비교 규칙을 세션에서 바꾸면 인덱스가 통째로 무력해진다.** `NLS_COMP = LINGUISTIC`은 대소문자를 무시한 검색을 쉽게 해 주지만, 그 세션의 모든 문자열 비교가 일반 인덱스와 어긋난다. ⑤가 0.05ms에서 56.41ms로 간 것이 그 값이다. 이 설정을 쓸 거라면 `NLSSORT` 기반 함수 기반 인덱스를 따로 만들어야 한다.
 
 **함수 조건은 함수 기반 인덱스로 되살린다.** ②의 `lower(email)`은 표를 통째로 읽었지만, `CREATE INDEX ... ON app_user(lower(email))`을 만들자 같은 질의가 `INDEX RANGE SCAN`으로 바뀌었다. 다만 인덱스가 하나 더 느는 비용과 쓰기 비용을 같이 본다. 조건식을 고칠 수 있으면 그쪽이 먼저다.
 

@@ -14,6 +14,11 @@ venv/
 
 # 이 PC 환경에 묶인 설정 — 저장소가 아니라 머신에 속한다.
 # 자동 실행 루틴이 git add -A 를 쓰므로 여기서 막지 않으면 딸려 올라간다.
+#
+# .local/ 에는 제품 글을 실제로 돌릴 원격 인스턴스의 접속 지점이 들어간다.
+# 호스트명·IP·컨테이너 이름은 공개 저장소에 올리지 않는다 (CLAUDE.md §6).
+# 비밀번호는 여기에도 두지 않는다 — 돌릴 때마다 OS 인증으로 난수를 정한다.
+.local/
 .claude/settings.json
 .claude/settings.local.json
 .claude/settings.help.json
