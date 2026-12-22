@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 실루엣 계수"
+title: "기출문제 — 실루엣 계수로 군집이 잘 나뉘었는지 재는 방법"
 date: 2026-12-03
 categories: [PE]
 subcategory: exam

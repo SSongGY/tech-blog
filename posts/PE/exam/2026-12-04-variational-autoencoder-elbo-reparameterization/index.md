@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — VAE(Variational AutoEncoder)"
+title: "기출문제 — VAE(변분 오토인코더)의 구성요소와 학습 원리"
 date: 2026-12-04
 categories: [PE]
 subcategory: exam
@@ -16,7 +16,7 @@ verified: true
 기출문제에서 VAE를 묻는다. "오토인코더에 확률을 붙인 것"이라고만 쓰면 이름을 풀어 쓴 데서
 끝난다. 점수는 **인코더가 값 하나가 아니라 분포(평균·표준편차)를 내놓는다**는 점,
 그 분포에서 표본을 뽑는 단계를 미분할 수 있게 바꾼 **재매개변수화 기법**, 그리고 손실이
-**재구성 오차와 KL 발산 두 항**으로 나뉘는 이유를 쓰는 데서 난다.
+**재구성 오차와 KL 발산(두 확률분포의 차이를 재는 값) 두 항**으로 나뉘는 이유를 쓰는 데서 난다.
 
 > **실행 검증 없음.** 개념 문제이므로 VAE 원 논문(Kingma & Welling, arXiv:1312.6114)과
 > 같은 저자의 해설서(Foundations and Trends in ML, 2019)를 근거로 정리했다.
@@ -25,9 +25,9 @@ verified: true
 
 ## Ⅰ. 정의
 
-**VAE(Variational AutoEncoder, 변분 오토인코더)** 는 관측 데이터 x 뒤에 있는 잠재 변수 z의
+**VAE(Variational AutoEncoder, 변분 오토인코더)** 는 관측 데이터 x 뒤에 있는 잠재 변수(직접 관측되지 않는 변수) z의
 **확률분포**를 신경망 인코더로 근사하고, 그 잠재 공간에서 표본을 뽑아 디코더로 새 데이터를
-만드는 **생성 모델**이다. 학습은 데이터 로그우도의 하한(ELBO)을 최대화하는 방식으로 한다.
+만드는 **생성 모델**이다. 학습은 데이터 로그우도(모형이 그 데이터를 낼 확률의 로그값)의 하한(ELBO)을 최대화하는 방식으로 한다.
 
 원 논문은 이 학습 방법을 **AEVB(Auto-Encoding Variational Bayes) 알고리즘**, 그 하한의 기울기
 추정량을 **SGVB(Stochastic Gradient Variational Bayes) 추정량**이라 부르고, 인코더를
