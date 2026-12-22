@@ -132,7 +132,7 @@
 | 2026-10-01 | [날짜와 시간 다루기 — 저장과 연산](posts/Database/sql-basics/2026-10-01-sql-date-time-storage-arithmetic/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-09-30 | [트랜잭션 기본 — COMMIT, ROLLBACK, SAVEPOINT로 저장하고 되돌리는 방법](posts/Database/sql-basics/2026-09-30-transaction-commit-rollback-savepoint/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-09-30 | [VIEW — 조회 문장에 이름을 붙여 쓰는 법과 뷰로 할 수 없는 일](posts/Database/sql-basics/2026-09-30-sqlite-view-updatable/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-09-30 | [문자열 함수 기본 — 자르기, 붙이기, 바꾸기](posts/Database/sql-basics/2026-09-30-sql-string-functions-basics/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
+| 2026-09-30 | [문자열 함수 기본 — 자르기, 붙이기, 바꾸기](posts/Database/sql-basics/2026-09-30-sql-string-functions-basics/index.md) | 입문 | SQLite 3.55.0, Windows 11 | 실행 검증 |
 | 2026-09-30 | [ALTER TABLE — SQLite에서 바로 되는 변경과 표를 다시 만들어야 하는 변경](posts/Database/sql-basics/2026-09-30-alter-table-sqlite-limits/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-09-29 | [UPDATE — 잘못 바꾼 행을 확정하기 전에 알아채고 되돌리는 절차](posts/Database/sql-basics/2026-09-29-update-where-count-first/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-09-29 | [INSERT — 한 건, 여러 건, SELECT 결과로 넣는 방법](posts/Database/sql-basics/2026-09-29-insert-single-multi-select/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5, Windows 11 | 실행 검증 |
