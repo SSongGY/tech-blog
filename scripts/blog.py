@@ -2,7 +2,7 @@
 """기술 블로그 운영 CLI.
 
 사용법:
-    python scripts/blog.py pick              # 오늘 쓸 주제 선정 (하루 3편)
+    python scripts/blog.py pick              # 오늘 쓸 주제 선정 (하루 2편)
     python scripts/blog.py new <id> <slug>   # 글 폴더 스캐폴딩
     python scripts/blog.py related [feature] # 같은 기능으로 쓴 글 목록
     python scripts/blog.py relink            # 같은 기능 글끼리 상호 링크 재생성
@@ -65,22 +65,22 @@ DIFFICULTIES = ("입문", "중급", "심화")
 
 TRACKS = ("basics", "product", "pe", "linux", "general")
 
-# 하루 3편. 5편은 한 번에 쓰기에 너무 오래 걸린다.
-#   DB문법 1 + 기술사 1 + 세 번째 자리 1
-# 세 번째 자리는 ROTATING_TRACKS 중 지금까지 가장 적게 쓴 트랙이 가져간다.
-FIXED_TRACKS = {"basics": 1, "pe": 1}
+# 작성 회차는 하루 2편. DB문법 1 + 두 번째 자리 1
+# 두 번째 자리는 기술사 개념(pe)과 그 외 트랙이 하루씩 번갈아 가져간다. 그 외 날에는
+# ROTATING_TRACKS 중 지금까지 가장 적게 쓴 트랙이 쓴다.
+FIXED_TRACKS = {"basics": 1}
 ROTATING_TRACKS = ("product", "linux", "general")
 POSTS_PER_DAY = sum(FIXED_TRACKS.values()) + 1
 
-# 작성 루틴은 하루 한 회차(19시), 개념 루틴도 한 회차(04시)이고 회차마다
-# pe 를 2편 가져간다. 기출 루틴만 두 회차(02·15시)로 남았다.
+# 하루 5편 — 기출 2(02·15시에 1편씩) + 작성 2(19시) + 금융 1(21시).
+# 개념 루틴(04시)은 쉰다. 다시 켜면 CONCEPT_RUNS_PER_DAY 를 1로 돌린다.
 # status 의 잔량 계산이 이 숫자를 쓰므로, 스케줄을 바꾸면 여기도 같이 고친다.
 DAILY_RUNS_PER_DAY = 1
-CONCEPT_RUNS_PER_DAY = 1
+CONCEPT_RUNS_PER_DAY = 0
 CONCEPT_POSTS_PER_DAY = 2 * CONCEPT_RUNS_PER_DAY
 EXAM_RUNS_PER_DAY = 2
-# 금융 회차(21시)는 하루 한 번, 회차당 2편. 트랙 배분과는 무관하다.
-FINANCE_POSTS_PER_DAY = 2
+# 금융 회차(21시)는 하루 한 번, 회차당 1편. 트랙 배분과는 무관하다.
+FINANCE_POSTS_PER_DAY = 1
 
 
 TRACK_LABEL = {
@@ -109,16 +109,21 @@ def count_done(data: dict, track: str) -> int:
     )
 
 
-def daily_plan(data: dict) -> dict[str, int]:
-    """오늘의 트랙별 편수를 정한다. 합은 항상 POSTS_PER_DAY(3편)다.
+def daily_plan(data: dict, today: dt.date | None = None) -> dict[str, int]:
+    """오늘의 트랙별 편수를 정한다. 합은 항상 POSTS_PER_DAY(2편)다.
 
-    DB문법과 기술사는 고정이고, 세 번째 자리는 지금까지 가장 적게 쓴 트랙이 가져간다.
+    DB문법은 고정이고, 두 번째 자리는 기술사 개념과 그 외 트랙이 하루씩 번갈아 쓴다.
     남은 주제가 없는 트랙은 후보에서 빠지므로, 한 트랙이 소진돼도 편수는 줄지 않는다.
     """
     plan = {track: 0 for track in TRACKS}
 
     for track, count in FIXED_TRACKS.items():
         plan[track] = min(count, count_todo(data, track))
+
+    # 날짜로 가른다. 발행 수로 고르면 글이 가장 많은 pe 차례가 영영 오지 않아
+    # 기출 답안에서 나온 개념이 백로그에 쌓이기만 한다
+    if (today or dt.date.today()).toordinal() % 2 == 0 and count_todo(data, "pe"):
+        plan["pe"] = 1
 
     slots = POSTS_PER_DAY - sum(plan.values())
     for _ in range(slots):
@@ -1992,8 +1997,8 @@ def cmd_status(args: argparse.Namespace) -> int:
     ratio = core_done / total_done if total_done else 0.0
 
     plan = daily_plan(data)
-    # daily_plan 은 한 회차분이다. 하루에 7시·21시 두 회차가 돌고, pe 는
-    # 17시 개념 루틴이 2편을 더 가져간다. 잔량을 일수로 환산할 때 이걸 반영한다.
+    # daily_plan 은 한 회차분이다. 개념 루틴이 켜져 있으면 pe 를 더 가져간다.
+    # 두 번째 자리는 날마다 바뀌므로 일수는 오늘 편성으로 어림한 값이다.
     per_day = {track: need * DAILY_RUNS_PER_DAY for track, need in plan.items()}
     per_day["pe"] = per_day.get("pe", 0) + CONCEPT_POSTS_PER_DAY
     # finance 는 daily_plan 밖에 있다. 제 루틴이 따로 돈다.
@@ -2055,8 +2060,8 @@ def cmd_status(args: argparse.Namespace) -> int:
 EXAM_DIR = Path(os.environ.get("EXAM_SRC_DIR", ROOT.parent / "tech_blog_exam_src"))
 EXAM_PATH = EXAM_DIR / "exam-questions.yaml"
 
-# 배점이 다르므로 한 회차에 푸는 문제 수도 다르다. 단답형 10점, 논술형 25점.
-EXAM_BATCH = {"short": 2, "essay": 1}
+# 한 회차에 한 문제, 하루 두 회차라 배점과 무관하게 하루 2편이다.
+EXAM_BATCH = {"short": 1, "essay": 1}
 EXAM_KIND_LABEL = {"short": "단답형", "essay": "논술형"}
 
 
@@ -3514,10 +3519,10 @@ def main() -> int:
     p_concepts.set_defaults(func=cmd_pick_concepts)
 
     p_finance = sub.add_parser("pick-finance", help="금융 회차가 쓸 주식·재무 주제")
-    p_finance.add_argument("--count", type=int, default=2)
+    p_finance.add_argument("--count", type=int, default=FINANCE_POSTS_PER_DAY)
     p_finance.set_defaults(func=cmd_pick_finance)
 
-    p_exam_pick = sub.add_parser("exam-pick", help="다음에 풀 기출문제 (단답형 2 / 논술형 1)")
+    p_exam_pick = sub.add_parser("exam-pick", help="다음에 풀 기출문제 (한 회차에 1문제)")
     p_exam_pick.set_defaults(func=cmd_exam_pick)
 
     p_exam_done = sub.add_parser("exam-done", help="기출문제 풀이 완료 처리")

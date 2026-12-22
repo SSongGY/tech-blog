@@ -1,6 +1,6 @@
 # 운영 가이드
 
-IT 기술 글을 매일 22편 작성하고, 오전 10시와 밤 9시에 주식·재무 공부 글을 2편씩 더 쌓아 마크다운 원본과 실행 가능한 예제 코드를 함께 보관한다.
+글을 매일 5편(기술사 답안 2, IT 기술 2, 주식·재무 1) 작성해 마크다운 원본과 실행 가능한 예제 코드를 함께 보관한다.
 ## 문서 안내
 
 | 문서 | 무엇이 있나 |
@@ -21,29 +21,25 @@ python scripts/blog.py lint     # 글 규칙 검사
 
 | 시각 | 루틴 | 편수 | 내용 |
 |---|---|---|---|
-| 02:00 | `tech-blog-exam` | 단답형 2 / 논술형 1 | 기출 답안 |
-| 04:00 | `tech-blog-concept` | 2편 | 새벽 답안에서 나온 개념을 `pe` 글로 |
-| 07:00 | `tech-blog-daily` | 3편 | 아래 트랙 구성 |
-| 10:00 | `tech-blog-finance` | 2편 | 주식 용어·재무제표 (별도 트랙) |
-| 12:00 | `tech-blog-daily` | 3편 | 아래 트랙 구성 |
-| 15:00 | `tech-blog-exam` | 단답형 2 / 논술형 1 | 기출 답안 |
-| 17:00 | `tech-blog-concept` | 2편 | 오후 답안에서 나온 개념을 `pe` 글로 |
-| 19:00 | `tech-blog-daily` | 3편 | 아래 트랙 구성 |
-| 21:00 | `tech-blog-finance` | 2편 | 주식 용어·재무제표 (별도 트랙) |
-| 23:00 | `tech-blog-daily` | 3편 | 아래 트랙 구성 |
-| 09:00 | `tech-blog-healthcheck` | — | 점검만. 저장소 수정 금지 |
+| 01:00 | `tech-blog-tistory` | 4편 | 써 둔 글을 티스토리에 비공개로 옮긴다 |
+| 02:00 | `tech-blog-exam` | 1편 | 기출 답안 |
+| 15:00 | `tech-blog-exam` | 1편 | 기출 답안 |
+| 19:00 | `tech-blog-daily` | 2편 | 아래 트랙 구성 |
+| 21:00 | `tech-blog-finance` | 1편 | 주식 용어·재무제표 (별도 트랙) |
+| 매시 30분 | `tech-blog-healthcheck` | — | 멈춘 회차 감시, 9시대엔 하루치 점검 |
+| 쉼 | `tech-blog-concept` | — | 꺼 두었다 (2026-12-22) |
 
-작성 회차(07·12·19·23시)의 트랙 구성은 다음과 같다.
+작성 회차(19시)의 트랙 구성은 다음과 같다.
 
 | 트랙 | 편수 | 내용 |
 |---|---|---|
 | **DB 문법** `basics` | 1편 고정 | DB 기본 문법. SQLite로 재현 가능한 표준 SQL |
-| **기술사** `pe` | 1편 고정 | 정보관리기술사 시험 과목 기술 개념·정의 |
-| **DB 기능** `product` | 세 자리를 | DB 제품의 기능별 사용법·문법 |
-| **리눅스** `linux` | 돌아가며 | 서버 운영에서 실제로 치는 명령 |
+| **기술사** `pe` | 하루 걸러 1편 | 정보관리기술사 시험 과목 기술 개념·정의 |
+| **DB 기능** `product` | 기술사가 쉬는 날 | DB 제품의 기능별 사용법·문법 |
+| **리눅스** `linux` | 셋 중 하나가 | 서버 운영에서 실제로 치는 명령 |
 | **일반** `general` | 1편 | 그 외 IT 기술 |
 
-세 번째 자리는 `product` / `linux` / `general` 중 가장 적게 쓴 트랙이 가져간다.
+그 외 날에는 `product` / `linux` / `general` 중 가장 적게 쓴 트랙이 가져간다.
 한 트랙이 소진돼도 나머지가 메우므로 편수는 줄지 않는다.
 
 제품 트랙은 한 제품을 끝내면 다음으로 넘어간다 —
@@ -156,10 +152,10 @@ python scripts/blog.py relink                          # 상호 링크 블록 �
 
 ```bash
 python scripts/blog.py status                 # 트랙별 잔량, 비율, 미검증·미실행 글
-python scripts/blog.py pick                   # 이번 회차에 쓸 주제 3편 선정
+python scripts/blog.py pick                   # 이번 회차에 쓸 주제 2편 선정
 python scripts/blog.py pick --general 6       # 일반 주제를 더 받아 실행 가능한 것 고르기
 python scripts/blog.py pick-concepts          # 개념 회차용 pe 주제 2편 (기출발 우선)
-python scripts/blog.py pick-finance           # 금융 회차용 주식·재무 주제 2편
+python scripts/blog.py pick-finance           # 금융 회차용 주식·재무 주제 1편
 python scripts/blog.py add-topic --track pe … # 백로그에 주제 추가 (--origin exam)
 python scripts/blog.py exam-pick              # 다음에 풀 기출문제
 python scripts/blog.py exam-done <id> …       # 기출 풀이 완료 처리
@@ -200,7 +196,7 @@ python -m http.server 8771 --bind 127.0.0.1
 ## 하루 작업 흐름
 
 0. 실행 환경을 확인한다 (`command -v tbsql` 등). 이후 검증 방식이 여기에 달려 있다
-1. `pick`으로 이번 회차 3편을 받는다. 같은 기능으로 쓴 글이 있으면 함께 표시된다
+1. `pick`으로 이번 회차 2편을 받는다. 같은 기능으로 쓴 글이 있으면 함께 표시된다
 2. `new`로 폴더를 만든다
 3. 예제를 작성한다
    - 일반 트랙: **실제로 실행해 출력을 확인한다** (`verification: executed`)
