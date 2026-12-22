@@ -180,7 +180,7 @@ topics:
     code: python
     status: done
   - id: be-006
-    title: "분산 락을 Redis로 만들 때 빠지는 함정"
+    title: "Redis로 만든 분산 락이 깨지는 여섯 단계"
     category: Backend
     subcategory: redis
     tags: [distributed-lock, redis, fencing-token]
@@ -364,7 +364,7 @@ topics:
     code: none
     status: todo
   - id: arch-002
-    title: "이벤트 소싱이 감당해야 하는 진짜 비용"
+    title: "이벤트 소싱에서 복원 비용이 늘어나는 지점"
     category: Architecture
     tags: [event-sourcing, cqrs, replay]
     difficulty: 심화
@@ -372,7 +372,7 @@ topics:
     code: python
     status: done
   - id: arch-003
-    title: "사가 패턴의 보상 트랜잭션은 왜 어려운가"
+    title: "사가 패턴에서 보상 트랜잭션이 깨지는 네 지점"
     category: Architecture
     tags: [saga, compensation, distributed-transaction]
     difficulty: 심화
@@ -4307,7 +4307,7 @@ topics:
     origin: manual
     status: done
   - id: fin-057
-    title: "PEG — 성장률로 PER을 나눌 때 생기는 함정"
+    title: "PEG — 분모의 성장률을 바꾸면 값이 어디까지 갈리는가"
     category: Finance
     subcategory: valuation
     track: finance
@@ -7009,7 +7009,7 @@ topics:
     origin: manual
     status: done
   - id: db-108
-    title: "JOIN USING과 NATURAL JOIN — 이름이 같은 컬럼으로 자동 결합하는 구문의 함정"
+    title: "JOIN USING과 NATURAL JOIN — 컬럼 하나가 늘면 결과가 0행이 되는 이유"
     category: Database
     subcategory: sql-basics
     track: basics

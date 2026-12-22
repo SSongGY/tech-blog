@@ -59,7 +59,7 @@
 | 2026-11-06 | [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](posts/Database/sql-basics/2026-11-06-percent-rank-cume-dist/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-06 | [무작위로 N행 뽑기 — ORDER BY RANDOM()이 표 전체를 정렬하는 이유](posts/Database/sql-basics/2026-11-06-order-by-random-sampling/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-06 | [OR REPLACE 의 부작용 — UPDATE 의 충돌 처리, 외래키 CASCADE, 삭제 트리거](posts/Database/sql-basics/2026-11-06-or-replace-side-effects/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
-| 2026-11-06 | [JOIN USING과 NATURAL JOIN — 이름이 같은 컬럼으로 자동 결합하는 구문의 함정](posts/Database/sql-basics/2026-11-06-join-using-natural-join/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
+| 2026-11-06 | [JOIN USING과 NATURAL JOIN — 컬럼 하나가 늘면 결과가 0행이 되는 이유](posts/Database/sql-basics/2026-11-06-join-using-natural-join/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-05 | [타입 친화성 다시 보기 — CAST 와 비교에서 값이 바뀌는 곳, 안 바뀌는 곳](posts/Database/sql-basics/2026-11-05-type-affinity-declared-vs-stored/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-05 | [RIGHT JOIN과 FULL OUTER JOIN — SQLite 3.39 에서 생긴 양쪽 외부 조인](posts/Database/sql-basics/2026-11-05-right-full-outer-join/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-11-05 | [LIMIT과 OFFSET — 페이지를 넘길 때 생기는 문제](posts/Database/sql-basics/2026-11-05-limit-offset-pagination/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
@@ -175,7 +175,7 @@
 | 2026-09-28 | [Tibero 7 인덱스 종류 — B-Tree 말고 무엇이 있는가](posts/Database/tibero/2026-09-28-tibero7-index-types/index.md) | 중급 | Tibero 7.2.6 매뉴얼 | 문서 근거 |
 | 2026-09-23 | [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](posts/Database/tibero/2026-09-23-tibero7-window-clause/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-23 | [Tibero 7 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/tibero/2026-09-23-tibero7-partition-table-types/index.md) | 심화 | Tibero 7.2 | 실행 검증 |
-| 2026-09-22 | [Tibero 7 MERGE 문 — UPSERT를 한 문장으로, 그리고 DELETE 절의 함정](posts/Database/tibero/2026-09-22-tibero7-merge-upsert/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
+| 2026-09-22 | [Tibero 7 MERGE 문 — 넣기·갱신·삭제를 한 문장에서 처리하는 순서](posts/Database/tibero/2026-09-22-tibero7-merge-upsert/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
@@ -545,7 +545,7 @@
 |---|---|---|---|---|
 | 2026-10-15 | [ssh_config — 별칭, 점프 호스트, 포워딩이 실제로 풀리는 값](posts/Infra/linux/2026-10-15-ssh-config-host-alias-forwarding/index.md) | 중급 | OpenSSH_10.3p1, OpenSSL 3.5.6, GNU bash 5.3.9 (Git Bash on Windows 11) | 실행 검증 |
 | 2026-10-13 | [locale과 iconv — 한글이 깨질 때](posts/Infra/linux/2026-10-13-locale-iconv-sort-encoding/index.md) | 중급 | GNU bash 5.3.9 (Git Bash on Windows 11), Cygwin locale 3.6.7, GNU libiconv 1.19, GNU coreutils 8.32 (sort, wc, cut, od) | 실행 검증 |
-| 2026-10-12 | [tail -f와 -F — 로테이션 뒤에도 로그를 놓치지 않기](posts/Linux/command/2026-10-12-tail-follow-log-rotation/index.md) | 입문 | GNU coreutils tail 8.32, GNU grep 3.0, GNU bash 5.3.9 (Git Bash on Windows 11) | 실행 검증 |
+| 2026-10-12 | [tail -f와 -F — 로그 파일이 교체된 뒤에도 이어서 보기](posts/Linux/command/2026-10-12-tail-follow-log-rotation/index.md) | 입문 | GNU coreutils tail 8.32, GNU grep 3.0, GNU bash 5.3.9 (Git Bash on Windows 11) | 실행 검증 |
 | 2026-10-08 | [time으로 재는 세 가지 — real, user, sys](posts/Infra/linux/2026-10-08-time-real-user-sys/index.md) | 중급 | GNU bash 5.3.9 (Git Bash on Windows 11), GNU coreutils 8.32 (sha256sum, dd, sleep), Cygwin runtime 3.6.7 | 실행 검증 |
 | 2026-10-07 | [split과 csplit — 큰 파일 쪼개기](posts/Infra/linux/2026-10-07-split-csplit-large-file/index.md) | 중급 | GNU coreutils 8.32 (split, csplit), bash 5.3.9, Windows 11 | 실행 검증 |
 | 2026-10-06 | [kill과 시그널 — TERM, KILL, HUP의 차이](posts/Linux/command/2026-10-06-kill-signals-term-kill-hup/index.md) | 중급 | GNU bash 5.3.9 (Git Bash on Windows 11), GNU coreutils 8.32 (timeout), Cygwin runtime 3.6.7 | 실행 검증 |
@@ -631,11 +631,11 @@
 | 2026-10-31 | [0.1 + 0.2 로 끝나지 않는다 — 금액 계산이 실제로 틀어지는 자리](posts/Language/python/2026-10-31-float-money-rounding-decimal/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-30 | [모놀리스를 쪼개기 전에 — 커밋 이력에서 경계를 찾아낸다](posts/Architecture/2026-10-30-find-service-boundaries-from-cochange/index.md) | 중급 | Python 3.13.5, git 2.54.0.windows.1 | 실행 검증 |
 | 2026-10-30 | [글자가 깨지는 세 가지 경로 — 인코딩·디코딩을 바이트로 따라가기](posts/Language/python/2026-10-30-encoding-decoding-byte-trace/index.md) | 중급 | Python 3.13.5, Unicode 15.1.0 (unicodedata), Windows 11 | 실행 검증 |
-| 2026-10-29 | [사가 패턴의 보상 트랜잭션은 왜 어려운가](posts/Architecture/2026-10-29-saga-compensating-transaction/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
+| 2026-10-29 | [사가 패턴에서 보상 트랜잭션이 깨지는 네 지점](posts/Architecture/2026-10-29-saga-compensating-transaction/index.md) | 심화 | Python 3.13.5 | 실행 검증 |
 | 2026-10-29 | [파이썬 딕셔너리는 언제 커지는가 — 리사이즈 지점과 해시 충돌 실측](posts/Language/python/2026-10-29-python-dict-resize-and-hash-collision/index.md) | 중급 | Python 3.13.5 (CPython), Windows 11 | 실행 검증 |
 | 2026-10-29 | [피벗과 언피벗 — 행을 열로, 열을 행으로](posts/Database/sql-basics/2026-10-29-pivot-unpivot-with-case-and-union/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-10-29 | [JWT를 세션 대신 쓸 때 포기하는 것](posts/Security/2026-10-29-jwt-instead-of-session-what-you-give-up/index.md) | 중급 | Python 3.13.5, PyJWT 2.10.1, cryptography 50.0.0 | 실행 검증 |
-| 2026-10-28 | [분산 락을 Redis로 만들 때 빠지는 함정](posts/Backend/redis/2026-10-28-redis-distributed-lock-pitfalls/index.md) | 심화 | Python 3.13.5, fakeredis 2.40.0, redis-py 8.1.0, Redis 8.4 (DELEX 도입 버전) | 실행 검증 |
+| 2026-10-28 | [Redis로 만든 분산 락이 깨지는 여섯 단계](posts/Backend/redis/2026-10-28-redis-distributed-lock-pitfalls/index.md) | 심화 | Python 3.13.5, fakeredis 2.40.0, redis-py 8.1.0, Redis 8.4 (DELEX 도입 버전) | 실행 검증 |
 | 2026-10-28 | [비밀번호 해시에 bcrypt·argon2를 쓰는 이유](posts/Security/2026-10-28-password-hashing-bcrypt-argon2/index.md) | 중급 | Python 3.13.5, bcrypt 5.0.0, argon2-cffi 25.1.0, Windows 11 | 실행 검증 |
 | 2026-10-27 | [이미 정렬된 데이터를 다시 정렬하면 왜 빠른가 — Timsort의 런 탐지](posts/Performance/algorithm/2026-10-27-timsort-run-detection/index.md) | 중급 | Python 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-27 | [서머타임 경계에서 사라지는 시각과 두 번 오는 시각](posts/Backend/datetime/2026-10-27-dst-missing-and-ambiguous-times/index.md) | 중급 | Python 3.13.5, tzdata 2026.5 (IANA 2026e), Windows 11 | 실행 검증 |
@@ -647,7 +647,7 @@
 | 2026-10-23 | [제너레이터가 실제로 아끼는 것 — tracemalloc 으로 본 메모리](posts/Performance/python/2026-10-23-generator-memory-tracemalloc/index.md) | 중급 | Python 3.13.5, CPython 3.13.5, Windows 11 | 실행 검증 |
 | 2026-10-23 | [압축 알고리즘 고르기 — gzip·bzip2·lzma 를 같은 데이터로 대조](posts/Performance/compression/2026-10-23-compression-gzip-bzip2-lzma/index.md) | 중급 | Python 3.13.5, zlib 1.3.1, Windows 11 | 실행 검증 |
 | 2026-10-21 | [GC 로그에서 실제로 봐야 할 지표 — 할당률과 승격률로 힙을 역산한다](posts/Performance/java/2026-10-21-java8-gc-log-allocation-promotion-rate/index.md) | 심화 | Java 1.8.0_491 (HotSpot 25.491-b10), javac 1.8.0_202, Python 3.13.5, Windows 11 | 실행 검증 |
-| 2026-10-19 | [이벤트 소싱이 감당해야 하는 진짜 비용](posts/Architecture/2026-10-19-event-sourcing-replay-cost/index.md) | 심화 | Python 3.13.5, SQLite 3.49.1, Windows 11 | 실행 검증 |
+| 2026-10-19 | [이벤트 소싱에서 복원 비용이 늘어나는 지점](posts/Architecture/2026-10-19-event-sourcing-replay-cost/index.md) | 심화 | Python 3.13.5, SQLite 3.49.1, Windows 11 | 실행 검증 |
 | 2026-10-17 | [아웃박스 패턴 없이 이벤트가 유실되는 경로](posts/Backend/kafka/2026-10-17-outbox-pattern-dual-write-loss/index.md) | 심화 | Python 3.13.5, SQLite 3.49.1 | 실행 검증 |
 | 2026-10-16 | [SQL 인젝션은 이스케이프가 아니라 바인딩으로 막는다](posts/Security/2026-10-16-sql-injection-binding-not-escaping/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-10-16 | [git rebase와 merge가 만드는 히스토리의 차이](posts/Tooling/git/2026-10-16-git-rebase-merge-history/index.md) | 입문 | git 2.54.0.windows.1 | 실행 검증 |
@@ -1045,7 +1045,7 @@
 | 2026-10-16 | [상·하한가와 변동성완화장치(VI) — 어느 장치가 먼저 걸리는가](posts/Finance/market/2026-10-16-price-limit-volatility-interruption/index.md) | 중급 | Python 3.13.5 | 실행 검증 |
 | 2026-10-15 | [WACC — 할인율은 어떻게 만들어지는가](posts/Finance/valuation/2026-10-15-wacc-capital-structure/index.md) | 중급 | Python 3.13.5, K-IFRS 제1036호 자산손상, K-IFRS 제1012호 법인세 | 실행 검증 |
 | 2026-10-15 | [잔여이익모형(RIM) — 장부가에서 출발하는 평가](posts/Finance/valuation/2026-10-15-residual-income-model-book-value/index.md) | 중급 | Python 3.13.5, K-IFRS 제1001호 재무제표 표시, K-IFRS 제1036호 자산손상 | 실행 검증 |
-| 2026-10-15 | [PEG — 성장률로 PER을 나눌 때 생기는 함정](posts/Finance/valuation/2026-10-15-peg-growth-rate-choice/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
+| 2026-10-15 | [PEG — 분모의 성장률을 바꾸면 값이 어디까지 갈리는가](posts/Finance/valuation/2026-10-15-peg-growth-rate-choice/index.md) | 중급 | Python 3.13.5, K-IFRS 제1033호 주당이익 | 실행 검증 |
 | 2026-10-15 | [지배주주지분 순이익 — 연결에서 EPS를 계산할 때](posts/Finance/valuation/2026-10-15-controlling-interest-net-income-eps/index.md) | 중급 | Python 3.13.5, K-IFRS 제1110호 연결재무제표, K-IFRS 제1033호 주당이익, K-IFRS 제1001호 재무제표 표시 | 실행 검증 |
 | 2026-10-14 | [세 가지 마진 — 매출총이익률·영업이익률·순이익률](posts/Finance/ratios/2026-10-14-three-margins-step-by-step/index.md) | 중급 | Python 3.13.5, 한국은행 기업경영분석 통계정보보고서(2019.12), K-IFRS 제1001호, IFRS 18 | 실행 검증 |
 | 2026-10-14 | [비율 분석이 틀리는 세 가지 경우 — 업종, 회계정책, 시점](posts/Finance/ratios/2026-10-14-ratio-distortions-industry-policy-timing/index.md) | 중급 | Python 3.13.5, K-IFRS 제1002호, K-IFRS 제1016호, K-IFRS 제1116호(2019-01-01 시행), K-IFRS 제1008호, 한국은행 기업경영분석 통계정보보고서(2019.12) | 실행 검증 |
