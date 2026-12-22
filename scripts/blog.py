@@ -42,6 +42,17 @@ PUBLISHED_PATH = ROOT / "topics" / "published.md"
 POSTS_DIR = ROOT / "posts"
 DIST_DIR = ROOT / "dist" / "tistory"
 
+# 저장소에만 두고 쓰는 도구 — tools/<이름>/ 아래의 실행 파일 (gitignore).
+# 시스템 PATH 를 건드리지 않고 blog.py 가 돌리는 명령에서만 보이게 한다.
+# 회차는 예제를 blog.py run-example 로 돌리므로 이것으로 충분하다.
+# 무엇을 어디서 받았는지는 CLAUDE.md §3 에 적는다. tools/ 는 통째로 gitignore 라
+# 그 안에 문서를 둬도 저장소에 올라가지 않는다.
+LOCAL_TOOLS_DIR = ROOT / "tools"
+if LOCAL_TOOLS_DIR.is_dir():
+    _local_tool_dirs = [str(p) for p in sorted(LOCAL_TOOLS_DIR.iterdir()) if p.is_dir()]
+    if _local_tool_dirs:
+        os.environ["PATH"] = os.pathsep.join(_local_tool_dirs + [os.environ.get("PATH", "")])
+
 FIGURE_IMAGE = re.compile(r"!\[([^\]]*)\]\((fig/[^)]+)\)")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 
@@ -1882,7 +1893,9 @@ def cmd_run_example(args: argparse.Namespace) -> int:
         timeout=RUN_TIMEOUT_SECONDS,
         env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
     )
-    body = completed.stdout + (
+    # 첫 줄에 실제로 친 명령을 둔다. 본문에 옮겼을 때 터미널에서 돌린 화면 그대로가 된다.
+    # 프롬프트를 흉내 내는 것이 아니라, 이 줄의 명령을 돌려 그 아래가 나왔다는 기록이다.
+    body = f"$ {command}\n" + completed.stdout + (
         f"\n--- stderr ---\n{completed.stderr}" if completed.stderr.strip() else ""
     )
 
@@ -1904,6 +1917,10 @@ def cmd_run_example(args: argparse.Namespace) -> int:
     # 그 글이 SQLite 를 쓰는 것처럼 보인다.
     if executable.startswith("python"):
         lines_out.append(f"#             SQLite {sqlite3.sqlite_version} (파이썬 내장)")
+    elif executable == "sqlite3":
+        # 명령줄 도구는 파이썬 내장과 판이 다르다. 글의 environment 는 이 값을 따른다.
+        cli_version = tool_version("sqlite3").split()[0]
+        lines_out.append(f"#             SQLite {cli_version} (sqlite3 명령줄 도구)")
     # 프론트매터가 선언한 버전과 실제로 돌린 환경이 어긋나면 글이 틀린 것이다 (§5).
     if declared:
         lines_out.append(f"# 선언 환경 : {', '.join(str(v) for v in declared)}")
