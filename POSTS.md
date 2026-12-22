@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1071편** · 갱신 2026-12-22
+총 **1072편** · 갱신 2026-12-22
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -184,11 +184,12 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 만드는 방법과 번호가 건너뛰는 이유](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 355편
+## 기술사 (pe) — 356편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-22 | [소프트웨어 탄소 집약도(SCI)를 산정하는 방법 — ISO/IEC 21031](posts/PE/system/2026-12-22-software-carbon-intensity-sci/index.md) | 중급 | GSF Software Carbon Intensity Specification 1.1.0, ISO/IEC 21031:2024 (2024-03) | 문서 근거 |
+| 2026-12-22 | [섀도 테스트 — 운영 요청의 사본으로 새 버전을 비교하고 쓰기 중복을 막는 방법](posts/PE/software-engineering/2026-12-22-shadow-testing-traffic-mirroring/index.md) | 중급 | Python 3.13.5, Istio 1.32 문서, nginx ngx_http_mirror_module (1.13.4 이상), Google SRE Workbook (2018), Microsoft Engineering Fundamentals Playbook, Shadow Testing (2024-09-17) | 실행 검증 |
 | 2026-12-22 | [온실가스 배출 산정 Scope 1·2·3 — GHG Protocol이 배출을 나누고 계산하는 기준](posts/PE/it-management/2026-12-22-ghg-scope-1-2-3-accounting/index.md) | 중급 | GHG Protocol Corporate Standard (2004 개정판), GHG Protocol Scope 2 Guidance (2015), GHG Protocol Scope 3 Standard (2011), Technical Guidance for Calculating Scope 3 Emissions v1.0, IFRS S2 (ISSB, 2023-06) | 문서 근거 |
 | 2026-12-21 | [Ultra Ethernet Transport(UET) — AI 학습망에서 패킷 손실을 허용하고 여러 경로로 나눠 보내는 이유](posts/PE/network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md) | 심화 | UE Specification 1.0 (2025-06-11), Hoefler et al., Ultra Ethernet's Design Principles and Architectural Innovations (arXiv 2508.08906v1, 2025-08-12) | 문서 근거 |
 | 2026-12-21 | [ISO/IEC 38503 IT 거버넌스 평가 — 거버넌스가 제대로 돌아가는지 재는 기준과 3단계](posts/PE/it-management/2026-12-21-iso-iec-38503-it-governance-assessment/index.md) | 중급 | ISO/IEC 38503:2022 (제1판, 2022-01), ISO/IEC FDIS 38503:2021, ISO/IEC DIS 38503:2021 (투표 2021-02-05~04-30) | 문서 근거 |
