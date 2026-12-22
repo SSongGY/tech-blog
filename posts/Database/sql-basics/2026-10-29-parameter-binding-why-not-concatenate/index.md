@@ -1,5 +1,5 @@
 ---
-title: "파라미터 바인딩 — 문자열을 붙이면 안 되는 이유"
+title: "파라미터 바인딩 — 질의문에 값을 문자열로 붙이면 안 되는 이유"
 date: 2026-10-29
 categories: [Database]
 subcategory: sql-basics
@@ -15,22 +15,21 @@ topic_id: db-079
 
 ## 들어가며
 
-SQL을 막 배우고 파이썬에서 처음 질의를 날릴 때, 코드는 대개 이렇게 생긴다.
+이번 글에서는 질의문에 값을 문자열로 이어 붙일 때 생기는 문제와, 값을 따로 넘기는
+파라미터 바인딩을 다룬다.
+
+다음 상황을 가정해 보자. 회원 관리 화면에 닉네임 검색을 붙이면서 코드를 이렇게 썼다.
 
 ```python
 name = input("찾을 닉네임: ")
 rows = conn.execute(f"SELECT * FROM member WHERE nickname = '{name}'")
 ```
 
-읽기 쉽고, 돌려 보면 잘 된다. 그래서 이 모양이 코드 전체로 퍼진다.
-
-그러다 어느 날 `O'Brien` 이라는 닉네임을 쓰는 사람이 가입하고 검색이 터진다.
-여기까지는 금방 알아챈다. 문제는 이 방식이 **터지지 않으면서 틀리는** 경우가
-더 많다는 것이다. 닉네임이 비어 있는 사람을 찾으면 0행이 나오고, 센서가 보낸
-`85`를 저장했더니 900보다 크다고 나온다. 둘 다 에러가 없으니 틀린 줄도 모른다.
-
-이 글은 그 네 가지를 SQLite로 하나씩 돌려 보고, 자리표시자(placeholder)를
-쓰면 왜 그 사고가 생기지 않는지를 정리한다.
+돌려 보면 잘 되므로 이 모양이 코드 전체로 퍼진다. 그러다 `O'Brien` 이라는 닉네임을
+쓰는 사람이 가입하자 검색이 에러로 멈춘다. 보통은 따옴표만 따로 처리하고 넘어가는데,
+이 방식에는 **에러 없이 틀리는** 경우가 더 있다. 닉네임이 비어 있는 사람을 찾으면
+0행이 나오고, 센서가 보낸 `85`를 저장했더니 900보다 크다고 나온다. 둘 다 에러가
+없으니 틀린 줄도 모른다.
 
 ## 개념
 
@@ -41,7 +40,7 @@ rows = conn.execute(f"SELECT * FROM member WHERE nickname = '{name}'")
 conn.execute("SELECT * FROM member WHERE nickname = ?", (name,))
 ```
 
-`?` 가 자리표시자다. SQLite 문서는 이것을 "실행 시점에 채워지는 값의 자리표시자"로
+`?` 가 자리표시자(placeholder)다. SQLite 문서는 이것을 "실행 시점에 채워지는 값의 자리표시자"로
 정의하고, SQL 텍스트 안에 값을 담지 않는다고 적는다.
 
 용어를 하나 정리하고 간다. **질의문(SQL 텍스트)**은 데이터베이스가 읽고 해석하는
@@ -49,7 +48,8 @@ conn.execute("SELECT * FROM member WHERE nickname = ?", (name,))
 만들어 보내고, 바인딩은 둘을 끝까지 나눠서 보낸다. 이 글에서 벌어지는 일은
 전부 이 한 가지 차이에서 나온다.
 
-바인딩이 보안 이야기로만 소개되는 경우가 많은데, 인젝션은 이 차이가 만드는
+바인딩이 보안 이야기로만 소개되는 경우가 많은데, 인젝션(injection, 입력값에 SQL 조각을
+섞어 넣어 질의의 뜻을 바꾸는 공격)은 이 차이가 만드는
 결과 중 하나일 뿐이다. 공격자가 없어도 값은 깨진다. 인젝션 쪽을 따로 보고
 싶으면 [SQL 인젝션은 이스케이프가 아니라 바인딩으로 막는다](../../../Security/2026-10-16-sql-injection-binding-not-escaping/index.md)에
 정리해 두었다. 이 글은 **평범한 값이 평범하게 망가지는 쪽**을 본다.
@@ -63,7 +63,8 @@ conn.execute("SELECT * FROM member WHERE nickname = ?", (name,))
 > **출처**: [SQLite Datatypes §3 Type Affinity](https://www.sqlite.org/datatype3.html#type_affinity) · [§3.1 Determination Of Column Affinity](https://www.sqlite.org/datatype3.html#determination_of_column_affinity) · [SQLite Expressions §4 Parameters](https://www.sqlite.org/lang_expr.html#parameters)
 
 왼쪽에서 값은 f-string을 지나는 순간 문자가 된다. `85`가 `"85"`로 바뀌고,
-질의문 안에 따옴표로 감싸여 들어간다. 파서는 그것을 TEXT 리터럴로 읽는다.
+질의문 안에 따옴표로 감싸여 들어간다. 파서(parser, SQL 문장을
+읽고 해석하는 부분)는 그것을 TEXT 리터럴(literal, 문장에 직접 적은 값)로 읽는다.
 여기서 숫자로 되돌아갈지는 **컬럼이 어떻게 선언됐는가**에 달린다.
 
 오른쪽에서는 값이 질의문에 들어가지 않는다. 파서는 `?` 자리만 보고 문장을
@@ -78,7 +79,7 @@ SQLite가 값을 담는 통은 다섯 가지다 — NULL, INTEGER, REAL, TEXT, B
 
 문자열 조합에는 그 대응이 없다. 파이썬이 `str()`로 바꾼 글자가 질의문의 일부가
 되고, 그다음은 전부 SQLite가 그 글자를 어떻게 읽느냐의 문제다. SQLite가 그것을
-보정해 주는 장치가 **컬럼 어피니티**다. 컬럼 선언에서 정해지며 규칙은
+보정해 주는 장치가 **컬럼 어피니티**(affinity, 컬럼이 선호하는 저장 타입)다. 컬럼 선언에서 정해지며 규칙은
 [§3.1](https://www.sqlite.org/datatype3.html#determination_of_column_affinity)에
 다섯 개로 적혀 있는데, 이 글에 필요한 것은 두 개다.
 

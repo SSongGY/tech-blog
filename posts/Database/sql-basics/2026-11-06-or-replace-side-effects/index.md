@@ -1,5 +1,5 @@
 ---
-title: "OR REPLACE 의 부작용 — UPDATE 의 충돌 처리, 외래키 CASCADE, 삭제 트리거"
+title: "SQLite INSERT OR REPLACE 로 갱신하면 기존 값과 자식 행이 사라지는 이유"
 date: 2026-11-06
 categories: [Database]
 subcategory: sql-basics
@@ -21,11 +21,14 @@ topic_id: db-095
 
 ## 들어가며
 
-회원 목록을 외부 시스템과 맞추려고 `INSERT OR REPLACE` 로 통째로 넣었다. 오류 없이
-끝났고 회원 수도 맞다. 며칠 뒤 어떤 회원의 로그인 기록이 통째로 비어 있고, 닉네임도 초기화돼
+이번 글에서는 SQLite 의 충돌 해결 방식 5가지가 `UPDATE` 에서 어떻게 동작하는지와,
+그중 `REPLACE` 가 기존 행을 지우면서 생기는 부작용을 다룬다.
+
+다음 상황을 가정해 보자. 회원 목록을 외부 시스템과 맞추려고 `INSERT OR REPLACE` 로 통째로
+넣었다. 오류 없이 끝났고 회원 수도 맞다. 며칠 뒤 어떤 회원의 로그인 기록이 통째로 비어 있고, 닉네임도 초기화돼
 있다는 문의가 온다. 대부분은 동기화 쿼리가 아니라 로그 적재 쪽을 먼저 의심해 며칠을 쓴다.
 원인은 `REPLACE` 가 갱신이 아니라 **지우고 다시 넣는** 동작이라는 데 있다.
-이 글은 충돌 해결 방식 5가지 중 `UPDATE` 에서의 동작과 `REPLACE` 의 부작용을 다룬다.
+
 `INSERT` 한 문장 안에서 5가지가 앞뒤 행을 어떻게 남기는지는
 [이전 글](../2026-10-19-on-conflict-five-resolutions/index.md)에서 다뤘다.
 
@@ -46,7 +49,7 @@ topic_id: db-095
 문장마다 `INSERT OR IGNORE INTO ...`, `UPDATE OR FAIL ...` 처럼 `OR` 뒤에 붙여 고른다.
 테이블 정의의 제약 뒤에 `ON CONFLICT REPLACE` 를 붙여 기본 방식을 바꿀 수도 있지만,
 이 글은 문장 쪽만 다룬다. 이 `ON CONFLICT` 절은 SQLite 의 문법이며 다른 DBMS 의
-`ON CONFLICT DO UPDATE` 와는 다르다. 후자(UPSERT)는 4번 예제에서 대조한다.
+`ON CONFLICT DO UPDATE` 와는 다르다. 후자(UPSERT, 없으면 넣고 있으면 갱신하는 문장)는 4번 예제에서 대조한다.
 
 ## 구조
 
@@ -125,8 +128,9 @@ UPDATE OR REPLACE  오류: CHECK constraint failed: qty >= 0
 이어지지 않고 기본값 `'basic'` 이 됐다.
 
 **4. REPLACE 는 UPDATE 가 아니라 DELETE 후 INSERT 다.** `account` 에 닉네임이 있는 행이
-있고, 이를 `ON DELETE CASCADE` 로 참조하는 `login_log` 3건과 삭제 감사용 `AFTER DELETE`
-트리거가 붙어 있다. 외래키 검사는 `PRAGMA foreign_keys = ON` 으로 켰다.
+있고, 이를 `ON DELETE CASCADE`(부모 행이 지워지면 참조하던 자식 행도 함께 지우는 설정)로 참조하는
+`login_log` 3건과 삭제 감사용 `AFTER DELETE` 트리거(trigger, 행이 지워진 뒤 자동으로 도는 SQL)가
+붙어 있다. 외래키 검사는 `PRAGMA foreign_keys = ON` 으로 켰다.
 
 ```text
 INSERT OR REPLACE INTO account (account_id, email) VALUES (1, 'a@x.com')

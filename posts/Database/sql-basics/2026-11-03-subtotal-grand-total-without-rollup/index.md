@@ -1,5 +1,5 @@
 ---
-title: "소계와 총계를 한 결과에 — ROLLUP 이 없는 SQLite 에서 합계 줄 붙이기"
+title: "ROLLUP 이 없는 SQLite 에서 소계와 총계를 한 결과에 넣는 방법"
 date: 2026-11-03
 categories: [Database]
 subcategory: sql-basics
@@ -16,17 +16,14 @@ topic_id: db-105
 
 ## 들어가며
 
-지역별 매출을 뽑아 달라는 요청은 `GROUP BY region` 한 줄로 끝난다. 그런데 보고서를
-받는 쪽은 거의 항상 맨 아래에 **합계 줄**을 원한다. 그래서 흔히 두 번 질의한다.
-지역별 결과를 한 번 받고, `SUM(amount)` 를 한 번 더 받아서 애플리케이션이나
-엑셀에서 아래에 붙인다. 지역 안에 제품별 소계까지 넣으라고 하면 질의가 셋으로
-늘고, 붙이는 순서를 코드가 맞춰야 한다. 합계 줄 하나 때문에 질의 횟수와 붙이는
-코드가 같이 는다.
+이번 글에서는 `GROUP BY` 결과 아래에 소계와 총계 줄을 붙이는 방법을 `ROLLUP` 이 없는
+SQLite 기준으로 다룬다.
 
-다른 DB 에는 이 자리에 `ROLLUP` 이 있다. SQLite 에는 없다. 그래서 같은 결과를
-`UNION ALL` 로 만들어야 하는데, 그냥 쌓으면 합계 줄이 엉뚱한 자리에 서고,
-정렬을 고치려다 보면 복합 질의에서만 걸리는 제약에 부딪힌다. 그 자리들을
-하나씩 돌려 본다.
+다음 상황을 가정해 보자. `GROUP BY region` 으로 지역별 매출표를 만들어 보냈더니, 맨
+아래에 **합계 줄**을 넣고 지역마다 제품별 소계도 보여 달라는 답이 온다. 흔히 지역별
+결과를 한 번 받고 `SUM(amount)` 를 한 번 더 받아서 엑셀에서 아래에 붙인다. 소계까지
+넣으면 질의가 셋으로 늘고, 붙이는 순서도 손으로 맞춰야 한다. `UNION ALL` 로 한 번에
+쌓으면 이번에는 합계 줄이 중간에 끼는 일이 생긴다.
 
 ## 개념
 
@@ -89,11 +86,11 @@ ORDER BY ord, region;
       1  합계       1150
 ```
 
-"그냥 `ORDER BY region IS NULL` 로 하면 되지 않나" 싶은데, 복합 SELECT 에서는
-안 된다. SQLite 문서의 ORDER BY 절은 **복합 SELECT 에서는 출력 컬럼의 별칭이
+"그냥 `ORDER BY region IS NULL` 로 하면 되지 않나" 싶은데, 복합 SELECT(compound
+SELECT, `UNION ALL` 등으로 여러 SELECT 를 이은 질의)에서는 안 된다. SQLite 문서의 ORDER BY 절은 **복합 SELECT 에서는 출력 컬럼의 별칭이
 아닌 ORDER BY 식이 출력 컬럼으로 쓰인 식과 정확히 같아야 한다**고 적는다.
 단순 SELECT 라면 아무 식이나 되지만, `UNION` 으로 묶는 순간 정렬 기준은 결과
-컬럼 중 하나여야 한다. 그래서 식이 아니라 **플래그 컬럼**을 쓴다.
+컬럼 중 하나여야 한다. 그래서 식이 아니라 **플래그 컬럼**(flag, 0·1 로 행의 종류를 표시하는 컬럼)을 쓴다.
 
 ```text
 ORDER BY region IS NULL, ... → 1st ORDER BY term does not match any column in the result set
@@ -153,7 +150,7 @@ QUERY PLAN
 ```
 
 7행짜리 표에서는 상관없지만, 수백만 행이면 두 번 읽는 것이 비용이다. 지역별
-집계를 CTE 에 두고 **총계는 그 집계를 더해서** 내면 원본은 한 번만 읽는다.
+집계를 CTE(Common Table Expression, `WITH` 로 이름을 붙인 임시 결과)에 두고 **총계는 그 집계를 더해서** 내면 원본은 한 번만 읽는다.
 
 ```sql
 WITH by_region AS (
@@ -178,18 +175,18 @@ QUERY PLAN
       `--SCAN by_region
 ```
 
-`MATERIALIZED` 힌트를 붙이지 않았는데도 첫 줄이 `MATERIALIZE by_region` 이다.
+`MATERIALIZED`(결과를 임시 표에 한 번 만들어 두고 다시 쓰라는 지정) 힌트를 붙이지 않았는데도 첫 줄이 `MATERIALIZE by_region` 이다.
 SQLite 문서는 힌트가 없으면 **"가장 잘 될 것 같은 구현 전략을 자유롭게
 고른다"** 고만 적는데, 두 번 참조되는 이 CTE 에서는 한 번 계산해 임시 표에
-두는 쪽을 골랐다. `NOT MATERIALIZED` 를 붙이면 계획이 바뀌어 `CO-ROUTINE` 이
-두 번 나오고 `SCAN sale` 도 두 번이 된다. 총계를 "합계의 합계" 로 내도 결과가
+두는 쪽을 골랐다. `NOT MATERIALIZED` 를 붙이면 계획이 바뀌어 `CO-ROUTINE`(저장하지
+않고 한 행씩 만들어 넘기는 방식)이 두 번 나오고 `SCAN sale` 도 두 번이 된다. 총계를 "합계의 합계" 로 내도 결과가
 같은 이유는 `SUM` 이 결합법칙을 따르기 때문이고, 이것이 다음 절의 함정과
 이어진다.
 
 ### 행이 아니라 칸에 붙이기
 
 합계가 필요한 이유가 "비율을 적기 위해서" 라면 행을 추가할 것이 아니다.
-집계 결과 위에 윈도우 함수를 한 번 더 걸면 총계가 **각 행의 칸**으로 들어온다.
+집계 결과 위에 윈도우 함수(window function, 행을 합치지 않고 여러 행에 걸쳐 계산하는 함수)를 한 번 더 걸면 총계가 **각 행의 칸**으로 들어온다.
 
 ```sql
 SELECT region, SUM(amount) AS total,

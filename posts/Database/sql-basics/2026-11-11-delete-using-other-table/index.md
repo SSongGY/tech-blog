@@ -1,5 +1,5 @@
 ---
-title: "다른 표를 기준으로 행 지우기 — DELETE와 IN·EXISTS, 그리고 SQLite에 없는 DELETE JOIN"
+title: "DELETE JOIN이 없는 SQLite에서 다른 표를 기준으로 행을 지우는 방법 — IN과 EXISTS"
 date: 2026-11-11
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-120
 
 ## 들어가며
 
-쇼핑몰 장바구니 표를 정리하다 보면 "단종된 상품을 담은 행은 지워 달라"는 요청을 받는다. 단종 목록은 다른 표에 있으니, 다른 DB에서 쓰던 `DELETE c FROM cart_item c JOIN discontinued d ...` 를 그대로 쳐 본다. SQLite 는 `syntax error` 를 돌려준다. 그러면 많은 사람이 단종 상품 번호를 먼저 `SELECT` 해서 눈으로 복사한 뒤 `DELETE ... WHERE product_id = 20` 을 번호마다 한 번씩 돌린다. 단종 상품이 40개면 40번이고, 그 사이 목록이 바뀌면 복사해 둔 번호가 틀린다. 다른 표를 읽는 일을 DELETE 문 안에서 한 번에 시키는 방법이 따로 있다.
+이번 글에서는 다른 표에 있는 목록을 보고 행을 지우는 `DELETE` 문을 SQLite 에서 쓰는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 쇼핑몰 장바구니 표에서 "단종된 상품을 담은 행은 지워 달라"는 요청을 받는다. 단종 목록은 다른 표에 있으니, 다른 DB에서 쓰던 `DELETE c FROM cart_item c JOIN discontinued d ...` 를 그대로 쳐 본다. SQLite 는 `syntax error` 를 돌려준다. 그러면 많은 사람이 단종 상품 번호를 먼저 `SELECT` 해서 눈으로 복사한 뒤 `DELETE ... WHERE product_id = 20` 을 번호마다 한 번씩 돌린다. 단종 상품이 40개면 40번이고, 그 사이 목록이 바뀌면 복사해 둔 번호가 틀린다.
 
 ## 개념
 
@@ -134,7 +136,7 @@ QUERY PLAN
    `--SEARCH d USING INTEGER PRIMARY KEY (rowid=?)
 ```
 
-위가 `IN`, 아래가 `EXISTS` 다. `discontinued.product_id` 가 `INTEGER PRIMARY KEY` 라서, `IN` 쪽은 목록을 따로 만들지 않고 `discontinued` 의 rowid 로 바로 찾는다. `EXISTS` 쪽은 장바구니 행마다 상관 부질의를 한 번씩 돌리되, 그 안에서 같은 기본 키로 찾는다. 둘 다 `cart_item` 은 처음부터 끝까지 훑는다(`SCAN`). 지울 대상을 고르는 조건이 `cart_item` 의 인덱스 앞 컬럼에 걸리지 않기 때문이다.
+위가 `IN`, 아래가 `EXISTS` 다. `discontinued.product_id` 가 `INTEGER PRIMARY KEY` 라서, `IN` 쪽은 목록을 따로 만들지 않고 `discontinued` 의 rowid(SQLite 가 행마다 붙이는 내부 번호)로 바로 찾는다. `EXISTS` 쪽은 장바구니 행마다 상관 부질의를 한 번씩 돌리되, 그 안에서 같은 기본 키로 찾는다. 둘 다 `cart_item` 은 처음부터 끝까지 훑는다(`SCAN`). 지울 대상을 고르는 조건이 `cart_item` 의 인덱스 앞 컬럼에 걸리지 않기 때문이다.
 
 ## 다른 환경에서는
 
