@@ -458,6 +458,39 @@ def sync_topic_titles() -> int:
     return count
 
 
+def sync_link_titles() -> int:
+    """제목 모양으로 적힌 글 사이 링크를, 가리키는 글의 현재 제목에 맞춘다.
+
+    제목을 조금 줄여 적은 링크는 옛 제목 문구로 찾아지지 않으므로 경로로 찾는다.
+    "앞 글", "보증 글"처럼 문장 안에서 짧게 부른 링크는 일부러 그렇게 쓴 것이라 둔다.
+    """
+    texts = {p.resolve(): p.read_text(encoding="utf-8") for p in POSTS_DIR.rglob("index.md")}
+    titles = {}
+    for path, text in texts.items():
+        match = TITLE_LINE.search(text)
+        if match:
+            titles[path] = match.group(1)
+
+    link = re.compile(r"(?<!!)\[(?P<label>[^\[\]\n]+)\]\((?P<target>[^)\s]+/index\.md)\)")
+    count = 0
+    for path, text in texts.items():
+        def replace(match: re.Match) -> str:
+            nonlocal count
+            label, target = match["label"], match["target"]
+            if "://" in target or not (" — " in label or label.startswith("기출문제")):
+                return match.group(0)
+            title = titles.get((path.parent / target).resolve())
+            if title is None or title == label or "[" in title:
+                return match.group(0)
+            count += 1
+            return f"[{title}]({target})"
+
+        patched = link.sub(replace, text)
+        if patched != text:
+            path.write_text(patched, encoding="utf-8")
+    return count
+
+
 def cmd_sync_titles(args: argparse.Namespace) -> int:
     """글 제목을 고친 뒤, 같은 제목이 적힌 다른 자리를 새 제목으로 맞춘다.
 
@@ -466,6 +499,7 @@ def cmd_sync_titles(args: argparse.Namespace) -> int:
     """
     by_topic = sync_topic_titles()
     print(f"topic_id 로 백로그·발행 목록의 제목 {by_topic}곳을 맞췄다.")
+    print(f"경로로 글 사이 링크의 제목 {sync_link_titles()}곳을 맞췄다.")
 
     renamed = {}
     for path, old in titles_at(args.base).items():
