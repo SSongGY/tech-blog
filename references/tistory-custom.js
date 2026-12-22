@@ -13,6 +13,8 @@
      2. 코드블록 오른쪽 위에 복사 버튼을 단다
      3. 표를 감싸 좁은 화면에서 표 안에서만 가로로 밀리게 한다
      4. 사이드바의 분류 목록을 접고 펴는 트리로 만든다 (모든 화면)
+     5. 글 목록의 요약 앞에 붙어 나오는 첫 소제목을 뗀다 (홈·분류 화면)
+     6. 글 화면 맨 위에 읽기 진행 막대를 단다
    ================================================================= */
 (function () {
   'use strict';
@@ -208,14 +210,59 @@
   // 스킨을 손볼 때 콘솔에서 트리를 다시 그려 보는 용도
   window.ddRebuildCategoryTree = buildCategoryTree;
 
+  // ----- 글 목록의 요약 ---------------------------------------------
+  // 티스토리는 본문 앞부분을 잘라 요약으로 쓰는데, 소제목과 첫 문단을 띄어쓰기 없이
+  // 붙인다. 글이 전부 "들어가며"로 시작해서 요약마다 "들어가며회원 표에서…"가 된다.
+  var LEADING_HEADINGS = ['들어가며', '개요'];
+
+  function tidyExcerpts() {
+    Array.prototype.forEach.call(document.querySelectorAll('.post-item .excerpt'), function (el) {
+      var text = el.textContent.trim();
+      for (var i = 0; i < LEADING_HEADINGS.length; i++) {
+        var head = LEADING_HEADINGS[i];
+        if (text.indexOf(head) === 0 && text.length > head.length) {
+          el.textContent = text.slice(head.length).trim();
+          return;
+        }
+      }
+    });
+  }
+
+  // ----- 읽기 진행 막대 ---------------------------------------------
+  function addProgressBar(root) {
+    var bar = document.createElement('div');
+    bar.className = 'dd-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    var waiting = false;
+    function update() {
+      waiting = false;
+      var rect = root.getBoundingClientRect();
+      var readable = rect.height - window.innerHeight;
+      var ratio = readable > 0 ? -rect.top / readable : (rect.top < 0 ? 1 : 0);
+      bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ratio)) + ')';
+    }
+    function schedule() {
+      if (waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
+
   function enhance() {
     buildCategoryTree();  // 사이드바는 모든 화면에 있다
+    tidyExcerpts();       // 홈·분류 화면의 글 목록
 
     var root = document.querySelector('#article-view .contents_style');
     if (!root) return;  // 아래는 글 화면에서만 한다
     buildToc(root);
     addCopyButtons(root);
     wrapTables(root);
+    addProgressBar(root);
   }
 
   if (document.readyState === 'loading') {
