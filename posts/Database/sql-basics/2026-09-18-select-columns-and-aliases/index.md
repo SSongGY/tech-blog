@@ -53,7 +53,7 @@ SELECT title AS book_title, price / 1000 AS price_in_thousand FROM book;
 > (필요한 모든 컬럼이 인덱스에 있으면 원본 테이블을 찾아가지 않는다는 점),
 > [SQLite Database File Format §2.2 Representation Of SQL Indices](https://www.sqlite.org/fileformat2.html#representation_of_sql_indices)
 > (인덱스 항목이 인덱싱된 컬럼 값 뒤에 해당 행의 rowid를 붙여 저장한다는 점).
-> 그림의 측정값 10.87ms / 52.75ms는 이 글에서 직접 측정한 값이다.
+> 그림의 측정값 10.53ms / 51.64ms는 이 글에서 직접 측정한 값이다.
 
 `book(genre, title)` 인덱스에는 `genre`, `title`, 그리고 그 행을 가리키는 `rowid`가
 들어 있다. 그래서 `SELECT title` 은 인덱스만 읽고 끝난다. 이것을
@@ -69,9 +69,9 @@ rowid를 얻어 **행마다 테이블로 되돌아가야** 한다. 조건에 맞
 같은 조건으로 돌리면 이렇게 갈린다.
 
 ```text
-SELECT *      52.75ms  40,262행
+SELECT *      51.64ms  40,262행
     SEARCH book USING INDEX ix_book_genre_title (genre=?)
-SELECT title  10.87ms  40,262행
+SELECT title  10.53ms  40,262행
     SEARCH book USING COVERING INDEX ix_book_genre_title (genre=?)
 ```
 

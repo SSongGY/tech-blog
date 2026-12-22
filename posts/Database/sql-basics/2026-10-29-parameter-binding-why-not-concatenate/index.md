@@ -216,7 +216,7 @@ conn.execute("SELECT login FROM member WHERE score >= :low AND score <= :high",
 같은 INSERT를 20,000번 돌려 봤다.
 
 ```text
-  문자열 조합   0.048초
+  문자열 조합   0.049초
   바인딩        0.015초
   executemany   0.009초
 ```

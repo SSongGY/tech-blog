@@ -1091,10 +1091,47 @@ def lint_examples(meta: dict, path: Path) -> list[str]:
 # 본문 코드블록에서 "측정값"으로 볼 숫자. 소수(26.6, 0.0067)와 천 단위를 끊은 수(400,000).
 # 둘 다 손으로 옮겨 적다 틀리면 티가 안 나는 자리다. 명령 인자로 쓰이는 맨 정수는 빼 둔다 —
 # 포트 번호나 옵션 값까지 걸면 걸리는 글이 너무 많아 신호가 묻힌다.
-MEASURED_NUMBER = re.compile(r"\d+\.\d+|\d{1,3}(?:,\d{3})+")
+# 쉼표로 끊은 수를 먼저 본다. 나중에 두면 `1,148.6` 에서 `1,148` 까지만 잡혀
+# 소수부가 잘리고, 쉼표를 뗀 기록 쪽 `1148.6` 과 어긋난다.
+MEASURED_NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+")
 FENCE_LINE = re.compile(r"^```(\w*)\s*$")
 # 한 글에서 보고할 최대 개수. 전부 쏟아 내면 어느 블록이 문제인지 안 보인다.
 MAX_REPORTED_NUMBERS = 6
+
+# 측정값이 아닌데 숫자 모양인 것들. 블록에서 먼저 지운 뒤 대조한다.
+NOT_A_MEASUREMENT = (
+    # 셸 프롬프트로 시작하는 줄은 입력이다. `sed -n '1p;675,678p;$p'` 의 675,678 은
+    # 주소이지 측정값이 아니다.
+    re.compile(r"^\s*[$#>]\s.*$", re.MULTILINE),
+    # 교과서·논문 참조. (정의 2.2.2), (정리 2.2.3, 식 2.16), (Blei 식 14, Kingma 식 2.8).
+    re.compile(r"\((?:[^()]*(?:식|정의|정리|절|장|쪽|p\.|eq\.)[^()]*)\)"),
+    # `명령 → 결과` 요약 줄의 왼쪽은 입력이다. `time sleep 0.5 | sleep 1.2 → real 0m1.248s`
+    # 에서 0.5 와 1.2 는 잰 값이 아니라 무엇을 쟀는지를 적은 것이다.
+    re.compile(r"^[^→\n]*→", re.MULTILINE),
+    # `값 ← 설명` 의 오른쪽은 글쓴이가 붙인 풀이다.
+    re.compile(r"←[^\n]*$", re.MULTILINE),
+)
+
+
+def recorded_numbers(text: str) -> set[str]:
+    """기록에 찍힌 값들. 쉼표를 뗀 뒤 소수와 네 자리 이상 정수를 모은다.
+
+    본문은 읽기 좋으라고 `6,400,000` 으로 적는데 기록에는 파이썬 튜플이 찍은
+    `6400000` 이 들어 있다. 쉼표를 떼고 양쪽을 같은 모양으로 맞춰야 값이 같은데
+    표기만 다른 것을 걸지 않는다. 기록 쪽은 "있는 값" 목록이라 넓게 잡는다.
+    """
+    return set(re.findall(r"\d+\.\d+|\d{4,}", text.replace(",", "")))
+
+
+def measured_numbers(block: str) -> set[str]:
+    """본문 블록에서 측정값으로 볼 숫자들. 입력·참조 표기는 빼고 센다.
+
+    기록 쪽에는 이 걸러내기를 쓰지 않는다. 기록은 "있는 값" 목록이라 넓을수록
+    헛경고가 줄기 때문이다.
+    """
+    for pattern in NOT_A_MEASUREMENT:
+        block = pattern.sub(" ", block)
+    return {n.replace(",", "") for n in MEASURED_NUMBER.findall(block)}
 
 
 def text_blocks(body: str) -> list[str]:
@@ -1130,10 +1167,10 @@ def lint_output_match(meta: dict, path: Path, text: str) -> list[str]:
     if meta.get("verification") != "executed" or not output_path.exists():
         return []
 
-    recorded = set(MEASURED_NUMBER.findall(output_path.read_text(encoding="utf-8")))
+    recorded = recorded_numbers(output_path.read_text(encoding="utf-8"))
     missing: set[str] = set()
     for block in text_blocks(text):
-        missing |= set(MEASURED_NUMBER.findall(block)) - recorded
+        missing |= measured_numbers(block) - recorded
     if not missing:
         return []
 

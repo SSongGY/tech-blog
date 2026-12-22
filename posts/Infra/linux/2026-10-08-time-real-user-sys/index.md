@@ -80,7 +80,7 @@ stderr로 가므로 기록 파일에서 제자리에 보이도록 `exec 2>&1`로
 ```text
 ==== 1. CPU 계산 — sha256sum ====
 real	0m0.580s   user	0m0.453s   sys	0m0.109s
-==== 2. 잠들기 — sleep 1.5 ====
+==== 2. 잠들기 — sleep ====
 real	0m1.546s   user	0m0.015s   sys	0m0.015s
 ==== 3-A. dd bs=512 — 같은 200MB 를 작은 블록으로 ====
 real	0m0.496s   user	0m0.046s   sys	0m0.437s

@@ -91,8 +91,8 @@ DROP INDEX ix_orders_customer_id;                               -- 지우기
 
 ```text
    SEARCH orders USING INDEX ix_orders_status (status=?)
-   인덱스 사용 · 결과 (6586, 165356700) · VM 명령 39,530개 · 0.68 ms
-   NOT INDEXED · 결과 (6586, 165356700) · VM 명령 79,771개 · 0.73 ms
+   인덱스 사용 · 결과 (6586, 165356700) · VM 명령 39,530개 · 0.67 ms
+   NOT INDEXED · 결과 (6586, 165356700) · VM 명령 79,771개 · 0.72 ms
 ```
 
 `status`는 세 값이 3분의 1씩이다. 인덱스로 6,586행을 골라도 행마다 표를 다시 찾아가야 한다.
