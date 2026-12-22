@@ -1088,6 +1088,64 @@ def lint_examples(meta: dict, path: Path) -> list[str]:
     return [f"executed 인데 code/{OUTPUT_NAME} 이 없다 — blog.py run-example 로 남긴다"]
 
 
+# 본문 코드블록에서 "측정값"으로 볼 숫자. 소수(26.6, 0.0067)와 천 단위를 끊은 수(400,000).
+# 둘 다 손으로 옮겨 적다 틀리면 티가 안 나는 자리다. 명령 인자로 쓰이는 맨 정수는 빼 둔다 —
+# 포트 번호나 옵션 값까지 걸면 걸리는 글이 너무 많아 신호가 묻힌다.
+MEASURED_NUMBER = re.compile(r"\d+\.\d+|\d{1,3}(?:,\d{3})+")
+FENCE_LINE = re.compile(r"^```(\w*)\s*$")
+# 한 글에서 보고할 최대 개수. 전부 쏟아 내면 어느 블록이 문제인지 안 보인다.
+MAX_REPORTED_NUMBERS = 6
+
+
+def text_blocks(body: str) -> list[str]:
+    """본문의 ```text 코드블록 내용들. 실행 출력을 붙이는 자리다."""
+    found, lang, buf, inside = [], None, [], False
+    for line in body.splitlines():
+        fence = FENCE_LINE.match(line)
+        if fence:
+            if inside:
+                if lang == "text":
+                    found.append("\n".join(buf))
+                buf, inside = [], False
+            else:
+                lang, inside = fence.group(1), True
+            continue
+        if inside:
+            buf.append(line)
+    return found
+
+
+def lint_output_match(meta: dict, path: Path, text: str) -> list[str]:
+    """본문에 옮겨 적은 측정값이 code/output.txt 에 실제로 있는 값인지 본다.
+
+    run-example 이 출력을 그대로 기록해 주지만, 본문에 붙일 때는 필요한 표만 손으로
+    잘라 넣는다. 그 사이에 숫자가 틀리거나, 예제를 다시 돌려 값이 바뀐 뒤 본문만
+    옛 값으로 남는 일이 생긴다. 어느 쪽이든 기록이 정본이므로 본문을 맞춘다.
+
+    블록 전체를 줄 단위로 맞춰 보는 방법도 재 봤지만 620편 중 157편이 걸렸다.
+    본문 블록에는 출력 말고 입력 명령과 손으로 정리한 줄이 섞이기 때문이다.
+    지어내면 곤란한 것은 결국 숫자이므로 숫자만 본다.
+    """
+    output_path = path.parent / "code" / OUTPUT_NAME
+    if meta.get("verification") != "executed" or not output_path.exists():
+        return []
+
+    recorded = set(MEASURED_NUMBER.findall(output_path.read_text(encoding="utf-8")))
+    missing: set[str] = set()
+    for block in text_blocks(text):
+        missing |= set(MEASURED_NUMBER.findall(block)) - recorded
+    if not missing:
+        return []
+
+    shown = sorted(missing)[:MAX_REPORTED_NUMBERS]
+    more = f" 외 {len(missing) - len(shown)}개" if len(missing) > len(shown) else ""
+    return [
+        f"본문 코드블록의 측정값이 code/{OUTPUT_NAME} 에 없다: "
+        f"{', '.join(shown)}{more} — 기록이 정본이니 본문을 맞추거나, "
+        f"예제를 다시 돌렸으면 run-example 로 기록을 갱신한다"
+    ]
+
+
 def lint_versions(meta: dict, text: str) -> list[str]:
     """버전 명시와 검증 방식 표기를 검사한다.
 
@@ -1172,6 +1230,7 @@ def lint_post(path: Path) -> tuple[list[str], list[str]]:
         )
 
     problems += lint_examples(meta, path)
+    problems += lint_output_match(meta, path, text)
     problems += lint_versions(meta, text)
     problems += lint_related(meta, path, text)
 
