@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap');
+
+/* ===== Daily Devnote 본문 손질 =====================================
+   티스토리 Book Club 스킨의 CSS 맨 위에 붙여 쓴다. 원본은 저장소의
+   references/tistory-custom.css 이고, 스킨을 바꾸면 다시 붙여야 한다.
+
+   글마다 표와 코드블록이 많아서 그 둘을 읽기 좋게 하는 것이 목적이다.
+   선택자에 #article-view 를 넣어 스킨 기본 규칙보다 우선하게 했다.
+   ================================================================= */
+
+#article-view .contents_style {
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: #2b2b2b;
+  word-break: keep-all;      /* 한글이 낱말 중간에서 끊기지 않게 */
+  overflow-wrap: break-word; /* 긴 주소는 넘치지 않게 */
+}
+
+/* 티스토리는 본문 문단의 위아래 여백을 !important 로 0 에 고정한다
+   (.tt_article_useless_p_margin). 그대로 두면 문단이 전부 붙어 보이므로 같은 세기로 되돌린다 */
+#article-view .contents_style p {
+  margin: 0 0 1.15em !important;
+  font-size: 16.5px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+#article-view .contents_style ul,
+#article-view .contents_style ol {
+  margin: 0 0 1.15em;
+}
+
+#article-view .contents_style li {
+  font-size: 16.5px;
+  line-height: 1.8;
+  margin-bottom: 0.45em;
+  word-break: keep-all;
+}
+
+#article-view .contents_style h2 {
+  margin: 2.4em 0 0.9em;
+  padding-bottom: 0.35em;
+  font-size: 1.55em;
+  font-weight: 700;
+  border-bottom: 1px solid #e3e6ea;
+}
+
+#article-view .contents_style h3 {
+  margin: 1.9em 0 0.7em;
+  font-size: 1.22em;
+  font-weight: 700;
+}
+
+#article-view .contents_style a {
+  color: #1f6feb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 도식 — 가운데에 두고 옅은 테두리로 본문과 구분한다 */
+#article-view .contents_style img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4em auto 0.6em;
+  border: 1px solid #eceff1;
+  border-radius: 6px;
+}
+
+/* 인용 — 스킨 기본은 가운데 정렬 명조체에 큰 따옴표 그림이다.
+   이 블로그에서는 도식 아래 '출처' 줄로 쓰므로 왼쪽 줄이 있는 주석 모양으로 바꾼다 */
+#article-view .contents_style blockquote {
+  margin: 0.4em 0 1.6em !important;
+  padding: 0.75em 1.1em !important;
+  border: 0 !important;
+  border-left: 3px solid #2d6a4f !important;
+  background: #f6f8f7 !important;
+  color: #555 !important;
+  font-family: inherit !important;
+  font-size: 0.93em !important;
+  line-height: 1.7 !important;
+  text-align: left !important;
+}
+
+#article-view .contents_style blockquote::before,
+#article-view .contents_style blockquote::after {
+  content: none !important;
+}
+
+#article-view .contents_style blockquote p {
+  margin: 0;
+}
+
+/* 코드블록 — 출력 표를 칸 맞춰 싣는 글이 많아 한글도 폭이 고정된 글꼴을 쓴다 */
+#article-view .contents_style pre {
+  margin: 1.2em 0 1.5em;
+  border: 1px solid #e3e6ea;
+  border-radius: 6px;
+}
+
+/* 코드 강조 플러그인이 글꼴을 따로 정하므로 !important 로 이긴다 */
+#article-view .contents_style pre,
+#article-view .contents_style pre code {
+  font-family: 'D2Coding', 'Nanum Gothic Coding', Consolas, 'Courier New', monospace !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+/* 문장 안의 코드 */
+#article-view .contents_style p code,
+#article-view .contents_style li code,
+#article-view .contents_style td code {
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+  background: #f1f3f5;
+  color: #24292f;
+  font-family: 'D2Coding', 'Nanum Gothic Coding', Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* 표 */
+#article-view .contents_style table {
+  width: 100%;
+  margin: 1.3em 0 1.6em;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  line-height: 1.6;
+}
+
+#article-view .contents_style th,
+#article-view .contents_style td {
+  padding: 0.55em 0.8em;
+  border: 1px solid #dfe3e8;
+  text-align: left;
+  vertical-align: top;
+}
+
+#article-view .contents_style th {
+  background: #f3f5f7;
+  font-weight: 700;
+}
+
+/* ===== Daily Devnote 끝 ===== */

@@ -656,8 +656,10 @@ def pushed_state(path: Path) -> str:
 
 def copy_to_clipboard(text: str) -> bool:
     if platform.system() == "Windows":
-        # clip.exe 는 BOM 이 붙은 UTF-16LE 를 받는다. UTF-8 로 주면 한글이 깨진다.
-        command, payload = ["clip"], b"\xff\xfe" + text.encode("utf-16-le")
+        # clip.exe 는 UTF-16LE 를 받는다. UTF-8 로 주면 한글이 깨진다.
+        # BOM 은 붙이지 않는다 — 붙이면 클립보드 첫 글자(U+FEFF)로 딸려 들어가,
+        # 붙여넣은 글의 첫 줄이 '##' 로 시작하지 않게 되어 제목으로 안 바뀐다.
+        command, payload = ["clip"], text.encode("utf-16-le")
     elif platform.system() == "Darwin":
         command, payload = ["pbcopy"], text.encode("utf-8")
     else:
@@ -868,6 +870,50 @@ def cmd_naver_done(args: argparse.Namespace) -> int:
     return 0
 
 
+NEW_BLOCK = re.compile(r"^\s*(#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\||!\[|<|```|~~~|-{3,}\s*$|\*{3,}\s*$)")
+LIST_ITEM = re.compile(r"^\s*([-*+]|\d+[.)])\s")
+
+
+def unwrap_paragraphs(text: str) -> str:
+    """한 문단을 여러 줄로 나눠 쓴 것을 한 줄로 잇는다.
+
+    저장소 원고는 diff 가 읽히도록 문단을 80자 안팎에서 줄바꿈한다. 마크다운
+    표준에서는 그 줄바꿈이 화면에 안 보이지만, 티스토리 에디터는 줄바꿈마다
+    <br> 을 넣어 문단 중간이 끊겨 보인다.
+
+    잇는 대상은 문단과 목록 항목의 이어지는 줄뿐이다. 코드블록·표·제목·인용은
+    줄 단위로 뜻이 있어 건드리지 않는다.
+    """
+    out: list[str] = []
+    in_fence = False
+    joinable = False  # 바로 앞줄이 뒤에 이어 붙여도 되는 줄인가
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(("```", "~~~")):
+            in_fence = not in_fence
+            out.append(line)
+            joinable = False
+            continue
+        if in_fence:
+            out.append(line)
+            continue
+        if not stripped:
+            out.append(line)
+            joinable = False
+            continue
+        if NEW_BLOCK.match(line):
+            out.append(line)
+            # 목록 항목은 다음 줄이 이어질 수 있다. 표·제목·인용은 아니다.
+            joinable = bool(LIST_ITEM.match(line))
+            continue
+        if joinable and not out[-1].endswith(("  ", "\\")):
+            out[-1] = out[-1].rstrip() + " " + stripped
+        else:
+            out.append(line)
+            joinable = True
+    return "\n".join(out) + "\n"
+
+
 def cmd_tistory(args: argparse.Namespace) -> int:
     """티스토리 마크다운 에디터에 그대로 붙여넣을 본문을 만든다."""
     source = find_post(args.slug)
@@ -878,6 +924,7 @@ def cmd_tistory(args: argparse.Namespace) -> int:
     if prepared is None:
         return 1
     meta, text, figures, dead = prepared
+    text = unwrap_paragraphs(text)
     cdn = args.images == "cdn"
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
