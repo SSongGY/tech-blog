@@ -146,4 +146,106 @@
   font-weight: 700;
 }
 
+/* ----- 아래는 tistory-custom.js 가 만들어 붙이는 것들의 모양이다 ----- */
+
+/* 목차 — 본문 맨 위. 소제목으로 바로 건너뛴다 */
+#article-view .contents_style .dd-toc {
+  margin: 0 0 2.2em;
+  padding: 0.9em 1.3em;
+  border: 1px solid #e3e6ea;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+
+#article-view .contents_style .dd-toc summary {
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #333;
+}
+
+#article-view .contents_style .dd-toc ul {
+  margin: 0.7em 0 0.1em;
+  padding: 0;
+  list-style: none;
+}
+
+#article-view .contents_style .dd-toc li {
+  margin: 0;
+  padding: 0.12em 0;
+  font-size: 0.93em;
+  line-height: 1.65;
+  list-style: none;
+}
+
+#article-view .contents_style .dd-toc .dd-toc-h3 {
+  padding-left: 1.3em;
+  font-size: 0.89em;
+}
+
+#article-view .contents_style .dd-toc a {
+  color: #444;
+  text-decoration: none;
+}
+
+#article-view .contents_style .dd-toc a:hover {
+  color: #1f6feb;
+  text-decoration: underline;
+}
+
+/* 목차로 건너뛰었을 때 제목이 화면 맨 위에 붙지 않게 */
+#article-view .contents_style h2,
+#article-view .contents_style h3 {
+  scroll-margin-top: 24px;
+}
+
+/* 코드 복사 버튼 — 여백은 감싼 상자가 갖고, 버튼은 마우스를 올렸을 때만 보인다 */
+#article-view .contents_style .dd-code {
+  position: relative;
+  margin: 1.2em 0 1.5em;
+}
+
+#article-view .contents_style .dd-code pre {
+  margin: 0 !important;
+}
+
+#article-view .contents_style .dd-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 10px;
+  border: 1px solid #d0d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: #555;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+#article-view .contents_style .dd-code:hover .dd-copy,
+#article-view .contents_style .dd-copy:focus {
+  opacity: 1;
+}
+
+/* 마우스가 없는 기기에서는 올려 볼 수 없으니 늘 보인다 */
+@media (hover: none) {
+  #article-view .contents_style .dd-copy {
+    opacity: 0.85;
+  }
+}
+
+/* 넓은 표 — 좁은 화면에서 글 전체가 아니라 표 안에서만 가로로 밀린다 */
+#article-view .contents_style .dd-table {
+  margin: 1.3em 0 1.6em;
+  overflow-x: auto;
+}
+
+#article-view .contents_style .dd-table table {
+  margin: 0;
+}
+
 /* ===== Daily Devnote 끝 ===== */
