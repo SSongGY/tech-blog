@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1066편** · 갱신 2026-12-22
+총 **1067편** · 갱신 2026-12-22
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -154,11 +154,12 @@
 | 2026-09-21 | [ORDER BY — 다중 정렬과 NULL이 놓이는 자리](posts/Database/sql-basics/2026-09-21-order-by-null-placement/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [SELECT 기본 — 컬럼 고르기와 별칭](posts/Database/sql-basics/2026-09-18-select-columns-and-aliases/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## DB기능 (product) — 21편
+## DB기능 (product) — 22편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
 | 2026-12-22 | [Oracle 19c 시퀀스 — 캐시가 번호를 건너뛰는 지점](posts/Database/oracle/2026-12-22-oracle19c-sequence-cache/index.md) | 입문 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
+| 2026-12-22 | [Oracle 19c 인덱스를 못 타는 조건들 — SQLite와 같은 11가지를 나란히](posts/Database/oracle/2026-12-22-oracle19c-index-not-used/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-11-06 | [Tibero 7 권한과 롤 — ADMIN OPTION과 GRANT OPTION은 회수할 때 갈린다](posts/Database/tibero/2026-11-06-tibero7-privileges-roles-grant/index.md) | 중급 | Tibero 7.2.6 매뉴얼 | 문서 근거 |
 | 2026-10-14 | [Tibero 7 시노님 — 공용과 전용이 놓인 자리가 다르다](posts/Database/tibero/2026-10-14-tibero7-synonym-public-private/index.md) | 입문 | Tibero 7.2.6 매뉴얼 | 문서 근거 |
 | 2026-10-13 | [Tibero 7 머티리얼라이즈드 뷰 — 갱신 방식 고르기](posts/Database/tibero/2026-10-13-materialized-view-refresh-modes/index.md) | 심화 | Tibero 7.2.6 매뉴얼 | 문서 근거 |
@@ -1164,6 +1165,11 @@
 
 - [재귀 CTE — 조직도를 한 질의로 펴는 법](posts/Database/sql-basics/2026-10-07-recursive-cte-hierarchy/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) — Tibero 7
+
+**`index-usage`**
+
+- [Oracle 19c 인덱스를 못 타는 조건들 — SQLite와 같은 11가지를 나란히](posts/Database/oracle/2026-12-22-oracle19c-index-not-used/index.md) — Oracle 19c
+- [B-Tree 인덱스를 못 타는 조건들](posts/Database/sqlite/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5
 
 **`normalization`**
 
