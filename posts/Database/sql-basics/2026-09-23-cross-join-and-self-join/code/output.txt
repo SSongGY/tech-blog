@@ -8,7 +8,37 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE store (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE sale (
+>>     id       INTEGER PRIMARY KEY,
+>>     store_id INTEGER NOT NULL REFERENCES store(id),
+>>     sold_on  TEXT NOT NULL,
+>>     amount   INTEGER NOT NULL
+>> );
+>> CREATE TABLE employee (
+>>     id         INTEGER PRIMARY KEY,
+>>     name       TEXT NOT NULL,
+>>     manager_id INTEGER REFERENCES employee(id),
+>>     dept       TEXT NOT NULL,
+>>     salary     INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO store VALUES (1, '강남점')
+>> INSERT INTO store VALUES (2, '판교점')
+>> INSERT INTO sale VALUES (1, 1, '2026-09-01', 120)
+>> INSERT INTO sale VALUES (2, 1, '2026-09-01', 30)
+>> INSERT INTO sale VALUES (3, 1, '2026-09-02', 80)
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
+>> INSERT INTO employee VALUES (1, '한지우', NULL, '경영', 900)
+>> INSERT INTO employee VALUES (2, '오민재', 1, '개발', 700)
+>> INSERT INTO employee VALUES (3, '윤서아', 2, '개발', 750)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================

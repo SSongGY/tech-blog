@@ -8,7 +8,19 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE orders (
+>>     order_id  INTEGER PRIMARY KEY,
+>>     customer  TEXT NOT NULL,
+>>     payload   TEXT NOT NULL      -- JSON 문서를 그대로 담는다
+>> );
+>> BEGIN
+>> INSERT INTO orders VALUES (1, '김하늘', '{"status": "paid", "amount": 48000, "tags": ["express", "gift"], "ship": {"city": "서울", "zip": "04524"}}')
+>> INSERT INTO orders VALUES (2, '박도윤', '{"status": "pending", "amount": 12500, "tags": ["express"], "ship": {"city": "부산", "zip": "48058"}}')
+>> INSERT INTO orders VALUES (3, '이서연', '{"status": "paid", "amount": 230000, "tags": [], "ship": {"city": "서울", "zip": "06236"}}')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -107,6 +119,7 @@
 7. 인덱스 — JSON 그대로는 안 타고, 꺼내 둬야 탄다
 ================================================================
   (가) 식에 바로 인덱스를 거는 경우
+>> CREATE INDEX idx_status ON orders(json_extract(payload, '$.status'))
   SQL> EXPLAIN QUERY PLAN SELECT order_id FROM orders WHERE json_extract(payload, '$.status') = 'paid'
        (3, 0, 53, 'SEARCH orders USING COVERING INDEX idx_status (<expr>=?)')
 
@@ -115,10 +128,13 @@
        (2, 0, 216, 'SCAN orders')
 
   (나-2) ->> 쪽에도 같은 모양으로 인덱스를 하나 더 걸면
+>> CREATE INDEX idx_status_arrow ON orders(payload ->> '$.status')
   SQL> EXPLAIN QUERY PLAN SELECT order_id FROM orders WHERE payload ->> '$.status' = 'paid'
        (3, 0, 53, 'SEARCH orders USING COVERING INDEX idx_status_arrow (<expr>=?)')
 
   (다) 생성 컬럼으로 빼고 거는 경우
+>> ALTER TABLE orders ADD COLUMN amount INTEGER GENERATED ALWAYS AS (json_extract(payload, '$.amount')) VIRTUAL
+>> CREATE INDEX idx_amount ON orders(amount)
   SQL> EXPLAIN QUERY PLAN SELECT order_id FROM orders WHERE amount > 20000
        (3, 0, 203, 'SEARCH orders USING INDEX idx_amount (amount>?)')
 
@@ -148,4 +164,3 @@
 
   SQL> SELECT jsonb_extract(jsonb(payload), '$.ship.city') AS city, typeof(jsonb(payload)) AS stored_as FROM orders WHERE order_id = 1
        ('서울', 'blob')
-

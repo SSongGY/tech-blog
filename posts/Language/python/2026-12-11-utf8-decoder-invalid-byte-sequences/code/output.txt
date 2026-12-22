@@ -9,6 +9,7 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : Python 3.13.5, SQLite 3.49.1
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 Python 3.13.5 / SQLite 3.49.1
 
@@ -83,9 +84,17 @@ Python 3.13.5 / SQLite 3.49.1
     strict 로 인코딩 1~3글자: surrogates not allowed
 
 [7] SQLite — CAST(X'...' AS TEXT) 로 넣은 값
+>> CREATE TABLE note (note_id INTEGER PRIMARY KEY, body TEXT)
+>> BEGIN
+>> INSERT INTO note (body) VALUES (CAST(X'61E282AC62' AS TEXT))
+>> INSERT INTO note (body) VALUES (CAST(X'61C0AF62' AS TEXT))
+>> INSERT INTO note (body) VALUES (CAST(X'61EDA08062' AS TEXT))
+>> SELECT note_id, typeof(body), hex(body), length(body), hex(substr(body, 2, 1)), hex(upper(body)) FROM note
     (note_id, typeof, hex, length, hex(substr(body,2,1)), hex(upper))
     (1, 'text', '61E282AC62', 3, 'E282AC', '41E282AC42')
     (2, 'text', '61C0AF62', 3, 'C0AF', '41C0AF42')
     (3, 'text', '61EDA08062', 3, 'EDA080', '41EDA08042')
+>> SELECT body FROM note WHERE note_id = 2
     파이썬으로 2번 행 읽기: OperationalError: Could not decode to UTF-8 column 'body' with text 'a��b'
+>> SELECT body FROM note WHERE note_id = 2
     text_factory=bytes 로 읽기: b'a\xc0\xafb'

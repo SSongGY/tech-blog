@@ -8,28 +8,49 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 Python 3.13.5 / SQLite 3.49.1
+>> CREATE TABLE log (id INTEGER PRIMARY KEY, msg TEXT)
 
 [기본값 (legacy, isolation_level='')]  연결 인자: {}
   연결 직후 in_transaction        : False
+>> BEGIN
+>> INSERT INTO log (msg) VALUES ('a')
   INSERT 뒤 in_transaction        : True
+>> SELECT COUNT(*) FROM log
   INSERT 뒤 다른 연결에서 보이는 행: 0
+>> COMMIT
+>> SELECT COUNT(*) FROM log
   commit() 뒤 다른 연결에서 보이는 행: 1
+>> CREATE TABLE log (id INTEGER PRIMARY KEY, msg TEXT)
 
 [isolation_level=None]  연결 인자: {'isolation_level': None}
   연결 직후 in_transaction        : False
+>> INSERT INTO log (msg) VALUES ('a')
   INSERT 뒤 in_transaction        : False
+>> SELECT COUNT(*) FROM log
   INSERT 뒤 다른 연결에서 보이는 행: 1
+>> SELECT COUNT(*) FROM log
   commit() 뒤 다른 연결에서 보이는 행: 1
+>> CREATE TABLE log (id INTEGER PRIMARY KEY, msg TEXT)
 
 [autocommit=False]  연결 인자: {'autocommit': False}
   연결 직후 in_transaction        : True
+>> INSERT INTO log (msg) VALUES ('a')
   INSERT 뒤 in_transaction        : True
+>> SELECT COUNT(*) FROM log
   INSERT 뒤 다른 연결에서 보이는 행: 0
+>> COMMIT
+>> BEGIN
+>> SELECT COUNT(*) FROM log
   commit() 뒤 다른 연결에서 보이는 행: 1
+>> ROLLBACK
+>> CREATE TABLE log (id INTEGER PRIMARY KEY, msg TEXT)
 
 [autocommit=True]  연결 인자: {'autocommit': True}
   연결 직후 in_transaction        : False
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   INSERT 뒤 in_transaction        : False
+>> SELECT COUNT(*) FROM log
   INSERT 뒤 다른 연결에서 보이는 행: 1

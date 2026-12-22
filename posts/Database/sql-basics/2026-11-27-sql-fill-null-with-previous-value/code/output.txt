@@ -8,7 +8,26 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE reading (
+>>     sensor_id TEXT    NOT NULL,
+>>     ts        TEXT    NOT NULL,   -- 측정 시각
+>>     temp      REAL,               -- 측정 실패면 NULL
+>>     PRIMARY KEY (sensor_id, ts)
+>> );
+>> INSERT INTO reading VALUES
+>>     ('S1', '09:00', NULL),        -- 첫 값부터 빠졌다
+>>     ('S1', '09:10', 21.5),
+>>     ('S1', '09:20', NULL),
+>>     ('S1', '09:30', NULL),        -- 빈 칸 두 개가 이어진다
+>>     ('S1', '09:40', 22.0),
+>>     ('S1', '09:50', NULL),
+>>     ('S2', '09:00', 30.1),
+>>     ('S2', '09:10', NULL),
+>>     ('S2', '09:20', NULL),
+>>     ('S2', '09:30', NULL),
+>>     ('S2', '09:40', 29.8);
 ================================================================
 환경
 ================================================================
@@ -61,6 +80,13 @@
 
 [3] 방법 A — 상관 부질의
   sql> SELECT r.sensor_id, r.ts, r.temp, (SELECT p.temp FROM reading p WHERE p.sensor_id = r.sensor_id AND p.ts <= r.ts AND p.temp IS NOT NULL ORDER BY p.ts  ...
+>> SELECT r.sensor_id, r.ts, r.temp,
+>>        (SELECT p.temp FROM reading p
+>>          WHERE p.sensor_id = r.sensor_id
+>>            AND p.ts <= r.ts
+>>            AND p.temp IS NOT NULL
+>>          ORDER BY p.ts DESC LIMIT 1) AS filled
+>> FROM reading r ORDER BY r.sensor_id, r.ts
     ('sensor_id', 'ts', 'temp', 'filled')
     ('S1', '09:00', None, None)
     ('S1', '09:10', 21.5, 21.5)
@@ -76,6 +102,15 @@
 
 [4] 방법 B — COUNT(temp) 누적으로 묶음 번호(grp)를 만들고 묶음 안에서 MAX
   sql> WITH grouped AS ( SELECT sensor_id, ts, temp, COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts ROWS UNBOUNDED PRECEDING) AS grp FROM reading ) SEL ...
+>> WITH grouped AS (
+>>     SELECT sensor_id, ts, temp,
+>>            COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                              ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM reading
+>> )
+>> SELECT sensor_id, ts, temp, grp,
+>>        MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>> FROM grouped ORDER BY sensor_id, ts
     ('sensor_id', 'ts', 'temp', 'grp', 'filled')
     ('S1', '09:00', None, 0, None)
     ('S1', '09:10', 21.5, 1, 21.5)
@@ -91,6 +126,19 @@
 
 [5] 방법 C — 재귀 CTE
   sql> WITH RECURSIVE numbered AS ( SELECT sensor_id, ts, temp, ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn FROM reading ), walk(sensor_id,  ...
+>> WITH RECURSIVE numbered AS (
+>>     SELECT sensor_id, ts, temp,
+>>            ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn
+>>     FROM reading
+>> ),
+>> walk(sensor_id, ts, temp, rn, filled) AS (
+>>     SELECT sensor_id, ts, temp, rn, temp FROM numbered WHERE rn = 1
+>>     UNION ALL
+>>     SELECT n.sensor_id, n.ts, n.temp, n.rn, COALESCE(n.temp, w.filled)
+>>     FROM walk w JOIN numbered n
+>>       ON n.sensor_id = w.sensor_id AND n.rn = w.rn + 1
+>> )
+>> SELECT sensor_id, ts, temp, filled FROM walk ORDER BY sensor_id, ts
     ('sensor_id', 'ts', 'temp', 'filled')
     ('S1', '09:00', None, None)
     ('S1', '09:10', 21.5, 21.5)
@@ -103,10 +151,54 @@
     ('S2', '09:20', None, 30.1)
     ('S2', '09:30', None, 30.1)
     ('S2', '09:40', 29.8, 29.8)
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH RECURSIVE numbered AS (
+>>         SELECT sensor_id, ts, temp,
+>>                ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn
+>>         FROM reading
+>>     ),
+>>     walk(sensor_id, ts, temp, rn, filled) AS (
+>>         SELECT sensor_id, ts, temp, rn, temp FROM numbered WHERE rn = 1
+>>         UNION ALL
+>>         SELECT n.sensor_id, n.ts, n.temp, n.rn, COALESCE(n.temp, w.filled)
+>>         FROM walk w JOIN numbered n
+>>           ON n.sensor_id = w.sensor_id AND n.rn = w.rn + 1
+>>     )
+>>     SELECT sensor_id, ts, temp, filled FROM walk ORDER BY sensor_id, ts
+>> )
 
   세 방법의 결과가 같은가: True
 
 [6] 같은 시각이 두 번 찍힌 행 — 키를 (sensor_id, ts, seq) 로 바꾼 표
+>> CREATE TABLE reading_dup (
+>>     sensor_id TEXT NOT NULL, ts TEXT NOT NULL, seq INTEGER NOT NULL,
+>>     temp REAL, PRIMARY KEY (sensor_id, ts, seq)
+>> );
+>> INSERT INTO reading_dup VALUES
+>>     ('S1', '09:00', 1, 20.0),
+>>     ('S1', '09:10', 1, NULL),
+>>     ('S1', '09:10', 2, 25.0),     -- 같은 시각에 값이 하나 더 들어왔다
+>>     ('S1', '09:20', 1, NULL);
   (6-1) 프레임을 적지 않음 — 기본 RANGE 는 같은 ts 를 한 덩어리로 센다
   sql> SELECT ts, seq, temp, COUNT(temp) OVER (ORDER BY ts) AS grp FROM reading_dup ORDER BY ts, seq ...
     ('ts', 'seq', 'temp', 'grp')
@@ -157,15 +249,201 @@
 
 [8] 센서 20개 x 행 수, 빈 칸 비율 30% — VDBE 명령 수
        행 수       A 상관 부질의     B COUNT 묶음       C 재귀 CTE  결과 일치
+>> CREATE TABLE reading (sensor_id TEXT NOT NULL, ts TEXT NOT NULL, temp REAL, PRIMARY KEY (sensor_id, ts))
+>> BEGIN
+>> INSERT INTO reading VALUES ('S000', '000000', NULL)
+>> INSERT INTO reading VALUES ('S000', '000001', NULL)
+>> INSERT INTO reading VALUES ('S000', '000002', 31.8)
+>> -- 위와 같은 문장을 값만 바꿔 997번 더
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH RECURSIVE numbered AS (
+>>         SELECT sensor_id, ts, temp,
+>>                ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn
+>>         FROM reading
+>>     ),
+>>     walk(sensor_id, ts, temp, rn, filled) AS (
+>>         SELECT sensor_id, ts, temp, rn, temp FROM numbered WHERE rn = 1
+>>         UNION ALL
+>>         SELECT n.sensor_id, n.ts, n.temp, n.rn, COALESCE(n.temp, w.filled)
+>>         FROM walk w JOIN numbered n
+>>           ON n.sensor_id = w.sensor_id AND n.rn = w.rn + 1
+>>     )
+>>     SELECT sensor_id, ts, temp, filled FROM walk ORDER BY sensor_id, ts
+>> )
      1,000         29,811        116,362        102,470  True
+>> CREATE TABLE reading (sensor_id TEXT NOT NULL, ts TEXT NOT NULL, temp REAL, PRIMARY KEY (sensor_id, ts))
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 4,000번 더
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH RECURSIVE numbered AS (
+>>         SELECT sensor_id, ts, temp,
+>>                ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn
+>>         FROM reading
+>>     ),
+>>     walk(sensor_id, ts, temp, rn, filled) AS (
+>>         SELECT sensor_id, ts, temp, rn, temp FROM numbered WHERE rn = 1
+>>         UNION ALL
+>>         SELECT n.sensor_id, n.ts, n.temp, n.rn, COALESCE(n.temp, w.filled)
+>>         FROM walk w JOIN numbered n
+>>           ON n.sensor_id = w.sensor_id AND n.rn = w.rn + 1
+>>     )
+>>     SELECT sensor_id, ts, temp, filled FROM walk ORDER BY sensor_id, ts
+>> )
      4,000        118,361        465,262        409,370  True
+>> CREATE TABLE reading (sensor_id TEXT NOT NULL, ts TEXT NOT NULL, temp REAL, PRIMARY KEY (sensor_id, ts))
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 16,000번 더
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH RECURSIVE numbered AS (
+>>         SELECT sensor_id, ts, temp,
+>>                ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn
+>>         FROM reading
+>>     ),
+>>     walk(sensor_id, ts, temp, rn, filled) AS (
+>>         SELECT sensor_id, ts, temp, rn, temp FROM numbered WHERE rn = 1
+>>         UNION ALL
+>>         SELECT n.sensor_id, n.ts, n.temp, n.rn, COALESCE(n.temp, w.filled)
+>>         FROM walk w JOIN numbered n
+>>           ON n.sensor_id = w.sensor_id AND n.rn = w.rn + 1
+>>     )
+>>     SELECT sensor_id, ts, temp, filled FROM walk ORDER BY sensor_id, ts
+>> )
     16,000        472,925      1,860,871      1,636,969  True
 
 [9] 빈 칸이 길게 이어질 때 — 빈 칸 비율 90%, 16,000행
+>> CREATE TABLE reading (sensor_id TEXT NOT NULL, ts TEXT NOT NULL, temp REAL, PRIMARY KEY (sensor_id, ts))
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 16,000번 더
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
   A 상관 부질의 1,265,272   B COUNT 묶음 1,774,822
 
 [10] (sensor_id, ts) 인덱스가 없는 표 — 빈 칸 비율 30%
+>> CREATE TABLE reading (sensor_id TEXT NOT NULL, ts TEXT NOT NULL, temp REAL)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1,000번 더
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
    1,000행  A 상관 부질의    4,439,390   B COUNT 묶음    125,363
+>> CREATE TABLE reading (sensor_id TEXT NOT NULL, ts TEXT NOT NULL, temp REAL)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 4,000번 더
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
    4,000행  A 상관 부질의   70,772,132   B COUNT 묶음    501,263
   [A 상관 부질의, 인덱스 없음]
     QUERY PLAN

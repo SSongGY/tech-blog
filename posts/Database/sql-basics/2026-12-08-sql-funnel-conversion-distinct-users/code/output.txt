@@ -8,7 +8,18 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE event (
+>>     user_id     INTEGER NOT NULL,
+>>     step        TEXT    NOT NULL,
+>>     occurred_at TEXT    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO event VALUES (1, 'view', '2026-12-01 09:00')
+>> INSERT INTO event VALUES (1, 'cart', '2026-12-01 09:05')
+>> INSERT INTO event VALUES (1, 'purchase', '2026-12-01 09:10')
+>> -- 위와 같은 문장을 값만 바꿔 16번 더
 ================================================================
 환경
 ================================================================
@@ -42,18 +53,31 @@
         4 | purchase | 2026-12-02 08:00
   … 7행 더 있음
 
+>> SELECT step, COUNT(*) AS events FROM event GROUP BY step ORDER BY CASE step WHEN 'view' THEN 1 WHEN 'cart' THEN 2 ELSE 3 END
 [1] 단계별 COUNT(*) — 이벤트 수
     ('step', 'events')
     ('view', 9)
     ('cart', 5)
     ('purchase', 5)
 
+>> SELECT step, COUNT(DISTINCT user_id) AS users,
+>>        group_concat(DISTINCT user_id) AS who
+>> FROM event GROUP BY step ORDER BY CASE step WHEN 'view' THEN 1 WHEN 'cart' THEN 2 ELSE 3 END
 [2] 단계별 COUNT(DISTINCT user_id) — 그 단계를 한 번이라도 한 사람 수
     ('step', 'users', 'who')
     ('view', 7, '1,2,3,4,6,7,8')
     ('cart', 5, '1,2,4,6,7')
     ('purchase', 4, '1,4,5,7')
 
+>>     WITH user_first AS (
+>>         SELECT user_id,
+>>                MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>                MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>                MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>         FROM event
+>>         GROUP BY user_id
+>>     )
+>> SELECT * FROM user_first ORDER BY user_id
 [3] 사용자별 단계마다 첫 시각 (MIN(CASE ...))
     ('user_id', 'first_view', 'first_cart', 'first_purchase')
     (1, '2026-12-01 09:00', '2026-12-01 09:05', '2026-12-01 09:10')
@@ -65,20 +89,87 @@
     (7, '2026-12-01 15:00', '2026-12-01 15:20', '2026-12-01 15:10')
     (8, '2026-12-01 16:00', None, None)
 
+>> WITH user_first AS (
+>>     SELECT user_id,
+>>            MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>            MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>            MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>     FROM event
+>>     GROUP BY user_id
+>> )
+>>      , ordered AS (
+>>          SELECT user_id,
+>>                 first_view IS NOT NULL AS did_view,
+>>                 first_view IS NOT NULL AND first_cart > first_view AS did_cart,
+>>                 first_view IS NOT NULL AND first_cart > first_view
+>>                     AND first_purchase > first_cart AS did_purchase
+>>          FROM user_first
+>>      )
+>>      SELECT SUM(did_view) AS viewed, SUM(did_cart) AS carted,
+>>             SUM(did_purchase) AS purchased,
+>>             group_concat(CASE WHEN did_purchase THEN user_id END) AS purchased_who
+>>      FROM ordered
 [4] 순서를 지킨 퍼널 — 앞 단계 첫 시각보다 뒤에 일어난 것만
     ('viewed', 'carted', 'purchased', 'purchased_who')
     (7, 4, 2, '1,4')
 
+>> WITH user_first AS (
+>>     SELECT user_id,
+>>            MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>            MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>            MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>     FROM event
+>>     GROUP BY user_id
+>> )
+>>      SELECT user_id, first_view, first_cart, first_purchase,
+>>             CASE
+>>                 WHEN first_view IS NULL THEN '조회 기록 없음'
+>>                 WHEN first_cart IS NOT NULL AND first_cart < first_view
+>>                     THEN '장바구니가 조회보다 먼저'
+>>                 WHEN first_purchase IS NOT NULL AND first_cart IS NOT NULL
+>>                      AND first_purchase < first_cart THEN '구매가 장바구니보다 먼저'
+>>             END AS reason
+>>      FROM user_first
+>>      WHERE first_view IS NULL
+>>         OR (first_cart IS NOT NULL AND first_cart < first_view)
+>>         OR (first_purchase IS NOT NULL AND first_cart IS NOT NULL
+>>             AND first_purchase < first_cart)
+>>      ORDER BY user_id
 [4-1] [2] 와 [4] 가 갈린 사람 — 무엇 때문에 빠졌나
     ('user_id', 'first_view', 'first_cart', 'first_purchase', 'reason')
     (5, None, None, '2026-12-01 13:00', '조회 기록 없음')
     (6, '2026-12-01 14:05', '2026-12-01 14:00', None, '장바구니가 조회보다 먼저')
     (7, '2026-12-01 15:00', '2026-12-01 15:20', '2026-12-01 15:10', '구매가 장바구니보다 먼저')
 
+>> WITH user_first AS (
+>>     SELECT user_id,
+>>            MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>            MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>            MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>     FROM event
+>>     GROUP BY user_id
+>> )
+>>      , counted AS (
+>>          SELECT SUM(first_view IS NOT NULL) AS viewed,
+>>                 SUM(first_view IS NOT NULL AND first_cart > first_view) AS carted,
+>>                 SUM(first_view IS NOT NULL AND first_cart > first_view
+>>                     AND first_purchase > first_cart) AS purchased
+>>          FROM user_first
+>>      )
+>>      SELECT carted / viewed AS cart_rate_int,
+>>             carted * 1.0 / viewed AS cart_rate_real,
+>>             ROUND(100.0 * carted / viewed, 1) AS cart_pct,
+>>             ROUND(100.0 * purchased / carted, 1) AS purchase_pct_of_cart,
+>>             ROUND(100.0 * purchased / viewed, 1) AS purchase_pct_of_view
+>>      FROM counted
 [5] 전환율 — 정수끼리 나누면 소수점이 버려진다
     ('cart_rate_int', 'cart_rate_real', 'cart_pct', 'purchase_pct_of_cart', 'purchase_pct_of_view')
     (0, 0.5714285714285714, 57.1, 50.0, 28.6)
 
+>> SELECT COUNT(DISTINCT CASE WHEN step = 'cart' THEN user_id END) AS cart_null,
+>>        COUNT(DISTINCT CASE WHEN step = 'cart' THEN user_id ELSE 0 END) AS cart_else0,
+>>        COUNT(CASE WHEN step = 'cart' THEN user_id END) AS cart_no_distinct
+>> FROM event
 [6] 한 줄 피벗 — CASE 에 ELSE 0 을 붙이면 COUNT(DISTINCT) 가 0 도 값으로 센다
     ('cart_null', 'cart_else0', 'cart_no_distinct')
     (5, 6, 5)
@@ -89,7 +180,7 @@
     |--USE TEMP B-TREE FOR GROUP BY
     `--USE TEMP B-TREE FOR count(DISTINCT)
 
+>> CREATE INDEX ix_event_step_user_id ON event (step, user_id)
 [7-2] 실행계획 — (step, user_id) 인덱스를 만든 뒤
     QUERY PLAN
     `--SCAN event USING COVERING INDEX ix_event_step_user_id
-

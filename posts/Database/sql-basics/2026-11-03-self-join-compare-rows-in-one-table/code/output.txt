@@ -8,7 +8,29 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE employee (
+>>     emp_id     INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     dept       TEXT    NOT NULL,
+>>     salary     INTEGER NOT NULL,
+>>     manager_id INTEGER REFERENCES employee(emp_id)
+>> )
+>> BEGIN
+>> INSERT INTO employee VALUES (1, '김대표', '경영', 900, NULL)
+>> INSERT INTO employee VALUES (2, '이부장', '개발', 600, 1)
+>> INSERT INTO employee VALUES (3, '박팀장', '개발', 500, 2)
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
+>> CREATE TABLE daily_sale (
+>>     sale_day TEXT    PRIMARY KEY,
+>>     amount   INTEGER NOT NULL
+>> )
+>> INSERT INTO daily_sale VALUES ('2026-03-01', 100)
+>> INSERT INTO daily_sale VALUES ('2026-03-02', 120)
+>> INSERT INTO daily_sale VALUES ('2026-03-03', 90)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -57,12 +79,16 @@
 1. 별칭 없이 같은 표를 두 번 부르면 어느 쪽인지 가릴 수 없다
 ==============================================================
   에러 별칭 없음: ambiguous column name: name
+>> SELECT e.name FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
   OK   별칭 e, m: 6행
 
 ==============================================================
 2. 직원 옆에 상사 이름 붙이기 — JOIN 과 LEFT JOIN 의 차이
 ==============================================================
 -- JOIN: 상사가 있는 직원만
+>> SELECT e.name AS employee, m.name AS manager
+>> FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
+>> ORDER BY e.emp_id
   이부장    상사 김대표
   박팀장    상사 이부장
   최사원    상사 박팀장
@@ -70,6 +96,9 @@
   한부장    상사 김대표
   오대리    상사 한부장
 -- LEFT JOIN: 상사가 없는 대표까지
+>> SELECT e.name AS employee, COALESCE(m.name, '(없음)') AS manager
+>> FROM employee AS e LEFT JOIN employee AS m ON e.manager_id = m.emp_id
+>> ORDER BY e.emp_id
   김대표    상사 (없음)
   이부장    상사 김대표
   박팀장    상사 이부장
@@ -81,14 +110,25 @@
 ==============================================================
 3. 상사보다 급여가 많은 직원 — 두 행의 값을 한 줄에서 비교한다
 ==============================================================
+>> SELECT e.name, e.salary, m.name AS manager, m.salary AS manager_salary
+>> FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
+>> WHERE e.salary > m.salary
   정사원 520 > 박팀장 500
 
 ==============================================================
 4. 같은 부서 직원끼리 짝짓기 — <> 와 < 는 행 수가 두 배 차이 난다
 ==============================================================
+>> SELECT a.dept, a.name, b.name
+>> FROM employee AS a JOIN employee AS b
+>>   ON a.dept = b.dept AND a.emp_id <> b.emp_id
+>> ORDER BY a.dept, a.emp_id, b.emp_id
 -- a.emp_id <> b.emp_id : 14행
   영업 한부장-오대리
   영업 오대리-한부장
+>> SELECT a.dept, a.name, b.name
+>> FROM employee AS a JOIN employee AS b
+>>   ON a.dept = b.dept AND a.emp_id < b.emp_id
+>> ORDER BY a.dept, a.emp_id, b.emp_id
 -- a.emp_id < b.emp_id : 7행
   영업 한부장-오대리
 
@@ -96,12 +136,20 @@
 5. 전날과 비교하기 — 자기 조인은 '전날', LAG 는 '이전 행'을 가져온다
 ==============================================================
 -- 자기 조인: prev.sale_day = date(cur.sale_day, '-1 day')
+>> SELECT cur.sale_day, cur.amount, prev.sale_day AS prev_day, prev.amount AS prev_amount
+>> FROM daily_sale AS cur
+>> LEFT JOIN daily_sale AS prev ON prev.sale_day = date(cur.sale_day, '-1 day')
+>> ORDER BY cur.sale_day
   2026-03-01  100  전날 None       None
   2026-03-02  120  전날 2026-03-01  100
   2026-03-03   90  전날 2026-03-02  120
   2026-03-05  130  전날 None       None
   2026-03-06  130  전날 2026-03-05  130
 -- LAG(): 정렬 순서에서 바로 앞 행
+>> SELECT sale_day, amount,
+>>        LAG(sale_day) OVER (ORDER BY sale_day) AS prev_day,
+>>        LAG(amount)   OVER (ORDER BY sale_day) AS prev_amount
+>> FROM daily_sale ORDER BY sale_day
   2026-03-01  100  앞행 None       None
   2026-03-02  120  앞행 2026-03-01  100
   2026-03-03   90  앞행 2026-03-02  120
@@ -112,7 +160,9 @@
 6. 조건을 어느 별칭에 거느냐로 결과가 갈린다
 ==============================================================
   에러 WHERE dept = '개발' (별칭 없음): ambiguous column name: dept
+>> SELECT COUNT(*) FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id WHERE e.dept = '개발'
   WHERE e.dept = '개발' → 4행 (개발부 직원)
+>> SELECT COUNT(*) FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id WHERE m.dept = '개발'
   WHERE m.dept = '개발' → 3행 (상사가 개발부)
 
 ==============================================================
@@ -125,6 +175,7 @@ QUERY PLAN
 QUERY PLAN
 |--SCAN a
 `--SEARCH b USING AUTOMATIC COVERING INDEX (dept=?)
+>> CREATE INDEX ix_employee_dept ON employee(dept)
 -- 부서에 인덱스를 만든 뒤
 QUERY PLAN
 |--SCAN a

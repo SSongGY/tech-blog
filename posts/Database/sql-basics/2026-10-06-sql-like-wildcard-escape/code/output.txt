@@ -8,7 +8,18 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE product (
+>>     product_id   INTEGER PRIMARY KEY,
+>>     product_name TEXT,
+>>     sku          INTEGER NOT NULL
+>> )
+>> BEGIN
+>> INSERT INTO product VALUES (1, 'Apple', '1001')
+>> INSERT INTO product VALUES (2, 'apple pie', '1002')
+>> INSERT INTO product VALUES (3, 'ABC 노트', '1003')
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
 ================================================================
 환경
 ================================================================

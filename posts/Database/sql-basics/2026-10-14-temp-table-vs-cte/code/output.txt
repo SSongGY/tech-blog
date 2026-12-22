@@ -8,7 +8,20 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE sale (
+>>     sale_id INTEGER PRIMARY KEY,
+>>     region  TEXT    NOT NULL,
+>>     sold_on TEXT    NOT NULL,
+>>     amount  INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO sale VALUES (1, '부산', '2026-02-10', 1037)
+>> INSERT INTO sale VALUES (2, '대구', '2026-03-10', 1074)
+>> INSERT INTO sale VALUES (3, '광주', '2026-04-10', 1111)
+>> -- 위와 같은 문장을 값만 바꿔 237번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -44,6 +57,8 @@
   … 228행 더 있음
 
 
+>> WITH region_total AS (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT region, total FROM region_total ORDER BY region
 [CTE 를 한 번만 참조]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
@@ -53,6 +68,10 @@
   |--SCAN region_total
   |--USE TEMP B-TREE FOR ORDER BY
 
+>> WITH region_total AS (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM region_total a JOIN region_total b ON b.region = '서울'
+>>  ORDER BY a.region
 [CTE 를 두 번 참조 (힌트 없음)]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
@@ -63,6 +82,10 @@
   |--SEARCH b USING AUTOMATIC PARTIAL COVERING INDEX (region=?)
   |--USE TEMP B-TREE FOR ORDER BY
 
+>> WITH region_total AS NOT MATERIALIZED (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM region_total a JOIN region_total b ON b.region = '서울'
+>>  ORDER BY a.region
 [CTE 를 두 번 참조 (NOT MATERIALIZED)]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
@@ -73,6 +96,10 @@
   |--SEARCH b USING AUTOMATIC PARTIAL COVERING INDEX (region=?)
   |--USE TEMP B-TREE FOR ORDER BY
 
+>> WITH region_total AS MATERIALIZED (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM region_total a JOIN region_total b ON b.region = '서울'
+>>  ORDER BY a.region
 [CTE 를 두 번 참조 (MATERIALIZED)]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
@@ -83,6 +110,10 @@
   |--SEARCH b USING AUTOMATIC PARTIAL COVERING INDEX (region=?)
   |--USE TEMP B-TREE FOR ORDER BY
 
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>  FROM (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) a
+>>  JOIN (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) b ON b.region = '서울'
+>> ORDER BY a.region
 [같은 서브쿼리를 두 번 적음]
   tally() 호출 300회 · 결과 4행
   QUERY PLAN
@@ -95,6 +126,10 @@
   |--SEARCH b USING AUTOMATIC PARTIAL COVERING INDEX (region=?)
   |--USE TEMP B-TREE FOR ORDER BY
 
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>  FROM (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) a
+>>  JOIN (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) b ON b.region = a.region
+>> ORDER BY a.region
 [같은 서브쿼리를 두 번 적음 (상수 조건 없음)]
   tally() 호출 480회 · 결과 4행
   QUERY PLAN
@@ -108,6 +143,9 @@
   |--SEARCH b USING AUTOMATIC COVERING INDEX (region=?)
   |--USE TEMP B-TREE FOR ORDER BY
 
+>> WITH big AS (SELECT sale_id, region, tally(amount) AS amount FROM sale WHERE amount > 1400)
+>> SELECT (SELECT COUNT(*) FROM big) AS 건수,
+>>        (SELECT MAX(amount) FROM big) AS 최대액
 [집계 없는 CTE 를 두 번 참조 (힌트 없음)]
   tally() 호출 131회 · 결과 1행
   QUERY PLAN
@@ -117,6 +155,9 @@
   |--SCALAR SUBQUERY 3
   |--SEARCH sale
 
+>> WITH big AS NOT MATERIALIZED (SELECT sale_id, region, tally(amount) AS amount FROM sale WHERE amount > 1400)
+>> SELECT (SELECT COUNT(*) FROM big) AS 건수,
+>>        (SELECT MAX(amount) FROM big) AS 최대액
 [집계 없는 CTE 를 두 번 참조 (NOT MATERIALIZED)]
   tally() 호출 131회 · 결과 1행
   QUERY PLAN
@@ -126,8 +167,12 @@
   |--SCALAR SUBQUERY 3
   |--SEARCH sale
 
+>> CREATE TEMP TABLE region_total AS SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region
 [TEMP TABLE 생성] tally() 호출 240회
 
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>  FROM region_total a JOIN region_total b ON b.region = '서울'
+>> ORDER BY a.region
 [TEMP TABLE 을 두 번 참조]
   tally() 호출 0회 · 결과 4행
   QUERY PLAN
@@ -135,9 +180,10 @@
   |--SEARCH b USING AUTOMATIC PARTIAL COVERING INDEX (region=?)
   |--USE TEMP B-TREE FOR ORDER BY
 
+>> SELECT region, total FROM region_total ORDER BY total DESC
 [TEMP TABLE 을 다음 질의에서 또 참조]
   tally() 호출 0회 · 결과 4행
   QUERY PLAN
   |--SCAN region_total
   |--USE TEMP B-TREE FOR ORDER BY
-
+>> DROP TABLE region_total

@@ -8,53 +8,152 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 SQLite 3.49.1
 
 == S1 장애 없음 ==
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> INSERT INTO account VALUES (1, 500000)
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> INSERT INTO account VALUES (1, 500000)
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> INSERT INTO account VALUES (1, 500000)
+>> COMMIT
+>> BEGIN IMMEDIATE
+>> UPDATE account SET balance = balance + -100000 WHERE id = 1
+>> BEGIN IMMEDIATE
+>> UPDATE account SET balance = balance + 100000 WHERE id = 1
+>> BEGIN IMMEDIATE
+>> UPDATE account SET balance = balance + 100 WHERE id = 1
+>> COMMIT
+>> -- 위 문장을 3번 수행
   조정자 멈춤 지점: 없음 / 조정자 DT 로그: ['start-2PC', 'commit']
   [멈춘 직후]
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=400000
+>> SELECT balance FROM account WHERE id = 1
     P2 입금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=600000
+>> SELECT balance FROM account WHERE id = 1
     P3 포인트     DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=500100
   [끝]
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=400000
+>> SELECT balance FROM account WHERE id = 1
     P2 입금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=600000
+>> SELECT balance FROM account WHERE id = 1
     P3 포인트     DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=500100
 
 == S2 조정자가 VOTE-REQ 를 P3 에 보내기 전에 멈춤 ==
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN IMMEDIATE
+>> UPDATE account SET balance = balance + -100000 WHERE id = 1
+>> BEGIN IMMEDIATE
+>> UPDATE account SET balance = balance + 100000 WHERE id = 1
   조정자 멈춤 지점: VOTE-REQ 일부만 보낸 뒤 / 조정자 DT 로그: ['start-2PC']
   [멈춘 직후]
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
+>> SELECT balance FROM account WHERE id = 1
     P2 입금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
+>> SELECT balance FROM account WHERE id = 1
     P3 포인트     DT 로그=[]                상태=투표 전     커밋된 balance=500000
   [협력 종료 프로토콜]
     P1 출금 은행 이 물음 -> P2 입금 은행=응답 없음(불확실), P3 포인트=ABORT
+>> ROLLBACK
     P2 입금 은행 이 물음 -> P1 출금 은행=ABORT, P3 포인트=ABORT
+>> ROLLBACK
   [끝]
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes', 'abort']  상태=결정: 철회   커밋된 balance=500000
+>> SELECT balance FROM account WHERE id = 1
     P2 입금 은행   DT 로그=['yes', 'abort']  상태=결정: 철회   커밋된 balance=500000
+>> SELECT balance FROM account WHERE id = 1
     P3 포인트     DT 로그=['abort']         상태=결정: 철회   커밋된 balance=500000
 
 == S3 조정자가 P1 에게만 COMMIT 을 보내고 멈춤 ==
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN IMMEDIATE
+>> UPDATE account SET balance = balance + -100000 WHERE id = 1
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
   조정자 멈춤 지점: P1 에게만 COMMIT 을 보낸 뒤 / 조정자 DT 로그: ['start-2PC', 'commit']
   [멈춘 직후]
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=400000
+>> SELECT balance FROM account WHERE id = 1
     P2 입금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
+>> SELECT balance FROM account WHERE id = 1
     P3 포인트     DT 로그=['yes']           상태=불확실      커밋된 balance=500000
   [협력 종료 프로토콜]
     P2 입금 은행 이 물음 -> P1 출금 은행=COMMIT, P3 포인트=응답 없음(불확실)
+>> COMMIT
     P3 포인트 이 물음 -> P1 출금 은행=COMMIT, P2 입금 은행=COMMIT
+>> COMMIT
   [끝]
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=400000
+>> SELECT balance FROM account WHERE id = 1
     P2 입금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=600000
+>> SELECT balance FROM account WHERE id = 1
     P3 포인트     DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=500100
 
 == S4 조정자가 YES 를 다 받고 결정을 기록하기 전에 멈춤 ==
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   조정자 멈춤 지점: YES 를 다 받고 결정 기록 전 / 조정자 DT 로그: ['start-2PC']
   [멈춘 직후]
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
+>> SELECT balance FROM account WHERE id = 1
     P2 입금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P3 포인트     DT 로그=['yes']           상태=불확실      커밋된 balance=500000
   [협력 종료 프로토콜]
     P1 출금 은행 이 물음 -> P2 입금 은행=응답 없음(불확실), P3 포인트=응답 없음(불확실)
@@ -64,20 +163,48 @@ SQLite 3.49.1
     P3 포인트 이 물음 -> P1 출금 은행=응답 없음(불확실), P2 입금 은행=응답 없음(불확실)
     P3 포인트: 막힘 — 조정자가 돌아올 때까지 기다린다
   [막힌 동안 P1 출금 은행 의 DB]
+>> SELECT balance FROM account WHERE id = 1
     다른 세션 읽기  : balance=500000 (준비 전 값)
+>> UPDATE account SET balance = balance + 1 WHERE id = 1
     다른 세션 쓰기  : 실패 -> database is locked
   [조정자 복구]
     조정자 복구: DT 로그 ['start-2PC'] -> ABORT
+>> ROLLBACK
+>> -- 위 문장을 3번 수행
   [끝]
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P1 출금 은행   DT 로그=['yes', 'abort']  상태=결정: 철회   커밋된 balance=500000
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P2 입금 은행   DT 로그=['yes', 'abort']  상태=결정: 철회   커밋된 balance=500000
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P3 포인트     DT 로그=['yes', 'abort']  상태=결정: 철회   커밋된 balance=500000
 
 == S5 조정자가 commit 을 기록한 직후 보내기 전에 멈춤 ==
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN IMMEDIATE
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   조정자 멈춤 지점: commit 기록 직후, 전송 전 / 조정자 DT 로그: ['start-2PC', 'commit']
   [멈춘 직후]
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P1 출금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P2 입금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P3 포인트     DT 로그=['yes']           상태=불확실      커밋된 balance=500000
   [협력 종료 프로토콜]
     P1 출금 은행 이 물음 -> P2 입금 은행=응답 없음(불확실), P3 포인트=응답 없음(불확실)
@@ -87,11 +214,18 @@ SQLite 3.49.1
     P3 포인트 이 물음 -> P1 출금 은행=응답 없음(불확실), P2 입금 은행=응답 없음(불확실)
     P3 포인트: 막힘 — 조정자가 돌아올 때까지 기다린다
   [막힌 동안 P1 출금 은행 의 DB]
+>> SELECT balance FROM account WHERE id = 1
     다른 세션 읽기  : balance=500000 (준비 전 값)
+>> UPDATE account SET balance = balance + 1 WHERE id = 1
     다른 세션 쓰기  : 실패 -> database is locked
   [조정자 복구]
     조정자 복구: DT 로그 ['start-2PC', 'commit'] -> COMMIT
+>> COMMIT
+>> -- 위 문장을 3번 수행
   [끝]
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P1 출금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=400000
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P2 입금 은행   DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=600000
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
     P3 포인트     DT 로그=['yes', 'commit'] 상태=결정: 커밋   커밋된 balance=500100

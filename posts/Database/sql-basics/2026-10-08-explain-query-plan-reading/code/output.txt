@@ -8,7 +8,29 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE department (
+>>     dept_id   INTEGER PRIMARY KEY,
+>>     dept_name TEXT NOT NULL
+>> );
+>> CREATE TABLE employee (
+>>     employee_id INTEGER PRIMARY KEY,
+>>     name        TEXT    NOT NULL,
+>>     dept_id     INTEGER NOT NULL,
+>>     salary      INTEGER NOT NULL,
+>>     hired_at    TEXT    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO department VALUES (1, '영업')
+>> INSERT INTO department VALUES (2, '개발')
+>> INSERT INTO department VALUES (3, '인사')
+>> -- 위와 같은 문장을 값만 바꿔 7번 더
+>> INSERT INTO employee VALUES (1, '사원0001', 2, 3037, '2011-02-02')
+>> INSERT INTO employee VALUES (2, '사원0002', 3, 3074, '2012-03-03')
+>> INSERT INTO employee VALUES (3, '사원0003', 4, 3111, '2013-04-04')
+>> -- 위와 같은 문장을 값만 바꿔 4,997번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -81,6 +103,7 @@
    QUERY PLAN
    `--SCAN employee
    => 결과 500행, VDBE 명령 16,008개
+>> CREATE INDEX ix_employee_dept ON employee (dept_id)
 
 -- 2-B. dept_id 인덱스를 만든 뒤
    SELECT name FROM employee WHERE dept_id = 3
@@ -125,6 +148,7 @@
    QUERY PLAN
    `--SCAN employee
    => 결과 501행, VDBE 명령 25,013개
+>> CREATE INDEX ix_employee_salary ON employee (salary)
 
 -- 3-C. 양쪽에 인덱스가 생기면
    SELECT name FROM employee WHERE dept_id = 3 OR salary = 4000
@@ -137,6 +161,7 @@
    => 결과 501행, VDBE 명령 4,528개
 
 == 4. USE TEMP B-TREE — 정렬을 따로 한다 ==
+>> DROP INDEX ix_employee_salary
 
 -- 4-A. 인덱스 없는 컬럼으로 정렬
    SELECT name, salary FROM employee ORDER BY salary
@@ -151,6 +176,7 @@
    |--SEARCH employee USING INDEX ix_employee_dept (dept_id=?)
    `--USE TEMP B-TREE FOR ORDER BY
    => 결과 500행, VDBE 명령 6,012개
+>> CREATE INDEX ix_employee_dept_salary ON employee (dept_id, salary)
 
 -- 4-C. (dept_id, salary) 복합 인덱스를 만든 뒤
    SELECT name, salary FROM employee WHERE dept_id = 3 ORDER BY salary
@@ -194,6 +220,12 @@
    |--SCAN d
    `--SEARCH e USING INDEX ix_employee_dept_salary (dept_id=?)
    => 결과 500행, VDBE 명령 3,043개
+>> CREATE TABLE evaluation (employee_id INTEGER, grade TEXT)
+>> BEGIN
+>> INSERT INTO evaluation VALUES (1, 'B')
+>> INSERT INTO evaluation VALUES (8, 'A')
+>> INSERT INTO evaluation VALUES (15, 'D')
+>> -- 위와 같은 문장을 값만 바꿔 712번 더
 
 -- 5-B. FROM 에 적은 순서와 계획의 순서
    SELECT e.name, v.grade FROM employee e JOIN evaluation v ON v.employee_id = e.employee_id WHERE e.dept_id = 3
@@ -201,6 +233,11 @@
    |--SCAN v
    `--SEARCH e USING INTEGER PRIMARY KEY (rowid=?)
    => 결과 72행, VDBE 명령 3,801개
+>> CREATE TABLE bonus (employee_id INTEGER, amount INTEGER)
+>> INSERT INTO bonus VALUES (1, 10)
+>> INSERT INTO bonus VALUES (4, 40)
+>> INSERT INTO bonus VALUES (7, 70)
+>> -- 위와 같은 문장을 값만 바꿔 1,664번 더
 
 -- 5-C. 양쪽 다 조인 컬럼에 인덱스가 없다
    SELECT v.grade, b.amount FROM evaluation v JOIN bonus b ON b.employee_id = v.employee_id

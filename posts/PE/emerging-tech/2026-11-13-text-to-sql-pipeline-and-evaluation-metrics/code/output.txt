@@ -8,7 +8,38 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE dept (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+>> CREATE TABLE employee (
+>>     id INTEGER PRIMARY KEY, name TEXT NOT NULL,
+>>     dept_id INTEGER REFERENCES dept(id), age INTEGER, salary INTEGER);
+>> CREATE TABLE sales (
+>>     id INTEGER PRIMARY KEY, emp_id INTEGER, sold_on TEXT, amount INTEGER);
+>> BEGIN
+>> INSERT INTO dept VALUES (1, '개발')
+>> INSERT INTO dept VALUES (2, '영업')
+>> INSERT INTO dept VALUES (3, '재무')
+>> INSERT INTO employee VALUES (1, '김하늘', 1, 28, 4200)
+>> INSERT INTO employee VALUES (2, '이도윤', 1, 35, 6100)
+>> INSERT INTO employee VALUES (3, '박서연', 2, 41, 5300)
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
+>> INSERT INTO sales VALUES (1, 5, '2025-09-01', 9016)
+>> INSERT INTO sales VALUES (2, 3, '2025-05-14', 9994)
+>> INSERT INTO sales VALUES (3, 6, '2026-05-01', 9616)
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> COMMIT
+>> CREATE TABLE dept (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+>> CREATE TABLE employee (
+>>     id INTEGER PRIMARY KEY, name TEXT NOT NULL,
+>>     dept_id INTEGER REFERENCES dept(id), age INTEGER, salary INTEGER);
+>> CREATE TABLE sales (
+>>     id INTEGER PRIMARY KEY, emp_id INTEGER, sold_on TEXT, amount INTEGER);
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 9번 더
+>> INSERT INTO employee VALUES (7, '오세린', 2, 30, 5000)
+>> -- 위와 같은 문장을 값만 바꿔 200,000번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -83,22 +114,32 @@
 ========================================================================
 쌍별 판정 — CM 칸은 SELECT/FROM/WHERE 절이 각각 같은지(O/X)
 ========================================================================
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
 [1] 30세 초과 직원 수
     gold: SELECT count(*) FROM employee WHERE age > 30
     pred: select COUNT(*)  from employee where age>30
     문자열일치=O  CM=OOO  EM=O  EX=O  테스트스위트=O  R=1.00
+>> -- 위와 같은 문장을 값만 바꿔 31번 더
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
 [2] 30세 초과 직원 수
     gold: SELECT count(*) FROM employee WHERE age > 30
     pred: SELECT count(*) FROM employee WHERE age >= 30
     문자열일치=X  CM=OOX  EM=X  EX=O  테스트스위트=X  R=1.00
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
 [3] 30세 초과이고 급여 5000 초과인 직원 이름
     gold: SELECT name FROM employee WHERE age > 30 AND salary > 5000
     pred: SELECT name FROM employee WHERE salary > 5000 AND age > 30
     문자열일치=X  CM=OOO  EM=O  EX=O  테스트스위트=O  R=1.00
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
 [4] 개발 부서 직원 이름
     gold: SELECT e.name FROM employee e JOIN dept d ON e.dept_id = d.id WHERE d.name = '개발'
     pred: SELECT name FROM employee WHERE dept_id IN (SELECT id FROM dept WHERE name = '개발')
     문자열일치=X  CM=XXX  EM=X  EX=O  테스트스위트=O  R=0.76
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
 [5] 2026년 1월 매출 합계
     gold: SELECT sum(amount) FROM sales WHERE sold_on >= '2026-01-01' AND sold_on < '2026-02-01'
     pred: SELECT sum(amount) FROM sales WHERE strftime('%Y-%m', sold_on) = '2026-01'

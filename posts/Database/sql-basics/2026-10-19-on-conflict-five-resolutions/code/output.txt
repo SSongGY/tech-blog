@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -16,6 +17,14 @@
   Python  3.13.5
   OS      Windows 11
 
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> INSERT INTO inventory (sku, qty, note) VALUES
+>> ('A-100', 10, '정상'),
+>> ('A-200', 20, '재고조사 대상');
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
@@ -34,6 +43,24 @@
 ================================================================
 1. 같은 배치를 다섯 가지 해결 방식으로 — 무엇이 남는가
 ================================================================
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> INSERT INTO inventory (sku, qty, note) VALUES
+>> ('A-100', 10, '정상'),
+>> ('A-200', 20, '재고조사 대상');
+>> BEGIN
+>> INSERT INTO inventory (sku, qty) VALUES ('T-001', 7)
+>> INSERT  INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
+>> COMMIT
 [(생략 = OR ABORT)]
   결과        IntegrityError: UNIQUE constraint failed: inventory.sku
   트랜잭션    열려 있음
@@ -43,6 +70,23 @@
   앞선 B-010  사라짐
   뒤따른 B-030 사라짐
 
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> INSERT INTO inventory (sku, qty, note) VALUES
+>> ('A-100', 10, '정상'),
+>> ('A-200', 20, '재고조사 대상');
+>> BEGIN
+>> INSERT INTO inventory (sku, qty) VALUES ('T-001', 7)
+>> INSERT OR ROLLBACK INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
 [OR ROLLBACK]
   결과        IntegrityError: UNIQUE constraint failed: inventory.sku
   트랜잭션    끝났음 (되감김)
@@ -52,6 +96,22 @@
   앞선 B-010  사라짐
   뒤따른 B-030 사라짐
 
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN
+>> INSERT INTO inventory (sku, qty) VALUES ('T-001', 7)
+>> INSERT OR ABORT INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
+>> COMMIT
 [OR ABORT]
   결과        IntegrityError: UNIQUE constraint failed: inventory.sku
   트랜잭션    열려 있음
@@ -61,6 +121,22 @@
   앞선 B-010  사라짐
   뒤따른 B-030 사라짐
 
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
+>> COMMIT
 [OR FAIL]
   결과        IntegrityError: UNIQUE constraint failed: inventory.sku
   트랜잭션    열려 있음
@@ -70,6 +146,22 @@
   앞선 B-010  남음
   뒤따른 B-030 사라짐
 
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT OR IGNORE INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
+>> COMMIT
 [OR IGNORE]
   결과        에러 없음
   트랜잭션    열려 있음
@@ -79,6 +171,22 @@
   앞선 B-010  남음
   뒤따른 B-030 남음
 
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT OR REPLACE INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
+>> COMMIT
 [OR REPLACE]
   결과        에러 없음
   트랜잭션    열려 있음
@@ -91,23 +199,60 @@
 ================================================================
 2. REPLACE 는 고치는 것이 아니라 지우고 다시 넣는다
 ================================================================
+>> CREATE TABLE inventory (
+>>     sku  TEXT    PRIMARY KEY,
+>>     qty  INTEGER NOT NULL,
+>>     note TEXT    DEFAULT '정상'
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> SELECT rowid, sku, qty, note FROM inventory WHERE sku = 'A-200'
+>> INSERT OR REPLACE INTO inventory (sku, qty) VALUES ('A-200', 55)
+>> SELECT rowid, sku, qty, note FROM inventory WHERE sku = 'A-200'
 [REPLACE 전]  rowid=2  qty=20  note='재고조사 대상'
 [REPLACE 후]  rowid=3  qty=55  note='정상'
 
 ================================================================
 3. REPLACE 와 NOT NULL
 ================================================================
+>> CREATE TABLE with_default (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL DEFAULT '이름없음'
+>> );
+>> CREATE TABLE no_default (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT OR REPLACE INTO with_default (id, name) VALUES (1, NULL)
+>> SELECT name FROM with_default WHERE id = 1
 [NOT NULL + DEFAULT]  REPLACE 로 NULL 을 넣으면 → '이름없음'
+>> INSERT OR REPLACE INTO no_default (id, name) VALUES (1, NULL)
 [NOT NULL, DEFAULT 없음]  IntegrityError: NOT NULL constraint failed: no_default.name
 
 ================================================================
 4. 표 정의의 ON CONFLICT 와 문장의 OR — 누가 이기는가
 ================================================================
+>> CREATE TABLE tagged (
+>>     code TEXT PRIMARY KEY ON CONFLICT IGNORE,
+>>     memo TEXT
+>> );
+>> INSERT INTO tagged VALUES ('X', '처음');
+>> BEGIN
+>> INSERT INTO tagged VALUES ('X', '표 정의가 정한 IGNORE')
+>> SELECT memo FROM tagged WHERE code = 'X'
 [표 정의 IGNORE, 문장은 그냥 INSERT]  남은 memo → '처음'
+>> INSERT OR REPLACE INTO tagged VALUES ('X', '문장의 OR REPLACE')
+>> SELECT memo FROM tagged WHERE code = 'X'
 [문장에 OR REPLACE 를 적으면]        남은 memo → '문장의 OR REPLACE'
 
 ================================================================
 5. IGNORE 가 건너뛰는 범위
 ================================================================
+>> CREATE TABLE score (
+>>     id    INTEGER PRIMARY KEY,
+>>     point INTEGER NOT NULL CHECK (point >= 0)
+>> );
+>> BEGIN
+>> INSERT OR IGNORE INTO score (id, point) VALUES (1, 10), (2, NULL), (3, -5), (4, 40)
+>> SELECT id, point FROM score ORDER BY id
 [OR IGNORE 로 4행 투입 — NULL 1행, CHECK 위반 1행 포함]  남은 행 → [(1, 10), (4, 40)]
-

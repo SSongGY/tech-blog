@@ -9,6 +9,7 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : Python 3.13.5, SQLite 3.49.1, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -117,9 +118,36 @@
   2NF 위반(부분 함수 종속)      없음
   3NF 위반(이행 함수 종속)      없음
   BCNF 위반(결정자가 비 슈퍼키) 없음
+>> CREATE TABLE enrollment (
+>>     student_id   TEXT NOT NULL,
+>>     course_id    TEXT NOT NULL,
+>>     student_name TEXT NOT NULL,
+>>     dept         TEXT NOT NULL,
+>>     dept_office  TEXT NOT NULL,
+>>     professor    TEXT NOT NULL,
+>>     grade        TEXT,
+>>     PRIMARY KEY (student_id, course_id)
+>> )
+>> BEGIN
+>> INSERT INTO enrollment VALUES ('S1', 'C1', '김서준', '컴퓨터', '3층 301호', '박교수', 'A')
+>> INSERT INTO enrollment VALUES ('S1', 'C2', '김서준', '컴퓨터', '3층 301호', '최교수', 'B')
+>> INSERT INTO enrollment VALUES ('S1', 'C3', '김서준', '컴퓨터', '3층 301호', '정교수', 'A')
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> COMMIT
 
 --- 이상현상 (수강 5행) ---
+>> SELECT COUNT(*) FROM enrollment WHERE dept = '컴퓨터'
   갱신 이상: 컴퓨터학과 사무실 한 곳을 옮기면 고쳐야 할 행 4개
+>> BEGIN
+>> UPDATE enrollment SET dept_office = '5층 501호' WHERE student_id = 'S1' AND course_id = 'C1'
+>> COMMIT
+>> SELECT DISTINCT dept_office FROM enrollment WHERE dept = '컴퓨터' ORDER BY dept_office
     1행만 고치자 컴퓨터학과 사무실이 둘로 갈렸다: [('3층 301호',), ('5층 501호',)]
+>> BEGIN
+>> DELETE FROM enrollment WHERE student_id = 'S3'
+>> COMMIT
+>> SELECT COUNT(*) FROM enrollment WHERE dept = '전자'
   삭제 이상: 박도윤의 수강 1건을 지우자 전자학과가 남은 행 0개
+>> BEGIN
+>> INSERT INTO enrollment (student_id, student_name, dept, dept_office) VALUES ('S4', '최시우', '전자', '2층 210호')
   삽입 이상: 수강 과목 없는 학생 등록 -> IntegrityError: NOT NULL constraint failed: enrollment.course_id

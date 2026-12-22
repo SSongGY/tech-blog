@@ -9,7 +9,32 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE exam_score (
+>>     student     TEXT PRIMARY KEY,
+>>     mid_score   INTEGER,
+>>     final_score INTEGER
+>> );
+>> INSERT INTO exam_score VALUES
+>>     ('kim',  70,   85),
+>>     ('lee',  90,   60),
+>>     ('park', NULL, 75),
+>>     ('choi', 80,   NULL),
+>>     ('jung', NULL, NULL);
+>> CREATE TABLE product (
+>>     id       INTEGER PRIMARY KEY,
+>>     category TEXT NOT NULL,
+>>     name     TEXT NOT NULL,
+>>     price    INTEGER NOT NULL
+>> );
+>> INSERT INTO product(category, name, price) VALUES
+>>     ('fruit', 'apple',  1200),
+>>     ('fruit', 'mango',  3500),
+>>     ('fruit', 'grape',  2800),
+>>     ('drink', 'water',   900),
+>>     ('drink', 'juice',  2100),
+>>     ('drink', 'coffee', 2100);
 ================================================================
 환경
 ================================================================
@@ -121,4 +146,3 @@
   sql> SELECT name, avg(price) FROM product
   name | avg(price)
   'apple' | 2100.0
-

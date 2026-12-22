@@ -8,7 +8,19 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE visit (
+>>     visit_id    INTEGER PRIMARY KEY,
+>>     visit_date  TEXT    NOT NULL,
+>>     customer_id INTEGER
+>> );
+>> BEGIN
+>> INSERT INTO visit VALUES (1, '2026-12-01', 101)
+>> INSERT INTO visit VALUES (2, '2026-12-01', 102)
+>> INSERT INTO visit VALUES (3, '2026-12-01', 101)
+>> -- 위와 같은 문장을 값만 바꿔 9번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -42,6 +54,12 @@
         12 | 2026-12-06 |         106
 
 [1] 날짜별 고유 고객 수와, 그 값을 그냥 누적하면
+>> SELECT visit_date,
+>>        COUNT(DISTINCT customer_id) AS daily_distinct,
+>>        SUM(COUNT(DISTINCT customer_id)) OVER (ORDER BY visit_date) AS naive_running
+>> FROM visit
+>> GROUP BY visit_date
+>> ORDER BY visit_date
     ('visit_date', 'daily_distinct', 'naive_running')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 2, 4)
@@ -53,6 +71,18 @@
     OperationalError: DISTINCT is not supported for window functions
 
 [3] 첫 방문일로 줄이고 SUM OVER — 첫 방문일 기준으로 묶으면
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> )
+>> SELECT first_date AS visit_date,
+>>        COUNT(*) AS new_customers,
+>>        SUM(COUNT(*)) OVER (ORDER BY first_date) AS running_distinct
+>> FROM first_visit
+>> GROUP BY first_date
+>> ORDER BY first_date
     ('visit_date', 'new_customers', 'running_distinct')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 1, 3)
@@ -60,6 +90,22 @@
     ('2026-12-06', 1, 6)
 
 [4] 방문이 있었던 날 목록에 LEFT JOIN — 신규 0 인 날도 남긴다
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
     ('visit_date', 'new_customers', 'running_distinct')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 1, 3)
@@ -68,6 +114,19 @@
     ('2026-12-06', 1, 6)
 
 [5] ROW_NUMBER 로 고객별 첫 방문 행에만 1
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
     ('visit_date', 'new_customers', 'running_distinct')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 1, 3)
@@ -76,16 +135,66 @@
     ('2026-12-06', 1, 6)
 
 [6] 날짜마다 상관 부질의로 COUNT(DISTINCT)
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
     ('visit_date', 'running_distinct')
     ('2026-12-01', 2)
     ('2026-12-02', 3)
     ('2026-12-03', 3)
     ('2026-12-04', 5)
     ('2026-12-06', 6)
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
     [4]·[5]·[6] 결과 같음: True
 
 [7] 비회원 방문(customer_id NULL) 두 건을 넣으면
+>> BEGIN
+>> INSERT INTO visit VALUES (13, '2026-12-02', NULL)
+>> INSERT INTO visit VALUES (14, '2026-12-04', NULL)
 [7-1] 상관 부질의 COUNT(DISTINCT)
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
     ('visit_date', 'running_distinct')
     ('2026-12-01', 2)
     ('2026-12-02', 3)
@@ -93,6 +202,19 @@
     ('2026-12-04', 5)
     ('2026-12-06', 6)
 [7-2] ROW_NUMBER 첫 방문 표시 — NULL 을 거르지 않으면
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
     ('visit_date', 'new_customers', 'running_distinct')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 2, 4)
@@ -100,12 +222,27 @@
     ('2026-12-04', 2, 6)
     ('2026-12-06', 1, 7)
 [7-3] ROW_NUMBER 첫 방문 표시 — WHERE customer_id IS NOT NULL
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
     ('visit_date', 'new_customers', 'running_distinct')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 1, 3)
     ('2026-12-03', 0, 3)
     ('2026-12-04', 2, 5)
     ('2026-12-06', 1, 6)
+>> ROLLBACK
 
 [8-1] 실행계획 — 첫 방문일 + LEFT JOIN
     QUERY PLAN
@@ -144,11 +281,155 @@
 
 [8-4] VDBE 명령 수 — 하루 방문 50건, 고객 풀 2,000명, visit_date 인덱스 있음 (시드 고정)
       날짜 수     방문 행        첫 방문일   ROW_NUMBER         상관 부질의  같음
+>> CREATE TABLE visit (
+>>     visit_id    INTEGER PRIMARY KEY,
+>>     visit_date  TEXT    NOT NULL,
+>>     customer_id INTEGER
+>> );
+>> BEGIN
+>> INSERT INTO visit (visit_date, customer_id) VALUES ('D00000', 664)
+>> INSERT INTO visit (visit_date, customer_id) VALUES ('D00000', 1942)
+>> INSERT INTO visit (visit_date, customer_id) VALUES ('D00000', 309)
+>> -- 위와 같은 문장을 값만 바꿔 1,497번 더
+>> CREATE INDEX visit_date_idx ON visit (visit_date)
+>> COMMIT
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
         30    1,500      186,120       96,848        176,165  True
+>> CREATE TABLE visit (
+>>     visit_id    INTEGER PRIMARY KEY,
+>>     visit_date  TEXT    NOT NULL,
+>>     customer_id INTEGER
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 6,000번 더
+>> CREATE INDEX visit_date_idx ON visit (visit_date)
+>> COMMIT
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
        120    6,000    1,098,468      362,894      2,330,873  True
+>> CREATE TABLE visit (
+>>     visit_id    INTEGER PRIMARY KEY,
+>>     visit_date  TEXT    NOT NULL,
+>>     customer_id INTEGER
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 24,000번 더
+>> CREATE INDEX visit_date_idx ON visit (visit_date)
+>> COMMIT
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
        480   24,000    4,412,820    1,389,579     31,586,789  True
 
 [8-5] 실행계획 — 480일 표(visit_date 인덱스 있음)에서 다시 뽑으면
+>> CREATE TABLE visit (
+>>     visit_id    INTEGER PRIMARY KEY,
+>>     visit_date  TEXT    NOT NULL,
+>>     customer_id INTEGER
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 24,000번 더
+>> CREATE INDEX visit_date_idx ON visit (visit_date)
+>> COMMIT
     첫 방문일 + LEFT JOIN
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)

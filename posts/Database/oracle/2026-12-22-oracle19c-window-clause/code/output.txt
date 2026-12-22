@@ -10,6 +10,7 @@
 # 선언 환경 : Oracle 19c
 # 올린 파일 : window_probe.sql
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 
 SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 22 04:04:08 2026
@@ -18,9 +19,11 @@ Version 19.3.0.0.0
 Copyright (c) 1982, 2019, Oracle.  All rights reserved.
 
 SQL> Connected.
+>> SQL> SQL> -- Oracle 19c — 분석 함수의 윈도우 절 (ROWS 와 RANGE)
 SQL> ================================================================
 환경
 ================================================================
+>> SELECT banner FROM v$version WHERE banner LIKE 'Oracle%';
 
 BANNER
 ----------------------------------------------------------------
@@ -31,7 +34,20 @@ uction
 ================================================================
 표와 데이터 — 일자에 구멍이 있다
 ================================================================
+>> CREATE TABLE daily_sale (
+>> 	 sale_day NUMBER(2)  NOT NULL,
+>> 	 amount   NUMBER(6)  NOT NULL,
+>> 	 CONSTRAINT pk_daily_sale PRIMARY KEY (sale_day)
+>> );
+>> INSERT INTO daily_sale VALUES (1, 100);
+>> INSERT INTO daily_sale VALUES (2, 200);
+>> INSERT INTO daily_sale VALUES (4, 400);
+>> INSERT INTO daily_sale VALUES (5, 500);
+>> INSERT INTO daily_sale VALUES (8, 800);
+>> INSERT INTO daily_sale VALUES (9, 900);
+>> COMMIT;
 -- 들어 있는 행
+>> SELECT sale_day, amount FROM daily_sale ORDER BY sale_day;
 
   SALE_DAY     AMOUNT
 ---------- ----------
@@ -46,6 +62,12 @@ uction
 [1] 윈도우 절을 생략하면
 ================================================================
 -- ORDER BY 가 있으면 RANGE UNBOUNDED PRECEDING 이 기본값이다
+>> SELECT sale_day, amount,
+>> 	    SUM(amount) OVER (ORDER BY sale_day)			 AS 생략,
+>> 	    SUM(amount) OVER (ORDER BY sale_day
+>> 		 RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)	 AS 명시,
+>> 	    SUM(amount) OVER () 					 AS 정렬없음
+>>   FROM daily_sale ORDER BY sale_day;
 
   SALE_DAY     AMOUNT       생략       명시   정렬없음
 ---------- ---------- ---------- ---------- ----------
@@ -60,6 +82,16 @@ uction
 [2] 구멍이 있으면 같은 2 PRECEDING 이 갈린다
 ================================================================
 -- ROWS 는 앞의 두 '행', RANGE 는 값이 2 이내인 '범위'를 센다
+>> SELECT sale_day, amount,
+>> 	    SUM(amount) OVER (ORDER BY sale_day
+>> 		 ROWS  BETWEEN 2 PRECEDING AND CURRENT ROW)  AS rows_2,
+>> 	    COUNT(*)	OVER (ORDER BY sale_day
+>> 		 ROWS  BETWEEN 2 PRECEDING AND CURRENT ROW)  AS rows_cnt,
+>> 	    SUM(amount) OVER (ORDER BY sale_day
+>> 		 RANGE BETWEEN 2 PRECEDING AND CURRENT ROW)  AS range_2,
+>> 	    COUNT(*)	OVER (ORDER BY sale_day
+>> 		 RANGE BETWEEN 2 PRECEDING AND CURRENT ROW)  AS range_cnt
+>>   FROM daily_sale ORDER BY sale_day;
 
   SALE_DAY     AMOUNT	  ROWS_2   ROWS_CNT    RANGE_2	RANGE_CNT
 ---------- ---------- ---------- ---------- ---------- ----------
@@ -73,6 +105,24 @@ uction
 ================================================================
 [3] 정렬 키에 같은 값이 여럿일 때
 ================================================================
+>> CREATE TABLE tie_sale (
+>> 	 grade	NUMBER(2) NOT NULL,
+>> 	 amount NUMBER(6) NOT NULL
+>> );
+>> INSERT INTO tie_sale VALUES (1, 10);
+>> INSERT INTO tie_sale VALUES (2, 20);
+>> INSERT INTO tie_sale VALUES (2, 30);
+>> INSERT INTO tie_sale VALUES (2, 40);
+>> INSERT INTO tie_sale VALUES (3, 50);
+>> COMMIT;
+>> SELECT grade, amount,
+>> 	    SUM(amount) OVER (ORDER BY grade)				  AS range_기본,
+>> 	    SUM(amount) OVER (ORDER BY grade
+>> 		 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)	  AS rows_명시,
+>> 	    ROW_NUMBER() OVER (ORDER BY grade)				  AS rn,
+>> 	    RANK()	 OVER (ORDER BY grade)				  AS rnk,
+>> 	    DENSE_RANK() OVER (ORDER BY grade)				  AS dns
+>>   FROM tie_sale ORDER BY grade, amount;
 
      GRADE     AMOUNT RANGE_기본  ROWS_명시         RN        RNK        DNS
 ---------- ---------- ---------- ---------- ---------- ---------- ----------
@@ -85,6 +135,12 @@ uction
 ================================================================
 [4] LAST_VALUE 가 마지막 값을 안 주는 이유
 ================================================================
+>> SELECT sale_day, amount,
+>> 	    FIRST_VALUE(amount) OVER (ORDER BY sale_day)		  AS first_기본,
+>> 	    LAST_VALUE(amount)	OVER (ORDER BY sale_day)		  AS last_기본,
+>> 	    LAST_VALUE(amount)	OVER (ORDER BY sale_day
+>> 		 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_전체
+>>   FROM daily_sale ORDER BY sale_day;
 
   SALE_DAY     AMOUNT FIRST_기본  LAST_기본  LAST_전체
 ---------- ---------- ---------- ---------- ----------
@@ -99,6 +155,10 @@ uction
 [5] 막히는 것 — RANGE 는 정렬 키가 하나여야 한다
 ================================================================
 -- (5-1) RANGE 에 숫자 경계를 주면서 ORDER BY 를 두 개로
+>> SELECT grade, amount,
+>> 	    SUM(amount) OVER (ORDER BY grade, amount
+>> 		 RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) AS bad
+>>   FROM tie_sale;
        SUM(amount) OVER (ORDER BY grade, amount
        *
 ERROR at line 2:
@@ -106,6 +166,10 @@ ORA-30486: invalid window aggregation group in the window specification
 
 
 -- (5-2) 같은 질의를 ROWS 로 바꾸면
+>> SELECT grade, amount,
+>> 	    SUM(amount) OVER (ORDER BY grade, amount
+>> 		 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)  AS ok
+>>   FROM tie_sale ORDER BY grade, amount;
 
      GRADE     AMOUNT	      OK
 ---------- ---------- ----------
@@ -119,6 +183,9 @@ ORA-30486: invalid window aggregation group in the window specification
 [6] 실행계획 — 윈도우 절에 따라 WINDOW 연산이 갈린다
 ================================================================
 -- RANGE 기본값
+>> EXPLAIN PLAN FOR
+>> SELECT sale_day, SUM(amount) OVER (ORDER BY sale_day) FROM daily_sale;
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
 
 PLAN_LINE
 ------------------------------------------------------------------------------------------------
@@ -132,6 +199,10 @@ Plan hash value: 4027525179
 |   2 |   TABLE ACCESS FULL| DAILY_SALE |
 -----------------------------------------
 -- ROWS 로 지정
+>> EXPLAIN PLAN FOR
+>> SELECT sale_day, SUM(amount) OVER (ORDER BY sale_day
+>> 	 ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) FROM daily_sale;
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
 
 PLAN_LINE
 ------------------------------------------------------------------------------------------------
@@ -148,6 +219,9 @@ Plan hash value: 4027525179
 ================================================================
 정리 — 남은 개수가 0 이어야 한다
 ================================================================
+>> DROP TABLE daily_sale PURGE;
+>> DROP TABLE tie_sale PURGE;
+>> SELECT COUNT(*) AS tab_left FROM user_tables;
 
   TAB_LEFT
 ----------

@@ -8,7 +8,20 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE employee (
+>>     emp_id      INTEGER PRIMARY KEY,
+>>     emp_name    TEXT    NOT NULL,
+>>     dept        TEXT    NOT NULL,
+>>     base_salary INTEGER NOT NULL,
+>>     bonus_rate  REAL    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO employee VALUES (1, '김하늘', '개발', 4200000, 0.15)
+>> INSERT INTO employee VALUES (2, '이도윤', '개발', 3800000, 0.2)
+>> INSERT INTO employee VALUES (3, '박서준', '영업', 3500000, 0.3)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
 ================================================================
 환경
 ================================================================
@@ -208,6 +221,8 @@
 ================================================================
 6부 — 실행계획 (EXPLAIN QUERY PLAN의 detail 원문)
 ================================================================
+>> CREATE INDEX ix_employee_salary ON employee(base_salary)
+>> ANALYZE
 -- 22. ORDER BY base_salary
    SELECT emp_id FROM employee ORDER BY base_salary
    SCAN employee USING COVERING INDEX ix_employee_salary
@@ -220,4 +235,3 @@
    SELECT base_salary * 12 AS pay FROM employee ORDER BY pay
    SCAN employee USING COVERING INDEX ix_employee_salary
    USE TEMP B-TREE FOR ORDER BY
-

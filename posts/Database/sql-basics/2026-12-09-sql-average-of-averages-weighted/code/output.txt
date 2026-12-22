@@ -8,7 +8,18 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE shop_order (
+>>     order_id INTEGER PRIMARY KEY,
+>>     store    TEXT    NOT NULL,
+>>     amount   INTEGER
+>> );
+>> BEGIN
+>> INSERT INTO shop_order (store, amount) VALUES ('강남점', 50000)
+>> INSERT INTO shop_order (store, amount) VALUES ('강남점', 70000)
+>> INSERT INTO shop_order (store, amount) VALUES ('마포점', 10000)
+>> -- 위와 같은 문장을 값만 바꿔 11번 더
 ================================================================
 환경
 ================================================================
@@ -42,33 +53,72 @@
         12 | 수원점 |  22000
   … 2행 더 있음
 
+>> SELECT store, COUNT(*) AS rows_all, COUNT(amount) AS paid,
+>>        SUM(amount) AS total, AVG(amount) AS avg_amount
+>> FROM shop_order GROUP BY store ORDER BY store
 [1] 지점별 평균과 건수
     ('store', 'rows_all', 'paid', 'total', 'avg_amount')
     ('강남점', 2, 2, 120000, 60000.0)
     ('마포점', 8, 7, 70000, 10000.0)
     ('수원점', 4, 4, 80000, 20000.0)
 
+>> WITH per_store AS (
+>>     SELECT store, AVG(amount) AS avg_amount, COUNT(amount) AS paid
+>>     FROM shop_order GROUP BY store
+>> )
+>> SELECT (SELECT AVG(amount) FROM shop_order) AS avg_of_rows,
+>>        AVG(avg_amount)                      AS avg_of_avgs,
+>>        SUM(avg_amount * paid) / SUM(paid)   AS weighted_avg
+>> FROM per_store
 [2] 전체 평균 세 가지
     ('avg_of_rows', 'avg_of_avgs', 'weighted_avg')
     (20769.23076923077, 30000.0, 20769.23076923077)
 
+>> WITH per_store AS (
+>>     SELECT store, AVG(amount) AS avg_amount,
+>>            COUNT(*) AS rows_all, COUNT(amount) AS paid
+>>     FROM shop_order GROUP BY store
+>> )
+>> SELECT SUM(avg_amount * rows_all) / SUM(rows_all) AS weight_rows_all,
+>>        SUM(avg_amount * paid) / SUM(paid)         AS weight_paid
+>> FROM per_store
 [2-1] 가중치를 COUNT(*) 로 잡으면 — 취소 주문이 무게에 들어간다
     ('weight_rows_all', 'weight_paid')
     (20000.0, 20769.23076923077)
 
+>> SELECT AVG(amount)              AS avg_skip_null,
+>>        SUM(amount) * 1.0 / COUNT(*) AS sum_over_all_rows,
+>>        AVG(COALESCE(amount, 0)) AS avg_null_as_zero
+>> FROM shop_order
 [3] NULL 을 어떻게 보느냐에 따라 갈리는 평균
     ('avg_skip_null', 'sum_over_all_rows', 'avg_null_as_zero')
     (20769.23076923077, 19285.714285714286, 19285.714285714286)
 
+>> SELECT SUM(amount) / COUNT(amount)         AS int_div,
+>>        typeof(SUM(amount) / COUNT(amount)) AS int_div_type,
+>>        AVG(amount)                         AS avg_amount,
+>>        typeof(AVG(amount))                 AS avg_type,
+>>        AVG(amount) FILTER (WHERE store = '없는점') AS avg_empty
+>> FROM shop_order
 [4] 정수 나눗셈과 AVG 의 반환 타입
     ('int_div', 'int_div_type', 'avg_amount', 'avg_type', 'avg_empty')
     (20769, 'integer', 20769.23076923077, 'real', None)
 
+>> COMMIT
+>> CREATE TABLE store_summary_avg_only AS
+>>     SELECT store, AVG(amount) AS avg_amount
+>>     FROM shop_order GROUP BY store;
+>> CREATE TABLE store_summary AS
+>>     SELECT store, SUM(amount) AS total, COUNT(amount) AS paid
+>>     FROM shop_order GROUP BY store;
+>> SELECT AVG(avg_amount) AS rebuilt FROM store_summary_avg_only
 [5-1] 평균만 남긴 요약표에서 다시 묶기
     ('rebuilt',)
     (30000.0,)
 
+>> SELECT SUM(total) AS total, SUM(paid) AS paid,
+>>        SUM(total) * 1.0 / SUM(paid) AS rebuilt
+>> FROM store_summary
 [5-2] 합계와 건수를 남긴 요약표에서 다시 묶기
     ('total', 'paid', 'rebuilt')
     (270000, 13, 20769.23076923077)
-

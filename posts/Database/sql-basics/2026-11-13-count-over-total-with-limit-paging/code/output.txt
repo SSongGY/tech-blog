@@ -8,7 +8,26 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE article (
+>>     article_id INTEGER PRIMARY KEY,
+>>     category   TEXT NOT NULL,
+>>     title      TEXT NOT NULL,
+>>     created_at TEXT NOT NULL
+>> );
+>> INSERT INTO article VALUES
+>>     (1,  'db',    '인덱스 기초',      '2026-11-01'),
+>>     (2,  'web',   'HTTP 캐시',        '2026-11-02'),
+>>     (3,  'db',    '조인 순서',        '2026-11-03'),
+>>     (4,  'db',    '실행계획 읽기',    '2026-11-04'),
+>>     (5,  'linux', 'grep 옵션',        '2026-11-05'),
+>>     (6,  'db',    '트랜잭션',         '2026-11-06'),
+>>     (7,  'web',   '쿠키와 세션',      '2026-11-07'),
+>>     (8,  'db',    '창 함수',          '2026-11-08'),
+>>     (9,  'db',    'NULL 비교',        '2026-11-09'),
+>>     (10, 'linux', 'tar 묶기',         '2026-11-10'),
+>>     (11, 'db',    '페이징',           '2026-11-11');
 ================================================================
 환경
 ================================================================
@@ -91,6 +110,19 @@
   (3행)
 
 [5] 일량 — 20만 행, (category, created_at) 인덱스, 1쪽 3행
+>> CREATE TABLE article (
+>>     article_id INTEGER PRIMARY KEY,
+>>     category   TEXT NOT NULL,
+>>     title      TEXT NOT NULL,
+>>     created_at TEXT NOT NULL
+>> );
+>> CREATE INDEX ix_article_category_created_at ON article (category, created_at);
+>> BEGIN
+>> INSERT INTO article VALUES (1, 'web', '글 1', '2026-01-01 00:00:01')
+>> INSERT INTO article VALUES (2, 'linux', '글 2', '2026-01-01 00:00:02')
+>> INSERT INTO article VALUES (3, 'ai', '글 3', '2026-01-01 00:00:03')
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> COMMIT
   category = 'db' 인 행: 50,000
     질의                       | VDBE 명령 수 | 반환 행
     ---------------------------+--------------+--------
@@ -113,4 +145,3 @@
      `--SEARCH article USING INDEX ix_article_category_created_at (category=?)
   |--SCAN (subquery-2)
   `--USE TEMP B-TREE FOR ORDER BY
-

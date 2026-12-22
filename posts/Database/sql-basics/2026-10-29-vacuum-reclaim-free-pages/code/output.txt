@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -20,6 +21,19 @@
 ================================================================
 1. auto_vacuum = NONE (기본값)
 ================================================================
+>> PRAGMA auto_vacuum = 0
+>> CREATE TABLE order_log (
+>>     id        INTEGER PRIMARY KEY,
+>>     placed_on TEXT    NOT NULL,
+>>     status    TEXT    NOT NULL,
+>>     memo      TEXT
+>> );
+>> BEGIN
+>> INSERT INTO order_log (id, placed_on, status, memo) VALUES (1, '2026-10-02', 'paid', '1번 주문 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> INSERT INTO order_log (id, placed_on, status, memo) VALUES (2, '2026-10-03', 'paid', '2번 주문 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> INSERT INTO order_log (id, placed_on, status, memo) VALUES (3, '2026-10-04', 'cancelled', '3번 주문 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> -- 위와 같은 문장을 값만 바꿔 19,997번 더
+>> COMMIT
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
@@ -52,43 +66,169 @@
   ---------------------+-----------+-------------------------------------------------------
   idx_order_log_status | order_log | CREATE INDEX idx_order_log_status ON order_log(status)
 
+>> PRAGMA auto_vacuum
   PRAGMA auto_vacuum → 0
 
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   적재 직후                     행 20,000 · 페이지 1,332 · freelist     0 · 파일 5,455,872 바이트
+>> BEGIN
+>> DELETE FROM order_log WHERE id % 10 != 0
+>> COMMIT
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   90% 삭제 후                  행  2,000 · 페이지 1,332 · freelist 1,168 · 파일 5,455,872 바이트
+>> BEGIN
+>> INSERT INTO order_log (placed_on, status, memo) VALUES ('2026-11-01', 'paid', '재입력 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> INSERT INTO order_log (placed_on, status, memo) VALUES ('2026-11-02', 'paid', '재입력 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> INSERT INTO order_log (placed_on, status, memo) VALUES ('2026-11-03', 'paid', '재입력 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> -- 위와 같은 문장을 값만 바꿔 4,997번 더
+>> COMMIT
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   5,000행 다시 넣은 뒤            행  7,000 · 페이지 1,332 · freelist   857 · 파일 5,455,872 바이트
+>> VACUUM
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   VACUUM 후                  행  7,000 · 페이지   445 · freelist     0 · 파일 1,822,720 바이트
 
 ================================================================
 2. auto_vacuum = FULL
 ================================================================
+>> PRAGMA auto_vacuum = 1
+>> CREATE TABLE order_log (
+>>     id        INTEGER PRIMARY KEY,
+>>     placed_on TEXT    NOT NULL,
+>>     status    TEXT    NOT NULL,
+>>     memo      TEXT
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA auto_vacuum
   PRAGMA auto_vacuum → 1
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   적재 직후                     행 20,000 · 페이지 1,334 · freelist     0 · 파일 5,464,064 바이트
+>> BEGIN
+>> DELETE FROM order_log WHERE id % 10 != 0
+>> COMMIT
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   90% 삭제 후                  행  2,000 · 페이지   165 · freelist     0 · 파일   675,840 바이트
 
 ================================================================
 3. auto_vacuum = INCREMENTAL
 ================================================================
+>> PRAGMA auto_vacuum = 2
+>> CREATE TABLE order_log (
+>>     id        INTEGER PRIMARY KEY,
+>>     placed_on TEXT    NOT NULL,
+>>     status    TEXT    NOT NULL,
+>>     memo      TEXT
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA auto_vacuum
   PRAGMA auto_vacuum → 2
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   적재 직후                     행 20,000 · 페이지 1,334 · freelist     0 · 파일 5,464,064 바이트
+>> BEGIN
+>> DELETE FROM order_log WHERE id % 10 != 0
+>> COMMIT
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   90% 삭제 후                  행  2,000 · 페이지 1,334 · freelist 1,168 · 파일 5,464,064 바이트
+>> PRAGMA incremental_vacuum(100)
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   execute 만 (100 요청)        행  2,000 · 페이지 1,333 · freelist 1,167 · 파일 5,459,968 바이트
+>> PRAGMA incremental_vacuum(100)
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   fetchall (100 요청)         행  2,000 · 페이지 1,233 · freelist 1,067 · 파일 5,050,368 바이트
       ↑ 받은 결과 행 100개 — 돌려준 페이지 수와 같다
+>> PRAGMA incremental_vacuum
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   fetchall (전부)             행  2,000 · 페이지   165 · freelist     0 · 파일   675,840 바이트
       ↑ 받은 결과 행 1067개
 
 ================================================================
 4. 이미 만든 DB 의 auto_vacuum 바꾸기
 ================================================================
+>> PRAGMA auto_vacuum = 0
+>> CREATE TABLE order_log (
+>>     id        INTEGER PRIMARY KEY,
+>>     placed_on TEXT    NOT NULL,
+>>     status    TEXT    NOT NULL,
+>>     memo      TEXT
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA auto_vacuum
   바꾸기 전               → 0
+>> PRAGMA auto_vacuum = FULL
+>> PRAGMA auto_vacuum
   PRAGMA 만 건 직후        → 0
+>> VACUUM
+>> PRAGMA auto_vacuum
   그 상태로 VACUUM 한 뒤   → 1
 
 ================================================================
 5. VACUUM INTO — 원본을 열어 둔 채 사본 만들기
 ================================================================
+>> PRAGMA auto_vacuum = 0
+>> CREATE TABLE order_log (
+>>     id        INTEGER PRIMARY KEY,
+>>     placed_on TEXT    NOT NULL,
+>>     status    TEXT    NOT NULL,
+>>     memo      TEXT
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> BEGIN
+>> DELETE FROM order_log WHERE id % 10 != 0
+>> COMMIT
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   원본 (90% 삭제 후)             행  2,000 · 페이지 1,332 · freelist 1,168 · 파일 5,455,872 바이트
+>> VACUUM INTO 'D:\workspace\claude\tech_blog\.claude\worktrees\peaceful-lalande-c95612\posts\Database\sql-basics\2026-10-29-vacuum-reclaim-free-pages\code\_work\shop_into_compact.db'
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   원본 — VACUUM INTO 뒤        행  2,000 · 페이지 1,332 · freelist 1,168 · 파일 5,455,872 바이트
+>> SELECT COUNT(*) FROM order_log
+>> PRAGMA page_size
+>> PRAGMA page_count
+>> PRAGMA freelist_count
   사본                        행  2,000 · 페이지   135 · freelist     0 · 파일   552,960 바이트
-

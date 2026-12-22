@@ -9,7 +9,36 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE customer (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL,
+>>     city TEXT NOT NULL
+>> );
+>> CREATE TABLE sale_order (
+>>     id          INTEGER PRIMARY KEY,
+>>     customer_id INTEGER,
+>>     amount      INTEGER NOT NULL
+>> );
+>> CREATE TABLE shipment (
+>>     id          INTEGER PRIMARY KEY,
+>>     customer_id INTEGER,
+>>     status      TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO customer VALUES (1, '김서준', '서울')
+>> INSERT INTO customer VALUES (2, '이하윤', '부산')
+>> INSERT INTO customer VALUES (3, '박도윤', '대구')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO sale_order VALUES (101, 1, 120)
+>> INSERT INTO sale_order VALUES (102, 1, 80)
+>> INSERT INTO sale_order VALUES (103, 1, 200)
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
+>> INSERT INTO shipment VALUES (201, 1, '완료')
+>> INSERT INTO shipment VALUES (202, 1, '준비')
+>> INSERT INTO shipment VALUES (203, 2, '완료')
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -175,6 +204,7 @@
   (3, 0, 216, 'SCAN o')
   (5, 0, 45, 'SEARCH c USING INTEGER PRIMARY KEY (rowid=?)')
   -> 2행
+>> CREATE INDEX ix_sale_order_customer_id ON sale_order(customer_id)
 
 [6-B 조인 키에 인덱스를 만든 뒤]
   EXPLAIN QUERY PLAN SELECT c.name, o.amount FROM customer AS c INNER JOIN sale_order AS o ON o.customer_id = c.id

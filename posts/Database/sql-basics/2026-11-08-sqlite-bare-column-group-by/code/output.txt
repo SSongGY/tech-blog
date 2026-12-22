@@ -8,7 +8,23 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE employee (
+>>     emp_id  INTEGER PRIMARY KEY,
+>>     dept    TEXT NOT NULL,
+>>     name    TEXT NOT NULL,
+>>     salary  INTEGER NOT NULL
+>> );
+>> INSERT INTO employee(dept, name, salary) VALUES
+>>     ('sales', 'kim',  3200),
+>>     ('sales', 'lee',  5100),
+>>     ('sales', 'park', 4100),
+>>     ('dev',   'kang', 4200),
+>>     ('dev',   'yoon', 6300),
+>>     ('dev',   'jang', 4600),
+>>     ('ops',   'han',  3900),
+>>     ('ops',   'seo',  4300);
 ================================================================
 환경
 ================================================================
@@ -65,6 +81,8 @@
   'sales' | 'lee' | 5100
 
 == 3) 동점 — dev 에 6300 을 한 명 더 넣는다 ==
+>> BEGIN
+>> INSERT INTO employee(dept, name, salary) VALUES ('dev', 'baek', 6300)
   sql> SELECT dept, name, max(salary) AS top FROM employee WHERE dept = 'dev' GROUP BY dept
   dept | name | top
   'dev' | 'yoon' | 6300
@@ -73,6 +91,7 @@
   dept | name | emp_id | top
   'dev' | 'yoon' | 5 | 6300
 
+>> DELETE FROM employee WHERE name = 'baek'
 == 4) min() 과 max() 를 함께 ==
   sql> SELECT dept, name, min(salary) AS low, max(salary) AS top FROM employee GROUP BY dept ORDER BY dept
   dept | name | low | top
@@ -103,6 +122,7 @@
   dept | name | top
 
 == 6) 규칙에 기대지 않는 쓰기 — 동점까지 드러난다 ==
+>> INSERT INTO employee(dept, name, salary) VALUES ('dev', 'baek', 6300)
   sql> SELECT dept, name, salary FROM ( SELECT dept, name, salary, RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rk FROM employee) WHERE rk = 1 ORDER BY dept, name
   dept | name | salary
   'dev' | 'baek' | 6300
@@ -116,4 +136,3 @@
   'dev' | 'yoon' | 6300
   'ops' | 'seo' | 4300
   'sales' | 'lee' | 5100
-

@@ -9,7 +9,19 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE employee (
+>>     id         INTEGER PRIMARY KEY,
+>>     name       TEXT NOT NULL,
+>>     manager_id INTEGER          -- 상급자가 없는 사원은 NULL
+>> );
+>> BEGIN
+>> INSERT INTO employee VALUES (1, '사원001', NULL)
+>> INSERT INTO employee VALUES (2, '사원002', NULL)
+>> INSERT INTO employee VALUES (3, '사원003', NULL)
+>> -- 위와 같은 문장을 값만 바꿔 97번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -51,18 +63,23 @@
 ================================================================
 1. IS NULL 은 인덱스를 타는가 — 그리고 = NULL 과 무엇이 다른가
 ================================================================
+>> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id IS NULL)
   SELECT id FROM employee WHERE manager_id IS NULL
     계획 : SEARCH employee USING COVERING INDEX idx_mgr (manager_id=?)
     건수 : 80
+>> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id = NULL)
   SELECT id FROM employee WHERE manager_id = NULL
     계획 : SEARCH employee USING COVERING INDEX idx_mgr (manager_id=?)
     건수 : 0
+>> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id IS NOT NULL)
   SELECT id FROM employee WHERE manager_id IS NOT NULL
     계획 : SEARCH employee USING COVERING INDEX idx_mgr (manager_id>?)
     건수 : 20
+>> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id <> 3)
   SELECT id FROM employee WHERE manager_id <> 3
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     건수 : 19
+>> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id IS NOT 3)
   SELECT id FROM employee WHERE manager_id IS NOT 3
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     건수 : 99
@@ -86,12 +103,30 @@
 ================================================================
 3. UNIQUE 와 PRIMARY KEY 는 NULL 을 받는가
 ================================================================
+>> CREATE TABLE member (id INTEGER PRIMARY KEY, email TEXT UNIQUE)
+>> BEGIN
+>> INSERT INTO member VALUES (1, NULL)
+>> INSERT INTO member VALUES (2, NULL)
+>> INSERT INTO member VALUES (3, NULL)
+>> SELECT count(*) FROM member
   UNIQUE 컬럼에 NULL 세 번 삽입 : 3 행
+>> INSERT INTO member VALUES (10, 'a@b.c')
+>> INSERT INTO member VALUES (11, 'a@b.c')
   같은 값 두 번 삽입              : IntegrityError: UNIQUE constraint failed: member.email
 
+>> CREATE TABLE t1(code TEXT PRIMARY KEY, v TEXT)
+>> INSERT INTO t1 VALUES (NULL, 'x')
+>> INSERT INTO t1 VALUES (NULL, 'y')
+>> SELECT count(*) FROM t1
   PK 가 TEXT · 일반 rowid 표 : NULL 두 번 통과 (2행)
+>> CREATE TABLE t2(code TEXT PRIMARY KEY, v TEXT) WITHOUT ROWID
+>> INSERT INTO t2 VALUES (NULL, 'x')
   PK 가 TEXT · WITHOUT ROWID : NOT NULL constraint failed: t2.code
+>> CREATE TABLE t3(code TEXT PRIMARY KEY, v TEXT) STRICT
+>> INSERT INTO t3 VALUES (NULL, 'x')
   PK 가 TEXT · STRICT        : NOT NULL constraint failed: t3.code
+>> CREATE TABLE t4(code TEXT PRIMARY KEY NOT NULL, v TEXT)
+>> INSERT INTO t4 VALUES (NULL, 'x')
   PK 가 TEXT · NOT NULL 명시 : NOT NULL constraint failed: t4.code
 
 ================================================================
@@ -101,4 +136,3 @@
     결과 : 0건
   SELECT count(*) FROM employee WHERE id NOT IN (SELECT manager_id FROM employee WHERE manager_id IS NOT NULL)
     결과 : 80건
-

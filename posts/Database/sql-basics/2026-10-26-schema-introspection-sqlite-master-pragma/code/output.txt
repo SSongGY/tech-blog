@@ -9,7 +9,38 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE author (
+>>     author_id INTEGER PRIMARY KEY,
+>>     name      TEXT NOT NULL UNIQUE,
+>>     country   TEXT DEFAULT 'KR'
+>> );
+>> CREATE TABLE book (
+>>     isbn        TEXT    NOT NULL,
+>>     edition     INTEGER NOT NULL DEFAULT 1,
+>>     title       TEXT    NOT NULL,
+>>     author_id   INTEGER REFERENCES author(author_id) ON DELETE SET NULL,
+>>     price       INTEGER CHECK (price >= 0),
+>>     title_fold  TEXT GENERATED ALWAYS AS (lower(title)) VIRTUAL,
+>>     PRIMARY KEY (isbn, edition)
+>> );
+>> CREATE VIEW v_book_author AS
+>> SELECT b.title, a.name AS author
+>> FROM book b LEFT JOIN author a ON a.author_id = b.author_id;
+>> CREATE TRIGGER trg_book_price_floor
+>> AFTER UPDATE OF price ON book
+>> WHEN NEW.price < 0
+>> BEGIN
+>>     SELECT RAISE(ABORT, 'price must not be negative');
+>> END;
+>> BEGIN
+>> INSERT INTO author VALUES (1, '김연수', 'KR')
+>> INSERT INTO author VALUES (2, 'Ursula K. Le Guin', 'US')
+>> INSERT INTO book (isbn, edition, title, author_id, price) VALUES ('978-89-001', 1, '파도가 바다의 일이라면', 1, 15000)
+>> INSERT INTO book (isbn, edition, title, author_id, price) VALUES ('978-89-001', 2, '파도가 바다의 일이라면', 1, 17000)
+>> INSERT INTO book (isbn, edition, title, author_id, price) VALUES ('978-00-204', 1, 'The Dispossessed', 2, 24000)
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -56,6 +87,9 @@
 ================================================================
 1. sqlite_master — 이 데이터베이스에 무엇이 들어 있는가
 ================================================================
+>> SELECT type, name, tbl_name, sql IS NULL AS sql_is_null
+>> FROM sqlite_master
+>> ORDER BY type, name
   type    | name                      | tbl_name      | sql_is_null
   --------+---------------------------+---------------+------------
   index   | ix_book_cheap             | book          | 0          
@@ -70,6 +104,7 @@
 ================================================================
 2. sqlite_master.sql — 정의는 친 문장 그대로 남는다
 ================================================================
+>> SELECT sql FROM sqlite_master WHERE name = 'ix_book_cheap'
 CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
 
 ================================================================
@@ -98,12 +133,14 @@ CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
 ================================================================
 5. PRAGMA index_list — 이 표에 달린 인덱스
 ================================================================
+>> PRAGMA index_list(book)
   seq | name                    | unique | origin | partial
   ----+-------------------------+--------+--------+--------
   0   | ix_book_cheap           | 0      | c      | 1      
   1   | ux_book_title           | 1      | c      | 0      
   2   | sqlite_autoindex_book_1 | 1      | pk     | 0      
 
+>> PRAGMA index_list(author)
   seq | name                      | unique | origin | partial
   ----+---------------------------+--------+--------+--------
   0   | sqlite_autoindex_author_1 | 1      | u      | 0      
@@ -127,6 +164,12 @@ CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
 ================================================================
 8. pragma_ 테이블 값 함수 — 모든 표의 컬럼을 한 번에
 ================================================================
+>> -- notnull 은 SQLite 에서 후위 연산자 키워드라 따옴표로 감싸야 컬럼으로 읽힌다
+>> SELECT m.name AS tbl, c.cid, c.name AS col, c.type, c."notnull", c."dflt_value"
+>> FROM sqlite_master AS m
+>> JOIN pragma_table_info(m.name) AS c
+>> WHERE m.type = 'table'
+>> ORDER BY m.name, c.cid
   tbl    | cid | col       | type    | notnull | dflt_value
   -------+-----+-----------+---------+---------+-----------
   author | 0   | author_id | INTEGER | 0       | NULL      
@@ -141,6 +184,12 @@ CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
 ================================================================
 9. NOT NULL 인데 기본값이 없는 컬럼 — 적재 전에 걸러낼 것들
 ================================================================
+>> SELECT m.name AS tbl, c.name AS col
+>> FROM sqlite_master AS m
+>> JOIN pragma_table_info(m.name) AS c
+>> WHERE m.type = 'table'
+>>   AND c."notnull" = 1 AND c."dflt_value" IS NULL AND c.pk = 0
+>> ORDER BY m.name, c.cid
   tbl    | col  
   -------+------
   author | name 
@@ -149,6 +198,9 @@ CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
 ================================================================
 10. author_id 는 PK 인데 notnull 이 0 이다 — 정말 NULL 이 들어가나
 ================================================================
+>> BEGIN
+>> INSERT INTO author (author_id, name) VALUES (NULL, '이름 없음')
+>> SELECT author_id, name FROM author ORDER BY author_id
   author_id | name             
   ----------+------------------
   1         | 김연수              
@@ -160,6 +212,7 @@ CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
 ================================================================
   PRAGMA table_info(?) — OperationalError: near "?": syntax error
 
+>> SELECT cid, name, type FROM pragma_table_info('book')
   cid | name      | type   
   ----+-----------+--------
   0   | isbn      | TEXT   
@@ -167,4 +220,3 @@ CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
   2   | title     | TEXT   
   3   | author_id | INTEGER
   4   | price     | INTEGER
-

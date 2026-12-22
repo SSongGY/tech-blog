@@ -8,7 +8,32 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE customer (
+>>     customer_id INTEGER PRIMARY KEY,
+>>     name        TEXT NOT NULL
+>> );
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL REFERENCES customer(customer_id),
+>>     amount      INTEGER NOT NULL
+>> );
+>> CREATE TABLE payment (
+>>     payment_id  INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL REFERENCES customer(customer_id),
+>>     paid        INTEGER NOT NULL
+>> );
+>> INSERT INTO customer VALUES (1, 'kim'), (2, 'lee'), (3, 'park');
+>> -- kim 은 금액이 같은 주문 두 건을 둔다. DISTINCT 가 무엇을 지우는지 보려는 것이다
+>> INSERT INTO orders VALUES
+>>     (101, 1, 10000), (102, 1, 10000), (103, 1, 5000),
+>>     (104, 2, 7000),  (105, 2, 3000),
+>>     (106, 3, 20000);
+>> -- lee 는 결제가 없다
+>> INSERT INTO payment VALUES
+>>     (201, 1, 15000), (202, 1, 10000),
+>>     (203, 3, 12000), (204, 3, 8000);
 ================================================================
 환경
 ================================================================
@@ -153,4 +178,3 @@
   sql> SELECT (SELECT COUNT(*) FROM orders) AS order_rows, (SELECT COUNT(*) FROM orders o LEFT JOIN payment p ON p.customer_id = o.customer_id) AS after_join
   order_rows | after_join
   6 | 10
-

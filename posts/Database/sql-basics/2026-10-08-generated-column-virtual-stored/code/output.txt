@@ -8,7 +8,23 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE order_item (
+>>     order_item_id INTEGER PRIMARY KEY,
+>>     product       TEXT    NOT NULL,
+>>     unit_price    INTEGER NOT NULL,
+>>     quantity      INTEGER NOT NULL,
+>>     ordered_at    TEXT    NOT NULL,
+>>     line_total    INTEGER GENERATED ALWAYS AS (unit_price * quantity) VIRTUAL,
+>>     order_month   TEXT    GENERATED ALWAYS AS (substr(ordered_at, 1, 7)) STORED
+>> );
+>> BEGIN
+>> INSERT INTO order_item VALUES (1, '키보드', 45000, 2, '2026-09-03 10:20:00')
+>> INSERT INTO order_item VALUES (2, '마우스', 25000, 1, '2026-09-03 10:20:00')
+>> INSERT INTO order_item VALUES (3, '모니터', 320000, 1, '2026-09-18 15:02:00')
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -37,6 +53,7 @@
               5 | 허브    |      39000 |        3 | 2026-10-02 18:40:00
 
 [order_item 의 생성 컬럼]  (PRAGMA table_xinfo 의 hidden: 2=VIRTUAL, 3=STORED)
+>> SELECT sql FROM sqlite_master WHERE name = 'order_item'
   line_total    INTEGER GENERATED ALWAYS AS (unit_price * quantity) VIRTUAL,
   order_month   TEXT    GENERATED ALWAYS AS (substr(ordered_at, 1, 7)) STORED
 
@@ -65,6 +82,7 @@
 -- 3. 원본 컬럼을 고치면 두 생성 컬럼이 따라 바뀐다
    UPDATE order_item SET quantity = 4, ordered_at = '2026-11-05 11:00:00'
    WHERE order_item_id = 1
+>> BEGIN
    (결과 없음)
 
 -- 3-A. 고친 뒤
@@ -135,6 +153,7 @@
        tax        INTEGER AS (line_total / 10)
    )
    => 만들어짐
+>> DROP TABLE IF EXISTS probe
 
 -- 7-B. 순환 참조
    CREATE TABLE probe (
@@ -170,10 +189,12 @@
        line_total INTEGER AS (unit_price * quantity) STORED CHECK (line_total >= 0)
    )
    => 만들어짐
+>> DROP TABLE IF EXISTS probe
 
 -- 8-G. 그 CHECK 는 원본 컬럼을 넣을 때 검사된다
    INSERT INTO probe (unit_price, quantity) VALUES (1000, -1)
    에러: CHECK constraint failed: line_total >= 0
+>> DROP TABLE probe
 
 -- 9-A. 생성 컬럼 위의 인덱스 — STORED(order_month) 는 보통 인덱스
    CREATE INDEX ix_order_item_order_month ON order_item (order_month)
@@ -225,6 +246,68 @@
    에러: error in index ix_order_item_order_month after drop column: no such column: order_month
 
 -- 11. 10만 행 — 저장 공간과 조회 시간 (VIRTUAL vs STORED)
+>> CREATE TABLE sale (
+>>     sale_id    INTEGER PRIMARY KEY,
+>>     unit_price INTEGER NOT NULL,
+>>     quantity   INTEGER NOT NULL,
+>>     sold_at    TEXT    NOT NULL,
+>>     line_total INTEGER GENERATED ALWAYS AS (unit_price * quantity) VIRTUAL,
+>>     sold_month TEXT    GENERATED ALWAYS AS (substr(sold_at, 1, 7)) VIRTUAL,
+>>     label      TEXT    GENERATED ALWAYS AS (printf('%s/%d', sold_at, unit_price)) VIRTUAL
+>> )
+>> WITH RECURSIVE seq (value) AS (
+>>     SELECT 1
+>>     UNION ALL
+>>     SELECT value + 1 FROM seq WHERE value < 100000
+>> )
+>> INSERT INTO sale (sale_id, unit_price, quantity, sold_at)
+>> SELECT value,
+>>        (value % 97) * 100 + 100,
+>>        value % 7 + 1,
+>>        '2026-' || printf('%02d', value % 12 + 1) || '-' || printf('%02d', value % 28 + 1)
+>> FROM seq
+>> VACUUM
+>> PRAGMA page_count
+>> PRAGMA page_size
+>> SELECT SUM(line_total) FROM sale
+>> -- 위 문장을 5번 수행
+>> SELECT COUNT(*) FROM sale WHERE sold_month = '2026-03'
+>> -- 위 문장을 5번 수행
+>> SELECT COUNT(*) FROM sale WHERE label LIKE '2026-03%'
+>> -- 위 문장을 5번 수행
+>> SELECT SUM(unit_price * quantity) FROM sale
+>> -- 위 문장을 5번 수행
    VIRTUAL: 파일  2,340 KB (585 페이지) · SUM(line_total)     4.7 ms · WHERE sold_month     7.7 ms · WHERE label LIKE    12.7 ms · SUM(식 직접)     4.5 ms
+>> CREATE TABLE sale (
+>>     sale_id    INTEGER PRIMARY KEY,
+>>     unit_price INTEGER NOT NULL,
+>>     quantity   INTEGER NOT NULL,
+>>     sold_at    TEXT    NOT NULL,
+>>     line_total INTEGER GENERATED ALWAYS AS (unit_price * quantity) STORED,
+>>     sold_month TEXT    GENERATED ALWAYS AS (substr(sold_at, 1, 7)) STORED,
+>>     label      TEXT    GENERATED ALWAYS AS (printf('%s/%d', sold_at, unit_price)) STORED
+>> )
+>> WITH RECURSIVE seq (value) AS (
+>>     SELECT 1
+>>     UNION ALL
+>>     SELECT value + 1 FROM seq WHERE value < 100000
+>> )
+>> INSERT INTO sale (sale_id, unit_price, quantity, sold_at)
+>> SELECT value,
+>>        (value % 97) * 100 + 100,
+>>        value % 7 + 1,
+>>        '2026-' || printf('%02d', value % 12 + 1) || '-' || printf('%02d', value % 28 + 1)
+>> FROM seq
+>> VACUUM
+>> PRAGMA page_count
+>> PRAGMA page_size
+>> SELECT SUM(line_total) FROM sale
+>> -- 위 문장을 5번 수행
+>> SELECT COUNT(*) FROM sale WHERE sold_month = '2026-03'
+>> -- 위 문장을 5번 수행
+>> SELECT COUNT(*) FROM sale WHERE label LIKE '2026-03%'
+>> -- 위 문장을 5번 수행
+>> SELECT SUM(unit_price * quantity) FROM sale
+>> -- 위 문장을 5번 수행
    STORED : 파일  5,012 KB (1,253 페이지) · SUM(line_total)     5.2 ms · WHERE sold_month     5.9 ms · WHERE label LIKE     7.2 ms · SUM(식 직접)     5.8 ms
    (각 시간은 5회 중 가장 짧은 값. 절대값은 환경마다 다르고 비율만 본다)

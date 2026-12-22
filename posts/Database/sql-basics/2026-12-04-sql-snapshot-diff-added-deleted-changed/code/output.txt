@@ -8,7 +8,30 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE product_prev (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> CREATE TABLE product_curr (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> BEGIN
+>> INSERT INTO product_prev VALUES (1, '볼펜', 1200, 50)
+>> INSERT INTO product_prev VALUES (2, '공책', 3000, 20)
+>> INSERT INTO product_prev VALUES (3, '지우개', 500, NULL)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> INSERT INTO product_curr VALUES (1, '볼펜', 1200, 50)
+>> INSERT INTO product_curr VALUES (2, '공책', 3200, 20)
+>> INSERT INTO product_curr VALUES (3, '지우개', 500, 30)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -52,6 +75,18 @@
            5 | 풀     |  1500 |     8
 
 [1] FULL OUTER JOIN + IS NOT
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (1, 'same')
     (2, 'changed')
@@ -61,6 +96,18 @@
     (6, 'added')
 
 [2] 같은 질의를 <> 로 쓰면
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  <> c.name
+>>              OR p.price <> c.price
+>>              OR p.stock <> c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (1, 'same')
     (2, 'changed')
@@ -70,6 +117,21 @@
     (6, 'added')
 
 [3] EXCEPT 두 방향을 키로 맞댄다
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (2, 'changed')
     (3, 'changed')
@@ -78,6 +140,23 @@
     (6, 'added')
 
 [4] LEFT JOIN + NOT EXISTS 를 UNION ALL
+>> SELECT p.product_id,
+>>        CASE
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> LEFT JOIN product_curr AS c ON c.product_id = p.product_id
+>> UNION ALL
+>> SELECT c.product_id, 'added'
+>> FROM product_curr AS c
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM product_prev AS p WHERE p.product_id = c.product_id
+>> )
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (1, 'same')
     (2, 'changed')
@@ -90,7 +169,14 @@
     [1] == [4] : True
     [1] - same == [3] : True
 
+>> CREATE TABLE product_csv (product_id, name, price, stock)
+>> BEGIN
+>> INSERT INTO product_csv VALUES ('1', '볼펜', '1200', '50')
+>> INSERT INTO product_csv VALUES ('2', '공책', '3000', '20')
+>> INSERT INTO product_csv VALUES ('3', '지우개', '500', NULL)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
 [6-0] product_csv — 어제 스냅샷을 문자열로 다시 받은 표
+>> SELECT product_id, typeof(product_id), price, typeof(price) FROM product_csv
     ('1', 'text', '1200', 'text')
     ('2', 'text', '3000', 'text')
     ('3', 'text', '500', 'text')
@@ -98,6 +184,18 @@
     ('5', 'text', '1500', 'text')
 
 [6-1] product_prev 와 product_csv 를 조인 + IS NOT 으로 비교
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_csv AS c ON c.product_id = p.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     ('1', 'same')
     ('2', 'same')
@@ -106,6 +204,21 @@
     ('5', 'same')
 
 [6-2] 같은 두 표를 EXCEPT 로 비교
+>> WITH new_side AS (
+>>     SELECT * FROM product_csv EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_csv
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (1, 'deleted')
     (2, 'deleted')
@@ -118,7 +231,24 @@
     ('4', 'added')
     ('5', 'added')
 
+>> ALTER TABLE product_prev ADD COLUMN loaded_at TEXT DEFAULT '2026-12-03 02:00'
+>> ALTER TABLE product_curr ADD COLUMN loaded_at TEXT DEFAULT '2026-12-04 02:00'
 [7-1] SELECT * 로 EXCEPT — loaded_at 이 끼면
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (1, 'changed')
     (2, 'changed')
@@ -128,6 +258,21 @@
     (6, 'added')
 
 [7-2] 비교 컬럼을 이름으로 적으면
+>> WITH new_side AS (
+>>     SELECT product_id, name, price, stock FROM product_curr EXCEPT SELECT product_id, name, price, stock FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT product_id, name, price, stock FROM product_prev EXCEPT SELECT product_id, name, price, stock FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (2, 'changed')
     (3, 'changed')
@@ -136,6 +281,28 @@
     (6, 'added')
 
 [8-1] 실행계획 — FULL OUTER JOIN + IS NOT
+>> CREATE TABLE product_prev (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> CREATE TABLE product_curr (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> BEGIN
+>> INSERT INTO product_prev VALUES (1, 'item-1', 37900, 61)
+>> INSERT INTO product_prev VALUES (2, 'item-2', 900, 44)
+>> INSERT INTO product_prev VALUES (3, 'item-3', 4700, 25)
+>> -- 위와 같은 문장을 값만 바꿔 997번 더
+>> INSERT INTO product_curr VALUES (1, 'item-1', 37900, 61)
+>> INSERT INTO product_curr VALUES (2, 'item-2', 900, 44)
+>> INSERT INTO product_curr VALUES (4, 'item-4', 39900, 21)
+>> -- 위와 같은 문장을 값만 바꿔 992번 더
+>> COMMIT
     QUERY PLAN
     |--SCAN p
     |--SEARCH c USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN
@@ -192,6 +359,240 @@
 
 [8-4] VDBE 명령 수 — 어제 N 행, 5% 변경·5% 삭제·5% 추가 (시드 고정)
            N     FULL JOIN        EXCEPT      EXCEPT+키    LEFT+UNION  같음
+>> CREATE TABLE product_prev (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> CREATE TABLE product_curr (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1,995번 더
+>> COMMIT
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
+>> WITH diff_key AS (
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>>     )
+>>     UNION
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>>     )
+>> )
+>> SELECT k.product_id,
+>>        CASE
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_prev AS p
+>>                             WHERE p.product_id = k.product_id) THEN 'added'
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_curr AS c
+>>                             WHERE c.product_id = k.product_id) THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM diff_key AS k
+>> ORDER BY 1
+>> SELECT p.product_id,
+>>        CASE
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> LEFT JOIN product_curr AS c ON c.product_id = p.product_id
+>> UNION ALL
+>> SELECT c.product_id, 'added'
+>> FROM product_curr AS c
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM product_prev AS p WHERE p.product_id = c.product_id
+>> )
+>> ORDER BY 1
        1,000        41,169        77,921        32,555        38,899  True
+>> CREATE TABLE product_prev (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> CREATE TABLE product_curr (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 19,991번 더
+>> COMMIT
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
+>> WITH diff_key AS (
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>>     )
+>>     UNION
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>>     )
+>> )
+>> SELECT k.product_id,
+>>        CASE
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_prev AS p
+>>                             WHERE p.product_id = k.product_id) THEN 'added'
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_curr AS c
+>>                             WHERE c.product_id = k.product_id) THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM diff_key AS k
+>> ORDER BY 1
+>> SELECT p.product_id,
+>>        CASE
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> LEFT JOIN product_curr AS c ON c.product_id = p.product_id
+>> UNION ALL
+>> SELECT c.product_id, 'added'
+>> FROM product_curr AS c
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM product_prev AS p WHERE p.product_id = c.product_id
+>> )
+>> ORDER BY 1
       10,000       411,939     5,210,432       326,475       389,403  True
+>> CREATE TABLE product_prev (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> CREATE TABLE product_curr (
+>>     product_id INTEGER PRIMARY KEY,
+>>     name       TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL,
+>>     stock      INTEGER
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 200,142번 더
+>> COMMIT
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
+>> WITH diff_key AS (
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>>     )
+>>     UNION
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>>     )
+>> )
+>> SELECT k.product_id,
+>>        CASE
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_prev AS p
+>>                             WHERE p.product_id = k.product_id) THEN 'added'
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_curr AS c
+>>                             WHERE c.product_id = k.product_id) THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM diff_key AS k
+>> ORDER BY 1
+>> SELECT p.product_id,
+>>        CASE
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> LEFT JOIN product_curr AS c ON c.product_id = p.product_id
+>> UNION ALL
+>> SELECT c.product_id, 'added'
+>> FROM product_curr AS c
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM product_prev AS p WHERE p.product_id = c.product_id
+>> )
+>> ORDER BY 1
      100,000     4,121,715   496,350,827     3,265,802     3,897,283  True

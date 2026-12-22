@@ -8,7 +8,29 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE scan_file (
+>>     file_id   INTEGER PRIMARY KEY,
+>>     file_name TEXT    NOT NULL
+>> );
+>> INSERT INTO scan_file (file_id, file_name) VALUES
+>>     (1, 'img1'), (2, 'img2'), (3, 'img10'), (4, 'img9'),
+>>     (5, 'img100'), (6, 'img20'), (7, 'doc3'), (8, 'doc12'),
+>>     (9, 'img007'), (10, 'img7');
+>> CREATE TABLE ticket (
+>>     ticket_id INTEGER PRIMARY KEY,
+>>     ticket_no TEXT    NOT NULL
+>> );
+>> INSERT INTO ticket (ticket_id, ticket_no) VALUES
+>>     (1, '9'), (2, '10'), (3, '100'), (4, '25'), (5, '007'), (6, '12A');
+>> CREATE TABLE app_release (
+>>     release_id INTEGER PRIMARY KEY,
+>>     version    TEXT    NOT NULL
+>> );
+>> INSERT INTO app_release (release_id, version) VALUES
+>>     (1, '1.2.0'), (2, '1.10.0'), (3, '1.9.3'),
+>>     (4, '2.0.0'), (5, '1.10.12'), (6, '1.10.2');
 ================================================================
 환경
 ================================================================
@@ -114,6 +136,7 @@
     ('2.0.0', 2, 0, 0)
 
 [8] 정렬 식과 인덱스
+>> CREATE INDEX idx_scan_file_name ON scan_file (file_name)
   plan> SELECT file_name FROM scan_file ORDER BY file_name
     QUERY PLAN
     `--SCAN scan_file USING COVERING INDEX idx_scan_file_name
@@ -121,6 +144,7 @@
     QUERY PLAN
     |--SCAN scan_file
     `--USE TEMP B-TREE FOR ORDER BY
+>> CREATE INDEX idx_scan_file_natural ON scan_file (rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER))
   plan> SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
     QUERY PLAN
     `--SCAN scan_file USING INDEX idx_scan_file_natural

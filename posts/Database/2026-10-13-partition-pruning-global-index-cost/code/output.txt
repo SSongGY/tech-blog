@@ -9,7 +9,686 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE order_flat (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO order_flat VALUES (1, 13, '2024-11-04', 226300)
+>> INSERT INTO order_flat VALUES (2, 72, '2024-04-08', 84900)
+>> INSERT INTO order_flat VALUES (3, 457, '2024-11-24', 447700)
+>> -- 위와 같은 문장을 값만 바꿔 29,997번 더
+>> CREATE INDEX ix_order_flat_ordered_on ON order_flat(ordered_on)
+>> CREATE INDEX ix_order_flat_customer_id ON order_flat(customer_id)
+>> COMMIT
+>> CREATE TABLE order_y2024 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-01-01' AND ordered_on < '2025-01-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_y2024 VALUES (1, 13, '2024-11-04', 226300)
+>> INSERT INTO order_y2024 VALUES (2, 72, '2024-04-08', 84900)
+>> INSERT INTO order_y2024 VALUES (3, 457, '2024-11-24', 447700)
+>> -- 위와 같은 문장을 값만 바꿔 9,997번 더
+>> CREATE INDEX ix_order_y2024_ordered_on ON order_y2024(ordered_on)
+>> CREATE INDEX ix_order_y2024_customer_id ON order_y2024(customer_id)
+>> COMMIT
+>> CREATE TABLE order_y2025 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-01-01' AND ordered_on < '2026-01-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_y2025 VALUES (10001, 52, '2025-04-22', 352800)
+>> INSERT INTO order_y2025 VALUES (10002, 278, '2025-05-20', 146600)
+>> INSERT INTO order_y2025 VALUES (10003, 345, '2025-09-25', 201300)
+>> -- 위와 같은 문장을 값만 바꿔 9,997번 더
+>> CREATE INDEX ix_order_y2025_ordered_on ON order_y2025(ordered_on)
+>> CREATE INDEX ix_order_y2025_customer_id ON order_y2025(customer_id)
+>> COMMIT
+>> CREATE TABLE order_y2026 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-01-01' AND ordered_on < '2027-01-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_y2026 VALUES (20001, 293, '2026-10-26', 420800)
+>> INSERT INTO order_y2026 VALUES (20002, 171, '2026-09-08', 206300)
+>> INSERT INTO order_y2026 VALUES (20003, 221, '2026-04-06', 28800)
+>> -- 위와 같은 문장을 값만 바꿔 9,997번 더
+>> CREATE INDEX ix_order_y2026_ordered_on ON order_y2026(ordered_on)
+>> CREATE INDEX ix_order_y2026_customer_id ON order_y2026(customer_id)
+>> COMMIT
+>> CREATE VIEW order_y AS
+>> SELECT * FROM order_y2024
+>> UNION ALL
+>> SELECT * FROM order_y2025
+>> UNION ALL
+>> SELECT * FROM order_y2026;
+>> CREATE TABLE order_m202401 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-01-01' AND ordered_on < '2024-02-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202401 VALUES (5, 112, '2024-01-03', 191500)
+>> INSERT INTO order_m202401 VALUES (18, 117, '2024-01-22', 238000)
+>> INSERT INTO order_m202401 VALUES (40, 370, '2024-01-22', 94800)
+>> -- 위와 같은 문장을 값만 바꿔 818번 더
+>> CREATE INDEX ix_order_m202401_ordered_on ON order_m202401(ordered_on)
+>> CREATE INDEX ix_order_m202401_customer_id ON order_m202401(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202402 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-02-01' AND ordered_on < '2024-03-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202402 VALUES (4, 217, '2024-02-19', 27000)
+>> INSERT INTO order_m202402 VALUES (12, 195, '2024-02-03', 80200)
+>> INSERT INTO order_m202402 VALUES (16, 151, '2024-02-18', 297200)
+>> -- 위와 같은 문장을 값만 바꿔 827번 더
+>> CREATE INDEX ix_order_m202402_ordered_on ON order_m202402(ordered_on)
+>> CREATE INDEX ix_order_m202402_customer_id ON order_m202402(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202403 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-03-01' AND ordered_on < '2024-04-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202403 VALUES (10, 217, '2024-03-23', 279700)
+>> INSERT INTO order_m202403 VALUES (21, 182, '2024-03-12', 172600)
+>> INSERT INTO order_m202403 VALUES (31, 72, '2024-03-09', 203000)
+>> -- 위와 같은 문장을 값만 바꿔 855번 더
+>> CREATE INDEX ix_order_m202403_ordered_on ON order_m202403(ordered_on)
+>> CREATE INDEX ix_order_m202403_customer_id ON order_m202403(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202404 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-04-01' AND ordered_on < '2024-05-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202404 VALUES (2, 72, '2024-04-08', 84900)
+>> INSERT INTO order_m202404 VALUES (7, 333, '2024-04-23', 447400)
+>> INSERT INTO order_m202404 VALUES (26, 167, '2024-04-22', 46800)
+>> -- 위와 같은 문장을 값만 바꿔 835번 더
+>> CREATE INDEX ix_order_m202404_ordered_on ON order_m202404(ordered_on)
+>> CREATE INDEX ix_order_m202404_customer_id ON order_m202404(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202405 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-05-01' AND ordered_on < '2024-06-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202405 VALUES (9, 446, '2024-05-26', 6300)
+>> INSERT INTO order_m202405 VALUES (11, 111, '2024-05-05', 276700)
+>> INSERT INTO order_m202405 VALUES (14, 23, '2024-05-26', 377300)
+>> -- 위와 같은 문장을 값만 바꿔 805번 더
+>> CREATE INDEX ix_order_m202405_ordered_on ON order_m202405(ordered_on)
+>> CREATE INDEX ix_order_m202405_customer_id ON order_m202405(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202406 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-06-01' AND ordered_on < '2024-07-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202406 VALUES (13, 177, '2024-06-28', 495500)
+>> INSERT INTO order_m202406 VALUES (100, 480, '2024-06-25', 60400)
+>> INSERT INTO order_m202406 VALUES (131, 421, '2024-06-10', 187400)
+>> -- 위와 같은 문장을 값만 바꿔 836번 더
+>> CREATE INDEX ix_order_m202406_ordered_on ON order_m202406(ordered_on)
+>> CREATE INDEX ix_order_m202406_customer_id ON order_m202406(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202407 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-07-01' AND ordered_on < '2024-08-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202407 VALUES (8, 230, '2024-07-08', 483700)
+>> INSERT INTO order_m202407 VALUES (20, 233, '2024-07-09', 299800)
+>> INSERT INTO order_m202407 VALUES (25, 474, '2024-07-09', 457200)
+>> -- 위와 같은 문장을 값만 바꿔 833번 더
+>> CREATE INDEX ix_order_m202407_ordered_on ON order_m202407(ordered_on)
+>> CREATE INDEX ix_order_m202407_customer_id ON order_m202407(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202408 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-08-01' AND ordered_on < '2024-09-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202408 VALUES (59, 232, '2024-08-17', 100100)
+>> INSERT INTO order_m202408 VALUES (155, 346, '2024-08-15', 176000)
+>> INSERT INTO order_m202408 VALUES (162, 436, '2024-08-20', 60600)
+>> -- 위와 같은 문장을 값만 바꿔 803번 더
+>> CREATE INDEX ix_order_m202408_ordered_on ON order_m202408(ordered_on)
+>> CREATE INDEX ix_order_m202408_customer_id ON order_m202408(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202409 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-09-01' AND ordered_on < '2024-10-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202409 VALUES (6, 14, '2024-09-20', 460700)
+>> INSERT INTO order_m202409 VALUES (15, 499, '2024-09-04', 311000)
+>> INSERT INTO order_m202409 VALUES (35, 47, '2024-09-16', 39500)
+>> -- 위와 같은 문장을 값만 바꿔 817번 더
+>> CREATE INDEX ix_order_m202409_ordered_on ON order_m202409(ordered_on)
+>> CREATE INDEX ix_order_m202409_customer_id ON order_m202409(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202410 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-10-01' AND ordered_on < '2024-11-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202410 VALUES (17, 361, '2024-10-07', 57900)
+>> INSERT INTO order_m202410 VALUES (23, 88, '2024-10-21', 438500)
+>> INSERT INTO order_m202410 VALUES (29, 162, '2024-10-23', 175100)
+>> -- 위와 같은 문장을 값만 바꿔 863번 더
+>> CREATE INDEX ix_order_m202410_ordered_on ON order_m202410(ordered_on)
+>> CREATE INDEX ix_order_m202410_customer_id ON order_m202410(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202411 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-11-01' AND ordered_on < '2024-12-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202411 VALUES (1, 13, '2024-11-04', 226300)
+>> INSERT INTO order_m202411 VALUES (3, 457, '2024-11-24', 447700)
+>> INSERT INTO order_m202411 VALUES (22, 360, '2024-11-09', 59400)
+>> -- 위와 같은 문장을 값만 바꿔 848번 더
+>> CREATE INDEX ix_order_m202411_ordered_on ON order_m202411(ordered_on)
+>> CREATE INDEX ix_order_m202411_customer_id ON order_m202411(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202412 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2024-12-01' AND ordered_on < '2025-01-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202412 VALUES (24, 84, '2024-12-08', 379600)
+>> INSERT INTO order_m202412 VALUES (32, 276, '2024-12-18', 216200)
+>> INSERT INTO order_m202412 VALUES (33, 220, '2024-12-19', 479000)
+>> -- 위와 같은 문장을 값만 바꿔 824번 더
+>> CREATE INDEX ix_order_m202412_ordered_on ON order_m202412(ordered_on)
+>> CREATE INDEX ix_order_m202412_customer_id ON order_m202412(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202501 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-01-01' AND ordered_on < '2025-02-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202501 VALUES (10008, 10, '2025-01-16', 297200)
+>> INSERT INTO order_m202501 VALUES (10050, 365, '2025-01-17', 178500)
+>> INSERT INTO order_m202501 VALUES (10052, 237, '2025-01-04', 21800)
+>> -- 위와 같은 문장을 값만 바꿔 837번 더
+>> CREATE INDEX ix_order_m202501_ordered_on ON order_m202501(ordered_on)
+>> CREATE INDEX ix_order_m202501_customer_id ON order_m202501(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202502 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-02-01' AND ordered_on < '2025-03-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202502 VALUES (10013, 441, '2025-02-11', 337300)
+>> INSERT INTO order_m202502 VALUES (10021, 487, '2025-02-04', 273800)
+>> INSERT INTO order_m202502 VALUES (10054, 40, '2025-02-01', 377900)
+>> -- 위와 같은 문장을 값만 바꿔 809번 더
+>> CREATE INDEX ix_order_m202502_ordered_on ON order_m202502(ordered_on)
+>> CREATE INDEX ix_order_m202502_customer_id ON order_m202502(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202503 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202503 VALUES (10026, 483, '2025-03-12', 300200)
+>> INSERT INTO order_m202503 VALUES (10033, 441, '2025-03-08', 119400)
+>> INSERT INTO order_m202503 VALUES (10070, 274, '2025-03-05', 442000)
+>> -- 위와 같은 문장을 값만 바꿔 807번 더
+>> CREATE INDEX ix_order_m202503_ordered_on ON order_m202503(ordered_on)
+>> CREATE INDEX ix_order_m202503_customer_id ON order_m202503(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202504 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-04-01' AND ordered_on < '2025-05-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202504 VALUES (10001, 52, '2025-04-22', 352800)
+>> INSERT INTO order_m202504 VALUES (10019, 304, '2025-04-12', 380900)
+>> INSERT INTO order_m202504 VALUES (10023, 148, '2025-04-25', 216300)
+>> -- 위와 같은 문장을 값만 바꿔 833번 더
+>> CREATE INDEX ix_order_m202504_ordered_on ON order_m202504(ordered_on)
+>> CREATE INDEX ix_order_m202504_customer_id ON order_m202504(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202505 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-05-01' AND ordered_on < '2025-06-01')
+>> );
+>> BEGIN
+>> INSERT INTO order_m202505 VALUES (10002, 278, '2025-05-20', 146600)
+>> INSERT INTO order_m202505 VALUES (10016, 314, '2025-05-25', 45000)
+>> INSERT INTO order_m202505 VALUES (10018, 58, '2025-05-28', 284200)
+>> -- 위와 같은 문장을 값만 바꿔 789번 더
+>> CREATE INDEX ix_order_m202505_ordered_on ON order_m202505(ordered_on)
+>> CREATE INDEX ix_order_m202505_customer_id ON order_m202505(customer_id)
+>> COMMIT
+>> CREATE TABLE order_m202506 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-06-01' AND ordered_on < '2025-07-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202506 VALUES (10009, 372, '2025-06-10', 216700)
+>> INSERT INTO order_m202506 VALUES (10031, 192, '2025-06-21', 384000)
+>> INSERT INTO order_m202506 VALUES (10035, 10, '2025-06-18', 477800)
+>> -- 위와 같은 문장을 값만 바꿔 859번 더
+>> CREATE INDEX ix_order_m202506_ordered_on ON order_m202506(ordered_on)
+>> CREATE INDEX ix_order_m202506_customer_id ON order_m202506(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202507 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-07-01' AND ordered_on < '2025-08-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202507 VALUES (10007, 164, '2025-07-25', 478000)
+>> INSERT INTO order_m202507 VALUES (10012, 242, '2025-07-18', 404500)
+>> INSERT INTO order_m202507 VALUES (10039, 80, '2025-07-02', 435900)
+>> -- 위와 같은 문장을 값만 바꿔 812번 더
+>> CREATE INDEX ix_order_m202507_ordered_on ON order_m202507(ordered_on)
+>> CREATE INDEX ix_order_m202507_customer_id ON order_m202507(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202508 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-08-01' AND ordered_on < '2025-09-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202508 VALUES (10006, 223, '2025-08-15', 288100)
+>> INSERT INTO order_m202508 VALUES (10017, 485, '2025-08-13', 198400)
+>> INSERT INTO order_m202508 VALUES (10020, 27, '2025-08-04', 40100)
+>> -- 위와 같은 문장을 값만 바꿔 848번 더
+>> CREATE INDEX ix_order_m202508_ordered_on ON order_m202508(ordered_on)
+>> CREATE INDEX ix_order_m202508_customer_id ON order_m202508(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202509 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-09-01' AND ordered_on < '2025-10-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202509 VALUES (10003, 345, '2025-09-25', 201300)
+>> INSERT INTO order_m202509 VALUES (10004, 330, '2025-09-25', 276500)
+>> INSERT INTO order_m202509 VALUES (10034, 495, '2025-09-12', 306400)
+>> -- 위와 같은 문장을 값만 바꿔 823번 더
+>> CREATE INDEX ix_order_m202509_ordered_on ON order_m202509(ordered_on)
+>> CREATE INDEX ix_order_m202509_customer_id ON order_m202509(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202510 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-10-01' AND ordered_on < '2025-11-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202510 VALUES (10014, 487, '2025-10-06', 116300)
+>> INSERT INTO order_m202510 VALUES (10045, 325, '2025-10-15', 79600)
+>> INSERT INTO order_m202510 VALUES (10059, 251, '2025-10-02', 445800)
+>> -- 위와 같은 문장을 값만 바꿔 820번 더
+>> CREATE INDEX ix_order_m202510_ordered_on ON order_m202510(ordered_on)
+>> CREATE INDEX ix_order_m202510_customer_id ON order_m202510(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202511 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-11-01' AND ordered_on < '2025-12-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202511 VALUES (10005, 244, '2025-11-19', 223900)
+>> INSERT INTO order_m202511 VALUES (10010, 363, '2025-11-26', 173200)
+>> INSERT INTO order_m202511 VALUES (10011, 157, '2025-11-27', 183300)
+>> -- 위와 같은 문장을 값만 바꿔 864번 더
+>> CREATE INDEX ix_order_m202511_ordered_on ON order_m202511(ordered_on)
+>> CREATE INDEX ix_order_m202511_customer_id ON order_m202511(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202512 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2025-12-01' AND ordered_on < '2026-01-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202512 VALUES (10015, 425, '2025-12-01', 477900)
+>> INSERT INTO order_m202512 VALUES (10025, 248, '2025-12-18', 110300)
+>> INSERT INTO order_m202512 VALUES (10049, 293, '2025-12-11', 279500)
+>> -- 위와 같은 문장을 값만 바꿔 863번 더
+>> CREATE INDEX ix_order_m202512_ordered_on ON order_m202512(ordered_on)
+>> CREATE INDEX ix_order_m202512_customer_id ON order_m202512(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202601 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-01-01' AND ordered_on < '2026-02-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202601 VALUES (20007, 247, '2026-01-08', 438500)
+>> INSERT INTO order_m202601 VALUES (20009, 278, '2026-01-13', 269500)
+>> INSERT INTO order_m202601 VALUES (20036, 240, '2026-01-02', 73300)
+>> -- 위와 같은 문장을 값만 바꿔 828번 더
+>> CREATE INDEX ix_order_m202601_ordered_on ON order_m202601(ordered_on)
+>> CREATE INDEX ix_order_m202601_customer_id ON order_m202601(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202602 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-02-01' AND ordered_on < '2026-03-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202602 VALUES (20008, 55, '2026-02-16', 285300)
+>> INSERT INTO order_m202602 VALUES (20015, 96, '2026-02-25', 115900)
+>> INSERT INTO order_m202602 VALUES (20020, 399, '2026-02-04', 363100)
+>> -- 위와 같은 문장을 값만 바꿔 880번 더
+>> CREATE INDEX ix_order_m202602_ordered_on ON order_m202602(ordered_on)
+>> CREATE INDEX ix_order_m202602_customer_id ON order_m202602(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202603 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-03-01' AND ordered_on < '2026-04-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202603 VALUES (20010, 196, '2026-03-10', 12000)
+>> INSERT INTO order_m202603 VALUES (20013, 26, '2026-03-22', 444400)
+>> INSERT INTO order_m202603 VALUES (20024, 177, '2026-03-23', 18500)
+>> -- 위와 같은 문장을 값만 바꿔 847번 더
+>> CREATE INDEX ix_order_m202603_ordered_on ON order_m202603(ordered_on)
+>> CREATE INDEX ix_order_m202603_customer_id ON order_m202603(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202604 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-04-01' AND ordered_on < '2026-05-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202604 VALUES (20003, 221, '2026-04-06', 28800)
+>> INSERT INTO order_m202604 VALUES (20004, 431, '2026-04-06', 140800)
+>> INSERT INTO order_m202604 VALUES (20022, 152, '2026-04-13', 411200)
+>> -- 위와 같은 문장을 값만 바꿔 835번 더
+>> CREATE INDEX ix_order_m202604_ordered_on ON order_m202604(ordered_on)
+>> CREATE INDEX ix_order_m202604_customer_id ON order_m202604(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202605 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-05-01' AND ordered_on < '2026-06-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202605 VALUES (20005, 283, '2026-05-02', 4600)
+>> INSERT INTO order_m202605 VALUES (20056, 62, '2026-05-18', 229200)
+>> INSERT INTO order_m202605 VALUES (20058, 392, '2026-05-01', 1500)
+>> -- 위와 같은 문장을 값만 바꿔 856번 더
+>> CREATE INDEX ix_order_m202605_ordered_on ON order_m202605(ordered_on)
+>> CREATE INDEX ix_order_m202605_customer_id ON order_m202605(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202606 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-06-01' AND ordered_on < '2026-07-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202606 VALUES (20014, 485, '2026-06-04', 294300)
+>> INSERT INTO order_m202606 VALUES (20034, 249, '2026-06-26', 67900)
+>> INSERT INTO order_m202606 VALUES (20042, 324, '2026-06-25', 71900)
+>> -- 위와 같은 문장을 값만 바꿔 840번 더
+>> CREATE INDEX ix_order_m202606_ordered_on ON order_m202606(ordered_on)
+>> CREATE INDEX ix_order_m202606_customer_id ON order_m202606(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202607 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-07-01' AND ordered_on < '2026-08-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202607 VALUES (20017, 12, '2026-07-02', 470000)
+>> INSERT INTO order_m202607 VALUES (20039, 115, '2026-07-27', 287100)
+>> INSERT INTO order_m202607 VALUES (20055, 200, '2026-07-21', 347500)
+>> -- 위와 같은 문장을 값만 바꿔 774번 더
+>> CREATE INDEX ix_order_m202607_ordered_on ON order_m202607(ordered_on)
+>> CREATE INDEX ix_order_m202607_customer_id ON order_m202607(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202608 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-08-01' AND ordered_on < '2026-09-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202608 VALUES (20081, 492, '2026-08-19', 138900)
+>> INSERT INTO order_m202608 VALUES (20106, 322, '2026-08-02', 179500)
+>> INSERT INTO order_m202608 VALUES (20139, 304, '2026-08-19', 405500)
+>> -- 위와 같은 문장을 값만 바꿔 850번 더
+>> CREATE INDEX ix_order_m202608_ordered_on ON order_m202608(ordered_on)
+>> CREATE INDEX ix_order_m202608_customer_id ON order_m202608(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202609 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-09-01' AND ordered_on < '2026-10-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202609 VALUES (20002, 171, '2026-09-08', 206300)
+>> INSERT INTO order_m202609 VALUES (20011, 457, '2026-09-17', 461400)
+>> INSERT INTO order_m202609 VALUES (20027, 105, '2026-09-23', 221400)
+>> -- 위와 같은 문장을 값만 바꿔 819번 더
+>> CREATE INDEX ix_order_m202609_ordered_on ON order_m202609(ordered_on)
+>> CREATE INDEX ix_order_m202609_customer_id ON order_m202609(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202610 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-10-01' AND ordered_on < '2026-11-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202610 VALUES (20001, 293, '2026-10-26', 420800)
+>> INSERT INTO order_m202610 VALUES (20012, 421, '2026-10-12', 472700)
+>> INSERT INTO order_m202610 VALUES (20018, 368, '2026-10-20', 375100)
+>> -- 위와 같은 문장을 값만 바꿔 792번 더
+>> CREATE INDEX ix_order_m202610_ordered_on ON order_m202610(ordered_on)
+>> CREATE INDEX ix_order_m202610_customer_id ON order_m202610(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202611 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-11-01' AND ordered_on < '2026-12-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202611 VALUES (20006, 243, '2026-11-15', 27300)
+>> INSERT INTO order_m202611 VALUES (20016, 262, '2026-11-28', 342300)
+>> INSERT INTO order_m202611 VALUES (20029, 227, '2026-11-23', 444100)
+>> -- 위와 같은 문장을 값만 바꿔 792번 더
+>> CREATE INDEX ix_order_m202611_ordered_on ON order_m202611(ordered_on)
+>> CREATE INDEX ix_order_m202611_customer_id ON order_m202611(customer_id)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE order_m202612 (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     CHECK (ordered_on >= '2026-12-01' AND ordered_on < '2027-01-01')
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO order_m202612 VALUES (20019, 296, '2026-12-10', 230900)
+>> INSERT INTO order_m202612 VALUES (20023, 128, '2026-12-16', 387000)
+>> INSERT INTO order_m202612 VALUES (20032, 291, '2026-12-27', 279300)
+>> -- 위와 같은 문장을 값만 바꿔 851번 더
+>> CREATE INDEX ix_order_m202612_ordered_on ON order_m202612(ordered_on)
+>> CREATE INDEX ix_order_m202612_customer_id ON order_m202612(customer_id)
+>> COMMIT
+>> CREATE VIEW order_m AS
+>> SELECT * FROM order_m202401
+>> UNION ALL
+>> SELECT * FROM order_m202402
+>> UNION ALL
+>> SELECT * FROM order_m202403
+>> UNION ALL
+>> SELECT * FROM order_m202404
+>> UNION ALL
+>> SELECT * FROM order_m202405
+>> UNION ALL
+>> SELECT * FROM order_m202406
+>> UNION ALL
+>> SELECT * FROM order_m202407
+>> UNION ALL
+>> SELECT * FROM order_m202408
+>> UNION ALL
+>> SELECT * FROM order_m202409
+>> UNION ALL
+>> SELECT * FROM order_m202410
+>> UNION ALL
+>> SELECT * FROM order_m202411
+>> UNION ALL
+>> SELECT * FROM order_m202412
+>> UNION ALL
+>> SELECT * FROM order_m202501
+>> UNION ALL
+>> SELECT * FROM order_m202502
+>> UNION ALL
+>> SELECT * FROM order_m202503
+>> UNION ALL
+>> SELECT * FROM order_m202504
+>> UNION ALL
+>> SELECT * FROM order_m202505
+>> UNION ALL
+>> SELECT * FROM order_m202506
+>> UNION ALL
+>> SELECT * FROM order_m202507
+>> UNION ALL
+>> SELECT * FROM order_m202508
+>> UNION ALL
+>> SELECT * FROM order_m202509
+>> UNION ALL
+>> SELECT * FROM order_m202510
+>> UNION ALL
+>> SELECT * FROM order_m202511
+>> UNION ALL
+>> SELECT * FROM order_m202512
+>> UNION ALL
+>> SELECT * FROM order_m202601
+>> UNION ALL
+>> SELECT * FROM order_m202602
+>> UNION ALL
+>> SELECT * FROM order_m202603
+>> UNION ALL
+>> SELECT * FROM order_m202604
+>> UNION ALL
+>> SELECT * FROM order_m202605
+>> UNION ALL
+>> SELECT * FROM order_m202606
+>> UNION ALL
+>> SELECT * FROM order_m202607
+>> UNION ALL
+>> SELECT * FROM order_m202608
+>> UNION ALL
+>> SELECT * FROM order_m202609
+>> UNION ALL
+>> SELECT * FROM order_m202610
+>> UNION ALL
+>> SELECT * FROM order_m202611
+>> UNION ALL
+>> SELECT * FROM order_m202612;
+>> ANALYZE
 ================================================================
 환경
 ================================================================
@@ -17,6 +696,7 @@
   Python  3.13.5
   OS      Windows 11
 
+>> SELECT COUNT(*) FROM order_flat
 ================================================================
 데이터 — 같은 행을 세 가지 모양으로 넣었다
 ================================================================
@@ -41,46 +721,66 @@
 ### 2. 파티션 키로 범위 조회
 -- 2. 2025년 주문 건수
    SELECT COUNT(*) FROM <표> WHERE ordered_on >= '2025-01-01' AND ordered_on < '2026-01-01'
+>> SELECT COUNT(*) FROM order_flat WHERE ordered_on >= '2025-01-01' AND ordered_on < '2026-01-01'
    [통짜  1조각] 결과 (10000,) · VDBE    30,019회 · 통짜의    1.00배 · 계획 SEARCH 1 / SCAN 0
+>> SELECT COUNT(*) FROM order_y WHERE ordered_on >= '2025-01-01' AND ordered_on < '2026-01-01'
    [연  단위 3조각] 결과 (10000,) · VDBE   150,043회 · 통짜의    5.00배 · 계획 SEARCH 3 / SCAN 1
+>> SELECT COUNT(*) FROM order_m WHERE ordered_on >= '2025-01-01' AND ordered_on < '2026-01-01'
    [월 단위 36조각] 결과 (10000,) · VDBE   150,341회 · 통짜의    5.01배 · 계획 SEARCH 36 / SCAN 1
 
 -- 3. 2025년 3월 한 달 — 조각 하나에만 들어 있다
    SELECT COUNT(*) FROM <표> WHERE ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
+>> SELECT COUNT(*) FROM order_flat WHERE ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
    [통짜  1조각] 결과 (810,) · VDBE     2,449회 · 통짜의    1.00배 · 계획 SEARCH 1 / SCAN 0
+>> SELECT COUNT(*) FROM order_y WHERE ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
    [연  단위 3조각] 결과 (810,) · VDBE    12,194회 · 통짜의    4.98배 · 계획 SEARCH 3 / SCAN 1
+>> SELECT COUNT(*) FROM order_m WHERE ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
    [월 단위 36조각] 결과 (810,) · VDBE    12,498회 · 통짜의    5.10배 · 계획 SEARCH 36 / SCAN 1
 
 -- 4. 같은 3월을 substr() 로 — 키를 함수로 감쌌다
    SELECT COUNT(*) FROM <표> WHERE substr(ordered_on, 1, 7) = '2025-03'
+>> SELECT COUNT(*) FROM order_flat WHERE substr(ordered_on, 1, 7) = '2025-03'
    [통짜  1조각] 결과 (810,) · VDBE   120,825회 · 통짜의    1.00배 · 계획 SEARCH 0 / SCAN 1
+>> SELECT COUNT(*) FROM order_y WHERE substr(ordered_on, 1, 7) = '2025-03'
    [연  단위 3조각] 결과 (810,) · VDBE   128,941회 · 통짜의    1.07배 · 계획 SEARCH 0 / SCAN 4
+>> SELECT COUNT(*) FROM order_m WHERE substr(ordered_on, 1, 7) = '2025-03'
    [월 단위 36조각] 결과 (810,) · VDBE   129,107회 · 통짜의    1.07배 · 계획 SEARCH 0 / SCAN 37
 
 ### 3. 파티션 키가 없는 조회 — 전역 인덱스 대 로컬 인덱스
 -- 5. 고객 137번의 주문 건수 (연도 조건 없음)
    SELECT COUNT(*) FROM <표> WHERE customer_id = 137
+>> SELECT COUNT(*) FROM order_flat WHERE customer_id = 137
    [통짜  1조각] 결과 (58,) · VDBE       187회 · 통짜의    1.00배 · 계획 SEARCH 1 / SCAN 0
+>> SELECT COUNT(*) FROM order_y WHERE customer_id = 137
    [연  단위 3조각] 결과 (58,) · VDBE       783회 · 통짜의    4.19배 · 계획 SEARCH 3 / SCAN 1
+>> SELECT COUNT(*) FROM order_m WHERE customer_id = 137
    [월 단위 36조각] 결과 (58,) · VDBE       949회 · 통짜의    5.07배 · 계획 SEARCH 36 / SCAN 1
 
 -- 6. 고객 137번 + 2025년 3월로 좁히면
    SELECT COUNT(*) FROM <표> WHERE customer_id = 137 AND ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
+>> SELECT COUNT(*) FROM order_flat WHERE customer_id = 137 AND ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
    [통짜  1조각] 결과 (0,) · VDBE       386회 · 통짜의    1.00배 · 계획 SEARCH 1 / SCAN 0
+>> SELECT COUNT(*) FROM order_y WHERE customer_id = 137 AND ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
    [연  단위 3조각] 결과 (0,) · VDBE       394회 · 통짜의    1.02배 · 계획 SEARCH 3 / SCAN 1
+>> SELECT COUNT(*) FROM order_m WHERE customer_id = 137 AND ordered_on >= '2025-03-01' AND ordered_on < '2025-04-01'
    [월 단위 36조각] 결과 (0,) · VDBE       857회 · 통짜의    2.22배 · 계획 SEARCH 36 / SCAN 1
 
 ### 4. 전 구간 집계와 정렬
 -- 7. 전체 주문 금액 합계
    SELECT SUM(amount) FROM <표>
+>> SELECT SUM(amount) FROM order_flat
    [통짜  1조각] 결과 (7558233900,) · VDBE    90,010회 · 통짜의    1.00배 · 계획 SEARCH 0 / SCAN 1
+>> SELECT SUM(amount) FROM order_y
    [연  단위 3조각] 결과 (7558233900,) · VDBE   300,018회 · 통짜의    3.33배 · 계획 SEARCH 0 / SCAN 4
+>> SELECT SUM(amount) FROM order_m
    [월 단위 36조각] 결과 (7558233900,) · VDBE   300,085회 · 통짜의    3.33배 · 계획 SEARCH 0 / SCAN 37
 
 -- 8. 가장 최근 주문 1건
    SELECT order_id FROM <표> ORDER BY ordered_on DESC, order_id DESC LIMIT 1
+>> SELECT order_id FROM order_flat ORDER BY ordered_on DESC, order_id DESC LIMIT 1
    [통짜  1조각] 결과 (29859,) · VDBE        11회 · 통짜의    1.00배 · 계획 SEARCH 0 / SCAN 1
        통짜 계획: SCAN order_flat USING COVERING INDEX ix_order_flat_ordered_on
+>> SELECT order_id FROM order_y ORDER BY ordered_on DESC, order_id DESC LIMIT 1
    [연  단위 3조각] 결과 (29859,) · VDBE   420,407회 · 통짜의 38218.82배 · 계획 SEARCH 0 / SCAN 4
+>> SELECT order_id FROM order_m ORDER BY ordered_on DESC, order_id DESC LIMIT 1
    [월 단위 36조각] 결과 (29859,) · VDBE   423,771회 · 통짜의 38524.64배 · 계획 SEARCH 0 / SCAN 37
-

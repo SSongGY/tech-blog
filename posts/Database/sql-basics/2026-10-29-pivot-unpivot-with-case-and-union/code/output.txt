@@ -8,7 +8,19 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE sale (
+>>     region  TEXT    NOT NULL,
+>>     quarter INTEGER NOT NULL,
+>>     amount  INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO sale VALUES ('서울', 1, 120)
+>> INSERT INTO sale VALUES ('서울', 2, 150)
+>> INSERT INTO sale VALUES ('서울', 3, 90)
+>> -- 위와 같은 문장을 값만 바꿔 8번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -109,6 +121,14 @@ SELECT region,
     부산 |      1 |     60 |      60
     서울 |      1 |    200 |     200
 
+>> CREATE VIEW sale_wide AS
+>> SELECT region,
+>>        SUM(CASE WHEN quarter = 1 THEN amount END) AS q1,
+>>        SUM(CASE WHEN quarter = 2 THEN amount END) AS q2,
+>>        SUM(CASE WHEN quarter = 3 THEN amount END) AS q3,
+>>        SUM(CASE WHEN quarter = 4 THEN amount END) AS q4
+>>   FROM sale
+>>  GROUP BY region
 ----------------------------------------------------------------
 5. 언피벗 — UNION ALL
 ----------------------------------------------------------------
@@ -209,4 +229,3 @@ QUERY PLAN
 |--SCAN w
 |--SCAN q
 `--USE TEMP B-TREE FOR ORDER BY
-

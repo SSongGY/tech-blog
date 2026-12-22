@@ -9,7 +9,20 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE member (
+>>     member_id INTEGER PRIMARY KEY,
+>>     email     TEXT
+>> );
+>> INSERT INTO member VALUES
+>>     (1, 'kim@example.com'),
+>>     (2, 'Kim.Lee@example.com'),
+>>     (3, 'KIMCHI@shop.kr'),
+>>     (4, 'park99@example.com'),
+>>     (5, 'lee_2@example.com'),
+>>     (6, 'ÄPFEL@obst.de'),
+>>     (7, NULL);
 ================================================================
 환경
 ================================================================
@@ -43,7 +56,9 @@
 [2] 'kim' 으로 시작하는 행 — 세 연산자의 대소문자 규칙
   LIKE 'kim%'  : [1, 2, 3]
   GLOB 'kim*'  : [1]
+>> SELECT member_id FROM member WHERE email GLOB '[kK]im*'
   GLOB '[kK]im*': [1, 2]
+>> SELECT 'ÄPFEL@obst.de' LIKE 'äpfel%'
   'ÄPFEL@obst.de' LIKE 'äpfel%' : 0
 
 [3] NULL 을 처리하지 않은 regexp() 를 붙이면
@@ -52,13 +67,17 @@
 
 [4] NULL 을 NULL 로 돌려주게 고친 뒤
   REGEXP '^kim'      : [1]
+>> SELECT member_id FROM member WHERE email REGEXP '(?i)^kim'
   REGEXP '(?i)^kim'  : [1, 2, 3]
+>> SELECT member_id FROM member WHERE email REGEXP '[0-9]@'
   REGEXP '[0-9]@'    : [4, 5]
   첫 호출 인자 (pattern, value): ('^kim', 'kim@example.com')
   regexp() 호출 횟수 : 21 (질의 3개 × 7행)
+>> SELECT NULL REGEXP 'a', 'abc' REGEXP 'b', 'abc' LIKE NULL
   NULL REGEXP 'a', 'abc' REGEXP 'b', 'abc' LIKE NULL : (None, 1, None)
 
 [5] 이메일 인덱스(BINARY) 하나만 있을 때의 실행계획
+>> CREATE INDEX ix_member_email ON member (email)
   SELECT member_id FROM member WHERE email LIKE 'kim%'
     QUERY PLAN
     `--SCAN member
@@ -73,6 +92,7 @@
     `--SCAN member
 
 [6] NOCASE 인덱스를 더한 뒤 LIKE
+>> CREATE INDEX ix_member_email_nocase ON member (email COLLATE NOCASE)
   SELECT member_id FROM member WHERE email LIKE 'kim%'
     QUERY PLAN
     `--SEARCH member USING COVERING INDEX ix_member_email_nocase (email>? AND email<?)

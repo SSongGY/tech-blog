@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -16,6 +17,16 @@
   Python  3.13.5
   OS      Windows 11
 
+>> CREATE TABLE product (
+>>     product_id  INTEGER PRIMARY KEY,
+>>     name        TEXT NOT NULL,
+>>     price       INTEGER NOT NULL
+>> );
+>> INSERT INTO product (product_id, name, price) VALUES
+>> (1, '연필', 500),
+>> (2, '공책', 1500),
+>> (3, '지우개', 300),
+>> (4, '볼펜', 1000);
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
@@ -34,30 +45,41 @@
            4 | 볼펜   |  1000
 
 -- 1. DELETE ... WHERE — 고른 행만 지우고, ROLLBACK 으로 되돌린다
+>> BEGIN
    DELETE FROM product WHERE price < 1000  → 지운 행 2
    SELECT product_id, name FROM product ORDER BY product_id
    2 | 공책
    4 | 볼펜
 
+>> ROLLBACK
    ROLLBACK 뒤
    SELECT COUNT(*) FROM product
    4
 
 -- 2. WHERE 없는 DELETE — 행은 전부 사라지고 표는 남는다
+>> BEGIN
+>> DELETE FROM product
    DELETE FROM product  → 지운 행 4
+>> SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name
    남은 표: ['product']
    SELECT COUNT(*) FROM product
    0
 
+>> ROLLBACK
    ROLLBACK 뒤
    SELECT COUNT(*) FROM product
    4
 
 -- 3. DROP TABLE — 표 정의까지 사라진다. SQLite 에서는 이것도 ROLLBACK 된다
+>> BEGIN
+>> DROP TABLE product
    DROP TABLE product
+>> SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name
    남은 표: []
    SELECT COUNT(*) FROM product  → 에러: no such table: product
+>> ROLLBACK
    ROLLBACK 뒤
+>> SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name
    남은 표: ['product']
    SELECT COUNT(*) FROM product
    4
@@ -66,12 +88,43 @@
    TRUNCATE TABLE product  → 에러: near "TRUNCATE": syntax error
 
 -- 5. 지워도 파일은 줄지 않는다 — 빈 페이지로 남고 VACUUM 이 돌려준다
+>> CREATE TABLE access_log (log_id INTEGER PRIMARY KEY, body TEXT NOT NULL)
+>> BEGIN
+>> INSERT INTO access_log (body) VALUES ('000000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> INSERT INTO access_log (body) VALUES ('000001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> INSERT INTO access_log (body) VALUES ('000002xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+>> -- 위와 같은 문장을 값만 바꿔 19,997번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA freelist_count
    파일  4232 KB · 전체 페이지 1058 · 빈 페이지    0  ← 20000행 넣은 뒤
+>> DELETE FROM access_log
+>> PRAGMA page_count
+>> PRAGMA freelist_count
    파일  4232 KB · 전체 페이지 1058 · 빈 페이지 1056  ← DELETE (WHERE 없음) 뒤
+>> DROP TABLE access_log
+>> PRAGMA page_count
+>> PRAGMA freelist_count
    파일  4232 KB · 전체 페이지 1058 · 빈 페이지 1057  ← DROP TABLE 뒤
+>> BEGIN
+>> VACUUM
    BEGIN 안에서 VACUUM  → 에러: cannot VACUUM from within a transaction
+>> ROLLBACK
+>> VACUUM
+>> PRAGMA page_count
+>> PRAGMA freelist_count
    파일     4 KB · 전체 페이지    1 · 빈 페이지    0  ← VACUUM 뒤
 
 -- 6. auto_vacuum = FULL 이면 커밋 시점에 파일이 줄어든다
+>> PRAGMA auto_vacuum = FULL
+>> CREATE TABLE access_log (log_id INTEGER PRIMARY KEY, body TEXT NOT NULL)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA freelist_count
    파일  4240 KB · 전체 페이지 1060 · 빈 페이지    0  ← 20000행 넣은 뒤
+>> DELETE FROM access_log
+>> PRAGMA page_count
+>> PRAGMA freelist_count
    파일    12 KB · 전체 페이지    3 · 빈 페이지    0  ← DELETE (WHERE 없음) 뒤

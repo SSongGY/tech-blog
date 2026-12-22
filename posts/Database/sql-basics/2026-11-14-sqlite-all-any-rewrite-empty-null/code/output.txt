@@ -8,7 +8,29 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE product (
+>>     product_id INTEGER PRIMARY KEY,
+>>     category   TEXT    NOT NULL,
+>>     price      INTEGER NOT NULL
+>> );
+>> CREATE TABLE rival_offer (
+>>     offer_id INTEGER PRIMARY KEY,
+>>     category TEXT NOT NULL,
+>>     price    INTEGER          -- 가격 미공개 행은 NULL
+>> );
+>> INSERT INTO product VALUES
+>>     (1, 'pen',  1000),
+>>     (2, 'pen',  1300),
+>>     (3, 'note', 2500),
+>>     (4, 'ink',  5000);
+>> -- pen 은 값이 다 있고, note 는 NULL 이 섞이고, ink 는 경쟁사 행이 없다
+>> INSERT INTO rival_offer VALUES
+>>     (1, 'pen',  1200),
+>>     (2, 'pen',  1500),
+>>     (3, 'note', 3000),
+>>     (4, 'note', NULL);
 ================================================================
 환경
 ================================================================
@@ -56,6 +78,7 @@
 
 [1] 오류 위치가 다른 이유 — ALL 은 키워드, ANY 는 이름으로 읽힌다
   sql> SELECT 1 AS any
+>> SELECT 1 AS any
   any
   1
   (1행)
@@ -131,4 +154,3 @@
   3 | note | 2500 | 1 | 1 | 0
   4 | ink | 5000 | NULL | 1 | 1
   (4행)
-

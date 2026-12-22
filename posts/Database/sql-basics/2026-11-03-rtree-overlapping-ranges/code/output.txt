@@ -8,7 +8,25 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE booking (
+>>     booking_id INTEGER PRIMARY KEY,
+>>     start_day  INTEGER NOT NULL,
+>>     end_day    INTEGER NOT NULL
+>> )
+>> BEGIN
+>> INSERT INTO booking VALUES (1, 21222, 21252)
+>> INSERT INTO booking VALUES (2, 9886, 9898)
+>> INSERT INTO booking VALUES (3, 3164, 3166)
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> CREATE INDEX ix_booking_start_end ON booking(start_day, end_day)
+>> CREATE VIRTUAL TABLE booking_span USING rtree(booking_id, start_day, end_day)
+>> INSERT INTO booking_span VALUES (1, 21222, 21252)
+>> INSERT INTO booking_span VALUES (2, 9886, 9898)
+>> INSERT INTO booking_span VALUES (3, 3164, 3166)
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -45,12 +63,17 @@
 [인덱스] ix_booking_start_end ON booking(start_day, end_day)
 
 [booking_span]  rtree 가상 테이블. 내용은 booking 과 같다 (앞 5행)
+>> SELECT * FROM booking_span LIMIT 5
   (9600, 0.0, 1.0)
   (130405, 0.0, 2.0)
   (73832, 0.0, 5.0)
   (44967, 0.0, 13.0)
   (120295, 0.0, 20.0)
   실제 저장은 아래 그림자 표가 맡는다:
+>> SELECT name FROM sqlite_master WHERE name LIKE 'booking_span_%' ORDER BY name
+>> SELECT COUNT(*) FROM booking_span_node
+>> SELECT COUNT(*) FROM booking_span_parent
+>> SELECT COUNT(*) FROM booking_span_rowid
     booking_span_node      5,844행
     booking_span_parent    5,843행
     booking_span_rowid   200,000행
@@ -60,6 +83,7 @@
 ==============================================================
 QUERY PLAN
 `--SEARCH booking USING COVERING INDEX ix_booking_start_end (start_day<?)
+>> SELECT COUNT(*) FROM booking WHERE start_day <= 18010
   start_day <= 18010 인 행: 98,775 / 200,000
   → 인덱스는 start_day 조건까지만 쓰고, end_day 는 그 행들을 하나씩 본다
 
@@ -72,7 +96,13 @@ QUERY PLAN
 ==============================================================
 3. 결과는 같고 시간은 다르다
 ==============================================================
+>> SELECT booking_id FROM booking WHERE start_day <= 18010 AND end_day >= 18000
+>> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 30번 더
   B-tree  겹치는 예약 129건  평균    2.479 ms
+>> SELECT booking_id FROM booking_span WHERE start_day <= 18010 AND end_day >= 18000
+>> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 30번 더
   rtree   겹치는 예약 129건  평균    0.039 ms
 
 ==============================================================
@@ -82,22 +112,41 @@ QUERY PLAN
 QUERY PLAN
 |--SCAN s VIRTUAL TABLE INDEX 2:B0D1
 `--SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
+>> SELECT b.* FROM booking_span s JOIN booking b ON b.booking_id = s.booking_id
+>> WHERE s.start_day <= 18010 AND s.end_day >= 18000
+>> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 30번 더
    129건  평균    0.078 ms
+>> ANALYZE
 -- ANALYZE 후: JOIN
 QUERY PLAN
 |--SCAN b
 `--SCAN s VIRTUAL TABLE INDEX 1:
+>> -- 위와 같은 문장을 값만 바꿔 50번 더
    129건  평균  227.158 ms
 -- ANALYZE 후: CROSS JOIN 으로 순서를 고정
 QUERY PLAN
 |--SCAN s VIRTUAL TABLE INDEX 2:B0D1
 `--SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
+>> SELECT b.* FROM booking_span s CROSS JOIN booking b ON b.booking_id = s.booking_id
+>> WHERE s.start_day <= 18010 AND s.end_day >= 18000
+>> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 30번 더
    129건  평균    0.162 ms
 
 ==============================================================
 5. 좌표는 32비트 실수로 저장된다 — 큰 정수가 깨진다
 ==============================================================
+>> CREATE VIRTUAL TABLE span_f32 USING rtree(id, lo, hi)
+>> CREATE VIRTUAL TABLE span_i32 USING rtree_i32(id, lo, hi)
+>> BEGIN
+>> INSERT INTO span_f32 VALUES (1, 16777217, 16777219)
+>> INSERT INTO span_f32 VALUES (2, 1700000001, 1700000002)
+>> INSERT INTO span_i32 VALUES (1, 16777217, 16777219)
+>> INSERT INTO span_i32 VALUES (2, 1700000001, 1700000002)
   넣은 값              rtree 가 돌려준 값                rtree_i32
+>> SELECT lo, hi FROM span_f32 ORDER BY id
+>> SELECT lo, hi FROM span_i32 ORDER BY id
   16777217~16777219  16777216~16777220  16777217~16777219
   1700000001~1700000002  1700000000~1700000256  1700000001~1700000002
   → 하한은 내림, 상한은 올림. 원래 구간을 품는 쪽으로만 틀린다
@@ -113,7 +162,25 @@ QUERY PLAN
 ==============================================================
 7. 쓰기 비용 — 같은 20만 건을 넣는 데 걸린 시간
 ==============================================================
+>> CREATE TABLE b (id INTEGER PRIMARY KEY, lo INTEGER, hi INTEGER)
+>> CREATE INDEX ix_b ON b(lo, hi)
+>> CREATE VIRTUAL TABLE r USING rtree(id, lo, hi)
+>> SELECT * FROM booking
+>> BEGIN
+>> INSERT INTO b VALUES (1, 21222, 21252)
+>> INSERT INTO b VALUES (2, 9886, 9898)
+>> INSERT INTO b VALUES (3, 3164, 3166)
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> COMMIT
   B-tree 인덱스가 붙은 표    0.34 초
+>> BEGIN
+>> INSERT INTO r VALUES (1, 21222, 21252)
+>> INSERT INTO r VALUES (2, 9886, 9898)
+>> INSERT INTO r VALUES (3, 3164, 3166)
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> COMMIT
   rtree 가상 테이블         1.21 초
+>> SELECT COUNT(*), SUM(LENGTH(data)) FROM r_node
   rtree 노드 5,844개, 노드 데이터 합계 4.6 MiB
+>> SELECT rtreecheck('r')
   rtreecheck('r') = ok

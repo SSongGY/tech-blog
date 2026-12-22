@@ -8,7 +8,28 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE online_member (
+>>     id    INTEGER PRIMARY KEY,
+>>     email TEXT,
+>>     name  TEXT NOT NULL
+>> );
+>> CREATE TABLE store_member (
+>>     id    INTEGER PRIMARY KEY,
+>>     email TEXT,
+>>     name  TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO online_member VALUES (1, 'kim@example.com', '김도윤')
+>> INSERT INTO online_member VALUES (2, 'lee@example.com', '이서준')
+>> INSERT INTO online_member VALUES (3, 'park@example.com', '박하은')
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> INSERT INTO store_member VALUES (901, 'park@example.com', '박하은')
+>> INSERT INTO store_member VALUES (902, 'jung@example.com', '정민호')
+>> INSERT INTO store_member VALUES (903, 'kim@example.com', '김도윤 ')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -129,5 +150,17 @@
         `--SCAN store_member
 
 == 4. 시간 — 표마다 200,000행, 5회 중 최솟값 ==
+>> CREATE TABLE online_member (id INTEGER PRIMARY KEY, email TEXT, name TEXT);
+>> CREATE TABLE store_member  (id INTEGER PRIMARY KEY, email TEXT, name TEXT);
+>> BEGIN
+>> INSERT INTO online_member VALUES (0, 'user0@example.com', '회원0')
+>> INSERT INTO online_member VALUES (1, 'user1@example.com', '회원1')
+>> INSERT INTO online_member VALUES (2, 'user2@example.com', '회원2')
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> INSERT INTO store_member VALUES (0, 'store0@example.com', '매장0')
+>> INSERT INTO store_member VALUES (1, 'user72097@example.com', '매장1')
+>> INSERT INTO store_member VALUES (2, 'user36579@example.com', '매장2')
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> COMMIT
   UNION ALL  400,000행    127.1 ms
   UNION      300,085행    482.7 ms

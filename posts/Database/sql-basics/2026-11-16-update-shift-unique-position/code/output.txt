@@ -8,7 +8,16 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE playlist_item (
+>>     item_id  INTEGER PRIMARY KEY,
+>>     position INTEGER NOT NULL UNIQUE,
+>>     title    TEXT    NOT NULL
+>> );
+>> INSERT INTO playlist_item (item_id, position, title) VALUES
+>>     (1, 1, 'Intro'), (2, 2, 'Blue'), (3, 3, 'Rain'),
+>>     (4, 4, 'Night'), (5, 5, 'Outro');
 ================================================================
 환경
 ================================================================
@@ -36,11 +45,13 @@
 
 [1] 2번 자리를 비우려고 position >= 2 를 +1
   plan> SEARCH playlist_item USING INDEX sqlite_autoindex_playlist_item_1 (position>?)
+>> SELECT position FROM playlist_item WHERE position >= 2
   읽는 순서(position): 2, 3, 4, 5
   sql> UPDATE playlist_item SET position = position + 1 WHERE position >= 2
   IntegrityError: UNIQUE constraint failed: playlist_item.position
 
 [2] 실패한 뒤 표 상태 (일부만 바뀌었는가)
+>> SELECT item_id, position, title FROM playlist_item ORDER BY position
   item_id | position | title
   1 | 1 | Intro
   2 | 2 | Blue
@@ -54,9 +65,15 @@
   IntegrityError: UNIQUE constraint failed: playlist_item.position
 
 [3-B] rowid 가 position 과 반대 순서인 표에서 같은 UPDATE
+>> DELETE FROM playlist_item;
+>> INSERT INTO playlist_item (item_id, position, title) VALUES
+>>     (1, 5, 'Outro'), (2, 4, 'Night'), (3, 3, 'Rain'),
+>>     (4, 2, 'Blue'), (5, 1, 'Intro');
+>> SELECT position FROM playlist_item NOT INDEXED WHERE position >= 2
   읽는 순서(position): 5, 4, 3, 2
   sql> UPDATE playlist_item NOT INDEXED SET position = position + 1 WHERE position >= 2
   성공, 바뀐 행 4
+>> SELECT item_id, position, title FROM playlist_item ORDER BY position
   item_id | position | title
   5 | 1 | Intro
   4 | 3 | Blue
@@ -64,17 +81,24 @@
   2 | 5 | Night
   1 | 6 | Outro
 
+>> DELETE FROM playlist_item;
+>> INSERT INTO playlist_item (item_id, position, title) VALUES
+>>     (1, 1, 'Intro'), (2, 2, 'Blue'), (3, 3, 'Rain'),
+>>     (4, 4, 'Night'), (5, 5, 'Outro');
 [4] UPDATE ... ORDER BY position DESC 로 순서를 정하면
   sql> UPDATE playlist_item SET position = position + 1 WHERE position >= 2 ORDER BY position DESC
   OperationalError: near "ORDER": syntax error
 
 [5] 우회 1: 음수로 뒤집었다가 되돌린다
+>> BEGIN
   sql> UPDATE playlist_item SET position = -(position + 1) WHERE position >= 2
   성공, 바뀐 행 4
   sql> UPDATE playlist_item SET position = -position WHERE position < 0
   성공, 바뀐 행 4
   sql> INSERT INTO playlist_item (item_id, position, title) VALUES (6, 2, 'New')
   성공, 바뀐 행 1
+>> COMMIT
+>> SELECT item_id, position, title FROM playlist_item ORDER BY position
   item_id | position | title
   1 | 1 | Intro
   6 | 2 | New
@@ -83,11 +107,18 @@
   4 | 5 | Night
   5 | 6 | Outro
 
+>> DELETE FROM playlist_item;
+>> INSERT INTO playlist_item (item_id, position, title) VALUES
+>>     (1, 1, 'Intro'), (2, 2, 'Blue'), (3, 3, 'Rain'),
+>>     (4, 4, 'Night'), (5, 5, 'Outro');
 [6] 우회 2: 큰 수를 더했다가 뺀다
+>> BEGIN
   sql> UPDATE playlist_item SET position = position + 1000001 WHERE position >= 2
   성공, 바뀐 행 4
   sql> UPDATE playlist_item SET position = position - 1000000 WHERE position > 1000000
   성공, 바뀐 행 4
+>> COMMIT
+>> SELECT item_id, position, title FROM playlist_item ORDER BY position
   item_id | position | title
   1 | 1 | Intro
   2 | 3 | Blue
@@ -95,16 +126,23 @@
   4 | 5 | Night
   5 | 6 | Outro
 
+>> DELETE FROM playlist_item;
+>> INSERT INTO playlist_item (item_id, position, title) VALUES
+>>     (1, 1, 'Intro'), (2, 2, 'Blue'), (3, 3, 'Rain'),
+>>     (4, 4, 'Night'), (5, 5, 'Outro');
 [7-A] 두 행 맞바꾸기 — CASE 한 문장
   sql> UPDATE playlist_item SET position = CASE position WHEN 2 THEN 4 WHEN 4 THEN 2 END WHERE position IN (2, 4)
   IntegrityError: UNIQUE constraint failed: playlist_item.position
 [7-B] 두 행 맞바꾸기 — 비어 있는 값 0 을 거쳐 세 문장으로
+>> BEGIN
   sql> UPDATE playlist_item SET position = 0 WHERE position = 2
   성공, 바뀐 행 1
   sql> UPDATE playlist_item SET position = 2 WHERE position = 4
   성공, 바뀐 행 1
   sql> UPDATE playlist_item SET position = 4 WHERE position = 0
   성공, 바뀐 행 1
+>> COMMIT
+>> SELECT item_id, position, title FROM playlist_item ORDER BY position
   item_id | position | title
   1 | 1 | Intro
   4 | 2 | Night

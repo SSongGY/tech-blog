@@ -8,7 +8,39 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE monthly_sales (
+>>     year    INTEGER NOT NULL,
+>>     month   INTEGER NOT NULL,
+>>     region  TEXT    NOT NULL,
+>>     amount  INTEGER NOT NULL
+>> );
+>> INSERT INTO monthly_sales VALUES
+>>     (2025, 10, 'north', 120), (2025, 11, 'north', 130),
+>>     (2025, 12, 'north', 150), (2026,  1, 'north', 110),
+>>     (2026,  2, 'north', 140), (2026,  3, 'north', 160),
+>>     (2025, 11, 'south',  90), (2026,  1, 'south', 100),
+>>     (2026,  4, 'south',  95), (2025,  1, 'south',  80);
+>> CREATE TABLE closed_month (
+>>     year   INTEGER,
+>>     month  INTEGER
+>> );
+>> INSERT INTO closed_month VALUES (2025, 11), (2026, 1);
+>> CREATE TABLE employee (
+>>     emp_id  INTEGER PRIMARY KEY,
+>>     name    TEXT NOT NULL,
+>>     dept    TEXT,
+>>     grade   INTEGER
+>> );
+>> INSERT INTO employee(name, dept, grade) VALUES
+>>     ('kim', 'sales', 3), ('lee', 'dev', 2), ('park', 'ops', 1);
+>> CREATE TABLE promotion (
+>>     emp_id    INTEGER PRIMARY KEY,
+>>     new_dept  TEXT,
+>>     new_grade INTEGER
+>> );
+>> INSERT INTO promotion VALUES (1, 'sales', 4), (2, 'platform', 3);
 ================================================================
 환경
 ================================================================
@@ -148,6 +180,8 @@
   open_rows
   6
 
+>> BEGIN
+>> INSERT INTO closed_month VALUES (2026, NULL)
   -- closed_month 에 (2026, NULL) 을 넣은 뒤
   sql> SELECT year, month, region FROM monthly_sales WHERE (year, month) NOT IN (SELECT year, month FROM closed_month) ORDER BY year, month, region
   year | month | region
@@ -164,7 +198,12 @@
   2026 | 3 | 'north'
   2026 | 4 | 'south'
 
+>> DELETE FROM closed_month WHERE month IS NULL
 == 5) UPDATE SET (dept, grade) = (SELECT ...) ==
+>> UPDATE employee
+>> SET (dept, grade) = (SELECT new_dept, new_grade FROM promotion
+>>                      WHERE promotion.emp_id = employee.emp_id)
+>> WHERE emp_id IN (SELECT emp_id FROM promotion)
   sql> SELECT emp_id, name, dept, grade FROM employee ORDER BY emp_id
   emp_id | name | dept | grade
   1 | 'kim' | 'sales' | 4
@@ -172,6 +211,9 @@
   3 | 'park' | 'ops' | 1
 
   -- WHERE 없이 같은 UPDATE 를 한 번 더 — park 은 promotion 에 없다
+>> UPDATE employee
+>> SET (dept, grade) = (SELECT new_dept, new_grade FROM promotion
+>>                      WHERE promotion.emp_id = employee.emp_id)
   바뀐 행 수: 3
   sql> SELECT emp_id, name, dept, grade FROM employee ORDER BY emp_id
   emp_id | name | dept | grade
@@ -180,11 +222,13 @@
   3 | 'park' | NULL | NULL
 
   -- 두 컬럼 맞바꾸기도 묶음으로 쓸 수 있다
+>> UPDATE closed_month SET (year, month) = (month, year)
   sql> SELECT year, month FROM closed_month ORDER BY rowid
   year | month
   11 | 2025
   1 | 2026
 
+>> UPDATE closed_month SET (year, month) = (month, year)
 == 6) 쓸 수 없는 자리 ==
   sql> SELECT (1, 2) = (1, 2, 3)
   OperationalError: row value misused
@@ -196,6 +240,7 @@
   OperationalError: row value misused
 
 == 7) 실행계획 — (year, month) 인덱스 ==
+>> CREATE INDEX idx_sales_ym ON monthly_sales(year, month)
   sql> SELECT * FROM monthly_sales WHERE (year, month) >= (2025, 11) AND (year, month) <= (2026, 2)
   QUERY PLAN
   `--SEARCH monthly_sales USING INDEX idx_sales_ym ((year,month)>(?,?) AND (year,month)<(?,?))
@@ -210,4 +255,3 @@
   `--LIST SUBQUERY 3
      |--SCAN closed_month
      `--CREATE BLOOM FILTER
-

@@ -8,7 +8,21 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE customer (
+>>     id        INTEGER PRIMARY KEY,
+>>     name      VARCHAR(20),
+>>     zip_code  STRING,
+>>     phone     TEXT,
+>>     point     INTEGER,
+>>     memo
+>> );
+>> BEGIN
+>> INSERT INTO customer VALUES (1, '김도윤', '06236', '01012345678', '1500', 'VIP')
+>> INSERT INTO customer VALUES (2, '이서준', '04524', '01098765432', '800', 10)
+>> INSERT INTO customer VALUES (3, '박하은', '13529', '0215881234', '1,200', '10')
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -46,6 +60,19 @@
   (3, '13529', 'integer', "'0215881234'", 'text', "'1,200'", 'text', "'10'", 'text')
 
 == 1. 값은 컬럼 친화성에 따라 바뀐다 ==
+>> CREATE TABLE probe_value (
+>>     input   TEXT,
+>>     t_col   TEXT,
+>>     n_col   NUMERIC,
+>>     i_col   INTEGER,
+>>     r_col   REAL,
+>>     b_col
+>> )
+>> BEGIN
+>> INSERT INTO probe_value VALUES ('''42''', '42', '42', '42', '42', '42')
+>> INSERT INTO probe_value VALUES ('''007''', '007', '007', '007', '007', '007')
+>> INSERT INTO probe_value VALUES ('''3.0e+5''', '3.0e+5', '3.0e+5', '3.0e+5', '3.0e+5', '3.0e+5')
+>> -- 위와 같은 문장을 값만 바꿔 7번 더
 
 [1-A 같은 값을 다섯 친화성 컬럼에 넣은 결과 — 값|typeof]
   SELECT input, quote(t_col) || '|' || typeof(t_col) AS "TEXT", quote(n_col) || '|' || typeof(n_col) AS "NUMERIC", quote(i_col) || '|' || typeof(i_col) AS "INTEGER", quote(r_col) || '|' || typeof(r_col) AS "REAL", quote(b_col) || '|' || typeof(b_col) AS "BLOB" FROM probe_value
@@ -62,6 +89,9 @@
   ('4.5', "'4.5'|text", '4.5|real', '4.5|real', '4.5|real', '4.5|real')
 
 == 2. 친화성은 선언 이름의 글자로 정해진다 ==
+>> CREATE TABLE probe_name ("c0" VARCHAR(10), "c1" CHARINT, "c2" STRING, "c3" FLOATING POINT, "c4" DOUBLE, "c5" DATETIME, "c6" BOOLEAN, "c7" DECIMAL(10,2), "c8" BLOB, "c9" )
+>> INSERT INTO probe_name VALUES ('0123', '0123', '0123', '0123', '0123', '0123', '0123', '0123', '0123', '0123')
+>> SELECT quote("c0"), typeof("c0"), quote("c1"), typeof("c1"), quote("c2"), typeof("c2"), quote("c3"), typeof("c3"), quote("c4"), typeof("c4"), quote("c5"), typeof("c5"), quote("c6"), typeof("c6"), quote("c7"), typeof("c7"), quote("c8"), typeof("c8"), quote("c9"), typeof("c9") FROM probe_name
 
 [2-A 선언 이름별로 '0123'을 넣은 결과]
   선언               저장된 값      typeof
@@ -124,6 +154,7 @@
   성공  INSERT INTO customer_strict VALUES (2, 6236, 800, 10)
   에러  INSERT INTO customer_strict VALUES (3, '13529', '1,200', 10)
         -> IntegrityError: cannot store TEXT value in INTEGER column customer_strict.point
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   에러  INSERT INTO customer_strict VALUES (4, '04524', 3.5, 10)
         -> IntegrityError: cannot store REAL value in INTEGER column customer_strict.point
 

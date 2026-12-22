@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -16,6 +17,17 @@
   Python  3.13.5
   OS      Windows 11
 
+>> CREATE TABLE employee (
+>>     id     INTEGER PRIMARY KEY,
+>>     emp_no TEXT NOT NULL,
+>>     status TEXT NOT NULL,
+>>     name   TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO employee VALUES (1, 'E00001', '재직', '사원0001')
+>> INSERT INTO employee VALUES (2, 'E00002', '재직', '사원0002')
+>> INSERT INTO employee VALUES (3, 'E00003', '재직', '사원0003')
+>> -- 위와 같은 문장을 값만 바꿔 1,997번 더
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
@@ -52,38 +64,87 @@
 ================================================================
 각 조건이 실제로 몇 행을 남기는가
 ================================================================
+>> CREATE TABLE employee (
+>>     id     INTEGER PRIMARY KEY,
+>>     emp_no TEXT NOT NULL,
+>>     status TEXT NOT NULL,
+>>     name   TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 2,000번 더
+>> SELECT count(*) FROM employee WHERE status = '재직'
+>> SELECT count(*) FROM employee WHERE emp_no = 'E01234'
     status = '재직'          -> 1980행으로 좁혀진다
     emp_no = 'E01234'      ->    1행으로 좁혀진다
 
 ================================================================
 통계 없음 — 같은 질의, 같은 데이터, 같은 두 인덱스
 ================================================================
+>> CREATE TABLE employee (
+>>     id     INTEGER PRIMARY KEY,
+>>     emp_no TEXT NOT NULL,
+>>     status TEXT NOT NULL,
+>>     name   TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 2,000번 더
   [A판] 인덱스 만든 순서: emp_no -> status
   QUERY PLAN
   `--SEARCH employee USING INDEX idx_emp_status (status=?)
+>> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]
 
+>> CREATE TABLE employee (
+>>     id     INTEGER PRIMARY KEY,
+>>     emp_no TEXT NOT NULL,
+>>     status TEXT NOT NULL,
+>>     name   TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 2,000번 더
   [B판] 인덱스 만든 순서: status -> emp_no
   QUERY PLAN
   `--SEARCH employee USING INDEX idx_emp_emp_no (emp_no=?)
+>> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]
 
 ================================================================
 ANALYZE 실행 후 — 같은 질의, 같은 데이터, 같은 두 인덱스
 ================================================================
+>> CREATE TABLE employee (
+>>     id     INTEGER PRIMARY KEY,
+>>     emp_no TEXT NOT NULL,
+>>     status TEXT NOT NULL,
+>>     name   TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 2,000번 더
+>> ANALYZE
   [A판] 인덱스 만든 순서: emp_no -> status
   QUERY PLAN
   `--SEARCH employee USING INDEX idx_emp_emp_no (emp_no=?)
+>> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]
   sqlite_stat1:
+>> SELECT idx, stat FROM sqlite_stat1 ORDER BY idx
     idx_emp_emp_no   2000 1
     idx_emp_status   2000 1000
 
+>> CREATE TABLE employee (
+>>     id     INTEGER PRIMARY KEY,
+>>     emp_no TEXT NOT NULL,
+>>     status TEXT NOT NULL,
+>>     name   TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 2,000번 더
+>> ANALYZE
   [B판] 인덱스 만든 순서: status -> emp_no
   QUERY PLAN
   `--SEARCH employee USING INDEX idx_emp_emp_no (emp_no=?)
+>> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]
   sqlite_stat1:
+>> SELECT idx, stat FROM sqlite_stat1 ORDER BY idx
     idx_emp_emp_no   2000 1
     idx_emp_status   2000 1000
-

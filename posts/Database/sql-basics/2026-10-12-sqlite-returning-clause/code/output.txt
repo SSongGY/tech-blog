@@ -8,7 +8,35 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE order_item (
+>>     order_id  INTEGER PRIMARY KEY,
+>>     customer  TEXT    NOT NULL,
+>>     amount    INTEGER NOT NULL,
+>>     status    TEXT    NOT NULL DEFAULT '접수'
+>> );
+>> CREATE TABLE order_log (
+>>     log_id    INTEGER PRIMARY KEY,
+>>     order_id  INTEGER NOT NULL,
+>>     note      TEXT    NOT NULL
+>> );
+>> CREATE TABLE daily_total (
+>>     customer  TEXT PRIMARY KEY,
+>>     total     INTEGER NOT NULL
+>> );
+>> -- 큰 금액 주문은 넣자마자 상태를 '검토'로 바꾸고 기록을 남긴다
+>> CREATE TRIGGER trg_order_review AFTER INSERT ON order_item
+>> WHEN NEW.amount >= 100000
+>> BEGIN
+>>     UPDATE order_item SET status = '검토' WHERE order_id = NEW.order_id;
+>>     INSERT INTO order_log (order_id, note) VALUES (NEW.order_id, '고액 주문 검토');
+>> END;
+>> INSERT INTO order_item VALUES (1, '김하늘', 12000, '접수')
+>> -- 위 문장을 2번 수행
+>> INSERT INTO order_item VALUES (2, '이바다', 8000, '배송')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO daily_total VALUES ('김하늘', 12000)
 ================================================================
 환경
 ================================================================
@@ -56,6 +84,8 @@
 ================================================================
 
 -- 1. RETURNING 없이 — 넣고 나서 lastrowid 로 키를 얻고 다시 조회
+>> INSERT INTO order_item (customer, amount) VALUES ('박구름', 15000)
+>> -- 위 문장을 2번 수행
    cursor.lastrowid = 3
    SELECT order_id, status FROM order_item WHERE order_id = 3
       3 | '접수'
@@ -67,8 +97,12 @@
    (1행)
 
 -- 3. 여러 행을 한 번에 넣으면 — lastrowid 는 마지막 하나뿐
+>> INSERT INTO order_item (customer, amount) VALUES ('정새벽', 3000), ('정새벽', 4000), ('정새벽', 5000)
+>> -- 위 문장을 3번 수행
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    cursor.lastrowid = 7
    INSERT INTO order_item (customer, amount) VALUES ('한별', 1000), ('한별', 2000), ('한별', 3000) RETURNING order_id
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
       8
       9
       10
@@ -98,6 +132,7 @@
 
 -- 6. 트리거가 바꾼 값은 RETURNING 에 나오지 않는다
    INSERT INTO order_item (customer, amount) VALUES ('강바람', 150000) RETURNING order_id, status
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
       13 | '접수'
    (1행)
    SELECT order_id, status FROM order_item WHERE customer = '강바람'
@@ -108,6 +143,11 @@
    (1행)
 
 -- 7. 결과를 한 행만 읽어도 변경은 이미 전부 끝나 있다
+>> SELECT COUNT(*) FROM order_item
+>> INSERT INTO order_item (customer, amount) VALUES ('서이슬', 100), ('서이슬', 200), ('서이슬', 300) RETURNING order_id
+>> -- 위 문장을 3번 수행
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> SELECT COUNT(*) FROM order_item
    읽은 첫 행 = (14,), 넣기 전 10행 -> 한 행만 읽은 뒤 13행
    남은 결과 = [(15,), (16,)]
 
@@ -126,17 +166,26 @@
    에러: OperationalError: no such column: d.total
 
 -- 10. 파이썬 executemany 에는 RETURNING 을 쓸 수 없다
+>> INSERT INTO order_item (customer, amount) VALUES ('문가람', 10) RETURNING order_id
+>> -- 위 문장을 2번 수행
    에러: InterfaceError: bad parameter or other API misuse
    SELECT order_id, customer, amount FROM order_item WHERE customer = '문가람'
       17 | '문가람' | 10
    (1행)
 
 -- 10-2. 기본 트랜잭션 모드에서 같은 executemany — 에러 뒤 트랜잭션 상태
+>> CREATE TABLE t (t_id INTEGER PRIMARY KEY, v INTEGER)
+>> BEGIN
+>> INSERT INTO t (v) VALUES (10) RETURNING t_id
    에러: InterfaceError: bad parameter or other API misuse
+>> SELECT COUNT(*) FROM t
    in_transaction = True, 표의 행 수 = 1
+>> ROLLBACK
+>> SELECT COUNT(*) FROM t
    rollback() 뒤 행 수 = 0
 
 -- 11. rowcount 는 결과를 다 읽어야 바뀐다
+>> UPDATE order_item SET amount = amount + 1 WHERE customer = '서이슬' RETURNING order_id
    읽기 전 rowcount = 0
    fetchall() 3행 읽은 뒤 rowcount = 3
 

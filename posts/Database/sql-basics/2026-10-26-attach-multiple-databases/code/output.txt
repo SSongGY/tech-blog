@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -16,6 +17,30 @@
   Python  3.13.5
   OS      Windows 11
 
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL
+>> );
+>> INSERT INTO orders VALUES
+>> (101, 1, 48000, '2026-10-02'),
+>> (102, 2, 15000, '2026-10-11'),
+>> (103, 1,  9000, '2026-10-20');
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     ordered_on  TEXT    NOT NULL
+>> );
+>> INSERT INTO orders VALUES
+>> (7,  1, 32000, '2024-03-15'),
+>> (8,  3,  5000, '2024-07-01');
+>> CREATE TABLE customer (
+>>     customer_id INTEGER PRIMARY KEY,
+>>     name        TEXT NOT NULL
+>> );
+>> INSERT INTO customer VALUES (1, '김하늘'), (2, '박도윤'), (3, '이서준');
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 두 파일을 대상으로 한다
 ================================================================
@@ -63,6 +88,8 @@
 ================================================================
 1. ATTACH — 붙이고 나면 database_list 에 한 줄이 는다
 ================================================================
+>> ATTACH DATABASE '~\AppData\Local\Temp\tmpmyk0lxis\archive.db' AS archive
+>> PRAGMA database_list
   seq=0  schema=main
   seq=2  schema=archive
 
@@ -94,10 +121,14 @@ sql> SELECT COUNT(*) FROM archive.orders
 ================================================================
 4. 트랜잭션은 두 파일에 걸친다 — ROLLBACK 이 양쪽을 되돌린다
 ================================================================
+>> BEGIN
+>> INSERT INTO main.orders VALUES (104, 2, 1, '2026-10-26')
+>> INSERT INTO archive.orders VALUES (9, 3, 1, '2024-01-01')
   BEGIN 뒤 INSERT 2건 (파일 하나씩)
 sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.orders)
      (4, 3)
 
+>> ROLLBACK
   ROLLBACK 수행
 sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.orders)
      (3, 2)
@@ -105,27 +136,60 @@ sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.or
 ================================================================
 5. 트랜잭션 안에서 DETACH 를 하면 ROLLBACK 이 되돌려 주는가
 ================================================================
+>> BEGIN
+>> DETACH DATABASE archive
   BEGIN 안에서 DETACH 수행 — 에러 없음
+>> ROLLBACK
+>> PRAGMA database_list
   ROLLBACK 뒤 database_list = ['main']
+>> ATTACH DATABASE '~\AppData\Local\Temp\tmpmyk0lxis\archive.db' AS archive
+>> PRAGMA database_list
   다시 ATTACH 한 뒤      = ['main', 'archive']
 
 ================================================================
 6. 저널 모드별 다중 파일 원자성 — 값만 찍는다
 ================================================================
+>> PRAGMA main.journal_mode
   main     journal_mode = delete
+>> PRAGMA archive.journal_mode
   archive  journal_mode = delete
+>> PRAGMA main.journal_mode = WAL
+>> PRAGMA main.journal_mode
   main 을 WAL 로 바꾼 뒤 = wal
 
 ================================================================
 7. 몇 개까지 붙일 수 있나 — 에러가 날 때까지 붙여 본다
 ================================================================
+>> ATTACH DATABASE ':memory:' AS mem0
+>> ATTACH DATABASE ':memory:' AS mem1
+>> ATTACH DATABASE ':memory:' AS mem2
+>> ATTACH DATABASE ':memory:' AS mem3
+>> ATTACH DATABASE ':memory:' AS mem4
+>> ATTACH DATABASE ':memory:' AS mem5
+>> ATTACH DATABASE ':memory:' AS mem6
+>> ATTACH DATABASE ':memory:' AS mem7
+>> ATTACH DATABASE ':memory:' AS mem8
+>> ATTACH DATABASE ':memory:' AS mem9
   10개까지 붙은 뒤 OperationalError: too many attached databases - max 10
+>> PRAGMA database_list
   database_list 행 수 = 11
+>> VACUUM main INTO '~\AppData\Local\Temp\tmpmyk0lxis\full.db'
   이 상태에서 VACUUM INTO → OperationalError: too many attached databases - max 10
+>> DETACH DATABASE mem0
+>> DETACH DATABASE mem1
+>> DETACH DATABASE mem2
+>> DETACH DATABASE mem3
+>> DETACH DATABASE mem4
+>> DETACH DATABASE mem5
+>> DETACH DATABASE mem6
+>> DETACH DATABASE mem7
+>> DETACH DATABASE mem8
+>> PRAGMA database_list
   mem* 를 전부 DETACH 한 뒤 행 수 = 2
 
 ================================================================
 8. VACUUM INTO — 붙이지 않고 파일 하나를 통째로 복제한다
 ================================================================
+>> VACUUM main INTO '~\AppData\Local\Temp\tmpmyk0lxis\backup.db'
   backup.db 생성, 8192 바이트
   복제본 orders 행 수 = 3

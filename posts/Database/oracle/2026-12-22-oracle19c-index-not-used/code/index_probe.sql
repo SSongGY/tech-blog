@@ -11,7 +11,6 @@
 SET LINESIZE 200
 SET PAGESIZE 1000
 SET SERVEROUTPUT ON SIZE UNLIMITED
-SET ECHO OFF
 SET FEEDBACK OFF
 
 PROMPT ================================================================

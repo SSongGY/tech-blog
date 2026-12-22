@@ -8,7 +8,21 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> INSERT INTO orders VALUES (1, 1310, 'paid', '2026-09-01', 38000)
+>> INSERT INTO orders VALUES (2, 564, 'paid', '2026-09-08', 7200)
+>> INSERT INTO orders VALUES (3, 1509, 'paid', '2026-09-22', 38000)
+>> -- 위와 같은 문장을 값만 바꿔 19,997번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -41,6 +55,7 @@
 -- 1. 인덱스가 없을 때 — 고객 777의 주문
    QUERY PLAN
    `--SCAN orders
+>> SELECT order_id, amount FROM orders WHERE customer_id = 777
    결과 10행 · VM 명령 60,038개
 
 -- 2. CREATE INDEX 로 만든 뒤
@@ -48,6 +63,7 @@
    성공
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
+>> SELECT order_id, amount FROM orders WHERE customer_id = 777
    결과 10행 · VM 명령 71개
 
 -- 3. 만든 인덱스 확인과 같은 이름으로 한 번 더
@@ -75,11 +91,18 @@
    성공
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
+>> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'paid'
+>> -- 위 문장을 21번 수행
+>> -- 위와 같은 문장을 값만 바꿔 10번 더
    인덱스 사용 · 결과 (6586, 165356700) · VM 명령 39,530개 · 0.67 ms
+>> SELECT COUNT(*), SUM(amount) FROM orders NOT INDEXED WHERE status = 'paid'
+>> -- 위 문장을 21번 수행
+>> -- 위와 같은 문장을 값만 바꿔 10번 더
    NOT INDEXED · 결과 (6586, 165356700) · VM 명령 79,771개 · 0.72 ms
 
 -- 6. ANALYZE 로 통계를 만든 뒤
    ANALYZE
+>> ANALYZE
    성공
    SELECT idx, stat FROM sqlite_stat1 ORDER BY idx
    ix_orders_customer_id | 20000 10
@@ -100,30 +123,341 @@
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
    - 문장 캐시를 끈 연결(cached_statements=0)에서 만들고 지운 뒤 돌리면
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
    QUERY PLAN
    `--SCAN orders
 
 -- 8. 저장 공간 — 인덱스를 하나씩 더할 때 늘어나는 페이지
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_size
    page_size 4096 바이트
+>> PRAGMA page_count
    표만: 160 페이지
+>> PRAGMA page_count
    + ix_orders_customer_id        210 페이지 (+50)
+>> PRAGMA page_count
    + ix_orders_status             283 페이지 (+73)
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> PRAGMA page_count
    + ix_orders_ordered_on         372 페이지 (+89)
+>> CREATE INDEX ix_orders_customer_ordered ON orders (customer_id, ordered_on)
+>> PRAGMA page_count
    + ix_orders_customer_ordered   476 페이지 (+104)
 
 -- 9. 쓰기 비용 — 같은 20,000행을 인덱스 수만 바꿔 INSERT
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> INSERT INTO orders VALUES (1, 1310, 'paid', '2026-09-01', 38000)
+>> INSERT INTO orders VALUES (2, 564, 'paid', '2026-09-08', 7200)
+>> INSERT INTO orders VALUES (3, 1509, 'paid', '2026-09-22', 38000)
+>> -- 위와 같은 문장을 값만 바꿔 19,997번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
    인덱스 0개: VM 명령   400,013개 ·  160 페이지 ·   10.8 ms
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
    인덱스 1개: VM 명령   520,013개 ·  214 페이지 ·   18.5 ms
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    인덱스 3개: VM 명령   720,013개 ·  399 페이지 ·   35.8 ms
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> COMMIT
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> COMMIT
+>> -- 위와 같은 문장을 값만 바꿔 20,003번 더
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> -- 위와 같은 문장을 값만 바꿔 20,004번 더
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> -- 위와 같은 문장을 값만 바꿔 20,004번 더
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> -- 위와 같은 문장을 값만 바꿔 20,004번 더
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
    0개로 넣고 3개를 나중에: VM 명령   940,175개 ·  372 페이지 ·   22.8 ms
    - INSERT 한 행을 컴파일한 프로그램에서 Insert(표)·IdxInsert(인덱스) 명령
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
      인덱스 0개: Insert 1개 · IdxInsert 0개
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
      인덱스 1개: Insert 1개 · IdxInsert 1개
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
      인덱스 3개: Insert 1개 · IdxInsert 3개
    - 이미 행이 있는 표에 CREATE INDEX 를 컴파일한 프로그램의 정렬 명령
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
      SorterOpen · SorterInsert · SorterSort · SorterData · SorterNext
 
 -- 10. UPDATE — 인덱스에 없는 컬럼을 바꿀 때와 있는 컬럼을 바꿀 때
+>> CREATE TABLE orders (
+>>     order_id    INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     ordered_on  TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
+>> BEGIN
    UPDATE orders SET amount = amount + 100 WHERE order_id <= 1000
    VM 명령 14,016개
    UPDATE orders SET customer_id = customer_id + 1 WHERE order_id <= 1000

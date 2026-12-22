@@ -8,7 +8,19 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE attendance (
+>>     attendance_id INTEGER PRIMARY KEY,
+>>     user_id       TEXT NOT NULL,
+>>     attend_date   TEXT NOT NULL      -- 'YYYY-MM-DD'
+>> );
+>> INSERT INTO attendance(user_id, attend_date) VALUES
+>>     ('kim', '2026-10-28'), ('kim', '2026-10-29'), ('kim', '2026-10-30'),
+>>     ('kim', '2026-11-02'), ('kim', '2026-11-03'),
+>>     ('kim', '2026-11-05'),
+>>     ('lee', '2026-10-30'), ('lee', '2026-10-31'),
+>>     ('lee', '2026-11-01'), ('lee', '2026-11-02');
 ================================================================
 환경
 ================================================================
@@ -41,6 +53,11 @@
 
 == 1) 두 방식이 같은 묶음을 내는가 ==
   [중간값 — 행 번호 차이]
+>> SELECT user_id, attend_date,
+>>        ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS rn,
+>>        julianday(attend_date)
+>>          - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>> FROM attendance ORDER BY user_id, attend_date
     user_id | attend_date | rn | grp
     --------+-------------+----+----------
     kim     | 2026-10-28  |  1 | 2461340.5
@@ -54,22 +71,89 @@
     lee     | 2026-11-01  |  3 | 2461342.5
     lee     | 2026-11-02  |  4 | 2461342.5
   [행 번호 차이 방식]
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
     user_id | first_day  | last_day   | days
     --------+------------+------------+-----
     kim     | 2026-10-28 | 2026-10-30 |    3
     kim     | 2026-11-02 | 2026-11-03 |    2
     kim     | 2026-11-05 | 2026-11-05 |    1
     lee     | 2026-10-30 | 2026-11-02 |    4
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
+>> WITH marked AS (
+>>     SELECT user_id, attend_date,
+>>            CASE WHEN julianday(attend_date)
+>>                      - julianday(LAG(attend_date) OVER w) = 1
+>>                 THEN 0 ELSE 1 END AS is_start
+>>     FROM attendance
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY attend_date)
+>> ), grouped AS (
+>>     SELECT user_id, attend_date,
+>>            SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
+>>                                ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM marked
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM grouped
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
   LAG 경계 방식과 결과가 같은가: True
 
 == 2) 사용자별 가장 긴 연속 출석 ==
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> ), islands AS (
+>>     SELECT user_id, MIN(attend_date) AS first_day, COUNT(*) AS days
+>>     FROM numbered
+>>     GROUP BY user_id, grp
+>> )
+>> SELECT user_id, MAX(days) AS longest
+>> FROM islands
+>> GROUP BY user_id
+>> ORDER BY user_id
     user_id | longest
     --------+--------
     kim     |       3
     lee     |       4
 
 == 3) kim 의 2026-10-29 기록이 한 번 더 들어가면 ==
+>> SAVEPOINT dup
+>> INSERT INTO attendance(user_id, attend_date) VALUES ('kim', '2026-10-29')
   [행 번호 차이 방식 — kim]
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     user_id | first_day  | last_day   | days
     --------+------------+------------+-----
     kim     | 2026-10-28 | 2026-10-29 |    2
@@ -77,6 +161,24 @@
     kim     | 2026-11-02 | 2026-11-03 |    2
     kim     | 2026-11-05 | 2026-11-05 |    1
   [LAG 경계 방식 — kim]
+>> WITH marked AS (
+>>     SELECT user_id, attend_date,
+>>            CASE WHEN julianday(attend_date)
+>>                      - julianday(LAG(attend_date) OVER w) = 1
+>>                 THEN 0 ELSE 1 END AS is_start
+>>     FROM attendance
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY attend_date)
+>> ), grouped AS (
+>>     SELECT user_id, attend_date,
+>>            SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
+>>                                ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM marked
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM grouped
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     user_id | first_day  | last_day   | days
     --------+------------+------------+-----
     kim     | 2026-10-28 | 2026-10-29 |    2
@@ -84,26 +186,78 @@
     kim     | 2026-11-02 | 2026-11-03 |    2
     kim     | 2026-11-05 | 2026-11-05 |    1
   [DISTINCT 로 먼저 걷어낸 행 번호 차이 — kim]
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM (SELECT DISTINCT user_id, attend_date FROM attendance)
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     user_id | first_day  | last_day   | days
     --------+------------+------------+-----
     kim     | 2026-10-28 | 2026-10-30 |    3
     kim     | 2026-11-02 | 2026-11-03 |    2
     kim     | 2026-11-05 | 2026-11-05 |    1
   [LAG 차이 <= 1 로 고친 방식 — kim]
+>> WITH marked AS (
+>>     SELECT user_id, attend_date,
+>>            CASE WHEN julianday(attend_date)
+>>                      - julianday(LAG(attend_date) OVER w) <= 1
+>>                 THEN 0 ELSE 1 END AS is_start
+>>     FROM attendance
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY attend_date)
+>> ), grouped AS (
+>>     SELECT user_id, attend_date,
+>>            SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
+>>                                ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM marked
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM grouped
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     user_id | first_day  | last_day   | days
     --------+------------+------------+-----
     kim     | 2026-10-28 | 2026-10-30 |    4
     kim     | 2026-11-02 | 2026-11-03 |    2
     kim     | 2026-11-05 | 2026-11-05 |    1
   [LAG 차이 <= 1, COUNT(DISTINCT attend_date) 로 센 방식 — kim]
+>> WITH marked AS (
+>>     SELECT user_id, attend_date,
+>>            CASE WHEN julianday(attend_date)
+>>                      - julianday(LAG(attend_date) OVER w) <= 1
+>>                 THEN 0 ELSE 1 END AS is_start
+>>     FROM attendance
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY attend_date)
+>> ), grouped AS (
+>>     SELECT user_id, attend_date,
+>>            SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
+>>                                ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM marked
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(DISTINCT attend_date) AS days
+>> FROM grouped
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     user_id | first_day  | last_day   | days
     --------+------------+------------+-----
     kim     | 2026-10-28 | 2026-10-30 |    3
     kim     | 2026-11-02 | 2026-11-03 |    2
     kim     | 2026-11-05 | 2026-11-05 |    1
+>> ROLLBACK TO dup
+>> RELEASE dup
 
 == 4) julianday 없이 빼면 ==
   [TEXT 날짜에서 바로 행 번호를 빼면 — lee]
+>> SELECT attend_date, attend_date + 0 AS as_number,
+>>        attend_date - ROW_NUMBER() OVER (ORDER BY attend_date) AS grp
+>> FROM attendance WHERE user_id = 'lee' ORDER BY attend_date
     attend_date | as_number | grp
     ------------+-----------+-----
     2026-10-30  |      2026 | 2025
@@ -111,6 +265,10 @@
     2026-11-01  |      2026 | 2023
     2026-11-02  |      2026 | 2022
   [일(日) 숫자만 꺼내 빼면 — lee]
+>> SELECT attend_date,
+>>        CAST(strftime('%d', attend_date) AS INTEGER)
+>>          - ROW_NUMBER() OVER (ORDER BY attend_date) AS grp
+>> FROM attendance WHERE user_id = 'lee' ORDER BY attend_date
     attend_date | grp
     ------------+----
     2026-10-30  |  29
@@ -118,6 +276,10 @@
     2026-11-01  |  -2
     2026-11-02  |  -2
   [julianday 로 빼면 — lee]
+>> SELECT attend_date,
+>>        julianday(attend_date)
+>>          - ROW_NUMBER() OVER (ORDER BY attend_date) AS grp
+>> FROM attendance WHERE user_id = 'lee' ORDER BY attend_date
     attend_date | grp
     ------------+----------
     2026-10-30  | 2461342.5
@@ -136,6 +298,7 @@
   |--SCAN numbered
   |--USE TEMP B-TREE FOR GROUP BY
   `--USE TEMP B-TREE FOR ORDER BY
+>> CREATE INDEX ix_attendance_user_id_attend_date ON attendance(user_id, attend_date)
   [(user_id, attend_date) 인덱스 뒤]
   QUERY PLAN
   |--CO-ROUTINE numbered
@@ -145,4 +308,3 @@
   |--SCAN numbered
   |--USE TEMP B-TREE FOR GROUP BY
   `--USE TEMP B-TREE FOR ORDER BY
-

@@ -9,7 +9,20 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE employee (
+>>     emp_id   INTEGER PRIMARY KEY,
+>>     dept     TEXT    NOT NULL,
+>>     salary   INTEGER NOT NULL,
+>>     hired_on TEXT    NOT NULL
+>> )
+>> BEGIN
+>> INSERT INTO employee VALUES (1, '영업', 3204, '2018-04-01')
+>> INSERT INTO employee VALUES (2, '개발', 4143, '2013-11-01')
+>> INSERT INTO employee VALUES (3, '영업', 7837, '2023-01-01')
+>> -- 위와 같은 문장을 값만 바꿔 19,997번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -53,26 +66,37 @@
 
 [두 조건이 각각 몇 행을 남기는가]
   dept = '영업'      5016행
+>> SELECT COUNT(*) FROM employee WHERE salary > 8000
   salary > 8000    3227행
+>> SELECT COUNT(*) FROM employee WHERE dept = '영업' AND salary > 8000
   둘 다              816행
 
 [통계 없음 — 방금 만든 상태]
+>> SELECT COUNT(*) FROM employee WHERE dept = '영업' AND salary > 8000
   지정 없음  (결과 816행, 25909 스텝)
     SEARCH employee USING INDEX idx_emp_dept (dept=?)
+>> SELECT COUNT(*) FROM employee NOT INDEXED WHERE dept = '영업' AND salary > 8000
   NOT INDEXED  (결과 816행, 70862 스텝)
     SCAN employee
+>> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_dept WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_dept  (결과 816행, 25912 스텝)
     SEARCH employee USING INDEX idx_emp_dept (dept=?)
+>> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_salary  (결과 816행, 13740 스텝)
     SEARCH employee USING INDEX idx_emp_salary (salary>?)
+>> ANALYZE
 
 [ANALYZE 로 통계를 만든 뒤]
+>> SELECT COUNT(*) FROM employee WHERE dept = '영업' AND salary > 8000
   지정 없음  (결과 816행, 13741 스텝)
     SEARCH employee USING INDEX idx_emp_salary (salary>?)
+>> SELECT COUNT(*) FROM employee NOT INDEXED WHERE dept = '영업' AND salary > 8000
   NOT INDEXED  (결과 816행, 70862 스텝)
     SCAN employee
+>> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_dept WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_dept  (결과 816행, 25912 스텝)
     SEARCH employee USING INDEX idx_emp_dept (dept=?)
+>> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_salary  (결과 816행, 13740 스텝)
     SEARCH employee USING INDEX idx_emp_salary (salary>?)
 
@@ -93,6 +117,7 @@
     SEARCH employee USING INTEGER PRIMARY KEY (rowid=?)
 
 [부분 인덱스는 조건이 겹쳐도 못 쓸 수 있다]
+>> CREATE INDEX idx_emp_high ON employee(salary) WHERE salary > 7000
 
   인덱스 조건과 글자까지 같은 범위
     SELECT emp_id FROM employee WHERE salary > 7000
@@ -107,6 +132,7 @@
     OperationalError: no query solution
 
 [인덱스가 사라진 뒤]
+>> DROP INDEX idx_emp_dept
 
   지정 없음 — 조용히 전체 훑기로 내려앉는다
     SELECT COUNT(*) FROM employee WHERE dept = '영업'

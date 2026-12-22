@@ -8,7 +8,25 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE sale (
+>>     sale_id  INTEGER PRIMARY KEY,
+>>     region   TEXT    NOT NULL,
+>>     category TEXT    NOT NULL,
+>>     amount   INTEGER NOT NULL      -- 원 단위, 정수
+>> );
+>> INSERT INTO sale (sale_id, region, category, amount) VALUES
+>>     (1,  'seoul', 'book',    1200),
+>>     (2,  'seoul', 'food',    3300),
+>>     (3,  'seoul', 'clothes', 2100),
+>>     (4,  'seoul', 'toy',      700),
+>>     (5,  'busan', 'book',     800),
+>>     (6,  'busan', 'food',    1400),
+>>     (7,  'busan', 'clothes',  900),
+>>     (8,  'busan', 'toy',      600),
+>>     (9,  'seoul', 'food',     500),
+>>     (10, 'busan', 'stationery', 500);
 ================================================================
 환경
 ================================================================
@@ -43,6 +61,16 @@
 
 [1] 정수끼리 나누면 — 100 을 어디서 곱하느냐
   sql> SELECT category, amount, amount / (SELECT SUM(amount) FROM sale) * 100 AS div_then_mul, amount * 100 / (SELECT SUM(amount) FROM sale) AS mul_then_div, ...
+>>         SELECT category, amount,
+>>                amount / (SELECT SUM(amount) FROM sale) * 100      AS div_then_mul,
+>>                amount * 100 / (SELECT SUM(amount) FROM sale)      AS mul_then_div,
+>>                amount * 100.0 / (SELECT SUM(amount) FROM sale)    AS real_pct
+>>         FROM (
+>>     SELECT category, SUM(amount) AS amount
+>>     FROM sale
+>>     GROUP BY category
+>> )
+>>         ORDER BY category
     ('category', 'amount', 'div_then_mul', 'mul_then_div', 'real_pct')
     ('book', 2000, 0, 16, 16.666666666666668)
     ('clothes', 3000, 0, 25, 25.0)
@@ -52,6 +80,14 @@
 
 [2-1] 스칼라 부질의로 전체 합을 붙인다
   sql> SELECT category, amount, ROUND(amount * 100.0 / (SELECT SUM(amount) FROM sale), 2) AS pct FROM ( SELECT category, SUM(amount) AS amount FROM sale GROU ...
+>>     SELECT category, amount,
+>>            ROUND(amount * 100.0 / (SELECT SUM(amount) FROM sale), 2) AS pct
+>>     FROM (
+>>     SELECT category, SUM(amount) AS amount
+>>     FROM sale
+>>     GROUP BY category
+>> )
+>>     ORDER BY category
     ('category', 'amount', 'pct')
     ('book', 2000, 16.67)
     ('clothes', 3000, 25.0)
@@ -61,6 +97,15 @@
 
 [2-2] CROSS JOIN 으로 전체 합을 붙인다
   sql> SELECT c.category, c.amount, ROUND(c.amount * 100.0 / t.total, 2) AS pct FROM ( SELECT category, SUM(amount) AS amount FROM sale GROUP BY category ) A ...
+>>     SELECT c.category, c.amount,
+>>            ROUND(c.amount * 100.0 / t.total, 2) AS pct
+>>     FROM (
+>>     SELECT category, SUM(amount) AS amount
+>>     FROM sale
+>>     GROUP BY category
+>> ) AS c
+>>     CROSS JOIN (SELECT SUM(amount) AS total FROM sale) AS t
+>>     ORDER BY c.category
     ('category', 'amount', 'pct')
     ('book', 2000, 16.67)
     ('clothes', 3000, 25.0)
@@ -79,6 +124,13 @@
 
 [3] 지역 안에서의 비율 — PARTITION BY region
   sql> SELECT region, category, SUM(amount) AS amount, ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (PARTITION BY region), 2) AS pct_in_region, ROUND(SU ...
+>> SELECT region, category, SUM(amount) AS amount,
+>>        ROUND(SUM(amount) * 100.0
+>>              / SUM(SUM(amount)) OVER (PARTITION BY region), 2) AS pct_in_region,
+>>        ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 2) AS pct_of_all
+>> FROM sale
+>> GROUP BY region, category
+>> ORDER BY region, category
     ('region', 'category', 'amount', 'pct_in_region', 'pct_of_all')
     ('busan', 'book', 800, 19.05, 6.67)
     ('busan', 'clothes', 900, 21.43, 7.5)
@@ -92,9 +144,19 @@
 
 [4] 반올림한 비율을 더하면
   sql> SELECT SUM(ROUND(pct_exact, 0)) AS sum_round0, SUM(ROUND(pct_exact, 1)) AS sum_round1, SUM(pct_exact) AS sum_exact FROM ( SELECT SUM(amount) * 100.0 / ...
+>> SELECT SUM(ROUND(pct_exact, 0)) AS sum_round0,
+>>        SUM(ROUND(pct_exact, 1)) AS sum_round1,
+>>        SUM(pct_exact)           AS sum_exact
+>> FROM (
+>>     SELECT SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS pct_exact
+>>     FROM sale GROUP BY category
+>> )
     ('sum_round0', 'sum_round1', 'sum_exact')
     (100.0, 100.0, 100.0)
   sql> SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS pct_exact, ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 0) AS pct_round0 F ...
+>> SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS pct_exact,
+>>        ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 0) AS pct_round0
+>> FROM sale GROUP BY category ORDER BY category
     ('category', 'pct_exact', 'pct_round0')
     ('book', 16.666666666666668, 17.0)
     ('clothes', 25.0, 25.0)
@@ -104,26 +166,65 @@
 
 [4-2] 세 몫이 똑같을 때 (1:1:1)
   sql> SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact, ROUND(amount * 100.0 / SUM(amount) OVER (), 0) AS pct_round0 FROM (SELECT 'a' AS c ...
+>> SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact,
+>>        ROUND(amount * 100.0 / SUM(amount) OVER (), 0) AS pct_round0
+>> FROM (SELECT 'a' AS category, 1 AS amount UNION ALL SELECT 'b', 1 UNION ALL SELECT 'c', 1)
     ('category', 'pct_exact', 'pct_round0')
     ('a', 33.333333333333336, 33.0)
     ('b', 33.333333333333336, 33.0)
     ('c', 33.333333333333336, 33.0)
   sql> SELECT SUM(pct_round0) AS sum_round0 FROM ( SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact, ROUND(amount * 100.0 / SUM(amount) OVE ...
+>> SELECT SUM(pct_round0) AS sum_round0 FROM (
+>>     SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact,
+>>            ROUND(amount * 100.0 / SUM(amount) OVER (), 0) AS pct_round0
+>>     FROM (SELECT 'a' AS category, 1 AS amount UNION ALL SELECT 'b', 1 UNION ALL SELECT 'c', 1)
+>> )
     ('sum_round0',)
     (99.0,)
 
 [4-3] .5 가 둘 있을 때 (125:125:750)
   sql> SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact, ROUND(amount * 100.0 / SUM(amount) OVER (), 0) AS pct_round0 FROM (SELECT 'a' AS c ...
+>> SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact,
+>>        ROUND(amount * 100.0 / SUM(amount) OVER (), 0) AS pct_round0
+>> FROM (SELECT 'a' AS category, 125 AS amount UNION ALL SELECT 'b', 125 UNION ALL SELECT 'c', 750)
     ('category', 'pct_exact', 'pct_round0')
     ('a', 12.5, 13.0)
     ('b', 12.5, 13.0)
     ('c', 75.0, 75.0)
   sql> SELECT SUM(pct_round0) AS sum_round0 FROM ( SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact, ROUND(amount * 100.0 / SUM(amount) OVE ...
+>> SELECT SUM(pct_round0) AS sum_round0 FROM (
+>>     SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact,
+>>            ROUND(amount * 100.0 / SUM(amount) OVER (), 0) AS pct_round0
+>>     FROM (SELECT 'a' AS category, 125 AS amount UNION ALL SELECT 'b', 125 UNION ALL SELECT 'c', 750)
+>> )
     ('sum_round0',)
     (101.0,)
 
 [5-1] 최대 나머지 방식 — sale 표
   sql> WITH raw AS ( SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct FROM (SELECT category, amount FROM sale) GROUP BY category  ...
+>> WITH raw AS (
+>>     SELECT category,
+>>            SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct
+>>     FROM (SELECT category, amount FROM sale)
+>>     GROUP BY category
+>> ),
+>> floored AS (
+>>     SELECT category, exact_pct,
+>>            CAST(exact_pct AS INTEGER) AS floor_pct,
+>>            exact_pct - CAST(exact_pct AS INTEGER) AS remainder
+>>     FROM raw
+>> ),
+>> ranked AS (
+>>     SELECT *,
+>>            100 - SUM(floor_pct) OVER () AS seats_left,
+>>            ROW_NUMBER() OVER (ORDER BY remainder DESC, category) AS remainder_rank
+>>     FROM floored
+>> )
+>> SELECT category, ROUND(exact_pct, 4) AS exact_pct, floor_pct,
+>>        ROUND(remainder, 4) AS remainder, remainder_rank,
+>>        floor_pct + (remainder_rank <= seats_left) AS final_pct
+>> FROM ranked
+>> ORDER BY category
     ('category', 'exact_pct', 'floor_pct', 'remainder', 'remainder_rank', 'final_pct')
     ('book', 16.6667, 16, 0.6667, 2, 17)
     ('clothes', 25.0, 25, 0.0, 5, 25)
@@ -131,36 +232,170 @@
     ('stationery', 4.1667, 4, 0.1667, 4, 4)
     ('toy', 10.8333, 10, 0.8333, 1, 11)
   sql> SELECT SUM(final_pct) AS sum_final FROM ( WITH raw AS ( SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct FROM (SELECT cate ...
+>> SELECT SUM(final_pct) AS sum_final FROM (
+>>     WITH raw AS (
+>>         SELECT category,
+>>                SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct
+>>         FROM (SELECT category, amount FROM sale)
+>>         GROUP BY category
+>>     ),
+>>     floored AS (
+>>         SELECT category, exact_pct,
+>>                CAST(exact_pct AS INTEGER) AS floor_pct,
+>>                exact_pct - CAST(exact_pct AS INTEGER) AS remainder
+>>         FROM raw
+>>     ),
+>>     ranked AS (
+>>         SELECT *,
+>>                100 - SUM(floor_pct) OVER () AS seats_left,
+>>                ROW_NUMBER() OVER (ORDER BY remainder DESC, category) AS remainder_rank
+>>         FROM floored
+>>     )
+>>     SELECT category, ROUND(exact_pct, 4) AS exact_pct, floor_pct,
+>>            ROUND(remainder, 4) AS remainder, remainder_rank,
+>>            floor_pct + (remainder_rank <= seats_left) AS final_pct
+>>     FROM ranked
+>>     ORDER BY category
+>> )
     ('sum_final',)
     (100,)
 
 [5-2] 최대 나머지 방식 — 1:1:1
   sql> WITH raw AS ( SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct FROM (SELECT 'a' AS category, 1 AS amount UNION ALL SELECT  ...
+>> WITH raw AS (
+>>     SELECT category,
+>>            SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct
+>>     FROM (SELECT 'a' AS category, 1 AS amount UNION ALL SELECT 'b', 1 UNION ALL SELECT 'c', 1)
+>>     GROUP BY category
+>> ),
+>> floored AS (
+>>     SELECT category, exact_pct,
+>>            CAST(exact_pct AS INTEGER) AS floor_pct,
+>>            exact_pct - CAST(exact_pct AS INTEGER) AS remainder
+>>     FROM raw
+>> ),
+>> ranked AS (
+>>     SELECT *,
+>>            100 - SUM(floor_pct) OVER () AS seats_left,
+>>            ROW_NUMBER() OVER (ORDER BY remainder DESC, category) AS remainder_rank
+>>     FROM floored
+>> )
+>> SELECT category, ROUND(exact_pct, 4) AS exact_pct, floor_pct,
+>>        ROUND(remainder, 4) AS remainder, remainder_rank,
+>>        floor_pct + (remainder_rank <= seats_left) AS final_pct
+>> FROM ranked
+>> ORDER BY category
     ('category', 'exact_pct', 'floor_pct', 'remainder', 'remainder_rank', 'final_pct')
     ('a', 33.3333, 33, 0.3333, 1, 34)
     ('b', 33.3333, 33, 0.3333, 2, 33)
     ('c', 33.3333, 33, 0.3333, 3, 33)
   sql> SELECT SUM(final_pct) AS sum_final FROM ( WITH raw AS ( SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct FROM (SELECT 'a'  ...
+>> SELECT SUM(final_pct) AS sum_final FROM (
+>>     WITH raw AS (
+>>         SELECT category,
+>>                SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct
+>>         FROM (SELECT 'a' AS category, 1 AS amount UNION ALL SELECT 'b', 1 UNION ALL SELECT 'c', 1)
+>>         GROUP BY category
+>>     ),
+>>     floored AS (
+>>         SELECT category, exact_pct,
+>>                CAST(exact_pct AS INTEGER) AS floor_pct,
+>>                exact_pct - CAST(exact_pct AS INTEGER) AS remainder
+>>         FROM raw
+>>     ),
+>>     ranked AS (
+>>         SELECT *,
+>>                100 - SUM(floor_pct) OVER () AS seats_left,
+>>                ROW_NUMBER() OVER (ORDER BY remainder DESC, category) AS remainder_rank
+>>         FROM floored
+>>     )
+>>     SELECT category, ROUND(exact_pct, 4) AS exact_pct, floor_pct,
+>>            ROUND(remainder, 4) AS remainder, remainder_rank,
+>>            floor_pct + (remainder_rank <= seats_left) AS final_pct
+>>     FROM ranked
+>>     ORDER BY category
+>> )
     ('sum_final',)
     (100,)
 
 [5-2] 최대 나머지 방식 — 125:125:750
   sql> WITH raw AS ( SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct FROM (SELECT 'a' AS category, 125 AS amount UNION ALL SELEC ...
+>> WITH raw AS (
+>>     SELECT category,
+>>            SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct
+>>     FROM (SELECT 'a' AS category, 125 AS amount UNION ALL SELECT 'b', 125 UNION ALL SELECT 'c', 750)
+>>     GROUP BY category
+>> ),
+>> floored AS (
+>>     SELECT category, exact_pct,
+>>            CAST(exact_pct AS INTEGER) AS floor_pct,
+>>            exact_pct - CAST(exact_pct AS INTEGER) AS remainder
+>>     FROM raw
+>> ),
+>> ranked AS (
+>>     SELECT *,
+>>            100 - SUM(floor_pct) OVER () AS seats_left,
+>>            ROW_NUMBER() OVER (ORDER BY remainder DESC, category) AS remainder_rank
+>>     FROM floored
+>> )
+>> SELECT category, ROUND(exact_pct, 4) AS exact_pct, floor_pct,
+>>        ROUND(remainder, 4) AS remainder, remainder_rank,
+>>        floor_pct + (remainder_rank <= seats_left) AS final_pct
+>> FROM ranked
+>> ORDER BY category
     ('category', 'exact_pct', 'floor_pct', 'remainder', 'remainder_rank', 'final_pct')
     ('a', 12.5, 12, 0.5, 1, 13)
     ('b', 12.5, 12, 0.5, 2, 12)
     ('c', 75.0, 75, 0.0, 3, 75)
   sql> SELECT SUM(final_pct) AS sum_final FROM ( WITH raw AS ( SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct FROM (SELECT 'a'  ...
+>> SELECT SUM(final_pct) AS sum_final FROM (
+>>     WITH raw AS (
+>>         SELECT category,
+>>                SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct
+>>         FROM (SELECT 'a' AS category, 125 AS amount UNION ALL SELECT 'b', 125 UNION ALL SELECT 'c', 750)
+>>         GROUP BY category
+>>     ),
+>>     floored AS (
+>>         SELECT category, exact_pct,
+>>                CAST(exact_pct AS INTEGER) AS floor_pct,
+>>                exact_pct - CAST(exact_pct AS INTEGER) AS remainder
+>>         FROM raw
+>>     ),
+>>     ranked AS (
+>>         SELECT *,
+>>                100 - SUM(floor_pct) OVER () AS seats_left,
+>>                ROW_NUMBER() OVER (ORDER BY remainder DESC, category) AS remainder_rank
+>>         FROM floored
+>>     )
+>>     SELECT category, ROUND(exact_pct, 4) AS exact_pct, floor_pct,
+>>            ROUND(remainder, 4) AS remainder, remainder_rank,
+>>            floor_pct + (remainder_rank <= seats_left) AS final_pct
+>>     FROM ranked
+>>     ORDER BY category
+>> )
     ('sum_final',)
     (100,)
 
 [6-1] WHERE 로 거르면 분모도 바뀐다 — 창 함수는 WHERE 뒤에 계산된다
   sql> SELECT category, SUM(amount) AS amount, ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 2) AS pct FROM sale WHERE category IN ('book', 'toy') GR ...
+>> SELECT category, SUM(amount) AS amount,
+>>        ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 2) AS pct
+>> FROM sale
+>> WHERE category IN ('book', 'toy')
+>> GROUP BY category
+>> ORDER BY category
     ('category', 'amount', 'pct')
     ('book', 2000, 60.61)
     ('toy', 1300, 39.39)
 [6-2] 전체 대비 비율을 유지하려면 거르기 전에 계산하고 바깥에서 거른다
   sql> SELECT * FROM ( SELECT category, SUM(amount) AS amount, ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 2) AS pct FROM sale GROUP BY category OR ...
+>> SELECT * FROM (
+>>     SELECT category, SUM(amount) AS amount,
+>>            ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 2) AS pct
+>>     FROM sale
+>>     GROUP BY category
+>>     ORDER BY category
+>> ) WHERE category IN ('book', 'toy')
     ('category', 'amount', 'pct')
     ('book', 2000, 16.67)
     ('toy', 1300, 10.83)

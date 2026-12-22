@@ -8,7 +8,21 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE employee (
+>>     emp_name  TEXT    NOT NULL,
+>>     dept_name TEXT    NOT NULL,
+>>     salary    INTEGER NOT NULL
+>> );
+>> INSERT INTO employee (emp_name, dept_name, salary) VALUES
+>>   ('가온', '개발', 300),
+>>   ('나래', '개발', 400),
+>>   ('다온', '개발', 400),
+>>   ('라온', '개발', 500),
+>>   ('마루', '영업', 350),
+>>   ('바름', '영업', 450),
+>>   ('사름', '인사', 380);
 ================================================================
 환경
 ================================================================
@@ -160,6 +174,7 @@ ORDER BY salary, emp_name
                     OperationalError: near "EXCLUDE": syntax error
   경계 앞에            실패   — ORDER BY salary EXCLUDE TIES ROWS UNBOUNDED PRECEDING
                     OperationalError: near "EXCLUDE": syntax error
+>> SELECT COUNT(*) OVER (ORDER BY salary ROWS UNBOUNDED PRECEDING EXCLUDE TIES) FROM employee
   경계 뒤에            OK     — ORDER BY salary ROWS UNBOUNDED PRECEDING EXCLUDE TIES
 
 ### 8. 실행계획 — EXCLUDE 유무
@@ -178,6 +193,34 @@ QUERY PLAN
 
 ### 9. 행이 늘어날 때 일의 양 — VDBE 명령 수와 시간
   한 부서에 n 명. 나를 뺀 평균을 두 방법으로 구한다.
+>> CREATE TABLE employee (emp_name TEXT, dept_name TEXT, salary INTEGER)
+>> BEGIN
+>> DELETE FROM employee
+>> INSERT INTO employee VALUES ('e0', '개발', 300)
+>> INSERT INTO employee VALUES ('e1', '개발', 337)
+>> INSERT INTO employee VALUES ('e2', '개발', 374)
+>> -- 위와 같은 문장을 값만 바꿔 497번 더
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> DELETE FROM employee
+>> -- 위와 같은 문장을 값만 바꿔 1,000번 더
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> DELETE FROM employee
+>> -- 위와 같은 문장을 값만 바꿔 2,000번 더
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> -- 위와 같은 문장을 값만 바꿔 4,001번 더
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
   n    | EXCLUDE 명령 수 | 공식 명령 수 | EXCLUDE ms | 공식 ms
   -----+-----------------+--------------+------------+--------
    500 |         1516041 |        20040 |        7.4 |     0.3

@@ -9,6 +9,7 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -20,9 +21,23 @@
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
+>> CREATE TABLE employee (
+>>     name     TEXT NOT NULL,
+>>     team     TEXT NOT NULL,
+>>     bonus    INTEGER,          -- 아직 정해지지 않은 사람은 NULL
+>>     hired_on TEXT NOT NULL
+>> );
+>> INSERT INTO employee VALUES
+>>     ('강민수', '개발', 300, '2021-03-02'),
+>>     ('김서연', '개발', NULL, '2019-07-15'),
+>>     ('박지훈', '개발', 300, '2023-01-09'),
+>>     ('이하늘', '영업', 500, '2020-11-23'),
+>>     ('정우성', '영업', NULL, '2022-05-30'),
+>>     ('최유진', '영업', 150, '2018-02-14');
 
 -- 1. 오름차순 기본값 — NULL은 어디로 가는가
    ORDER BY bonus ASC
+>> SELECT name, team, bonus FROM employee ORDER BY bonus ASC
    김서연  개발   NULL
    정우성  영업   NULL
    최유진  영업    150
@@ -32,6 +47,7 @@
 
 -- 2. 내림차순 기본값
    ORDER BY bonus DESC
+>> SELECT name, team, bonus FROM employee ORDER BY bonus DESC
    이하늘  영업    500
    강민수  개발    300
    박지훈  개발    300
@@ -41,6 +57,7 @@
 
 -- 3. 오름차순인데 NULL을 뒤로
    ORDER BY bonus ASC NULLS LAST
+>> SELECT name, team, bonus FROM employee ORDER BY bonus ASC NULLS LAST
    최유진  영업    150
    강민수  개발    300
    박지훈  개발    300
@@ -50,6 +67,7 @@
 
 -- 4. 내림차순인데 NULL을 앞으로
    ORDER BY bonus DESC NULLS FIRST
+>> SELECT name, team, bonus FROM employee ORDER BY bonus DESC NULLS FIRST
    김서연  개발   NULL
    정우성  영업   NULL
    이하늘  영업    500
@@ -59,6 +77,7 @@
 
 -- 5. 정렬 키 두 개 — 1순위 team, 2순위 bonus
    ORDER BY team ASC, bonus DESC
+>> SELECT name, team, bonus FROM employee ORDER BY team ASC, bonus DESC
    강민수  개발    300
    박지훈  개발    300
    김서연  개발   NULL
@@ -68,6 +87,7 @@
 
 -- 6. 키마다 방향을 따로 준다
    ORDER BY team DESC, bonus ASC NULLS LAST
+>> SELECT name, team, bonus FROM employee ORDER BY team DESC, bonus ASC NULLS LAST
    최유진  영업    150
    이하늘  영업    500
    정우성  영업   NULL
@@ -77,6 +97,7 @@
 
 -- 7. 동점(bonus 300)을 가르는 3순위 키
    ORDER BY bonus DESC NULLS LAST, hired_on ASC
+>> SELECT name, team, bonus FROM employee ORDER BY bonus DESC NULLS LAST, hired_on ASC
    이하늘  영업    500
    강민수  개발    300
    박지훈  개발    300
@@ -85,9 +106,12 @@
    정우성  영업   NULL
 
 -- 8. 동점 행의 순서는 왜 믿으면 안 되는가
+>> SELECT name FROM employee WHERE bonus = 300 ORDER BY bonus DESC
    인덱스 없음         결과: ['강민수', '박지훈']
    QUERY PLAN
    `--SCAN employee
+>> CREATE INDEX idx_bonus_name ON employee(bonus, name DESC)
+>> SELECT name FROM employee WHERE bonus = 300 ORDER BY bonus DESC
    인덱스 생성 후       결과: ['박지훈', '강민수']
    QUERY PLAN
    `--SEARCH employee USING COVERING INDEX idx_bonus_name (bonus=?)

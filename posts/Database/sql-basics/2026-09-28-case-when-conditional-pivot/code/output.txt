@@ -8,7 +8,20 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE sale (
+>>     id         INTEGER PRIMARY KEY,
+>>     sale_month TEXT NOT NULL,
+>>     branch     TEXT NOT NULL,
+>>     amount     INTEGER
+>> )
+>> BEGIN
+>> INSERT INTO sale VALUES (1, '2026-01', '서울', 120)
+>> INSERT INTO sale VALUES (2, '2026-01', '서울', 80)
+>> INSERT INTO sale VALUES (3, '2026-01', '부산', 40)
+>> -- 위와 같은 문장을 값만 바꿔 6번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -43,6 +56,12 @@
 == 1. 조건에 따라 값을 고른다 ==
 
 [1-A 검색 CASE — 위에서부터 첫 번째로 맞는 WHEN]
+>> SELECT id, amount,
+>>        CASE WHEN amount >= 100 THEN '대형'
+>>             WHEN amount >= 50  THEN '중형'
+>>             ELSE '소형'
+>>        END AS size_grade
+>> FROM sale ORDER BY id
   id | amount | size_grade
   (1, 120, '대형')
   (2, 80, '중형')
@@ -55,6 +74,12 @@
   (9, None, '소형')
 
 [1-B WHEN 순서를 뒤집으면]
+>> SELECT id, amount,
+>>        CASE WHEN amount >= 50  THEN '중형'
+>>             WHEN amount >= 100 THEN '대형'
+>>             ELSE '소형'
+>>        END AS size_grade
+>> FROM sale ORDER BY id
   id | amount | size_grade
   (1, 120, '중형')
   (2, 80, '중형')
@@ -67,6 +92,9 @@
   (9, None, '소형')
 
 [1-C ELSE 를 빼면]
+>> SELECT id, amount,
+>>        CASE WHEN amount >= 100 THEN '대형' END AS size_grade
+>> FROM sale ORDER BY id
   id | amount | size_grade
   (1, 120, '대형')
   (2, 80, None)
@@ -81,11 +109,17 @@
 == 2. NULL 을 찾을 때 ==
 
 [2-A 단순 CASE 로 NULL 을 찾으면]
+>> SELECT id, amount,
+>>        CASE amount WHEN NULL THEN '미확정' ELSE '확정' END AS state
+>> FROM sale WHERE id IN (8, 9) ORDER BY id
   id | amount | state
   (8, 150, '확정')
   (9, None, '확정')
 
 [2-B 검색 CASE 에 IS NULL]
+>> SELECT id, amount,
+>>        CASE WHEN amount IS NULL THEN '미확정' ELSE '확정' END AS state
+>> FROM sale WHERE id IN (8, 9) ORDER BY id
   id | amount | state
   (8, 150, '확정')
   (9, None, '미확정')
@@ -93,6 +127,8 @@
 == 3. 행을 열로 돌린다 (수동 피벗) ==
 
 [3-A 피벗 전 — 월·지점별 합계]
+>> SELECT sale_month, branch, SUM(amount) AS total
+>> FROM sale GROUP BY sale_month, branch ORDER BY sale_month, branch
   sale_month | branch | total
   ('2026-01', '대구', 55)
   ('2026-01', '부산', 40)
@@ -104,12 +140,22 @@
   ('2026-03', '서울', 60)
 
 [3-B CASE 피벗 — ELSE 없음]
+>> SELECT sale_month,
+>>        SUM(CASE WHEN branch = '서울' THEN amount END) AS seoul,
+>>        SUM(CASE WHEN branch = '부산' THEN amount END) AS busan,
+>>        SUM(CASE WHEN branch = '대구' THEN amount END) AS daegu
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul | busan | daegu
   ('2026-01', 200, 40, 55)
   ('2026-02', 95, None, 30)
   ('2026-03', 60, 150, None)
 
 [3-C CASE 피벗 — ELSE 0]
+>> SELECT sale_month,
+>>        SUM(CASE WHEN branch = '서울' THEN amount ELSE 0 END) AS seoul,
+>>        SUM(CASE WHEN branch = '부산' THEN amount ELSE 0 END) AS busan,
+>>        SUM(CASE WHEN branch = '대구' THEN amount ELSE 0 END) AS daegu
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul | busan | daegu
   ('2026-01', 200, 40, 55)
   ('2026-02', 95, 0, 30)
@@ -123,18 +169,28 @@
 == 4. 건수를 셀 때 ==
 
 [4-A COUNT(CASE ... THEN 1 END)]
+>> SELECT sale_month,
+>>        COUNT(CASE WHEN branch = '서울' THEN 1 END) AS seoul_cnt
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul_cnt
   ('2026-01', 2)
   ('2026-02', 1)
   ('2026-03', 1)
 
 [4-B COUNT(CASE ... THEN 1 ELSE 0 END)]
+>> SELECT sale_month,
+>>        COUNT(CASE WHEN branch = '서울' THEN 1 ELSE 0 END) AS seoul_cnt
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul_cnt
   ('2026-01', 4)
   ('2026-02', 2)
   ('2026-03', 3)
 
 [4-C 같은 일을 FILTER 절로]
+>> SELECT sale_month,
+>>        COUNT(*) FILTER (WHERE branch = '서울') AS seoul_cnt,
+>>        SUM(amount) FILTER (WHERE branch = '서울') AS seoul
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul_cnt | seoul
   ('2026-01', 2, 200)
   ('2026-02', 1, 95)

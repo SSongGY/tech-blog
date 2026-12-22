@@ -8,7 +8,21 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE order_tbl (
+>>     id          INTEGER PRIMARY KEY,
+>>     customer_id INTEGER NOT NULL,
+>>     status      TEXT    NOT NULL,
+>>     amount      INTEGER NOT NULL,
+>>     ordered_at  TEXT    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO order_tbl VALUES (1, 2, 'done', 1037, '2026-02-02')
+>> INSERT INTO order_tbl VALUES (2, 3, 'done', 1074, '2026-03-03')
+>> INSERT INTO order_tbl VALUES (3, 4, 'done', 1111, '2026-04-04')
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -47,26 +61,56 @@
 ================================================================
 1. 인덱스 없음 / 전체 인덱스 / 부분 인덱스 — 크기와 속도
 ================================================================
+>> PRAGMA page_size
 페이지 크기 4096 바이트
 
+>> VACUUM
+>> PRAGMA page_count
 [인덱스 없음]  표만 있을 때 1508 페이지
 QUERY PLAN
 |--SCAN order_tbl
 `--USE TEMP B-TREE FOR ORDER BY
+>> SELECT id, customer_id, ordered_at
+>>  FROM order_tbl
+>> WHERE status = 'pending'
+>> ORDER BY ordered_at
+>> LIMIT 20
+>> -- 위 문장을 9번 수행
 중앙값 8.74 ms · 20행 반환
 
+>> VACUUM
+>> PRAGMA page_count
 [전체 인덱스]  CREATE INDEX idx_full ON order_tbl(status, ordered_at)
   2681 페이지 — 인덱스 몫 1173 페이지 (4692 KB)
 QUERY PLAN
 `--SEARCH order_tbl USING INDEX idx_full (status=?)
+>> SELECT id, customer_id, ordered_at
+>>  FROM order_tbl
+>> WHERE status = 'pending'
+>> ORDER BY ordered_at
+>> LIMIT 20
+>> -- 위 문장을 9번 수행
 중앙값 0.03 ms
 
+>> SELECT name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL
+>> DROP INDEX idx_full
+>> VACUUM
+>> PRAGMA page_count
 [부분 인덱스]  CREATE INDEX idx_pending ON order_tbl(ordered_at) WHERE status = 'pending'
   1519 페이지 — 인덱스 몫 11 페이지 (44 KB)
 QUERY PLAN
 `--SCAN order_tbl USING INDEX idx_pending
+>> SELECT id, customer_id, ordered_at
+>>  FROM order_tbl
+>> WHERE status = 'pending'
+>> ORDER BY ordered_at
+>> LIMIT 20
+>> -- 위 문장을 2번 수행
+>> -- 위와 같은 문장을 값만 바꿔 7번 더
 중앙값 0.03 ms
 
+>> SELECT COUNT(*) FROM order_tbl
+>> SELECT COUNT(*) FROM order_tbl WHERE status = 'pending'
 색인 대상 행   전체 200000 중 2000 (1.0%)
 인덱스 페이지  전체 1173 → 부분 11 (0.9%)
 질의 중앙값    없음 8.74 ms · 전체 0.03 ms · 부분 0.03 ms
@@ -109,13 +153,33 @@ IN 으로 하나만 적는다  →  안 쓴다
 ================================================================
 3. UNIQUE 부분 인덱스 — 살아 있는 행에만 유일성을 건다
 ================================================================
+>> CREATE TABLE member (
+>>     id         INTEGER PRIMARY KEY,
+>>     email      TEXT NOT NULL,
+>>     deleted_at TEXT
+>> );
 CREATE UNIQUE INDEX idx_live_email ON member(email) WHERE deleted_at IS NULL
 
+>> BEGIN
+>> INSERT INTO member VALUES (1, 'a@example.com', NULL)
+>> COMMIT
 [성공] 가입
+>> BEGIN
+>> INSERT INTO member VALUES (2, 'a@example.com', NULL)
+>> ROLLBACK
 [거부] 같은 주소로 또 가입 — 막혀야 한다
        sqlite3.IntegrityError: UNIQUE constraint failed: member.email
+>> BEGIN
+>> UPDATE member SET deleted_at = '2026-10-15' WHERE id = 1
+>> COMMIT
 [성공] 1번을 탈퇴 처리 (행은 남긴다)
+>> BEGIN
+>> INSERT INTO member VALUES (3, 'a@example.com', NULL)
+>> COMMIT
 [성공] 같은 주소로 재가입 — 이제 통과해야 한다
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
 [성공] 탈퇴한 행이 둘이 돼도 상관없다
 
 [member]  3행
@@ -130,4 +194,3 @@ CREATE UNIQUE INDEX idx_live_email ON member(email) WHERE deleted_at IS NULL
    1 | a@example.com | 2026-10-15
    3 | a@example.com | NULL
    4 | a@example.com | 2026-10-15
-

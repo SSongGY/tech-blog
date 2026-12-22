@@ -8,7 +8,19 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE account (
+>>     account_id  INTEGER PRIMARY KEY,
+>>     owner       TEXT NOT NULL,
+>>     balance     INTEGER NOT NULL CHECK (balance >= 0)
+>> );
+>> CREATE TABLE transfer_log (
+>>     log_id      INTEGER PRIMARY KEY,
+>>     memo        TEXT NOT NULL
+>> );
+>> INSERT INTO account VALUES (1, '김하나', 10000), (2, '이두리', 5000);
+>> PRAGMA journal_mode
 ================================================================
 환경
 ================================================================
@@ -43,67 +55,106 @@
 
 == 1. BEGIN 없이 쓰면 문장마다 바로 저장된다 (자동 커밋)
    [A] UPDATE account SET balance = balance + 100 WHERE account_id = 1 → 성공  (트랜잭션 없음)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [B] 잔액 조회 → 1번=10100, 2번=5000
    [A] UPDATE account SET balance = balance - 100 WHERE account_id = 1 → 성공  (트랜잭션 없음)
 
 == 2. BEGIN ~ COMMIT — 끝나기 전에는 다른 세션에 안 보인다
+>> BEGIN
    [A] BEGIN                                                      → 성공  (트랜잭션 진행 중)
    [A] UPDATE account SET balance = balance - 3000 WHERE account_id = 1 → 성공  (트랜잭션 진행 중)
    [A] UPDATE account SET balance = balance + 3000 WHERE account_id = 2 → 성공  (트랜잭션 진행 중)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [A] 잔액 조회 → 1번=7000, 2번=8000
+>> SELECT account_id, balance FROM account ORDER BY 1
    [B] 잔액 조회 → 1번=10000, 2번=5000
+>> COMMIT
    [A] COMMIT                                                     → 성공  (트랜잭션 없음)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [B] 잔액 조회 → 1번=7000, 2번=8000
 
 == 3. ROLLBACK — BEGIN 이후 한 일을 전부 되돌린다
+>> BEGIN
    [A] BEGIN                                                      → 성공  (트랜잭션 진행 중)
    [A] UPDATE account SET balance = 0 WHERE account_id = 1        → 성공  (트랜잭션 진행 중)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [A] 잔액 조회 → 1번=0, 2번=8000
+>> ROLLBACK
    [A] ROLLBACK                                                   → 성공  (트랜잭션 없음)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [A] 잔액 조회 → 1번=7000, 2번=8000
 
 == 4. 쓰는 중인 트랜잭션이 있으면 다른 세션은 쓰지 못한다
+>> BEGIN
    [A] BEGIN                                                      → 성공  (트랜잭션 진행 중)
    [A] UPDATE account SET balance = balance - 1 WHERE account_id = 1 → 성공  (트랜잭션 진행 중)
    [B] UPDATE account SET balance = balance + 1 WHERE account_id = 2 → OperationalError: database is locked  (트랜잭션 없음)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [B] 잔액 조회 → 1번=7000, 2번=8000
+>> ROLLBACK
    [A] ROLLBACK                                                   → 성공  (트랜잭션 없음)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    [B] UPDATE account SET balance = balance + 0 WHERE account_id = 2 → 성공  (트랜잭션 없음)
 
 == 5. SAVEPOINT — 중간 지점까지만 되돌린다
+>> BEGIN
    [A] BEGIN                                                      → 성공  (트랜잭션 진행 중)
    [A] INSERT INTO transfer_log (memo) VALUES ('첫째')              → 성공  (트랜잭션 진행 중)
+>> SAVEPOINT sp1
    [A] SAVEPOINT sp1                                              → 성공  (트랜잭션 진행 중)
    [A] INSERT INTO transfer_log (memo) VALUES ('둘째')              → 성공  (트랜잭션 진행 중)
+>> SELECT memo FROM transfer_log ORDER BY log_id
    [A] transfer_log → ['첫째', '둘째']
+>> ROLLBACK TO sp1
    [A] ROLLBACK TO sp1                                            → 성공  (트랜잭션 진행 중)
+>> SELECT memo FROM transfer_log ORDER BY log_id
    [A] transfer_log → ['첫째']
    [A] INSERT INTO transfer_log (memo) VALUES ('셋째')              → 성공  (트랜잭션 진행 중)
+>> ROLLBACK TO sp1
    [A] ROLLBACK TO sp1                                            → 성공  (트랜잭션 진행 중)
+>> SELECT memo FROM transfer_log ORDER BY log_id
    [A] transfer_log → ['첫째']
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    [A] INSERT INTO transfer_log (memo) VALUES ('넷째')              → 성공  (트랜잭션 진행 중)
+>> RELEASE sp1
    [A] RELEASE sp1                                                → 성공  (트랜잭션 진행 중)
+>> ROLLBACK TO sp1
    [A] ROLLBACK TO sp1                                            → OperationalError: no such savepoint: sp1  (트랜잭션 진행 중)
+>> COMMIT
    [A] COMMIT                                                     → 성공  (트랜잭션 없음)
+>> SELECT memo FROM transfer_log ORDER BY log_id
    [B] transfer_log → ['첫째', '넷째']
 
 == 6. BEGIN 없이 SAVEPOINT 로 시작하면 RELEASE 가 COMMIT 이 된다
+>> SAVEPOINT outer_sp
    [A] SAVEPOINT outer_sp                                         → 성공  (트랜잭션 진행 중)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    [A] INSERT INTO transfer_log (memo) VALUES ('다섯째')             → 성공  (트랜잭션 진행 중)
+>> SELECT memo FROM transfer_log ORDER BY log_id
    [B] transfer_log → ['첫째', '넷째']
+>> RELEASE outer_sp
    [A] RELEASE outer_sp                                           → 성공  (트랜잭션 없음)
+>> SELECT memo FROM transfer_log ORDER BY log_id
    [B] transfer_log → ['첫째', '넷째', '다섯째']
 
 == 7. 트랜잭션 도중 한 문장이 실패하면
+>> BEGIN
    [A] BEGIN                                                      → 성공  (트랜잭션 진행 중)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    [A] UPDATE account SET balance = balance + 500 WHERE account_id = 2 → 성공  (트랜잭션 진행 중)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    [A] UPDATE account SET balance = balance - 99999 WHERE account_id = 1 → IntegrityError: CHECK constraint failed: balance >= 0  (트랜잭션 진행 중)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [A] 잔액 조회 → 1번=7000, 2번=8500
+>> ROLLBACK
    [A] ROLLBACK                                                   → 성공  (트랜잭션 없음)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [A] 잔액 조회 → 1번=7000, 2번=8000
 
 == 8. COMMIT 없이 연결을 닫으면
+>> BEGIN
    [C] BEGIN                                                      → 성공  (트랜잭션 진행 중)
    [C] UPDATE account SET balance = 1 WHERE account_id = 1        → 성공  (트랜잭션 진행 중)
    [C] 연결 종료 (COMMIT 하지 않음)
+>> SELECT account_id, balance FROM account ORDER BY 1
    [A] 잔액 조회 → 1번=7000, 2번=8000

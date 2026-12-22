@@ -8,7 +8,23 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE account (
+>>     account_id INTEGER PRIMARY KEY,
+>>     owner      TEXT    NOT NULL,
+>>     balance    INTEGER NOT NULL
+>> );
+>> CREATE TABLE account_history (
+>>     history_id  INTEGER PRIMARY KEY,
+>>     account_id  INTEGER NOT NULL,
+>>     action      TEXT    NOT NULL,
+>>     old_balance INTEGER,
+>>     new_balance INTEGER
+>> );
+>> INSERT INTO account VALUES (1, '김하나', 50000)
+>> INSERT INTO account VALUES (2, '이두리', 120000)
+>> INSERT INTO account VALUES (3, '박세미', 8000)
 ================================================================
 환경
 ================================================================
@@ -45,6 +61,22 @@
 
 
 === 1. AFTER 트리거로 변경 이력 채우기 ===
+>> CREATE TRIGGER tr_account_insert AFTER INSERT ON account
+>> BEGIN
+>>     INSERT INTO account_history (account_id, action, old_balance, new_balance)
+>>     VALUES (NEW.account_id, 'INSERT', NULL, NEW.balance);
+>> END;
+>> CREATE TRIGGER tr_account_update AFTER UPDATE OF balance ON account
+>> WHEN OLD.balance IS NOT NEW.balance
+>> BEGIN
+>>     INSERT INTO account_history (account_id, action, old_balance, new_balance)
+>>     VALUES (NEW.account_id, 'UPDATE', OLD.balance, NEW.balance);
+>> END;
+>> CREATE TRIGGER tr_account_delete AFTER DELETE ON account
+>> BEGIN
+>>     INSERT INTO account_history (account_id, action, old_balance, new_balance)
+>>     VALUES (OLD.account_id, 'DELETE', OLD.balance, NULL);
+>> END;
 
 -- 1-A. 새 계좌
    INSERT INTO account VALUES (4, '최네모', 30000)
@@ -56,6 +88,7 @@
 
 -- 1-C. 세 행에 이자
    UPDATE account SET balance = balance + 100 WHERE account_id IN (1, 2, 3)
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
    (rowcount=3)
 
 -- 1-D. 잔액이 그대로인 UPDATE (WHEN 조건)
@@ -70,6 +103,7 @@
    DELETE FROM account WHERE account_id = 4
    (rowcount=1)
    [이력 표]
+>> SELECT * FROM account_history ORDER BY history_id
       history_id | account_id | action | old_balance | new_balance
       1 | 4 | INSERT | NULL | 30000
       2 | 1 | UPDATE | 50000 | 40000
@@ -80,48 +114,79 @@
    [total_changes] 17  (트리거가 넣은 이력 행까지 센다)
 
 === 2. BEFORE 트리거로 막기 — RAISE(ABORT) ===
+>> CREATE TRIGGER tr_account_no_overdraft BEFORE UPDATE OF balance ON account
+>> WHEN NEW.balance < 0
+>> BEGIN
+>>     SELECT RAISE(ABORT, '잔액이 음수가 된다');
+>> END
+>> SELECT count(*) FROM account_history
 
 -- 2-A. 잔액보다 많이 출금
    UPDATE account SET balance = balance - 9000 WHERE account_id = 3
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
    에러: 잔액이 음수가 된다
 
 -- 2-B. 세 행 중 한 행만 음수가 되는 UPDATE
    UPDATE account SET balance = balance - 9000 WHERE account_id IN (1, 2, 3)
+>> -- 위와 같은 문장을 값만 바꿔 6번 더
    에러: 잔액이 음수가 된다
    [계좌 — 2-B 뒤]
+>> SELECT account_id, balance FROM account ORDER BY account_id
       account_id | balance
       1 | 40100
       2 | 120100
       3 | 8100
+>> SELECT count(*) FROM account_history
    [이력 행 수] 전 6 → 후 6
 
 === 3. AFTER 트리거가 실패하면 원래 문장도 실패한다 ===
+>> CREATE TABLE audit_lock (account_id INTEGER PRIMARY KEY);
+>> INSERT INTO audit_lock VALUES (3);
+>> CREATE TRIGGER tr_account_audit_lock AFTER UPDATE OF balance ON account
+>> WHEN NEW.account_id = 3
+>> BEGIN
+>>     INSERT INTO audit_lock VALUES (NEW.account_id);
+>> END;
    [계좌 — 실행 전]
+>> SELECT account_id, balance FROM account ORDER BY account_id
       account_id | balance
       1 | 40100
       2 | 120100
       3 | 8100
+>> SELECT count(*) FROM account_history
 
 -- 3-A. 세 행 UPDATE — 트리거가 3번 행에서 PK 충돌
    UPDATE account SET balance = balance + 1 WHERE account_id IN (1, 2, 3)
+>> -- 위와 같은 문장을 값만 바꿔 12번 더
    에러: UNIQUE constraint failed: audit_lock.account_id
    [계좌 — 실행 뒤]
+>> SELECT account_id, balance FROM account ORDER BY account_id
       account_id | balance
       1 | 40100
       2 | 120100
       3 | 8100
+>> SELECT count(*) FROM account_history
    [이력 행 수] 전 6 → 후 6
+>> DROP TRIGGER tr_account_audit_lock
 
 === 4. RAISE(IGNORE) — 에러 없이 행을 버린다 ===
+>> CREATE TRIGGER tr_account_skip_blank BEFORE INSERT ON account
+>> WHEN trim(NEW.owner) = ''
+>> BEGIN
+>>     SELECT RAISE(IGNORE);
+>> END
 
 -- 4-A. 이름이 빈 계좌
    INSERT INTO account VALUES (5, '  ', 1000)
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
    (rowcount=0)
 
 -- 4-B. 정상 계좌
    INSERT INTO account VALUES (6, '정여섯', 1000)
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
    (rowcount=1)
    [계좌]
+>> SELECT account_id, owner FROM account WHERE account_id >= 5
       account_id | owner
       6 | 정여섯
 
@@ -136,6 +201,7 @@
 
 -- 5-B. balance 를 바꾸는 UPDATE
    UPDATE account SET balance = balance + 5 WHERE account_id = 6
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    (rowcount=1)
 
 -- 5-C. TYPO 이력이 생겼는가
@@ -143,8 +209,12 @@
    => typo_rows
       0
    (1행)
+>> DROP TRIGGER tr_account_typo
 
 === 6. rowcount 는 트리거의 변경을 세지 않는다 ===
+>> UPDATE account SET balance = balance + 1 WHERE account_id IN (1, 2)
+>> -- 위 문장을 3번 수행
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
    UPDATE ... WHERE account_id IN (1, 2)
    rowcount=2, total_changes 증가분=4
 
@@ -168,13 +238,72 @@
    (1행)
 
 === 8. 숨은 비용 — 100,000행 UPDATE ===
+>> CREATE TABLE bulk_account (account_id INTEGER PRIMARY KEY, balance INTEGER NOT NULL);
+>> CREATE TABLE bulk_history (
+>>     history_id INTEGER PRIMARY KEY, account_id INTEGER,
+>>     old_balance INTEGER, new_balance INTEGER);
+>> INSERT INTO bulk_account VALUES (1, 1)
+>> INSERT INTO bulk_account VALUES (2, 2)
+>> INSERT INTO bulk_account VALUES (3, 3)
+>> -- 위와 같은 문장을 값만 바꿔 99,997번 더
+>> BEGIN
+>> UPDATE bulk_account SET balance = balance + 1
+>> ROLLBACK
+>> BEGIN
+>> UPDATE bulk_account SET balance = balance + 1
+>> ROLLBACK
+>> BEGIN
+>> UPDATE bulk_account SET balance = balance + 1
+>> ROLLBACK
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> ROLLBACK
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> ROLLBACK
+>> CREATE TRIGGER tr_bulk_update AFTER UPDATE ON bulk_account
+>> BEGIN
+>>     INSERT INTO bulk_history (account_id, old_balance, new_balance)
+>>     VALUES (NEW.account_id, OLD.balance, NEW.balance);
+>> END
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 200,001번 더
+>> ROLLBACK
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 200,001번 더
+>> ROLLBACK
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 200,001번 더
+>> ROLLBACK
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 200,001번 더
+>> ROLLBACK
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 200,001번 더
+>> ROLLBACK
    트리거 없음       6.2 ms
    트리거 있음      36.3 ms   (5.9배)
    (각 5회 중 최솟값, 매번 ROLLBACK)
 
 === 9. 여러 행 UPDATE 에서 BEFORE·AFTER 가 도는 순서 ===
+>> CREATE TABLE item (item_id INTEGER PRIMARY KEY, qty INTEGER NOT NULL);
+>> INSERT INTO item VALUES (1, 10), (2, 20), (3, 30);
+>> CREATE TABLE fire_log (seq INTEGER PRIMARY KEY, step TEXT, item_id INTEGER,
+>>                        qty_sum INTEGER);
+>> CREATE TRIGGER tr_item_before BEFORE UPDATE ON item
+>> BEGIN
+>>     INSERT INTO fire_log (step, item_id, qty_sum)
+>>     VALUES ('BEFORE', NEW.item_id, (SELECT sum(qty) FROM item));
+>> END;
+>> CREATE TRIGGER tr_item_after AFTER UPDATE ON item
+>> BEGIN
+>>     INSERT INTO fire_log (step, item_id, qty_sum)
+>>     VALUES ('AFTER', NEW.item_id, (SELECT sum(qty) FROM item));
+>> END;
    UPDATE item SET qty = qty + 1   (qty 합계 60 에서 시작)
+>> -- 위와 같은 문장을 값만 바꿔 10번 더
    [fire_log — qty_sum 은 트리거가 돈 순간의 표 합계]
+>> SELECT * FROM fire_log ORDER BY seq
       seq | step | item_id | qty_sum
       1 | BEFORE | 1 | 60
       2 | AFTER | 1 | 61

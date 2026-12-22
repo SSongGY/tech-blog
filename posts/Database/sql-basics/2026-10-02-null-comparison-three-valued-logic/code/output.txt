@@ -9,7 +9,20 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE member (
+>>     id           INTEGER PRIMARY KEY,
+>>     name         TEXT NOT NULL,
+>>     referrer_id  INTEGER,
+>>     grade        TEXT
+>> );
+>> BEGIN
+>> INSERT INTO member VALUES (1, '김도윤', NULL, 'gold')
+>> INSERT INTO member VALUES (2, '이서준', 1, 'silver')
+>> INSERT INTO member VALUES (3, '박하은', 1, NULL)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -101,15 +114,25 @@
   (4, '최유나')
 
 [2-G 바인딩 변수에 None 을 넘기면]
+>> SELECT id FROM member WHERE referrer_id = NULL
   SELECT id FROM member WHERE referrer_id = ?   값=None  -> []
+>> SELECT id FROM member WHERE referrer_id = 1
   SELECT id FROM member WHERE referrer_id = ?   값=1     -> [2, 3]
+>> SELECT id FROM member WHERE referrer_id IS NULL
   SELECT id FROM member WHERE referrer_id IS ?  값=None  -> [1, 4]
+>> SELECT id FROM member WHERE referrer_id IS 1
   SELECT id FROM member WHERE referrer_id IS ?  값=1     -> [2, 3]
 
 == 3. CHECK 와 UNIQUE 는 NULL 을 통과시킨다 ==
+>> CREATE TABLE coupon (code TEXT UNIQUE, rate INTEGER CHECK (rate BETWEEN 1 AND 50))
+>> BEGIN
+>> INSERT INTO coupon VALUES ('A10', 10)
   INSERT ('A10', 10) -> 성공
+>> INSERT INTO coupon VALUES ('B99', 99)
   INSERT ('B99', 99) -> 에러: CHECK constraint failed: rate BETWEEN 1 AND 50
+>> INSERT INTO coupon VALUES (NULL, NULL)
   INSERT (None, None) -> 성공
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   INSERT (None, 30) -> 성공
 
 [3-A 들어간 행]

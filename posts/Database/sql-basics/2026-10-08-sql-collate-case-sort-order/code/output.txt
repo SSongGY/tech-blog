@@ -8,7 +8,13 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> BEGIN
+>> INSERT INTO member VALUES (1, 'apple', 'apple')
+>> INSERT INTO member VALUES (2, 'Banana', 'Banana')
+>> INSERT INTO member VALUES (3, 'APPLE', 'APPLE')
+>> -- 위와 같은 문장을 값만 바꿔 9번 더
 ================================================================
 환경
 ================================================================
@@ -43,6 +49,7 @@
 
 
 [표 정의 원문]
+>> SELECT sql FROM sqlite_master WHERE name = 'member'
 CREATE TABLE member (
     member_id  INTEGER PRIMARY KEY,
     name       TEXT,
@@ -146,6 +153,7 @@ CREATE TABLE member (
    (1행)
 
 ==== 4부. 인덱스와 UNIQUE ====
+>> CREATE INDEX ix_member_name ON member (name)
 
 -- 17. BINARY 인덱스, BINARY 비교
    SELECT member_id FROM member WHERE name = 'apple'
@@ -156,6 +164,7 @@ CREATE TABLE member (
    SELECT member_id FROM member WHERE name = 'apple' COLLATE NOCASE
    QUERY PLAN
    `--SCAN member USING COVERING INDEX ix_member_name
+>> CREATE INDEX ix_member_name_nc ON member (name COLLATE NOCASE)
 
 -- 19. NOCASE 인덱스를 하나 더 만든 뒤 같은 질의
    SELECT member_id FROM member WHERE name = 'apple' COLLATE NOCASE
@@ -166,10 +175,14 @@ CREATE TABLE member (
    SELECT name FROM member ORDER BY name COLLATE NOCASE
    QUERY PLAN
    `--SCAN member USING COVERING INDEX ix_member_name_nc
+>> CREATE TABLE login_id (user_id TEXT COLLATE NOCASE UNIQUE)
+>> INSERT INTO login_id VALUES ('Admin')
 
 -- 21. NOCASE + UNIQUE 컬럼에 'ADMIN' 을 넣으면
    INSERT INTO login_id VALUES ('ADMIN') RETURNING user_id
    에러: UNIQUE constraint failed: login_id.user_id
+>> CREATE TABLE login_id_bin (user_id TEXT UNIQUE)
+>> INSERT INTO login_id_bin VALUES ('Admin')
 
 -- 22. BINARY + UNIQUE 컬럼에 'ADMIN' 을 넣으면
    INSERT INTO login_id_bin VALUES ('ADMIN') RETURNING user_id
@@ -195,6 +208,12 @@ CREATE TABLE member (
 -- 24-2. 키워드가 아닌 이름 natsort 로 등록
    SELECT name FROM member WHERE name LIKE 'file%' ORDER BY name COLLATE natsort
       'file2', 'file10'
+>> CREATE TABLE doc (title TEXT COLLATE natsort)
+>> BEGIN
+>> INSERT INTO doc VALUES ('v10')
+>> INSERT INTO doc VALUES ('v2')
+>> INSERT INTO doc VALUES ('v1')
+>> COMMIT
 
 -- 25. 규칙을 등록한 연결에서 ORDER BY title
    SELECT title FROM doc ORDER BY title

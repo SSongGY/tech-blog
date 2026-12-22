@@ -8,7 +8,25 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE ticket (
+>>     ticket_id   INTEGER PRIMARY KEY,
+>>     received_on TEXT NOT NULL,
+>>     closed_on   TEXT NOT NULL
+>> );
+>> CREATE TABLE holiday (
+>>     holiday_on TEXT PRIMARY KEY,
+>>     reason     TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO ticket (received_on, closed_on) VALUES ('2026-03-02', '2026-03-06')
+>> INSERT INTO ticket (received_on, closed_on) VALUES ('2026-03-06', '2026-03-09')
+>> INSERT INTO ticket (received_on, closed_on) VALUES ('2026-03-07', '2026-03-10')
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
+>> INSERT INTO holiday VALUES ('2026-03-18', '창립기념일')
+>> INSERT INTO holiday VALUES ('2026-03-28', '체육대회 대체 휴무')
+>> INSERT INTO holiday VALUES ('2026-04-01', '전사 휴무')
 ================================================================
 환경
 ================================================================
@@ -47,6 +65,9 @@
           5 | 2026-03-13  | 2026-03-23
           6 | 2026-03-27  | 2026-04-03
 
+>> SELECT d, strftime('%w', d) AS dow, typeof(strftime('%w', d)) AS dow_type
+>> FROM (SELECT '2001-01-01' AS d UNION ALL SELECT '2026-03-01'
+>>       UNION ALL SELECT '2026-03-07' UNION ALL SELECT '2026-03-28')
 [1] strftime('%w') 요일 번호
     ('d', 'dow', 'dow_type')
     ('2001-01-01', '1', 'text')
@@ -54,12 +75,29 @@
     ('2026-03-07', '6', 'text')
     ('2026-03-28', '6', 'text')
 
+>> SELECT d,
+>>        strftime('%w', d) IN ('0', '6') AS weekend_text,
+>>        strftime('%w', d) IN (0, 6)     AS weekend_number,
+>>        CAST(strftime('%w', d) AS INTEGER) IN (0, 6) AS weekend_cast
+>> FROM (SELECT '2026-03-07' AS d UNION ALL SELECT '2026-03-08'
+>>       UNION ALL SELECT '2026-03-09')
 [1-1] 주말 판정 — 문자열과 비교 vs 숫자와 비교
     ('d', 'weekend_text', 'weekend_number', 'weekend_cast')
     ('2026-03-07', 1, 0, 1)
     ('2026-03-08', 1, 0, 1)
     ('2026-03-09', 0, 0, 0)
 
+>> WITH RECURSIVE day(ticket_id, d, closed_on) AS (
+>>     SELECT ticket_id, received_on, closed_on FROM ticket
+>>     UNION ALL
+>>     SELECT ticket_id, date(d, '+1 day'), closed_on FROM day
+>>     WHERE d < closed_on
+>> )
+>> SELECT ticket_id, COUNT(*) AS business_days
+>> FROM day
+>> WHERE strftime('%w', d) NOT IN ('0', '6')
+>>   AND d NOT IN (SELECT holiday_on FROM holiday)
+>> GROUP BY ticket_id ORDER BY ticket_id
 [2] 방법 A — 날짜를 펼쳐 센 영업일 (양 끝 포함)
     ('ticket_id', 'business_days')
     (1, 5)
@@ -69,6 +107,30 @@
     (5, 6)
     (6, 5)
 
+>> SELECT t.ticket_id, t.received_on, t.closed_on,
+>>                     (
+>>     ((CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>>  -
+>>     ((CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>> ) AS weekdays,
+>>                     (SELECT COUNT(*) FROM holiday h
+>>                      WHERE h.holiday_on BETWEEN t.received_on AND t.closed_on
+>>                        AND strftime('%w', h.holiday_on) NOT IN ('0', '6'))
+>>                         AS weekday_holidays,
+>>                     (
+>>     ((CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>>  -
+>>     ((CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>> )
+>>                     - (SELECT COUNT(*) FROM holiday h
+>>                        WHERE h.holiday_on BETWEEN t.received_on AND t.closed_on
+>>                          AND strftime('%w', h.holiday_on) NOT IN ('0', '6'))
+>>                         AS business_days
+>>              FROM ticket t ORDER BY t.ticket_id
 [3] 방법 B — 평일 수 식에서 평일 휴무일만 뺀 영업일
     ('ticket_id', 'received_on', 'closed_on', 'weekdays', 'weekday_holidays', 'business_days')
     (1, '2026-03-02', '2026-03-06', 5, 0, 5)
@@ -78,6 +140,18 @@
     (5, '2026-03-13', '2026-03-23', 7, 1, 6)
     (6, '2026-03-27', '2026-04-03', 6, 1, 5)
 
+>> SELECT t.ticket_id,
+>>                     (
+>>     ((CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>>  -
+>>     ((CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>> )
+>>                     - (SELECT COUNT(*) FROM holiday h
+>>                        WHERE h.holiday_on BETWEEN t.received_on AND t.closed_on)
+>>                         AS business_days_wrong
+>>              FROM ticket t ORDER BY t.ticket_id
 [3-1] 휴무일을 요일 확인 없이 빼면
     ('ticket_id', 'business_days_wrong')
     (1, 5)
@@ -87,6 +161,25 @@
     (5, 6)
     (6, 4)
 
+>> SELECT t.ticket_id, t.received_on, t.closed_on,
+>>                     CAST(julianday(t.closed_on) - julianday(t.received_on) AS INTEGER)
+>>                         AS julian_diff,
+>>                     (
+>>     ((CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>>  -
+>>     ((CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(t.received_on) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>> ) AS weekdays_inclusive,
+>>                     (
+>>     ((CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(date(t.closed_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>>  -
+>>     ((CAST(julianday(date(t.received_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(date(t.received_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>> )
+>>                         AS weekdays_after_receipt
+>>              FROM ticket t ORDER BY t.ticket_id
 [4] 끝날을 넣느냐에 따라 갈리는 일수
     ('ticket_id', 'received_on', 'closed_on', 'julian_diff', 'weekdays_inclusive', 'weekdays_after_receipt')
     (1, '2026-03-02', '2026-03-06', 4, 5, 4)
@@ -96,10 +189,56 @@
     (5, '2026-03-13', '2026-03-23', 10, 7, 6)
     (6, '2026-03-27', '2026-04-03', 7, 6, 5)
 
+>> COMMIT
+>> CREATE TABLE span_day AS
+>> WITH RECURSIVE s(d) AS (
+>>     SELECT '2026-03-01' UNION ALL
+>>     SELECT date(d, '+1 day') FROM s WHERE d < '2026-04-29'
+>> ) SELECT d FROM s;
+>> CREATE TABLE span_pair AS
+>> SELECT a.d AS start_on, b.d AS end_on
+>> FROM span_day a JOIN span_day b ON a.d <= b.d;
+>> WITH by_calendar AS (
+>>                  SELECT p.start_on, p.end_on,
+>>                         (SELECT COUNT(*) FROM span_day c
+>>                          WHERE c.d BETWEEN p.start_on AND p.end_on
+>>                            AND strftime('%w', c.d) NOT IN ('0', '6')) AS a_count,
+>>                         (
+>>     ((CAST(julianday(date(p.end_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(date(p.end_on, '+1 day')) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>>  -
+>>     ((CAST(julianday(p.start_on) - julianday('2001-01-01') AS INTEGER) / 7) * 5
+>>      + min(CAST(julianday(p.start_on) - julianday('2001-01-01') AS INTEGER) % 7, 5))
+>> ) AS b_count
+>>                  FROM span_pair p
+>>              )
+>>              SELECT COUNT(*) AS pairs,
+>>                     SUM(a_count = b_count) AS matched,
+>>                     SUM(a_count <> b_count) AS mismatched
+>>              FROM by_calendar
 [5] 두 방법을 모든 (시작, 끝) 쌍에 맞춰 보기
     ('pairs', 'matched', 'mismatched')
     (1830, 1830, 0)
 
+>> CREATE TABLE work_calendar (
+>>     cal_on          TEXT PRIMARY KEY,
+>>     is_business_day INTEGER NOT NULL
+>> );
+>> INSERT INTO work_calendar
+>> SELECT d,
+>>        strftime('%w', d) NOT IN ('0', '6')
+>>        AND d NOT IN (SELECT holiday_on FROM holiday)
+>> FROM span_day;
+>> SELECT t.ticket_id, t.received_on,
+>>        (SELECT c.cal_on FROM work_calendar c
+>>         WHERE c.cal_on > t.received_on AND c.is_business_day = 1
+>>         ORDER BY c.cal_on LIMIT 1 OFFSET 2) AS due_on,
+>>        t.closed_on,
+>>        t.closed_on <= (SELECT c.cal_on FROM work_calendar c
+>>                        WHERE c.cal_on > t.received_on
+>>                          AND c.is_business_day = 1
+>>                        ORDER BY c.cal_on LIMIT 1 OFFSET 2) AS on_time
+>> FROM ticket t ORDER BY t.ticket_id
 [6] 접수 후 3영업일째 기한 (접수일은 세지 않는다)
     ('ticket_id', 'received_on', 'due_on', 'closed_on', 'on_time')
     (1, '2026-03-02', '2026-03-05', '2026-03-06', 0)
@@ -108,4 +247,3 @@
     (4, '2026-03-10', '2026-03-13', '2026-03-10', 1)
     (5, '2026-03-13', '2026-03-19', '2026-03-23', 0)
     (6, '2026-03-27', '2026-04-02', '2026-04-03', 0)
-

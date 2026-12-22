@@ -8,7 +8,21 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE sale (
+>>     sale_id INTEGER PRIMARY KEY,
+>>     store   TEXT NOT NULL,
+>>     menu    TEXT              -- 주문서에서 메뉴가 빠진 건은 NULL 로 들어왔다
+>> );
+>> INSERT INTO sale (store, menu) VALUES
+>>     ('gangnam', 'latte'), ('gangnam', 'latte'), ('gangnam', 'latte'),
+>>     ('gangnam', 'mocha'), ('gangnam', 'americano'),
+>>     ('hongdae', 'americano'), ('hongdae', 'latte'), ('hongdae', 'americano'),
+>>     ('hongdae', 'latte'), ('hongdae', 'mocha'),
+>>     ('jamsil', 'latte'), ('jamsil', 'mocha'), ('jamsil', 'americano'),
+>>     ('sinchon', 'mocha'), ('sinchon', NULL), ('sinchon', NULL),
+>>     ('sinchon', NULL), ('sinchon', 'mocha');
 ================================================================
 환경
 ================================================================
@@ -67,6 +81,10 @@
     ('sinchon', None, 3)
 [2-2] 상관 부질의 + LIMIT 1
   sql> SELECT s.store, (SELECT menu FROM sale AS x WHERE x.store = s.store GROUP BY menu ORDER BY COUNT(*) DESC LIMIT 1) AS menu FROM (SELECT DISTINCT store  ...
+>> SELECT s.store,
+>>        (SELECT menu FROM sale AS x WHERE x.store = s.store
+>>         GROUP BY menu ORDER BY COUNT(*) DESC LIMIT 1) AS menu
+>> FROM (SELECT DISTINCT store FROM sale) AS s ORDER BY s.store
     ('store', 'menu')
     ('gangnam', 'latte')
     ('hongdae', 'latte')
@@ -75,6 +93,16 @@
 
 [3] GROUP BY 두 번 — 매장별 최대 건수를 구해 다시 붙인다
   sql> WITH menu_count AS ( SELECT store, menu, COUNT(*) AS sold FROM sale GROUP BY store, menu), top_count AS (SELECT store, MAX(sold) AS max_sold FROM menu ...
+>>     WITH menu_count AS (
+>> SELECT store, menu, COUNT(*) AS sold
+>> FROM sale
+>> GROUP BY store, menu),
+>>          top_count AS (SELECT store, MAX(sold) AS max_sold
+>>                        FROM menu_count GROUP BY store)
+>>     SELECT c.store, c.menu, c.sold
+>>     FROM menu_count AS c
+>>     JOIN top_count AS t ON t.store = c.store AND t.max_sold = c.sold
+>>     ORDER BY c.store, c.menu
     ('store', 'menu', 'sold')
     ('gangnam', 'latte', 3)
     ('hongdae', 'americano', 2)
@@ -86,6 +114,13 @@
 
 [4] 상관 부질의 HAVING — 그 매장의 최대 건수와 같은 메뉴만
   sql> SELECT s.store, s.menu, COUNT(*) AS sold FROM sale AS s GROUP BY s.store, s.menu HAVING COUNT(*) = (SELECT MAX(cnt) FROM (SELECT COUNT(*) AS cnt FROM  ...
+>> SELECT s.store, s.menu, COUNT(*) AS sold
+>> FROM sale AS s
+>> GROUP BY s.store, s.menu
+>> HAVING COUNT(*) = (SELECT MAX(cnt) FROM
+>>                      (SELECT COUNT(*) AS cnt FROM sale AS x
+>>                       WHERE x.store = s.store GROUP BY x.menu))
+>> ORDER BY s.store, s.menu
     ('store', 'menu', 'sold')
     ('gangnam', 'latte', 3)
     ('hongdae', 'americano', 2)
@@ -97,6 +132,11 @@
 
 [5-1] RANK 창 함수 — 집계 결과 위에 순위를 매긴다
   sql> SELECT store, menu, COUNT(*) AS sold, RANK() OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rnk, ROW_NUMBER() OVER (PARTITION BY store ORDER BY C ...
+>> SELECT store, menu, COUNT(*) AS sold,
+>>        RANK()       OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rnk,
+>>        ROW_NUMBER() OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rn
+>> FROM sale GROUP BY store, menu
+>> ORDER BY store, rnk, menu
     ('store', 'menu', 'sold', 'rnk', 'rn')
     ('gangnam', 'latte', 3, 1, 1)
     ('gangnam', 'americano', 1, 2, 3)
@@ -111,6 +151,11 @@
     ('sinchon', 'mocha', 2, 2, 2)
 [5-2] rnk = 1 만 남긴다
   sql> SELECT store, menu, sold FROM ( SELECT store, menu, COUNT(*) AS sold, RANK() OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rnk FROM sale GROUP B ...
+>> SELECT store, menu, sold FROM (
+>>     SELECT store, menu, COUNT(*) AS sold,
+>>            RANK() OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rnk
+>>     FROM sale GROUP BY store, menu)
+>> WHERE rnk = 1 ORDER BY store, menu
     ('store', 'menu', 'sold')
     ('gangnam', 'latte', 3)
     ('hongdae', 'americano', 2)
@@ -127,6 +172,11 @@
     ('mocha', 2, 2)
 [6-2] 메뉴가 빠진 건을 먼저 걸러 낸 최빈값
   sql> SELECT store, menu, sold FROM ( SELECT store, menu, COUNT(*) AS sold, RANK() OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rnk FROM sale WHERE m ...
+>> SELECT store, menu, sold FROM (
+>>     SELECT store, menu, COUNT(*) AS sold,
+>>            RANK() OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rnk
+>>     FROM sale WHERE menu IS NOT NULL GROUP BY store, menu)
+>> WHERE rnk = 1 ORDER BY store, menu
     ('store', 'menu', 'sold')
     ('gangnam', 'latte', 3)
     ('hongdae', 'americano', 2)
@@ -138,6 +188,13 @@
 
 [7-1] 동점을 한 줄로 — group_concat 으로 묶고 몇 개인지 함께
   sql> SELECT store, MAX(sold) AS sold, COUNT(*) AS tied, group_concat(menu, ',' ORDER BY menu) AS modes FROM ( SELECT store, menu, COUNT(*) AS sold, RANK()  ...
+>> SELECT store, MAX(sold) AS sold, COUNT(*) AS tied,
+>>        group_concat(menu, ',' ORDER BY menu) AS modes
+>> FROM (
+>>     SELECT store, menu, COUNT(*) AS sold,
+>>            RANK() OVER (PARTITION BY store ORDER BY COUNT(*) DESC) AS rnk
+>>     FROM sale WHERE menu IS NOT NULL GROUP BY store, menu)
+>> WHERE rnk = 1 GROUP BY store ORDER BY store
     ('store', 'sold', 'tied', 'modes')
     ('gangnam', 3, 1, 'latte')
     ('hongdae', 2, 2, 'americano,latte')
@@ -145,6 +202,12 @@
     ('sinchon', 2, 1, 'mocha')
 [7-2] 규칙을 정해 하나만 — 동점이면 메뉴 이름순 첫 번째
   sql> SELECT store, menu, sold FROM ( SELECT store, menu, COUNT(*) AS sold, ROW_NUMBER() OVER (PARTITION BY store ORDER BY COUNT(*) DESC, menu) AS rn FROM s ...
+>> SELECT store, menu, sold FROM (
+>>     SELECT store, menu, COUNT(*) AS sold,
+>>            ROW_NUMBER() OVER (PARTITION BY store
+>>                               ORDER BY COUNT(*) DESC, menu) AS rn
+>>     FROM sale WHERE menu IS NOT NULL GROUP BY store, menu)
+>> WHERE rn = 1 ORDER BY store
     ('store', 'menu', 'sold')
     ('gangnam', 'latte', 3)
     ('hongdae', 'americano', 2)

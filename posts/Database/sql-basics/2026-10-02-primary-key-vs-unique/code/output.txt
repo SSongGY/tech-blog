@@ -8,7 +8,18 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE member (
+>>     member_code TEXT PRIMARY KEY,
+>>     email       TEXT UNIQUE,
+>>     name        TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO member VALUES ('M001', 'kim@example.com', '김도윤')
+>> INSERT INTO member VALUES ('M002', 'lee@example.com', '이서준')
+>> INSERT INTO member VALUES ('M003', NULL, '박하은')
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -35,6 +46,7 @@
 
 -- 1. 같은 값 — 둘 다 막는다
    INSERT INTO member VALUES ('M001', 'new@example.com', '최유나')
+>> BEGIN
    에러: UNIQUE constraint failed: member.member_code
    INSERT INTO member VALUES ('M004', 'kim@example.com', '최유나')
    에러: UNIQUE constraint failed: member.email
@@ -47,8 +59,10 @@
 
 -- 3. NULL — 정수가 아닌 기본 키도 받아 준다 (SQLite 호환 동작)
    INSERT INTO member VALUES (NULL, 'jung@example.com', '정민호')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    성공 · 바뀐 행 1
    INSERT INTO member VALUES (NULL, 'han@example.com', '한지우')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    성공 · 바뀐 행 1
    SELECT member_code, name FROM member WHERE member_code IS NULL
    NULL | 정민호
@@ -57,7 +71,12 @@
    0
 
 -- 4. 기본 키의 NULL 을 막는 세 가지 방법
+>> COMMIT
+>> CREATE TABLE member_nn (member_code TEXT NOT NULL PRIMARY KEY, name TEXT);
+>> CREATE TABLE member_strict (member_code TEXT PRIMARY KEY, name TEXT) STRICT;
+>> CREATE TABLE member_wr (member_code TEXT PRIMARY KEY, name TEXT) WITHOUT ROWID;
    INSERT INTO member_nn VALUES (NULL, '정민호')
+>> BEGIN
    에러: NOT NULL constraint failed: member_nn.member_code
    INSERT INTO member_strict VALUES (NULL, '정민호')
    에러: NOT NULL constraint failed: member_strict.member_code
@@ -65,6 +84,7 @@
    에러: NOT NULL constraint failed: member_wr.member_code
 
 -- 5. INTEGER PRIMARY KEY 에 NULL 을 넣으면 번호를 매긴다
+>> CREATE TABLE board (post_id INTEGER PRIMARY KEY, title TEXT)
    INSERT INTO board VALUES (NULL, '첫 글')
    성공 · 바뀐 행 1
    INSERT INTO board VALUES (10, '열 번째 글')

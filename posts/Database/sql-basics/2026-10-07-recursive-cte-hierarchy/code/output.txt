@@ -3,12 +3,27 @@
 #
 # 글        : posts\Database\sql-basics\2026-10-07-recursive-cte-hierarchy
 # 명령      : python recursive_cte.py
-# 수행 시각 : 2026-10-07 20:00 (대한민국 표준시)
-# 소요      : 0.3초
+# 수행 시각 : 2026-12-22 14:23 (대한민국 표준시)
+# 소요      : 0.2초
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
+# 선언 환경 : SQLite 3.49.1, Python 3.13.5, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+$ python recursive_cte.py
+>> CREATE TABLE employee (
+>>     id          INTEGER PRIMARY KEY,
+>>     name        TEXT NOT NULL,
+>>     title       TEXT NOT NULL,
+>>     manager_id  INTEGER REFERENCES employee(id)
+>> );
+>> BEGIN
+>> INSERT INTO employee VALUES (1, '김대표', '사장', NULL)
+>> INSERT INTO employee VALUES (2, '이본부', '개발본부장', 1)
+>> INSERT INTO employee VALUES (3, '박본부', '영업본부장', 1)
+>> -- 위와 같은 문장을 값만 바꿔 6번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -42,11 +57,20 @@
 == 1. 자기 조인으로는 한 단계씩만 내려간다 ==
 
 [1-A 개발본부장(2)의 직속 부하]
+>> SELECT e.id, e.name, e.title
+>> FROM employee AS e
+>> WHERE e.manager_id = 2
+>> ORDER BY e.id
   ('id', 'name', 'title')
   (4, '최팀장', '플랫폼팀장')
   (5, '정팀장', '데이터팀장')
 
 [1-B 두 단계 아래까지 — 조인을 한 번 더 적어야 한다]
+>> SELECT e2.id, e2.name, e2.title
+>> FROM employee AS e1
+>> JOIN employee AS e2 ON e2.manager_id = e1.id
+>> WHERE e1.manager_id = 2
+>> ORDER BY e2.id
   ('id', 'name', 'title')
   (6, '한사원', '플랫폼팀')
   (7, '오사원', '플랫폼팀')
@@ -55,6 +79,14 @@
 == 2. 재귀 CTE — 깊이에 상관없이 전부 내려간다 ==
 
 [2-A 개발본부장(2) 아래 전원, level 은 2 를 1 로 둔 깊이]
+>> WITH RECURSIVE subordinate(id, name, title, level) AS (
+>>     SELECT id, name, title, 1 FROM employee WHERE id = 2
+>>     UNION ALL
+>>     SELECT e.id, e.name, e.title, s.level + 1
+>>     FROM employee AS e
+>>     JOIN subordinate AS s ON e.manager_id = s.id
+>> )
+>> SELECT level, id, name, title FROM subordinate
   ('level', 'id', 'name', 'title')
   (1, 2, '이본부', '개발본부장')
   (2, 5, '정팀장', '데이터팀장')
@@ -66,6 +98,14 @@
 == 3. 위로 올라가기 — 한사원(6)의 보고 라인 ==
 
 [3-A 상사 체인]
+>> WITH RECURSIVE chain(id, name, title, manager_id, hop) AS (
+>>     SELECT id, name, title, manager_id, 0 FROM employee WHERE id = 6
+>>     UNION ALL
+>>     SELECT e.id, e.name, e.title, e.manager_id, c.hop + 1
+>>     FROM employee AS e
+>>     JOIN chain AS c ON e.id = c.manager_id
+>> )
+>> SELECT hop, id, name, title FROM chain
   ('hop', 'id', 'name', 'title')
   (0, 6, '한사원', '플랫폼팀')
   (1, 4, '최팀장', '플랫폼팀장')
@@ -75,6 +115,14 @@
 == 4. 경로 문자열 — 재귀 단계마다 이어 붙인다 ==
 
 [4-A 사장부터 각 직원까지의 경로]
+>> WITH RECURSIVE org(id, name, level, path) AS (
+>>     SELECT id, name, 1, name FROM employee WHERE manager_id IS NULL
+>>     UNION ALL
+>>     SELECT e.id, e.name, o.level + 1, o.path || ' > ' || e.name
+>>     FROM employee AS e
+>>     JOIN org AS o ON e.manager_id = o.id
+>> )
+>> SELECT level, path FROM org ORDER BY path
   ('level', 'path')
   (1, '김대표')
   (2, '김대표 > 박본부')
@@ -89,6 +137,14 @@
 == 5. 꺼내는 순서 — 재귀 SELECT 의 ORDER BY 가 정한다 ==
 
 [5-A ORDER BY 없음 (현재 구현은 FIFO — 문서가 순서를 보장하지 않는다)]
+>> WITH RECURSIVE org(id, name, level) AS (
+>>     SELECT id, name, 1 FROM employee WHERE manager_id IS NULL
+>>     UNION ALL
+>>     SELECT e.id, e.name, o.level + 1
+>>     FROM employee AS e
+>>     JOIN org AS o ON e.manager_id = o.id
+>> )
+>> SELECT level, name FROM org
   ('level', 'name')
   (1, '김대표')
   (2, '박본부')
@@ -101,6 +157,15 @@
   (4, '한사원')
 
 [5-B ORDER BY o.level + 1 — 너비 우선]
+>> WITH RECURSIVE org(id, name, level) AS (
+>>     SELECT id, name, 1 FROM employee WHERE manager_id IS NULL
+>>     UNION ALL
+>>     SELECT e.id, e.name, o.level + 1
+>>     FROM employee AS e
+>>     JOIN org AS o ON e.manager_id = o.id
+>>     ORDER BY 3
+>> )
+>> SELECT level, name FROM org
   ('level', 'name')
   (1, '김대표')
   (2, '박본부')
@@ -113,6 +178,15 @@
   (4, '한사원')
 
 [5-C ORDER BY o.level + 1 DESC — 깊이 우선]
+>> WITH RECURSIVE org(id, name, level) AS (
+>>     SELECT id, name, 1 FROM employee WHERE manager_id IS NULL
+>>     UNION ALL
+>>     SELECT e.id, e.name, o.level + 1
+>>     FROM employee AS e
+>>     JOIN org AS o ON e.manager_id = o.id
+>>     ORDER BY 3 DESC
+>> )
+>> SELECT level, name FROM org
   ('level', 'name')
   (1, '김대표')
   (2, '박본부')
@@ -146,14 +220,37 @@
 == 8. 종료 조건을 빠뜨리면 ==
 
 [8-A WHERE 없는 숫자 생성 — 끝나지 않아서 끊었다]
+>> WITH RECURSIVE cnt(x) AS (
+>>     SELECT 1
+>>     UNION ALL
+>>     SELECT x + 1 FROM cnt
+>> )
+>> SELECT x FROM cnt
   -> OperationalError: interrupted  (VDBE 명령 200,000개에서 끊음)
 
 [8-B 같은 질의에 LIMIT 10 — 재귀가 멈춘다]
+>> WITH RECURSIVE cnt(x) AS (
+>>     SELECT 1
+>>     UNION ALL
+>>     SELECT x + 1 FROM cnt LIMIT 10
+>> )
+>> SELECT x FROM cnt
   행 10개, VDBE 명령 179개 만에 끝남
 
 == 9. 데이터에 순환이 생기면 — 사장(1)의 상사를 한사원(6)으로 ==
+>> BEGIN
+>> UPDATE employee SET manager_id = 6 WHERE id = 1
 
 [9-A UNION ALL — 같은 행이 계속 나와 LIMIT 에 걸린다]
+>> WITH RECURSIVE chain(id, name, manager_id) AS (
+>>     SELECT id, name, manager_id FROM employee WHERE id = 6
+>>     UNION ALL
+>>     SELECT e.id, e.name, e.manager_id
+>>     FROM employee AS e
+>>     JOIN chain AS c ON e.id = c.manager_id
+>>     LIMIT 12
+>> )
+>> SELECT * FROM chain
   ('id', 'name', 'manager_id')
   (6, '한사원', 4)
   (4, '최팀장', 2)
@@ -169,6 +266,15 @@
   (1, '김대표', 6)
 
 [9-B UNION — 똑같은 행은 큐에 다시 넣지 않아 스스로 멈춘다]
+>> WITH RECURSIVE chain(id, name, manager_id) AS (
+>>     SELECT id, name, manager_id FROM employee WHERE id = 6
+>>     UNION
+>>     SELECT e.id, e.name, e.manager_id
+>>     FROM employee AS e
+>>     JOIN chain AS c ON e.id = c.manager_id
+>>     LIMIT 12
+>> )
+>> SELECT * FROM chain
   ('id', 'name', 'manager_id')
   (6, '한사원', 4)
   (4, '최팀장', 2)
@@ -176,6 +282,15 @@
   (1, '김대표', 6)
 
 [9-C UNION 인데 hop 컬럼이 있으면 — 행이 매번 달라 멈추지 않는다]
+>> WITH RECURSIVE chain(id, name, manager_id, hop) AS (
+>>     SELECT id, name, manager_id, 0 FROM employee WHERE id = 6
+>>     UNION
+>>     SELECT e.id, e.name, e.manager_id, c.hop + 1
+>>     FROM employee AS e
+>>     JOIN chain AS c ON e.id = c.manager_id
+>>     LIMIT 12
+>> )
+>> SELECT * FROM chain
   ('id', 'name', 'manager_id', 'hop')
   (6, '한사원', 4, 0)
   (4, '최팀장', 2, 1)

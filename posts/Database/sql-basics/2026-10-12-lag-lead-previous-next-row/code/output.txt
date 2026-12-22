@@ -8,7 +8,19 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE monthly_sales (
+>>     store       TEXT    NOT NULL,
+>>     sales_month TEXT    NOT NULL,
+>>     amount      INTEGER,
+>>     PRIMARY KEY (store, sales_month)
+>> )
+>> BEGIN
+>> INSERT INTO monthly_sales VALUES ('강남점', '2026-01', 120)
+>> INSERT INTO monthly_sales VALUES ('강남점', '2026-02', 150)
+>> INSERT INTO monthly_sales VALUES ('강남점', '2026-03', 135)
+>> -- 위와 같은 문장을 값만 바꿔 6번 더
 ================================================================
 환경
 ================================================================
@@ -223,5 +235,9 @@
       판교점 | 2026-04 | 110 | 95
       판교점 | 2026-05 | 105 | 110
    (9행)
+>> SELECT store, sales_month, amount,
+>>        LAG(amount) OVER (PARTITION BY store ORDER BY sales_month)
+>> FROM monthly_sales
+>> ORDER BY store, sales_month
 
    자기 조인 결과와 LAG 결과가 같은가: True

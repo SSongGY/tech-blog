@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -16,6 +17,14 @@
   Python  3.13.5
   OS      Windows 11
 
+>> CREATE TABLE post (
+>>     id    INTEGER PRIMARY KEY,
+>>     title TEXT NOT NULL,
+>>     score INTEGER NOT NULL
+>> );
+>> INSERT INTO post(title, score) VALUES
+>>     ('a', 10), ('b', 20), ('c', 20), ('d', 20), ('e', 30), ('f', 30),
+>>     ('g', 40), ('h', 40), ('i', 40), ('j', 50), ('k', 50), ('l', 60);
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
@@ -43,26 +52,78 @@
 
 
 -- 1) OFFSET 이 커질수록: 200000행 표, 쪽 크기 5
+>> CREATE TABLE big (id INTEGER PRIMARY KEY, payload TEXT NOT NULL, created INTEGER NOT NULL)
+>> BEGIN
+>> INSERT INTO big(payload, created) VALUES ('row-0', 0)
+>> INSERT INTO big(payload, created) VALUES ('row-1', 1)
+>> INSERT INTO big(payload, created) VALUES ('row-2', 2)
+>> -- 위와 같은 문장을 값만 바꿔 199,997번 더
+>> CREATE INDEX ix_big_created ON big(created)
+>> ANALYZE
   OFFSET 방식 계획:
     SCAN big USING INDEX ix_big_created
   키셋 방식 계획:
     SEARCH big USING INDEX ix_big_created (created>?)
 
   OFFSET        OFFSET 방식 ms   키셋 방식 ms   같은 결과
+>> SELECT id, payload FROM big ORDER BY created LIMIT 5 OFFSET 0
+>> -- 위 문장을 20번 수행
+>> SELECT id, payload FROM big WHERE created > -1 ORDER BY created LIMIT 5
+>> -- 위 문장을 20번 수행
         0           0.005          0.005   True
+>> -- 위와 같은 문장을 값만 바꿔 20번 더
+>> SELECT id, payload FROM big WHERE created > 999 ORDER BY created LIMIT 5
+>> -- 위 문장을 20번 수행
      1000           0.019          0.006   True
+>> -- 위와 같은 문장을 값만 바꿔 40번 더
     10000           0.148          0.006   True
+>> -- 위와 같은 문장을 값만 바꿔 40번 더
    100000           1.446          0.007   True
+>> -- 위와 같은 문장을 값만 바꿔 40번 더
    190000           2.765          0.007   True
 
 -- 2) 동률이 있는 정렬: ORDER BY score DESC
+>> CREATE TABLE post (
+>>     id    INTEGER PRIMARY KEY,
+>>     title TEXT NOT NULL,
+>>     score INTEGER NOT NULL
+>> );
+>> INSERT INTO post(title, score) VALUES
+>>     ('a', 10), ('b', 20), ('c', 20), ('d', 20), ('e', 30), ('f', 30),
+>>     ('g', 40), ('h', 40), ('i', 40), ('j', 50), ('k', 50), ('l', 60);
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 0
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 5
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 10
   인덱스 없음 : [['l', 'j', 'k', 'g', 'h'], ['i', 'e', 'f', 'b', 'c'], ['d', 'a']]
+>> CREATE INDEX ix_post_score ON post(score)
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 0
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 5
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 10
   인덱스 생성 후: [['l', 'k', 'j', 'i', 'h'], ['g', 'f', 'e', 'd', 'c'], ['b', 'a']]
   id 를 덧붙여 동률을 없앤 정렬:
+>> SELECT title FROM post ORDER BY score DESC, id LIMIT 5 OFFSET 0
+>> SELECT title FROM post ORDER BY score DESC, id LIMIT 5 OFFSET 5
+>> SELECT title FROM post ORDER BY score DESC, id LIMIT 5 OFFSET 10
     인덱스 있음 : [['l', 'j', 'k', 'g', 'h'], ['i', 'e', 'f', 'b', 'c'], ['d', 'a']]
+>> DROP INDEX ix_post_score
+>> SELECT title FROM post ORDER BY score DESC, id LIMIT 5 OFFSET 0
+>> SELECT title FROM post ORDER BY score DESC, id LIMIT 5 OFFSET 5
+>> SELECT title FROM post ORDER BY score DESC, id LIMIT 5 OFFSET 10
     인덱스 없음 : [['l', 'j', 'k', 'g', 'h'], ['i', 'e', 'f', 'b', 'c'], ['d', 'a']]
 
 -- 3) 쪽을 넘기는 사이 새 행이 들어올 때: ORDER BY id DESC
+>> CREATE TABLE post (
+>>     id    INTEGER PRIMARY KEY,
+>>     title TEXT NOT NULL,
+>>     score INTEGER NOT NULL
+>> );
+>> INSERT INTO post(title, score) VALUES
+>>     ('a', 10), ('b', 20), ('c', 20), ('d', 20), ('e', 30), ('f', 30),
+>>     ('g', 40), ('h', 40), ('i', 40), ('j', 50), ('k', 50), ('l', 60);
+>> SELECT title FROM post ORDER BY id DESC LIMIT 5 OFFSET 0
+>> BEGIN
+>> INSERT INTO post(title, score) VALUES ('m', 70)
+>> SELECT title FROM post ORDER BY id DESC LIMIT 5 OFFSET 5
   1쪽: ['l', 'k', 'j', 'i', 'h']
   (새 행 m 삽입)
   2쪽: ['h', 'g', 'f', 'e', 'd'] <- 1쪽의 마지막 행 h 이 또 나온다

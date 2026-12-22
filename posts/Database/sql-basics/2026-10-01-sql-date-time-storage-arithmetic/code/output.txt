@@ -8,7 +8,19 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE orders (
+>>     id          INTEGER PRIMARY KEY,
+>>     customer    TEXT NOT NULL,
+>>     ordered_at  TEXT NOT NULL
+>> )
+>> BEGIN
+>> INSERT INTO orders VALUES (1, '김도윤', '2026-09-05 09:30:00')
+>> INSERT INTO orders VALUES (2, '이서준', '2026-9-5 14:00:00')
+>> INSERT INTO orders VALUES (3, '박하은', '2026/09/28 18:10:00')
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -71,6 +83,10 @@
   -> 2행
 
 == 2. ISO 8601 로 고친 뒤 ==
+>> BEGIN
+>> UPDATE orders SET ordered_at = '2026-09-05 14:00:00' WHERE id = 2
+>> UPDATE orders SET ordered_at = '2026-09-28 18:10:00' WHERE id = 3
+>> UPDATE orders SET ordered_at = '2026-09-30 00:00:00' WHERE id = 6
 
 [2-A 다시 정렬]
   SELECT id, ordered_at FROM orders ORDER BY ordered_at

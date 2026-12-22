@@ -8,7 +8,18 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE note(
+>>     id    INTEGER PRIMARY KEY,
+>>     title TEXT NOT NULL,
+>>     body  TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO note(title, body) VALUES ('백업 실패', '야간 백업이 디스크 공간 부족으로 중단되었다')
+>> INSERT INTO note(title, body) VALUES ('공간 정리', '오래된 로그를 지워 디스크 공간을 확보했다')
+>> INSERT INTO note(title, body) VALUES ('스위치 교체', '네트워크 지연이 사라졌다')
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
 ================================================================
 환경
 ================================================================
@@ -37,9 +48,11 @@
 ================================================================
 1. LIKE 로 본문을 찾는다
 ================================================================
+>> SELECT id, title FROM note WHERE body LIKE '%디스크%'
   LIKE '%디스크%'  -> [(1, '백업 실패'), (2, '공간 정리')]
   실행계획(detail 원문): SCAN note
 
+>> CREATE INDEX idx_note_body ON note(body)
   인덱스를 만든 뒤에도
     body LIKE '%디스크%'                             SCAN note USING COVERING INDEX idx_note_body
     body LIKE '야간%'                               SCAN note USING COVERING INDEX idx_note_body
@@ -48,21 +61,42 @@
 ================================================================
 2. 접두 LIKE 가 인덱스를 타는 조건
 ================================================================
+>> CREATE TABLE t(v TEXT);
+>> INSERT INTO t VALUES ('야간 백업이 밀렸다');
+>> CREATE INDEX i ON t(v)
   기본                       LIKE '야간%'  -> SCAN t
+>> CREATE TABLE t(v TEXT);
+>> INSERT INTO t VALUES ('야간 백업이 밀렸다');
+>> CREATE INDEX i ON t(v)
+>> PRAGMA case_sensitive_like = ON
   case_sensitive_like=ON   LIKE '야간%'  -> SEARCH t USING COVERING INDEX i (v>? AND v<?)
+>> CREATE TABLE t(v TEXT COLLATE NOCASE);
+>> INSERT INTO t VALUES ('야간 백업이 밀렸다');
+>> CREATE INDEX i ON t(v COLLATE NOCASE)
   COLLATE NOCASE 인덱스       LIKE '야간%'  -> SEARCH t USING COVERING INDEX i (v>? AND v<?)
 
 ================================================================
 3. FTS5 가상 테이블을 붙인다
 ================================================================
+>> COMMIT
+>> CREATE VIRTUAL TABLE note_fts USING fts5(
+>>     title, body,
+>>     content = 'note',
+>>     content_rowid = 'id'
+>> );
+>> INSERT INTO note_fts(note_fts) VALUES ('rebuild');
+>> SELECT rowid, title FROM note_fts WHERE note_fts MATCH '디스크'
   MATCH '디스크'  -> [(1, '백업 실패'), (2, '공간 정리')]
   실행계획(detail 원문): SCAN note_fts VIRTUAL TABLE INDEX 0:M2
 
+>> SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'note_fts%' ORDER BY name
   FTS5 가 만든 표: ['note_fts', 'note_fts_config', 'note_fts_data', 'note_fts_docsize', 'note_fts_idx']
 
 ================================================================
 4. 기본 토크나이저가 만든 토큰 — 한국어에서 가장 자주 걸리는 곳
 ================================================================
+>> CREATE VIRTUAL TABLE note_vocab USING fts5vocab(note_fts, 'row')
+>> SELECT term FROM note_vocab ORDER BY term
   토큰 31개
     공간  공간을  교체  네트워크  느려  다시
     돌렸다  디스크  로그를  만들었다  백업  백업이
@@ -73,34 +107,65 @@
 
   본문만 대상으로 같은 낱말을 세 가지로 찾아본다
     질의       MATCH 낱말     MATCH 낱말*    LIKE %낱말%   
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '백업' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '백업' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '백업' || '%' ORDER BY id
     백업       [5]          [1, 5]       [1, 5]      
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '로그' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '로그' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '로그' || '%' ORDER BY id
     로그       []           [2]          [2]         
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '작업' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '작업' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '작업' || '%' ORDER BY id
     작업       []           [5]          [5]         
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '지연' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '지연' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '지연' || '%' ORDER BY id
     지연       []           [3]          [3]         
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '디스크' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '디스크' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '디스크' || '%' ORDER BY id
     디스크      [1, 2]       [1, 2]       [1, 2]      
 
 ================================================================
 5. 어디가 맞았는지 보여주는 함수
 ================================================================
   highlight(note_fts, 1, '[', ']')
+>> SELECT highlight(note_fts, 1, '[', ']') FROM note_fts WHERE note_fts MATCH '디스크'
     야간 백업이 [디스크] 공간 부족으로 중단되었다
     오래된 로그를 지워 [디스크] 공간을 확보했다
 
   snippet(note_fts, 1, '<', '>', '…', 4)
+>> SELECT snippet(note_fts, 1, '<', '>', '…', 4) FROM note_fts WHERE note_fts MATCH '디스크'
     야간 백업이 <디스크> 공간…
     오래된 로그를 지워 <디스크>…
 
   bm25 로 매긴 순서 (값이 작을수록 위)
+>> SELECT rowid, bm25(note_fts), title FROM note_fts WHERE note_fts MATCH '백업*' ORDER BY bm25(note_fts)
     rowid=1  bm25=-0.4486  백업 실패
     rowid=5  bm25=-0.4486  백업 재시도
 
 ================================================================
 6. 5만 행에서 걸린 시간
 ================================================================
+>> CREATE TABLE doc(id INTEGER PRIMARY KEY, body TEXT NOT NULL);
+>> CREATE VIRTUAL TABLE doc_fts USING fts5(
+>>     body, content = 'doc', content_rowid = 'id');
+>> BEGIN
+>> INSERT INTO doc VALUES (1, '백업 작업 0 번 기록 완료')
+>> INSERT INTO doc VALUES (2, '복구 작업 1 번 기록 완료')
+>> INSERT INTO doc VALUES (3, '디스크 작업 2 번 기록 완료')
+>> -- 위와 같은 문장을 값만 바꿔 49,997번 더
+>> INSERT INTO doc_fts(doc_fts) VALUES ('rebuild')
+>> SELECT COUNT(*) FROM doc WHERE body LIKE '%트랜잭션%'
+>> -- 위 문장을 5번 수행
   LIKE '%트랜잭션%'       6250건    3.06 ms
+>> SELECT COUNT(*) FROM doc_fts WHERE doc_fts MATCH '트랜잭션'
+>> -- 위 문장을 5번 수행
   MATCH '트랜잭션'        6250건    0.14 ms
 
   색인 구축(rebuild)  61 ms
+>> SELECT COUNT(*) FROM doc_fts_data
   색인이 차지한 행 수  doc_fts_data 267행
   LIKE / MATCH 비율    22배
-

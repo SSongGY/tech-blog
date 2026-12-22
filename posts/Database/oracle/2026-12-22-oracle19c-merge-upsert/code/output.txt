@@ -3,24 +3,27 @@
 #
 # 글        : posts\Database\oracle\2026-12-22-oracle19c-merge-upsert
 # 명령      : sqlplus <사용자>/<비밀번호>@<접속문자열> @merge_probe.sql
-# 수행 시각 : 2026-12-22 13:04 (대한민국 표준시)
-# 소요      : 7.5초
+# 수행 시각 : 2026-12-22 14:23 (대한민국 표준시)
+# 소요      : 41.9초
 # 실행 환경 : 원격 Oracle 인스턴스 (접속 지점은 기록하지 않는다)
 #             Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Prod
-# 선언 환경 : Oracle 19c
+# 선언 환경 : Oracle Database 19c Enterprise Edition 19.3.0.0.0
 # 올린 파일 : merge_probe.sql
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄
 
 
-SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 22 04:04:16 2026
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 22 05:24:23 2026
 Version 19.3.0.0.0
 
 Copyright (c) 1982, 2019, Oracle.  All rights reserved.
 
 SQL> Connected.
-SQL> ================================================================
+>> SQL> SQL> -- Oracle 19c — MERGE 문
+================================================================
 환경
 ================================================================
+>> SELECT banner FROM v$version WHERE banner LIKE 'Oracle%';
 
 BANNER
 ----------------------------------------------------------------
@@ -31,7 +34,27 @@ uction
 ================================================================
 표와 데이터
 ================================================================
+>> CREATE TABLE stock_item (
+>> 	 item_id  NUMBER(3)    NOT NULL,
+>> 	 item_nm  VARCHAR2(20) NOT NULL,
+>> 	 qty	  NUMBER(5)    NOT NULL,
+>> 	 state	  VARCHAR2(10) DEFAULT '정상' NOT NULL,
+>> 	 CONSTRAINT pk_stock_item PRIMARY KEY (item_id)
+>> );
+>> CREATE TABLE stock_feed (
+>> 	 item_id NUMBER(3)    NOT NULL,
+>> 	 item_nm VARCHAR2(20) NOT NULL,
+>> 	 qty	 NUMBER(5)    NOT NULL
+>> );
+>> INSERT INTO stock_item (item_id, item_nm, qty) VALUES (1, '볼트', 10);
+>> INSERT INTO stock_item (item_id, item_nm, qty) VALUES (2, '너트', 20);
+>> INSERT INTO stock_item (item_id, item_nm, qty) VALUES (3, '와셔', 30);
+>> INSERT INTO stock_feed VALUES (2, '너트', 25);
+>> INSERT INTO stock_feed VALUES (3, '와셔', 0);
+>> INSERT INTO stock_feed VALUES (4, '핀',	40);
+>> COMMIT;
 -- 타깃
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -42,6 +65,7 @@ uction
 3 rows selected.
 
 -- 들어오는 자료
+>> SELECT * FROM stock_feed ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY
 ---------- ---------- ----------
@@ -55,9 +79,14 @@ uction
 ================================================================
 [1] 기본형 — 맞으면 갱신, 안 맞으면 넣기
 ================================================================
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
 
 3 rows merged.
 
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -68,6 +97,7 @@ uction
 
 4 rows selected.
 
+>> ROLLBACK;
 
 Rollback complete.
 
@@ -76,9 +106,13 @@ Rollback complete.
 [2] 한쪽 절만 쓰기
 ================================================================
 -- (2-1) WHEN MATCHED 만
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty;
 
 2 rows merged.
 
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -88,13 +122,18 @@ Rollback complete.
 
 3 rows selected.
 
+>> ROLLBACK;
 
 Rollback complete.
 
 -- (2-2) WHEN NOT MATCHED 만
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
 
 1 row merged.
 
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -105,6 +144,7 @@ Rollback complete.
 
 4 rows selected.
 
+>> ROLLBACK;
 
 Rollback complete.
 
@@ -113,9 +153,14 @@ Rollback complete.
 [3] UPDATE 에 WHERE 를 달면
 ================================================================
 -- 수량이 늘어나는 행만 갱신한다. 3번(0) 은 걸러진다
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty WHERE s.qty > t.qty
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
 
 2 rows merged.
 
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -126,6 +171,7 @@ Rollback complete.
 
 4 rows selected.
 
+>> ROLLBACK;
 
 Rollback complete.
 
@@ -134,9 +180,14 @@ Rollback complete.
 [4] DELETE 는 어느 행을 보는가
 ================================================================
 -- (4-1) WHERE 없이: 갱신한 뒤 수량 0 인 행을 지운다
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty DELETE WHERE t.qty = 0
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
 
 3 rows merged.
 
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -146,13 +197,19 @@ Rollback complete.
 
 3 rows selected.
 
+>> ROLLBACK;
 
 Rollback complete.
 
 -- (4-2) UPDATE 의 WHERE 에 걸러진 행도 DELETE 판정을 받는가
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty WHERE s.qty > t.qty DELETE WHERE t.qty = 0
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
 
 2 rows merged.
 
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -163,6 +220,7 @@ Rollback complete.
 
 4 rows selected.
 
+>> ROLLBACK;
 
 Rollback complete.
 
@@ -171,34 +229,46 @@ Rollback complete.
 [5] 막히는 것
 ================================================================
 -- (5-1) 같은 대상 행을 두 번 맞히면
+>> INSERT INTO stock_feed VALUES (2, '너트', 99);
 
 1 row created.
 
+>> COMMIT;
 
 Commit complete.
 
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty;
 MERGE INTO stock_item t
            *
 ERROR at line 1:
 ORA-30926: unable to get a stable set of rows in the source tables
 
 
+>> ROLLBACK;
 
 Rollback complete.
 
+>> DELETE FROM stock_feed WHERE qty = 99;
 
 1 row deleted.
 
+>> COMMIT;
 
 Commit complete.
 
 -- (5-2) ON 절의 컬럼을 UPDATE 로 바꾸려 하면
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.item_id = s.item_id + 100;
 USING stock_feed s ON (t.item_id = s.item_id)
                        *
 ERROR at line 2:
 ORA-38104: Columns referenced in the ON Clause cannot be updated: "T"."ITEM_ID"
 
 
+>> ROLLBACK;
 
 Rollback complete.
 
@@ -207,9 +277,13 @@ Rollback complete.
 [6] 타깃에만 있는 행 — MERGE 로는 손대지 못한다
 ================================================================
 -- 1번은 들어오는 자료에 없다. ON 에 안 걸리므로 어느 절도 보지 않는다
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.state = '확인됨';
 
 2 rows merged.
 
+>> SELECT * FROM stock_item ORDER BY item_id;
 
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
@@ -219,6 +293,7 @@ Rollback complete.
 
 3 rows selected.
 
+>> ROLLBACK;
 
 Rollback complete.
 
@@ -226,6 +301,12 @@ Rollback complete.
 ================================================================
 [7] 실행계획
 ================================================================
+>> EXPLAIN PLAN FOR
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
 
 PLAN_LINE
 ------------------------------------------------------------------------------------------------
@@ -246,6 +327,9 @@ Plan hash value: 919550781
 ================================================================
 정리 — 남은 개수가 0 이어야 한다
 ================================================================
+>> DROP TABLE stock_item PURGE;
+>> DROP TABLE stock_feed PURGE;
+>> SELECT COUNT(*) AS tab_left FROM user_tables;
 
   TAB_LEFT
 ----------

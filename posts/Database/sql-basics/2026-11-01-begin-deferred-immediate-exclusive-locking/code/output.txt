@@ -8,7 +8,16 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE account (
+>>     id      INTEGER PRIMARY KEY,
+>>     owner   TEXT    NOT NULL,
+>>     balance INTEGER NOT NULL
+>> );
+>> INSERT INTO account VALUES (1, '김서준', 120000)
+>> INSERT INTO account VALUES (2, '이하은', 80000)
+>> INSERT INTO account VALUES (3, '박도윤', 45000)
 ================================================================
 환경
 ================================================================
@@ -36,6 +45,7 @@
 ----------------------------------------------------------------
 1. DEFERRED — BEGIN 만으로는 아무것도 잡지 않는다
 ----------------------------------------------------------------
+>> BEGIN DEFERRED
   A: BEGIN DEFERRED
        -> OK
   B: UPDATE account SET balance = balance - 1 WHERE id = 3
@@ -45,47 +55,57 @@
        -> OK
   B: UPDATE account SET balance = balance - 1 WHERE id = 3
        -> OperationalError: database is locked
+>> COMMIT
   A: COMMIT
        -> OK
 
 ----------------------------------------------------------------
 2. DEFERRED — 읽다가 쓰기로 올라가는 순간 막힐 수 있다
 ----------------------------------------------------------------
+>> BEGIN DEFERRED
   A: BEGIN DEFERRED
        -> OK
   A: SELECT balance FROM account WHERE id = 1
        -> OK
+>> BEGIN IMMEDIATE
   B: BEGIN IMMEDIATE
        -> OK
   A: UPDATE account SET balance = balance + 1 WHERE id = 1
        -> OperationalError: database is locked
        (A 는 읽기로 시작해 쓰기 권한이 없고, 그 사이 B 가 가져갔다)
+>> ROLLBACK
   B: ROLLBACK
        -> OK
+>> ROLLBACK
   A: ROLLBACK
        -> OK
 
 ----------------------------------------------------------------
 3. IMMEDIATE — BEGIN 하는 순간 쓰기 자리를 잡는다
 ----------------------------------------------------------------
+>> BEGIN IMMEDIATE
   A: BEGIN IMMEDIATE
        -> OK
   B: SELECT COUNT(*) FROM account
        -> OK
+>> BEGIN IMMEDIATE
   B: BEGIN IMMEDIATE
        -> OperationalError: database is locked
   B: UPDATE account SET balance = 0 WHERE id = 2
        -> OperationalError: database is locked
+>> COMMIT
   A: COMMIT
        -> OK
 
 ----------------------------------------------------------------
 4. EXCLUSIVE — 읽기까지 막는다 (rollback journal 모드)
 ----------------------------------------------------------------
+>> BEGIN EXCLUSIVE
   A: BEGIN EXCLUSIVE
        -> OK
   B: SELECT COUNT(*) FROM account
        -> OperationalError: database is locked
+>> COMMIT
   A: COMMIT
        -> OK
   B: SELECT COUNT(*) FROM account
@@ -94,15 +114,19 @@
 ----------------------------------------------------------------
 5. 같은 EXCLUSIVE 를 WAL 모드에서
 ----------------------------------------------------------------
+>> PRAGMA journal_mode = WAL
   journal_mode -> wal
+>> BEGIN EXCLUSIVE
   A: BEGIN EXCLUSIVE
        -> OK
   B: SELECT COUNT(*) FROM account
        -> OK
   B: UPDATE account SET balance = 0 WHERE id = 2
        -> OperationalError: database is locked
+>> COMMIT
   A: COMMIT
        -> OK
+>> PRAGMA journal_mode = DELETE
   journal_mode -> delete
 
 ----------------------------------------------------------------
@@ -123,4 +147,3 @@
    1 | 김서준 |  120000
    2 | 이하은 |   80000
    3 | 박도윤 |   44999
-

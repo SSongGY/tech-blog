@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -18,6 +19,14 @@
   행 수     10,000건
   묶음      500건
 
+>> PRAGMA journal_mode = DELETE
+>> PRAGMA synchronous = FULL
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
 [measurement]  0행
   컬럼      | 타입    | 제약
   ----------+---------+---------
@@ -28,6 +37,208 @@
 
   (행 없음)
 
+>> PRAGMA journal_mode = DELETE
+>> PRAGMA synchronous = FULL
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (0, 20.0, '2026-10-28T00:00:00')
+>> COMMIT
+>> BEGIN
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (1, 20.1, '2026-10-28T00:00:00')
+>> COMMIT
+>> BEGIN
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (2, 20.2, '2026-10-28T00:00:00')
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> -- 위와 같은 문장을 값만 바꿔 29,940번 더
+>> SELECT COUNT(*) FROM measurement
+>> PRAGMA journal_mode = DELETE
+>> PRAGMA synchronous = FULL
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (0, 20.0, '2026-10-28T00:00:00')
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (1, 20.1, '2026-10-28T00:00:00')
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (2, 20.2, '2026-10-28T00:00:00')
+>> -- 위와 같은 문장을 값만 바꿔 497번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 500번 더
+>> COMMIT
+>> SELECT COUNT(*) FROM measurement
+>> PRAGMA journal_mode = DELETE
+>> PRAGMA synchronous = FULL
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (0, 20.0, '2026-10-28T00:00:00')
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (1, 20.1, '2026-10-28T00:00:00')
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (2, 20.2, '2026-10-28T00:00:00')
+>> -- 위와 같은 문장을 값만 바꿔 9,997번 더
+>> COMMIT
+>> SELECT COUNT(*) FROM measurement
+>> PRAGMA journal_mode = DELETE
+>> PRAGMA synchronous = FULL
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (0, 20.0, '2026-10-28T00:00:00')
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (1, 20.1, '2026-10-28T00:00:00')
+>> INSERT INTO measurement (sensor_id, reading, taken_at) VALUES (2, 20.2, '2026-10-28T00:00:00')
+>> -- 위와 같은 문장을 값만 바꿔 9,997번 더
+>> COMMIT
+>> SELECT COUNT(*) FROM measurement
+>> PRAGMA journal_mode = DELETE
+>> PRAGMA synchronous = OFF
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 30,000번 더
+>> SELECT COUNT(*) FROM measurement
+>> PRAGMA journal_mode = WAL
+>> PRAGMA synchronous = FULL
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 30,000번 더
+>> SELECT COUNT(*) FROM measurement
+>> PRAGMA journal_mode = WAL
+>> PRAGMA synchronous = NORMAL
+>> CREATE TABLE measurement (
+>>     id         INTEGER PRIMARY KEY,
+>>     sensor_id  INTEGER NOT NULL,
+>>     reading    REAL    NOT NULL,
+>>     taken_at   TEXT    NOT NULL
+>> );
+>> -- 위와 같은 문장을 값만 바꿔 30,000번 더
+>> SELECT COUNT(*) FROM measurement
 ==============================================================================
 10,000건 삽입 소요 시간
 ==============================================================================
@@ -40,4 +251,3 @@
   건마다 커밋                  DELETE  OFF       10,000   10,000    10.497      2.3x
   건마다 커밋                  WAL     FULL      10,000   10,000     6.295      3.9x
   건마다 커밋                  WAL     NORMAL    10,000   10,000     0.261     93.6x
-

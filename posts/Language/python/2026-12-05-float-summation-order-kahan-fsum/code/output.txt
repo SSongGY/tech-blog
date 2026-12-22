@@ -9,6 +9,7 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : Python 3.13.5, SQLite 3.49.1
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 Python 3.13.5 / SQLite 3.49.1
 float 유효 자릿수(DBL_DIG) = 15 , 엡실론 = 2.220446049250313e-16
@@ -48,9 +49,28 @@ float 유효 자릿수(DBL_DIG) = 15 , 엡실론 = 2.220446049250313e-16
 
 [6] 0.1 을 10번 더하기와 SQLite
     단순 합 0.9999999999999999 / 내장 sum() 1.0 / fsum 1.0
+>> CREATE TABLE measure (val REAL)
+>> BEGIN
+>> DELETE FROM measure
+>> INSERT INTO measure VALUES (0.1)
+>> -- 위 문장을 3번 수행
+>> -- 위와 같은 문장을 값만 바꿔 7번 더
+>> SELECT sum(val), total(val) FROM measure
     SQLite 0.1 x 10          sum() 1.0                  total() 1.0
+>> DELETE FROM measure
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
+>> SELECT sum(val), total(val) FROM measure
     SQLite 1e16,1,-1e16      sum() 1.0                  total() 1.0
+>> DELETE FROM measure
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
+>> SELECT sum(val), total(val) FROM measure
     SQLite 1,1e100,1,-1e100  sum() 2.0                  total() 2.0
+>> DELETE FROM measure
+>> INSERT INTO measure VALUES (-725.800688623233)
+>> INSERT INTO measure VALUES (-0.0189791890714387)
+>> INSERT INTO measure VALUES (9.16171130291363e-05)
+>> -- 위와 같은 문장을 값만 바꿔 99,997번 더
+>> SELECT sum(val) FROM measure
     SQLite 10만 개 sum() 상대 오차 5.386e-17
 
 [7] 10만 개 1회 걸린 시간 (ms)

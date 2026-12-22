@@ -8,7 +8,20 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE support_ticket (
+>>     ticket_id        INTEGER PRIMARY KEY,
+>>     channel          TEXT    NOT NULL,
+>>     status           TEXT    NOT NULL,
+>>     priority         TEXT    NOT NULL,
+>>     response_minutes INTEGER
+>> );
+>> BEGIN
+>> INSERT INTO support_ticket VALUES (1, '전화', 'closed', 'high', 8)
+>> INSERT INTO support_ticket VALUES (2, '전화', 'closed', 'normal', 42)
+>> INSERT INTO support_ticket VALUES (3, '전화', 'open', 'high', NULL)
+>> -- 위와 같은 문장을 값만 바꿔 9번 더
 ================================================================
 환경
 ================================================================
@@ -49,6 +62,14 @@
 ================================================================
 
 -- CASE WHEN
+>> SELECT channel,
+>>       COUNT(*)                                                    AS 전체,
+>>       COUNT(CASE WHEN status = 'open' THEN 1 END)                 AS 미처리,
+>>       COUNT(CASE WHEN status = 'closed' THEN 1 END)               AS 처리완료,
+>>       AVG(CASE WHEN priority = 'high' THEN response_minutes END)  AS 긴급평균
+>>  FROM support_ticket
+>> GROUP BY channel
+>> ORDER BY channel
   channel | 전체 | 미처리 | 처리완료 | 긴급평균
   SNS | 2 | 1 | 1 | NULL
   이메일 | 3 | 1 | 2 | 35.0
@@ -56,6 +77,14 @@
   챗봇 | 4 | 0 | 4 | 2.0
 
 -- FILTER
+>> SELECT channel,
+>>       COUNT(*)                                             AS 전체,
+>>       COUNT(*) FILTER (WHERE status = 'open')              AS 미처리,
+>>       COUNT(*) FILTER (WHERE status = 'closed')            AS 처리완료,
+>>       AVG(response_minutes) FILTER (WHERE priority = 'high') AS 긴급평균
+>>  FROM support_ticket
+>> GROUP BY channel
+>> ORDER BY channel
   channel | 전체 | 미처리 | 처리완료 | 긴급평균
   SNS | 2 | 1 | 1 | NULL
   이메일 | 3 | 1 | 2 | 35.0
@@ -69,6 +98,13 @@
 ================================================================
 
 -- SUM(CASE ... THEN 1 END) vs COUNT(*) FILTER
+>> SELECT channel,
+>>       SUM(CASE WHEN status = 'open' THEN 1 END)       AS sum_case,
+>>       SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS sum_case_else,
+>>       COUNT(*) FILTER (WHERE status = 'open')          AS count_filter
+>>  FROM support_ticket
+>> GROUP BY channel
+>> ORDER BY channel
   channel | sum_case | sum_case_else | count_filter
   SNS | 1 | 1 | 1
   이메일 | 1 | 1 | 1
@@ -80,6 +116,13 @@
 ================================================================
 
 -- AVG 의 세 가지 쓰기
+>> SELECT channel,
+>>       AVG(CASE WHEN priority = 'high' THEN response_minutes ELSE 0 END) AS avg_else0,
+>>       AVG(CASE WHEN priority = 'high' THEN response_minutes END)        AS avg_else_null,
+>>       AVG(response_minutes) FILTER (WHERE priority = 'high')            AS avg_filter
+>>  FROM support_ticket
+>> GROUP BY channel
+>> ORDER BY channel
   channel | avg_else0 | avg_else_null | avg_filter
   SNS | 0.0 | NULL | NULL
   이메일 | 11.666666666666666 | 35.0 | 35.0
@@ -91,6 +134,14 @@
 ================================================================
 
 -- high 가 한 건도 없는 SNS
+>> SELECT channel,
+>>       COUNT(*) FILTER (WHERE priority = 'high')              AS cnt,
+>>       SUM(response_minutes) FILTER (WHERE priority = 'high') AS sum_,
+>>       AVG(response_minutes) FILTER (WHERE priority = 'high') AS avg_,
+>>       MAX(response_minutes) FILTER (WHERE priority = 'high') AS max_
+>>  FROM support_ticket
+>> WHERE channel = 'SNS'
+>> GROUP BY channel
   channel | cnt | sum_ | avg_ | max_
   SNS | 0 | NULL | NULL | NULL
 
@@ -99,6 +150,12 @@
 ================================================================
 
 -- FILTER — 전체는 그대로
+>> SELECT channel,
+>>       COUNT(*)                                  AS 전체,
+>>       COUNT(*) FILTER (WHERE priority = 'high') AS 긴급
+>>  FROM support_ticket
+>> GROUP BY channel
+>> ORDER BY channel
   channel | 전체 | 긴급
   SNS | 2 | 0
   이메일 | 3 | 1
@@ -106,6 +163,13 @@
   챗봇 | 4 | 1
 
 -- WHERE — 전체까지 긴급 건수가 된다
+>> SELECT channel,
+>>       COUNT(*) AS 전체,
+>>       COUNT(*) AS 긴급
+>>  FROM support_ticket
+>> WHERE priority = 'high'
+>> GROUP BY channel
+>> ORDER BY channel
   channel | 전체 | 긴급
   이메일 | 1 | 1
   전화 | 2 | 2
@@ -116,6 +180,11 @@
 ================================================================
 
 -- response_minutes 가 NULL 인 행의 취급
+>> SELECT COUNT(*)                                         AS 전체,
+>>      COUNT(*) FILTER (WHERE response_minutes > 10)    AS 참,
+>>      COUNT(*) FILTER (WHERE NOT response_minutes > 10) AS 거짓,
+>>      COUNT(*) FILTER (WHERE response_minutes IS NULL) AS 널
+>> FROM support_ticket
   전체 | 참 | 거짓 | 널
   12 | 4 | 5 | 3
 
@@ -124,10 +193,18 @@
 ================================================================
 
 -- COUNT(DISTINCT ...) FILTER
+>> SELECT COUNT(DISTINCT channel) FILTER (WHERE priority = 'high') AS 긴급채널수
+>> FROM support_ticket
   긴급채널수
   3
 
 -- 윈도우 함수 + FILTER
+>> SELECT channel,
+>>       status,
+>>       COUNT(*) FILTER (WHERE status = 'closed')
+>>           OVER (PARTITION BY channel) AS 채널내_처리완료
+>>  FROM support_ticket
+>> ORDER BY channel, ticket_id
   channel | status | 채널내_처리완료
   SNS | closed | 1
   SNS | open | 1

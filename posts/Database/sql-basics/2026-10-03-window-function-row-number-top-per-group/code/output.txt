@@ -9,7 +9,19 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5, Windows 11
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE employee (
+>>     employee_id INTEGER PRIMARY KEY,
+>>     name        TEXT    NOT NULL,
+>>     dept_name   TEXT    NOT NULL,
+>>     salary      INTEGER NOT NULL
+>> )
+>> BEGIN
+>> INSERT INTO employee VALUES (1, '김하늘', '개발', 7200)
+>> INSERT INTO employee VALUES (2, '이도윤', '개발', 6800)
+>> INSERT INTO employee VALUES (3, '박서준', '개발', 5400)
+>> -- 위와 같은 문장을 값만 바꿔 6번 더
 ================================================================
 환경
 ================================================================
@@ -132,6 +144,16 @@
       인사 | 윤채원 | 5200 | 1
       인사 | 장태오 | 4600 | 2
    (6행)
+>> CREATE TABLE employee_reversed (
+>>     employee_id INTEGER PRIMARY KEY,
+>>     name        TEXT    NOT NULL,
+>>     dept_name   TEXT    NOT NULL,
+>>     salary      INTEGER NOT NULL
+>> )
+>> INSERT INTO employee_reversed VALUES (91, '오세린', '인사', 4100)
+>> INSERT INTO employee_reversed VALUES (92, '장태오', '인사', 4600)
+>> INSERT INTO employee_reversed VALUES (93, '윤채원', '인사', 5200)
+>> -- 위와 같은 문장을 값만 바꿔 6번 더
 
 -- 9. 같은 데이터, employee_id 만 거꾸로 매긴 표에서 7번과 같은 질의
    SELECT dept_name, name, salary

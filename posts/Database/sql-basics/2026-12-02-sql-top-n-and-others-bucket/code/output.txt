@@ -8,7 +8,20 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE sale (
+>>     sale_id      INTEGER PRIMARY KEY,
+>>     store        TEXT    NOT NULL,
+>>     product_name TEXT    NOT NULL,
+>>     amount       INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO sale VALUES (1, '강남', '노트북', 300)
+>> INSERT INTO sale VALUES (2, '강남', '노트북', 200)
+>> INSERT INTO sale VALUES (3, '강남', '모니터', 200)
+>> -- 위와 같은 문장을 값만 바꿔 12번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -44,6 +57,10 @@
   … 3행 더 있음
 
 [1] 강남점 품목별 합계 — 전체 8줄
+>> SELECT product_name, SUM(amount) AS total
+>> FROM sale WHERE store = '강남'
+>> GROUP BY product_name
+>> ORDER BY total DESC, product_name
     ('product_name', 'total')
     ('노트북', 500)
     ('모니터', 320)
@@ -55,6 +72,24 @@
     ('거치대', 40)
 
 [2] 상위 3개 + 기타 — ROW_NUMBER(total DESC, product_name), 순번으로 정렬
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 36.0)
     ('모니터', 320, 1, 23.0)
@@ -62,6 +97,24 @@
     ('기타', 420, 5, 30.2)
 
 [3] 같은 질의를 ORDER BY total DESC 로만 정렬하면
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY total DESC
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 36.0)
     ('기타', 420, 5, 30.2)
@@ -69,12 +122,48 @@
     ('마우스', 150, 1, 10.8)
 
 [4-1] 동점 — ROW_NUMBER 에서 product_name 을 빼면 (동점 순서를 정하지 않음)
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 36.0)
     ('모니터', 320, 1, 23.0)
     ('마우스', 150, 1, 10.8)
     ('기타', 420, 5, 30.2)
 [4-2] 동점 — RANK() 로 바꾸면
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            RANK() OVER (ORDER BY total DESC) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 36.0)
     ('모니터', 320, 1, 23.0)
@@ -82,6 +171,24 @@
     ('키보드', 150, 1, 10.8)
     ('기타', 270, 4, 19.4)
 [4-3] 동점 — DENSE_RANK() 로 바꾸면
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            DENSE_RANK() OVER (ORDER BY total DESC) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 36.0)
     ('모니터', 320, 1, 23.0)
@@ -89,6 +196,13 @@
     ('키보드', 150, 1, 10.8)
     ('기타', 270, 4, 19.4)
 [4-4] 세 함수가 매긴 번호를 나란히
+>> SELECT product_name, total,
+>>        ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS row_number,
+>>        RANK() OVER (ORDER BY total DESC) AS rank,
+>>        DENSE_RANK() OVER (ORDER BY total DESC) AS dense_rank
+>> FROM (SELECT product_name, SUM(amount) AS total
+>>       FROM sale WHERE store = '강남' GROUP BY product_name)
+>> ORDER BY row_number
     ('product_name', 'total', 'row_number', 'rank', 'dense_rank')
     ('노트북', 500, 1, 1, 1)
     ('모니터', 320, 2, 2, 2)
@@ -100,28 +214,119 @@
     ('거치대', 40, 8, 8, 7)
 
 [5-1] 품목이 2개뿐인 판교점 — 상위 3개 + 기타
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '판교'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 180, 1, 72.0)
     ('모니터', 70, 1, 28.0)
 [5-2] 기타 줄을 항상 보이려면 — 0원짜리 기타 줄을 UNION ALL 로 깔아 둔다
+>> SELECT label, SUM(total) AS total, SUM(product_count) AS product_count
+>> FROM (
+>>     SELECT label, total, product_count, 0 AS is_others, rn_min FROM (
+>>         SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>                SUM(total) AS total, COUNT(*) AS product_count, MIN(rn) AS rn_min
+>>         FROM (SELECT product_name, total, ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>               FROM (SELECT product_name, SUM(amount) AS total
+>>                     FROM sale WHERE store = '판교' GROUP BY product_name))
+>>         GROUP BY label)
+>>     UNION ALL
+>>     SELECT '기타', 0, 0, 1, 3 + 1
+>> )
+>> GROUP BY label
+>> ORDER BY MIN(rn_min)
     ('label', 'total', 'product_count')
     ('노트북', 180, 1)
     ('모니터', 70, 1)
     ('기타', 0, 0)
 
 [6-1] 품목 이름이 실제로 '기타'(악기)인 행을 넣으면 — GROUP BY label
+>> BEGIN
+>> INSERT INTO sale VALUES (16, '강남', '기타', 400)
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 27.9)
     ('기타', 970, 7, 54.2)
     ('모니터', 320, 1, 17.9)
 [6-2] 묶음 여부를 GROUP BY 에 같이 넣으면 — GROUP BY rn > 3, label
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY rn > 3, label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 27.9)
     ('기타', 400, 1, 22.3)
     ('모니터', 320, 1, 17.9)
     ('기타', 570, 6, 31.8)
+>> ROLLBACK
 
 [7-1] LIMIT + UNION ALL 방법의 결과
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> top_product AS (
+>>     SELECT product_name, total
+>>     FROM product_total
+>>     ORDER BY total DESC, product_name
+>>     LIMIT 3
+>> )
+>> SELECT label, total FROM (
+>>     SELECT product_name AS label, total, 0 AS is_others FROM top_product
+>>     UNION ALL
+>>     SELECT '기타', SUM(total), 1
+>>     FROM product_total
+>>     WHERE product_name NOT IN (SELECT product_name FROM top_product)
+>> )
+>> ORDER BY is_others, total DESC, label
     ('label', 'total')
     ('노트북', 500)
     ('모니터', 320)
@@ -164,6 +369,150 @@
 
 [7-4] VDBE 명령 수 — 품목당 판매 20건 (시드 고정)
         품목 수      판매 행  ROW_NUMBER+CASE  LIMIT+UNION ALL  결과 같음
+>> CREATE TABLE sale (
+>>     sale_id      INTEGER PRIMARY KEY,
+>>     store        TEXT    NOT NULL,
+>>     product_name TEXT    NOT NULL,
+>>     amount       INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO sale (store, product_name, amount) VALUES ('강남', '품목00080', 216)
+>> INSERT INTO sale (store, product_name, amount) VALUES ('강남', '품목00018', 489)
+>> INSERT INTO sale (store, product_name, amount) VALUES ('강남', '품목00018', 480)
+>> -- 위와 같은 문장을 값만 바꿔 1,997번 더
+>> COMMIT
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> top_product AS (
+>>     SELECT product_name, total
+>>     FROM product_total
+>>     ORDER BY total DESC, product_name
+>>     LIMIT 3
+>> )
+>> SELECT label, total FROM (
+>>     SELECT product_name AS label, total, 0 AS is_others FROM top_product
+>>     UNION ALL
+>>     SELECT '기타', SUM(total), 1
+>>     FROM product_total
+>>     WHERE product_name NOT IN (SELECT product_name FROM top_product)
+>> )
+>> ORDER BY is_others, total DESC, label
          100     2,000           39,642           36,931  True
+>> CREATE TABLE sale (
+>>     sale_id      INTEGER PRIMARY KEY,
+>>     store        TEXT    NOT NULL,
+>>     product_name TEXT    NOT NULL,
+>>     amount       INTEGER NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> top_product AS (
+>>     SELECT product_name, total
+>>     FROM product_total
+>>     ORDER BY total DESC, product_name
+>>     LIMIT 3
+>> )
+>> SELECT label, total FROM (
+>>     SELECT product_name AS label, total, 0 AS is_others FROM top_product
+>>     UNION ALL
+>>     SELECT '기타', SUM(total), 1
+>>     FROM product_total
+>>     WHERE product_name NOT IN (SELECT product_name FROM top_product)
+>> )
+>> ORDER BY is_others, total DESC, label
        1,000    20,000          393,342          367,252  True
+>> CREATE TABLE sale (
+>>     sale_id      INTEGER PRIMARY KEY,
+>>     store        TEXT    NOT NULL,
+>>     product_name TEXT    NOT NULL,
+>>     amount       INTEGER NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 200,000번 더
+>> COMMIT
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> top_product AS (
+>>     SELECT product_name, total
+>>     FROM product_total
+>>     ORDER BY total DESC, product_name
+>>     LIMIT 3
+>> )
+>> SELECT label, total FROM (
+>>     SELECT product_name AS label, total, 0 AS is_others FROM top_product
+>>     UNION ALL
+>>     SELECT '기타', SUM(total), 1
+>>     FROM product_total
+>>     WHERE product_name NOT IN (SELECT product_name FROM top_product)
+>> )
+>> ORDER BY is_others, total DESC, label
       10,000   200,000        3,930,342        3,670,294  True

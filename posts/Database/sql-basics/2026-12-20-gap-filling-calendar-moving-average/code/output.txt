@@ -8,7 +8,14 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE sale ( sale_id INTEGER PRIMARY KEY, sale_date TEXT NOT NULL, channel TEXT NOT NULL, amount INTEGER NOT NULL)
+>> BEGIN
+>> INSERT INTO sale (sale_date, channel, amount) VALUES ('2026-12-01', 'store', 100)
+>> INSERT INTO sale (sale_date, channel, amount) VALUES ('2026-12-01', 'online', 20)
+>> INSERT INTO sale (sale_date, channel, amount) VALUES ('2026-12-02', 'store', 80)
+>> -- 위와 같은 문장을 값만 바꿔 7번 더
 ================================================================
 환경
 ================================================================
@@ -40,6 +47,10 @@
         9 | 2026-12-13 | online  |     50
        10 | 2026-12-14 | store   |    110
 
+>> SELECT sale_date AS day, SUM(amount) AS total
+>> FROM sale
+>> GROUP BY sale_date
+>>  ORDER BY day
 
 == [1] 일별 합계 — GROUP BY 만 ==  (8행)
     day        | total
@@ -52,6 +63,16 @@
     2026-12-11 |    70
     2026-12-13 |    50
     2026-12-14 |   110
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT '2026-12-01'
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-12-14'
+>> )
+>> SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>> FROM calendar AS c
+>> LEFT JOIN sale AS s ON s.sale_date = c.day
+>> GROUP BY c.day
+>>  ORDER BY c.day
 
 == [2] 달력 CTE + LEFT JOIN ==  (14행)
     day        | total
@@ -70,6 +91,17 @@
     2026-12-12 |     0
     2026-12-13 |    50
     2026-12-14 |   110
+>>         SELECT day, total,
+>>                MIN(day) OVER w AS frame_start,
+>>                COUNT(*) OVER w AS rows_in_frame,
+>>                ROUND(AVG(total) OVER w, 1) AS avg_7
+>>         FROM (
+>> SELECT sale_date AS day, SUM(amount) AS total
+>> FROM sale
+>> GROUP BY sale_date
+>> )
+>>         WINDOW w AS (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+>>         ORDER BY day
 
 == [3] 빈 날이 빠진 채 ROWS 6 PRECEDING ==  (8행)
     day        | total | frame_start | rows_in_frame | avg_7
@@ -82,6 +114,18 @@
     2026-12-11 |    70 | 2026-12-01  |             6 |  81.7
     2026-12-13 |    50 | 2026-12-01  |             7 |  77.1
     2026-12-14 |   110 | 2026-12-02  |             7 |  75.7
+>>         SELECT day, total,
+>>                MIN(day) OVER w AS frame_start,
+>>                COUNT(*) OVER w AS rows_in_frame,
+>>                ROUND(AVG(total) OVER w, 1) AS avg_7,
+>>                ROUND(SUM(total) OVER w / 7.0, 1) AS sum_div_7
+>>         FROM (
+>> SELECT sale_date AS day, SUM(amount) AS total
+>> FROM sale
+>> GROUP BY sale_date
+>> )
+>>         WINDOW w AS (ORDER BY julianday(day) RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)
+>>         ORDER BY day
 
 == [4] 빈 날이 빠진 채 RANGE 6 PRECEDING (julianday) ==  (8행)
     day        | total | frame_start | rows_in_frame | avg_7 | sum_div_7
@@ -94,6 +138,24 @@
     2026-12-11 |    70 | 2026-12-05  |             4 |  72.5 |      41.4
     2026-12-13 |    50 | 2026-12-07  |             3 |  50.0 |      21.4
     2026-12-14 |   110 | 2026-12-11  |             3 |  76.7 |      32.9
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT '2026-12-01'
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-12-14'
+>> )
+>>         , daily AS (
+>>             SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>>             FROM calendar AS c
+>>             LEFT JOIN sale AS s ON s.sale_date = c.day
+>>             GROUP BY c.day
+>>         )
+>>         SELECT day, total,
+>>                MIN(day) OVER w AS frame_start,
+>>                COUNT(*) OVER w AS rows_in_frame,
+>>                ROUND(AVG(total) OVER w, 1) AS avg_7
+>>         FROM daily
+>>         WINDOW w AS (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+>>         ORDER BY day
 
 == [5] 달력으로 채운 뒤 ROWS 6 PRECEDING ==  (14행)
     day        | total | frame_start | rows_in_frame | avg_7
@@ -112,6 +174,16 @@
     2026-12-12 |     0 | 2026-12-06  |             7 |  27.1
     2026-12-13 |    50 | 2026-12-07  |             7 |  21.4
     2026-12-14 |   110 | 2026-12-08  |             7 |  32.9
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT '2026-12-01'
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-12-14'
+>> )
+>>         SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>>         FROM calendar AS c
+>>         LEFT JOIN sale AS s ON s.sale_date = c.day
+>>         WHERE s.channel = 'online'
+>>         GROUP BY c.day ORDER BY c.day
 
 == [6] 온라인만 — 조건을 WHERE 에 ==  (4행)
     day        | total
@@ -120,6 +192,15 @@
     2026-12-05 |    60
     2026-12-07 |    30
     2026-12-13 |    50
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT '2026-12-01'
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-12-14'
+>> )
+>>         SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>>         FROM calendar AS c
+>>         LEFT JOIN sale AS s ON s.sale_date = c.day AND s.channel = 'online'
+>>         GROUP BY c.day ORDER BY c.day
 
 == [7] 온라인만 — 조건을 ON 에 ==  (14행)
     day        | total
@@ -138,6 +219,14 @@
     2026-12-12 |     0
     2026-12-13 |    50
     2026-12-14 |     0
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT MIN(sale_date) FROM sale
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar
+>>     WHERE day < (SELECT MAX(sale_date) FROM sale)
+>> )
+>> SELECT COUNT(*) AS days, MIN(day) AS first_day, MAX(day) AS last_day
+>> FROM calendar
 
 == [8] 기간을 데이터에서 잡을 때 (보고 기간 11-29 ~ 12-16) ==  (1행)
     days | first_day  | last_day
@@ -145,12 +234,25 @@
       14 | 2026-12-01 | 2026-12-14
 
 == [9] 날짜 표기가 섞이면 조인이 빗나간다 ==
+>> INSERT INTO sale (sale_date, channel, amount) VALUES ('2026-12-3', 'store', 999)
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT '2026-12-01'
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-12-14'
+>> )
+>> SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>> FROM calendar AS c
+>> LEFT JOIN sale AS s ON s.sale_date = c.day
+>> GROUP BY c.day
+>>  HAVING c.day = '2026-12-03'
 
 == 12-03 의 합계 ==  (1행)
     day        | total
     -----------+------
     2026-12-03 |     0
+>> SELECT date('2026-12-3')
   date('2026-12-3') -> None
+>> DELETE FROM sale WHERE sale_date = '2026-12-3'
 
 == 실행계획: 달력 + LEFT JOIN (sale 인덱스 없음) ==
 QUERY PLAN
@@ -162,6 +264,7 @@ QUERY PLAN
 |--SCAN c
 |--SEARCH s USING AUTOMATIC COVERING INDEX (sale_date=?) LEFT-JOIN
 `--USE TEMP B-TREE FOR GROUP BY
+>> CREATE INDEX idx_sale_date ON sale (sale_date)
 
 == 실행계획: sale_date 인덱스 ==
 QUERY PLAN

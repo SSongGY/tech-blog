@@ -8,7 +8,20 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE member (
+>>     id       INTEGER PRIMARY KEY,
+>>     email    TEXT NOT NULL,
+>>     region   TEXT NOT NULL,
+>>     points   INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO member VALUES (1, 'user001@example.com', '부산', 7)
+>> INSERT INTO member VALUES (2, 'user002@example.com', '대구', 14)
+>> INSERT INTO member VALUES (3, 'User003@example.com', '광주', 21)
+>> -- 위와 같은 문장을 값만 바꿔 237번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -50,6 +63,7 @@
   SQL  SELECT id FROM member WHERE email = ?
 QUERY PLAN
 `--SCAN member
+>> SELECT id FROM member WHERE email = 'user120@example.com'
   결과 []
   norm() 호출 0회
 
@@ -57,16 +71,19 @@ QUERY PLAN
   SQL  SELECT id FROM member WHERE norm(email) = ?
 QUERY PLAN
 `--SCAN member
+>> SELECT id FROM member WHERE norm(email) = 'user120@example.com'
   결과 [(120,)]
   norm() 호출 240회
 
 ================================================================
 2. 컬럼에 건 일반 인덱스
 ================================================================
+>> CREATE INDEX idx_member_email ON member(email)
 [함수 없이 비교]
   SQL  SELECT id FROM member WHERE email = ?
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email (email=?)
+>> SELECT id FROM member WHERE email = 'user120@example.com'
   결과 []
   norm() 호출 0회
 
@@ -74,6 +91,7 @@ QUERY PLAN
   SQL  SELECT id FROM member WHERE norm(email) = ?
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email
+>> SELECT id FROM member WHERE norm(email) = 'user120@example.com'
   결과 [(120,)]
   norm() 호출 240회
 
@@ -87,10 +105,12 @@ QUERY PLAN
 ================================================================
 3. 표현식에 건 인덱스
 ================================================================
+>> CREATE INDEX idx_member_email_norm ON member(norm(email))
 [인덱스와 같은 표현식]
   SQL  SELECT id FROM member WHERE norm(email) = ?
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_norm (<expr>=?)
+>> SELECT id FROM member WHERE norm(email) = 'user120@example.com'
   결과 [(120,)]
   norm() 호출 0회
 
@@ -98,6 +118,7 @@ QUERY PLAN
   SQL  SELECT id FROM member WHERE norm(email || '') = ?
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email
+>> SELECT id FROM member WHERE norm(email || '') = 'user120@example.com'
   결과 [(120,)]
   norm() 호출 240회
 
@@ -122,6 +143,7 @@ QUERY PLAN
   결과 [(100,)]
   norm() 호출 0회
 
+>> PRAGMA case_sensitive_like = ON
 [앞부분 일치 (LIKE) — case_sensitive_like = ON]
   SQL  SELECT count(*) FROM member WHERE norm(email) LIKE 'user1%'
 QUERY PLAN
@@ -129,6 +151,7 @@ QUERY PLAN
   결과 [(100,)]
   norm() 호출 0회
 
+>> PRAGMA case_sensitive_like = OFF
 [앞부분 일치를 범위로 직접 적으면]
   SQL  SELECT count(*) FROM member WHERE norm(email) >= 'user1' AND norm(email) < 'user2'
 QUERY PLAN
@@ -146,6 +169,11 @@ QUERY PLAN
 ================================================================
 4. 대수 계산은 하지 않는다
 ================================================================
+>> CREATE TABLE score (x INTEGER, y INTEGER);
+>> INSERT INTO score
+>>   WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 100)
+>>   SELECT n, n * 2 FROM seq;
+>> CREATE INDEX idx_score_xy ON score(x + y);
 [인덱스와 같은 순서 x + y]
   SQL  SELECT count(*) FROM score WHERE x + y = 60
 QUERY PLAN
@@ -183,11 +211,15 @@ QUERY PLAN
 6. 쓸 수 있는 것 — 표현식 UNIQUE 인덱스
 ================================================================
   CREATE UNIQUE INDEX uq_member_email_norm ON member(norm(email))  → 성공
+>> BEGIN
+>> INSERT INTO member VALUES (9001, ' USER120@Example.com ', '서울', 0)
   대소문자만 다른 주소 INSERT → IntegrityError: UNIQUE constraint failed: index 'uq_member_email_norm'
 
 ================================================================
 7. 선택도 — ANALYZE 가 기록한 sqlite_stat1
 ================================================================
+>> ANALYZE
+>> SELECT idx, stat FROM sqlite_stat1 WHERE tbl = 'member' ORDER BY idx
   idx_member_email             240 1
   idx_member_email_norm        240 1
   uq_member_email_norm         240 1
@@ -198,27 +230,37 @@ QUERY PLAN
 ================================================================
 8. 더 간단한 대안 — COLLATE NOCASE
 ================================================================
+>> CREATE INDEX idx_member_email_nocase ON member(email COLLATE NOCASE)
 [COLLATE 를 붙인 비교]
   SQL  SELECT id FROM member WHERE email = ? COLLATE NOCASE
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_nocase (email=?)
+>> SELECT id FROM member WHERE email = 'user120@example.com' COLLATE NOCASE
   결과 [(120,)]
 
 [COLLATE 없이 비교]
   SQL  SELECT id FROM member WHERE email = ?
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email (email=?)
+>> SELECT id FROM member WHERE email = 'user120@example.com'
   결과 []
 
+>> SELECT 'ABC' = 'abc' COLLATE NOCASE
   'ABC' = 'abc' COLLATE NOCASE  →  True
+>> SELECT 'ÄÖÜ' = 'äöü' COLLATE NOCASE
   'ÄÖÜ' = 'äöü' COLLATE NOCASE  →  False
+>> SELECT '가나' = '가나' COLLATE NOCASE
   '가나' = '가나' COLLATE NOCASE  →  True
 
 ================================================================
 9. 함수를 등록하지 않은 연결에서 그 DB 를 열면
 ================================================================
+>> CREATE TABLE t (email TEXT);
+>> INSERT INTO t VALUES ('A@b.com');
+>> CREATE INDEX idx_t_norm ON t(norm(email))
 [인덱스를 안 쓰는 조회]
   SQL  SELECT email FROM t
+>> SELECT email FROM t
   결과 [('A@b.com',)]
 
 [인덱스를 쓰는 조회]
@@ -228,4 +270,3 @@ QUERY PLAN
 [INSERT — 인덱스를 갱신해야 한다]
   SQL  INSERT INTO t VALUES ('C@d.com')
   OperationalError: unknown function: norm()
-

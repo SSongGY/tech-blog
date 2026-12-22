@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 Python 3.13.5 / SQLite 3.49.1 / seed 20261215
 
@@ -16,9 +17,43 @@ Python 3.13.5 / SQLite 3.49.1 / seed 20261215
     b =  50: b^5 =    312,500,000   4·b^3 =    500,000   비율      625.0배
     b = 100: b^5 = 10,000,000,000   4·b^3 =  4,000,000   비율    2,500.0배
 
+>> CREATE TABLE series (t REAL PRIMARY KEY, v REAL NOT NULL)
+>> BEGIN
+>> INSERT INTO series VALUES (0.440660208378773, -1.1944232385572)
+>> INSERT INTO series VALUES (1.45153117305654, -1.08247485930904)
+>> INSERT INTO series VALUES (2.2129323957458, 0.402625990553966)
+>> INSERT INTO series VALUES (4.06261517401991, -0.388128015497391)
+>> INSERT INTO series VALUES (4.85866009198204, 0.291494614469675)
+>> INSERT INTO series VALUES (5.14453356528909, 0.740517137102291)
+>> -- 위와 같은 문장을 값만 바꿔 99,994번 더
+>> SELECT min(t), max(t), min(v), max(v) FROM series
 [2] 시계열 100,000건 · t 0.4 ~ 104139.1 · v -149.2 ~ 608.2
     t 30,000 ~ 34,000 은 데이터 없음, 튀는 값 3개(+400)
 
+>> SELECT min(t), avg(v) FROM series
+>> GROUP BY round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>> ORDER BY 1
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(t) AS t_min
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND t = t_min
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(v) AS v_min, max(v) AS v_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND (v = v_min OR v = v_max)
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k,
+>>            min(v) AS v_min, max(v) AS v_max, min(t) AS t_min, max(t) AS t_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>>    AND (v = v_min OR v = v_max OR t = t_min OR t = t_max)
+>> ORDER BY t
+>> SELECT count(DISTINCT round(100 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))) FROM series
 [3] w = 100, h = 100 — 원본 화소 911개, 비지 않은 화소 열 98개
     방법          행 수   축소율    빠진 화소  더해진 화소  튀는 값 3개 중 보인 수
     PAA(avg)        98  1020.4배        629            6    0
@@ -27,6 +62,30 @@ Python 3.13.5 / SQLite 3.49.1 / seed 20261215
     MinMax         196   510.2배          3           82    3
     M4             385   259.7배          0            0    3
 
+>> SELECT min(t), avg(v) FROM series
+>> GROUP BY round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>> ORDER BY 1
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(t) AS t_min
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND t = t_min
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(v) AS v_min, max(v) AS v_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND (v = v_min OR v = v_max)
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k,
+>>            min(v) AS v_min, max(v) AS v_max, min(t) AS t_min, max(t) AS t_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>>    AND (v = v_min OR v = v_max OR t = t_min OR t = t_max)
+>> ORDER BY t
+>> SELECT count(DISTINCT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))) FROM series
 [3] w = 200, h = 100 — 원본 화소 1,255개, 비지 않은 화소 열 195개
     방법          행 수   축소율    빠진 화소  더해진 화소  튀는 값 3개 중 보인 수
     PAA(avg)       195   512.8배        837            4    0
@@ -35,6 +94,30 @@ Python 3.13.5 / SQLite 3.49.1 / seed 20261215
     MinMax         390   256.4배          3          104    3
     M4             767   130.4배          0            0    3
 
+>> SELECT min(t), avg(v) FROM series
+>> GROUP BY round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>> ORDER BY 1
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(t) AS t_min
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND t = t_min
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(v) AS v_min, max(v) AS v_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND (v = v_min OR v = v_max)
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k,
+>>            min(v) AS v_min, max(v) AS v_max, min(t) AS t_min, max(t) AS t_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>>    AND (v = v_min OR v = v_max OR t = t_min OR t = t_max)
+>> ORDER BY t
+>> SELECT count(DISTINCT round(400 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))) FROM series
 [3] w = 400, h = 100 — 원본 화소 1,815개, 비지 않은 화소 열 386개
     방법          행 수   축소율    빠진 화소  더해진 화소  튀는 값 3개 중 보인 수
     PAA(avg)       386   259.1배      1,164            4    0
@@ -42,4 +125,3 @@ Python 3.13.5 / SQLite 3.49.1 / seed 20261215
     무작위 4w행  1,600    62.5배        739           17    0
     MinMax         772   129.5배          7           85    3
     M4           1,496    66.8배          0            0    3
-

@@ -8,6 +8,7 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -16,6 +17,17 @@
   Python  3.13.5
   OS      Windows 11
 
+>> CREATE TABLE wordcount_rowid (word TEXT PRIMARY KEY, cnt INTEGER);
+>> CREATE TABLE wordcount_norowid (word TEXT PRIMARY KEY, cnt INTEGER) WITHOUT ROWID;
+>> BEGIN
+>> INSERT INTO wordcount_rowid VALUES ('sqlite', 3)
+>> INSERT INTO wordcount_rowid VALUES ('btree', 5)
+>> INSERT INTO wordcount_rowid VALUES ('page', 2)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> INSERT INTO wordcount_norowid VALUES ('sqlite', 3)
+>> INSERT INTO wordcount_norowid VALUES ('btree', 5)
+>> INSERT INTO wordcount_norowid VALUES ('page', 2)
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
@@ -49,34 +61,102 @@
 
 
 1. 같은 다섯 행, 같은 SELECT * — ORDER BY 없이 읽은 순서
+>> SELECT * FROM wordcount_rowid
   일반 표        : ['sqlite', 'btree', 'page', 'index', 'rowid']
+>> SELECT * FROM wordcount_norowid
   WITHOUT ROWID : ['btree', 'index', 'page', 'rowid', 'sqlite']
+>> SELECT rowid, word FROM wordcount_rowid
   일반 표의 숨은 rowid: [(2, 'btree'), (4, 'index'), (3, 'page'), (5, 'rowid'), (1, 'sqlite')]
   WITHOUT ROWID 에서 rowid 를 읽으면: OperationalError: no such column: rowid
 
 2. 스키마에 생긴 객체 — sqlite_schema
+>> SELECT type, name, tbl_name FROM sqlite_schema ORDER BY name
    ('index', 'sqlite_autoindex_wordcount_rowid_1', 'wordcount_rowid')
    ('table', 'wordcount_norowid', 'wordcount_norowid')
    ('table', 'wordcount_rowid', 'wordcount_rowid')
 
 3. PRAGMA index_info — 일반 표는 비고, WITHOUT ROWID 는 기본키 컬럼이 나온다
+>> PRAGMA index_info(wordcount_rowid)
   wordcount_rowid  : []
+>> PRAGMA index_info(wordcount_norowid)
   wordcount_norowid: [(0, 0, 'word')]
 
 4. 단어 하나를 찾는 실행계획 (detail 원문)
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER)
+>> BEGIN
+>> INSERT INTO wordcount VALUES ('wjfkymm', 0)
+>> INSERT INTO wordcount VALUES ('wvmgklz', 1)
+>> INSERT INTO wordcount VALUES ('apsrghvjb', 2)
+>> -- 위와 같은 문장을 값만 바꿔 7번 더
+>> COMMIT
   일반 표         : ['SEARCH wordcount USING INDEX sqlite_autoindex_wordcount_1 (word=?)']
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER) WITHOUT ROWID
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 10번 더
+>> COMMIT
   WITHOUT ROWID: ['SEARCH wordcount USING PRIMARY KEY (word=?)']
 
 5. 크기 — 행 20,000개, 페이지 4096 바이트
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA page_size
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER) WITHOUT ROWID
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA page_size
   짧은 행 (단어 + 정수)         일반     753,664  WITHOUT     364,544  비율 0.48
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER, memo BLOB)
+>> BEGIN
+>> INSERT INTO wordcount VALUES ('wjfkymm', 0, x'7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878')
+>> INSERT INTO wordcount VALUES ('wvmgklz', 1, x'7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878')
+>> INSERT INTO wordcount VALUES ('apsrghvjb', 2, x'7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878')
+>> -- 위와 같은 문장을 값만 바꿔 19,997번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA page_size
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER, memo BLOB) WITHOUT ROWID
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA page_size
   200바이트 BLOB 추가         일반   4,952,064  WITHOUT   5,201,920  비율 1.05
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER, memo BLOB)
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA page_size
+>> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER, memo BLOB) WITHOUT ROWID
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 20,000번 더
+>> COMMIT
+>> PRAGMA page_count
+>> PRAGMA page_size
   2000바이트 BLOB 추가        일반  41,439,232  WITHOUT  93,736,960  비율 2.26
 
 6. 일반 표와 다르게 동작하는 제약
+>> CREATE TABLE loose (code TEXT PRIMARY KEY, name TEXT)
+>> CREATE TABLE strict_pk (code TEXT PRIMARY KEY, name TEXT) WITHOUT ROWID
+>> BEGIN
+>> INSERT INTO loose VALUES (NULL, 'a')
+>> INSERT INTO loose VALUES (NULL, 'b')
+>> SELECT * FROM loose
   일반 표 기본키에 NULL 두 번: [(None, 'a'), (None, 'b')]
+>> INSERT INTO strict_pk VALUES (NULL, 'a')
   WITHOUT ROWID 기본키에 NULL: IntegrityError: NOT NULL constraint failed: strict_pk.code
   AUTOINCREMENT 를 붙이면     : OperationalError: AUTOINCREMENT not allowed on WITHOUT ROWID tables
+>> CREATE TABLE ipk_rowid (item_id INTEGER PRIMARY KEY, v TEXT)
+>> CREATE TABLE ipk_norowid (item_id INTEGER PRIMARY KEY, v TEXT) WITHOUT ROWID
+>> INSERT INTO ipk_rowid (v) VALUES ('자동 번호')
+>> SELECT * FROM ipk_rowid
   일반 표 INTEGER PRIMARY KEY 생략: [(1, '자동 번호')]
+>> INSERT INTO ipk_norowid (v) VALUES ('자동 번호')
   WITHOUT ROWID 에서 생략      : IntegrityError: NOT NULL constraint failed: ipk_norowid.item_id
 
 7. 한 페이지에 직접 담을 수 있는 최대 크기 X — 파일 포맷 문서의 식으로 계산

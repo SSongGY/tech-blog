@@ -8,7 +8,20 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> PRAGMA foreign_keys = ON
+>> CREATE TABLE department (
+>>     department_id   INTEGER PRIMARY KEY,
+>>     department_name TEXT    NOT NULL,
+>>     parent_id       INTEGER REFERENCES department(department_id) ON DELETE CASCADE
+>> );
+>> BEGIN
+>> INSERT INTO department VALUES (1, '본사', NULL)
+>> INSERT INTO department VALUES (2, '기술본부', 1)
+>> INSERT INTO department VALUES (3, '경영지원본부', 1)
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -38,10 +51,26 @@
               8 | 스토리지파트    |         4
 
 1. 한 단계 아래만 — 자기 자신과 조인한다
+>> SELECT parent.department_name, child.department_name
+>>   FROM department AS parent
+>>   JOIN department AS child ON child.parent_id = parent.department_id
+>>  WHERE parent.department_name = '기술본부'
+>>  ORDER BY child.department_id
   기술본부 -> 플랫폼개발팀
   기술본부 -> 데이터플랫폼팀
 
 2. 끝까지 내려가기 — 재귀 CTE 가 같은 표를 반복해서 다시 읽는다
+>> WITH RECURSIVE subtree(department_id, department_name, depth, path) AS (
+>>     SELECT department_id, department_name, 0, department_name
+>>       FROM department
+>>      WHERE parent_id IS NULL
+>>     UNION ALL
+>>     SELECT d.department_id, d.department_name, s.depth + 1,
+>>            s.path || ' > ' || d.department_name
+>>       FROM department AS d
+>>       JOIN subtree AS s ON d.parent_id = s.department_id
+>> )
+>> SELECT depth, path FROM subtree ORDER BY path
   depth=0  본사
   depth=1  본사 > 경영지원본부
   depth=2  본사 > 경영지원본부 > 인사팀
@@ -52,23 +81,58 @@
   depth=3  본사 > 기술본부 > 플랫폼개발팀 > 쿼리엔진파트
 
 3. 부모보다 자식을 먼저 넣으면
+>> BEGIN
+>> INSERT INTO department VALUES (11, '신설파트', 10)
   IntegrityError: FOREIGN KEY constraint failed
+>> ROLLBACK
   같은 두 줄을 순서만 바꿔 넣으면
+>> BEGIN
+>> INSERT INTO department VALUES (10, '신설팀', 2)
+>> INSERT INTO department VALUES (11, '신설파트', 10)
+>> COMMIT
+>> SELECT department_id, department_name, parent_id FROM department WHERE department_id IN (10, 11) ORDER BY department_id
   들어간 행: [(10, '신설팀', 2), (11, '신설파트', 10)]
 
 4. 부모 한 행을 지우면 — ON DELETE CASCADE 는 손자까지 따라 내려간다
+>> SELECT count(*) FROM department
+>> BEGIN
+>> DELETE FROM department WHERE department_name = '플랫폼개발팀'
+>> -- 위 문장을 3번 수행
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> COMMIT
+>> SELECT count(*) FROM department
+>> SELECT department_name FROM department ORDER BY department_id
   DELETE 가 직접 지목한 행: 1
   전체 행 수: 10 -> 7 (3행 사라짐)
   남은 부서: ['본사', '기술본부', '경영지원본부', '데이터플랫폼팀', '인사팀', '신설팀', '신설파트']
 
 5. 외래키는 순환을 막지 못한다
+>> BEGIN
+>> UPDATE department SET parent_id = 5 WHERE department_name = '기술본부'
+>> COMMIT
+>> SELECT department_id, parent_id FROM department WHERE department_id IN (2, 5) ORDER BY department_id
   (department_id, parent_id) = [(2, 5), (5, 2)]  <- 2 -> 5 -> 2 로 닫힌다
   외래키 제약은 통과한다. 가리키는 행이 실제로 있기 때문이다.
+>> WITH RECURSIVE walk(department_id, depth) AS (
+>>     SELECT department_id, 0 FROM department WHERE department_id = 2
+>>     UNION ALL
+>>     SELECT d.department_id, w.depth + 1
+>>       FROM department AS d JOIN walk AS w ON d.parent_id = w.department_id
+>> )
+>> SELECT department_id, depth FROM walk LIMIT 8
   같은 재귀 CTE 를 돌리면: [(2, 0), (5, 1), (10, 1), (2, 2), (11, 2), (5, 3), (10, 3), (2, 4)] ... (LIMIT 8 로 잘랐다)
+>> WITH RECURSIVE walk(department_id, depth, seen) AS (
+>>     SELECT department_id, 0, ',' || department_id || ','
+>>       FROM department WHERE department_id = 2
+>>     UNION ALL
+>>     SELECT d.department_id, w.depth + 1, w.seen || d.department_id || ','
+>>       FROM department AS d JOIN walk AS w ON d.parent_id = w.department_id
+>>      WHERE w.seen NOT LIKE '%,' || d.department_id || ',%'
+>> )
+>> SELECT department_id, depth FROM walk
   지나온 id 를 들고 다니며 거르면: [(2, 0), (5, 1), (10, 1), (11, 2)]
 
 6. 자식을 찾는 질의의 실행계획 — parent_id 에는 색인이 자동으로 생기지 않는다
   SCAN department
   CREATE INDEX ix_department_parent_id ON department(parent_id) 뒤
   SEARCH department USING COVERING INDEX ix_department_parent_id (parent_id=?)
-

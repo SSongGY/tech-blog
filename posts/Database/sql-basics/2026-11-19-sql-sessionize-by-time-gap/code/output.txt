@@ -8,7 +8,27 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE click_log (
+>>     click_id   INTEGER PRIMARY KEY,
+>>     user_id    INTEGER NOT NULL,
+>>     clicked_at TEXT    NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS' (UTC)
+>>     page       TEXT    NOT NULL
+>> );
+>> INSERT INTO click_log (click_id, user_id, clicked_at, page) VALUES
+>>     (1,  1, '2026-11-19 09:00:00', '/'),
+>>     (2,  2, '2026-11-19 09:05:00', '/'),
+>>     (3,  1, '2026-11-19 09:10:00', '/item/7'),
+>>     (4,  1, '2026-11-19 09:39:59', '/cart'),
+>>     (5,  2, '2026-11-19 09:20:00', '/item/3'),
+>>     (6,  1, '2026-11-19 10:09:59', '/item/9'),
+>>     (7,  1, '2026-11-19 11:00:00', '/'),
+>>     (8,  2, '2026-11-19 10:30:00', '/'),
+>>     (9,  2, '2026-11-19 10:45:00', '/order'),
+>>     (10, 1, '2026-11-19 23:50:00', '/'),
+>>     (11, 1, '2026-11-20 00:10:00', '/item/7'),
+>>     (12, 2, '2026-11-19 10:45:00', '/order/done');
 ================================================================
 환경
 ================================================================
@@ -45,6 +65,11 @@
 
 [1] LAG — 같은 사용자의 바로 앞 클릭과의 간격(초)
   sql> SELECT click_id, user_id, clicked_at, unixepoch(clicked_at) - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS  ...
+>>    SELECT click_id, user_id, clicked_at,
+>>           unixepoch(clicked_at)
+>>             - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>    FROM click_log
+>> ORDER BY user_id, clicked_at, click_id
     ('click_id', 'user_id', 'clicked_at', 'gap_sec')
     (1, 1, '2026-11-19 09:00:00', None)
     (3, 1, '2026-11-19 09:10:00', 600)
@@ -62,6 +87,20 @@
 [2] 끊는 표시 is_new — 첫 클릭이거나 1800초 초과
 [3] 누적 SUM — 끊는 표시를 더해 가면 세션 번호
   sql> SELECT *, SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no FROM ( SELECT *, CASE WHEN gap_ ...
+>>     SELECT *,
+>>            SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
+>>  ORDER BY user_id, clicked_at, click_id
     ('click_id', 'user_id', 'clicked_at', 'gap_sec', 'is_new', 'session_no')
     (1, 1, '2026-11-19 09:00:00', None, 1, 1)
     (3, 1, '2026-11-19 09:10:00', 600, 0, 1)
@@ -78,6 +117,27 @@
 
 [4] 세션마다 묶기
   sql> SELECT user_id, session_no, MIN(clicked_at) AS started_at, MAX(clicked_at) AS ended_at, COUNT(*) AS clicks, unixepoch(MAX(clicked_at)) - unixepoch(MIN ...
+>>         SELECT user_id, session_no,
+>>                MIN(clicked_at) AS started_at, MAX(clicked_at) AS ended_at,
+>>                COUNT(*) AS clicks,
+>>                unixepoch(MAX(clicked_at)) - unixepoch(MIN(clicked_at)) AS length_sec
+>>         FROM (
+>>     SELECT *,
+>>            SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
+>> )
+>>         GROUP BY user_id, session_no
+>>         ORDER BY user_id, session_no
     ('user_id', 'session_no', 'started_at', 'ended_at', 'clicks', 'length_sec')
     (1, 1, '2026-11-19 09:00:00', '2026-11-19 10:09:59', 4, 4199)
     (1, 2, '2026-11-19 11:00:00', '2026-11-19 11:00:00', 1, 0)
@@ -87,12 +147,32 @@
 
 [5-1] 경계 — 정확히 1800초인 행을 > 와 >= 로
   sql> SELECT click_id, user_id, gap_sec, gap_sec > 1800 AS gt, gap_sec >= 1800 AS ge FROM ( SELECT click_id, user_id, clicked_at, unixepoch(clicked_at) - un ...
+>>         SELECT click_id, user_id, gap_sec,
+>>                gap_sec > 1800 AS gt,
+>>                gap_sec >= 1800 AS ge
+>>         FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>>         WHERE gap_sec BETWEEN 1790 AND 1810
     ('click_id', 'user_id', 'gap_sec', 'gt', 'ge')
     (4, 1, 1799, 0, 0)
     (6, 1, 1800, 0, 1)
 
 [5-2] 첫 행 NULL 을 빠뜨리면 — is_new 가 NULL, 첫 세션이 0 번
   sql> SELECT click_id, user_id, gap_sec, is_new, SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_n ...
+>>         SELECT click_id, user_id, gap_sec, is_new,
+>>                SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>         FROM (SELECT *, gap_sec > 1800 AS is_new FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> ))
+>>         WHERE user_id = 2
+>>         ORDER BY clicked_at, click_id
     ('click_id', 'user_id', 'gap_sec', 'is_new', 'session_no')
     (2, 2, None, None, None)
     (5, 2, 900, 0, 0)
@@ -102,10 +182,56 @@
 
 [5-3] PARTITION BY user_id 를 빠뜨리면 — 사용자별 세션 수
   sql> SELECT 'with_partition' AS version, COUNT(DISTINCT user_id || '-' || session_no) FROM ( SELECT *, SUM(is_new) OVER (PARTITION BY user_id ORDER BY clic ...
+>>         SELECT 'with_partition' AS version, COUNT(DISTINCT user_id || '-' || session_no)
+>>         FROM (
+>>     SELECT *,
+>>            SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
+>> )
+>>         UNION ALL
+>>         SELECT 'no_partition', COUNT(DISTINCT session_no) FROM (
+>>     SELECT *,
+>>            SUM(is_new) OVER (ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
+>> )
     ('version', 'sessions')
     ('with_partition', 5)
     ('no_partition', 2)
   sql> SELECT *, SUM(is_new) OVER (ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no FROM ( SELECT *, CASE WHEN gap_sec IS NULL OR gap_se ...
+>>     SELECT *,
+>>            SUM(is_new) OVER (ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
+>>  ORDER BY clicked_at, click_id LIMIT 6
     ('click_id', 'user_id', 'clicked_at', 'gap_sec', 'is_new', 'session_no')
     (1, 1, '2026-11-19 09:00:00', None, 1, 1)
     (2, 2, '2026-11-19 09:05:00', 300, 0, 1)
@@ -116,6 +242,10 @@
 
 [5-4] 시각 문자열을 그대로 빼면
   sql> SELECT '2026-11-19 10:09:59' - '2026-11-19 09:39:59' AS text_minus, unixepoch('2026-11-19 10:09:59') - unixepoch('2026-11-19 09:39:59') AS unixepoch_m ...
+>> SELECT '2026-11-19 10:09:59' - '2026-11-19 09:39:59' AS text_minus,
+>>        unixepoch('2026-11-19 10:09:59')
+>>          - unixepoch('2026-11-19 09:39:59') AS unixepoch_minus,
+>>        typeof('2026-11-19 10:09:59' - '2026-11-19 09:39:59') AS type
     ('text_minus', 'unixepoch_minus', 'type')
     (0, 1800, 'integer')
 
@@ -130,6 +260,7 @@
     |  |--SCAN (subquery-1)
     |  `--USE TEMP B-TREE FOR ORDER BY
     `--SCAN (subquery-4)
+>> CREATE INDEX ix_click_log_user_id_clicked_at ON click_log (user_id, clicked_at, click_id)
 
 [6] 실행계획 — (user_id, clicked_at, click_id) 인덱스를 만든 뒤
     QUERY PLAN

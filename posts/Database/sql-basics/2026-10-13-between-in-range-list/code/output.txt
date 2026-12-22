@@ -8,7 +8,28 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE order_log (
+>>     order_id      INTEGER PRIMARY KEY,
+>>     customer_name TEXT    NOT NULL,
+>>     amount        INTEGER,
+>>     ordered_at    TEXT    NOT NULL,
+>>     status        TEXT    NOT NULL
+>> );
+>> CREATE TABLE refund_request (
+>>     request_id TEXT PRIMARY KEY,
+>>     order_id   INTEGER
+>> );
+>> BEGIN
+>> INSERT INTO order_log VALUES (1, '김하늘', 9900, '2026-03-01 09:12:30', 'paid')
+>> INSERT INTO order_log VALUES (2, '이도윤', 10000, '2026-03-05 18:40:00', 'paid')
+>> INSERT INTO order_log VALUES (3, '박서준', 23500, '2026-03-17 11:05:12', 'shipped')
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
+>> INSERT INTO refund_request VALUES ('RF-001', 3)
+>> INSERT INTO refund_request VALUES ('RF-002', NULL)
+>> INSERT INTO refund_request VALUES ('RF-003', 5)
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -158,10 +179,15 @@
    (1행)
 
 ### 4. 왼쪽 식은 몇 번 계산되는가
+>> SELECT bump() BETWEEN 1 AND 5
+>> SELECT bump() >= 1 AND bump() <= 5
 -- 17. bump() BETWEEN 1 AND 5        → bump() 호출 1회
 -- 18. bump() >= 1 AND bump() <= 5   → bump() 호출 2회
 
 ### 5. 인덱스를 어떻게 타는가
+>> CREATE INDEX ix_order_log_amount ON order_log(amount)
+>> CREATE INDEX ix_order_log_status ON order_log(status)
+>> ANALYZE
 -- 19. BETWEEN — 범위
    SELECT order_id FROM order_log WHERE amount BETWEEN 10000 AND 50000
    SEARCH order_log USING COVERING INDEX ix_order_log_amount (amount>? AND amount<?)
@@ -173,4 +199,3 @@
 -- 21. 컬럼을 함수로 감싸면
    SELECT order_id FROM order_log WHERE abs(amount) BETWEEN 10000 AND 50000
    SCAN order_log USING COVERING INDEX ix_order_log_amount
-

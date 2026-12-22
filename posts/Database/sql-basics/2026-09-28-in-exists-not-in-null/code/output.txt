@@ -8,7 +8,27 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE customer (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE purchase (
+>>     id          INTEGER PRIMARY KEY,
+>>     customer_id INTEGER REFERENCES customer(id),
+>>     amount      INTEGER NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO customer VALUES (1, '한지우')
+>> INSERT INTO customer VALUES (2, '오민재')
+>> INSERT INTO customer VALUES (3, '윤서아')
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> INSERT INTO purchase VALUES (101, 1, 12000)
+>> INSERT INTO purchase VALUES (102, 1, 8000)
+>> INSERT INTO purchase VALUES (103, 2, 30000)
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -127,12 +147,15 @@
   -> 2행
 
 == 4. 비회원 결제를 지우면 ==
+>> BEGIN
+>> DELETE FROM purchase WHERE customer_id IS NULL
 
 [4-A NOT IN (NULL 행 삭제 후)]
   SELECT c.id, c.name FROM customer AS c WHERE c.id NOT IN (SELECT p.customer_id FROM purchase AS p) ORDER BY c.id
   (4, '장하준')
   (5, '임채원')
   -> 2행
+>> ROLLBACK
 
 == 5. 실행계획 ==
 

@@ -8,7 +8,14 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE visit ( visit_id INTEGER PRIMARY KEY, store_code TEXT NOT NULL, customer_code TEXT)
+>> BEGIN
+>> INSERT INTO visit (store_code, customer_code) VALUES ('A1', 'C01')
+>> -- 위 문장을 2번 수행
+>> INSERT INTO visit (store_code, customer_code) VALUES ('A1', 'C02')
+>> -- 위와 같은 문장을 값만 바꿔 10번 더
 ================================================================
 환경
 ================================================================
@@ -50,13 +57,19 @@ SELECT COUNT(DISTINCT (store_code, customer_code)) FROM visit
   에러: OperationalError: row value misused
 
 == 같은 질문, 다섯 가지 답 ==
+>> SELECT COUNT(*) FROM (SELECT DISTINCT store_code, customer_code FROM visit)
  10  [1] DISTINCT 부질의
+>> SELECT COUNT(*) FROM (SELECT 1 FROM visit GROUP BY store_code, customer_code)
  10  [2] GROUP BY 부질의
+>> SELECT COUNT(DISTINCT store_code || customer_code) FROM visit
   7  [3] 구분자 없이 ||
+>> SELECT COUNT(DISTINCT store_code || '|' || customer_code) FROM visit
   7  [4] 구분자 '|' 를 넣어 ||
+>> SELECT COUNT(DISTINCT json_array(store_code, customer_code)) FROM visit
  10  [5] json_array 로 묶기
 
 == 실제 조합 목록 (DISTINCT) ==
+>> SELECT DISTINCT store_code, customer_code FROM visit ORDER BY 1, 2
    ('A1', None)
    ('A1', '23')
    ('A1', 'C01')
@@ -69,16 +82,26 @@ SELECT COUNT(DISTINCT (store_code, customer_code)) FROM visit
    ('K|1', '2')
 
 == 이어 붙인 키가 겹친 것 ==
+>> SELECT store_code || customer_code AS joined_key, COUNT(DISTINCT store_code) FROM visit WHERE customer_code IS NOT NULL GROUP BY joined_key HAVING COUNT(DISTINCT store_code) > 1
   구분자 없음 : ('A123', 2)
+>> SELECT store_code || '|' || customer_code AS joined_key, COUNT(DISTINCT store_code) FROM visit WHERE customer_code IS NOT NULL GROUP BY joined_key HAVING COUNT(DISTINCT store_code) > 1
   구분자 '|'  : ('K|1|2', 2)
 
 == NULL 이 든 행에서 각 식의 값 ==
+>> SELECT store_code, customer_code, store_code || '|' || customer_code, json_array(store_code, customer_code) FROM visit WHERE customer_code IS NULL LIMIT 1
    ('A1', None, None, '["A1",null]')
 
 == 정수 1 과 실수 1.0 — DISTINCT 와 json_array 가 갈린다 ==
+>> CREATE TEMP TABLE reading (sensor_id INTEGER, value)
+>> INSERT INTO reading VALUES (7, 1)
+>> INSERT INTO reading VALUES (7, 1.0)
+>> SELECT sensor_id, value, typeof(value) FROM reading
   행      : [(7, 1, 'integer'), (7, 1.0, 'real')]
+>> SELECT COUNT(*) FROM (SELECT DISTINCT sensor_id, value FROM reading)
   DISTINCT: 1
+>> SELECT COUNT(DISTINCT json_array(sensor_id, value)) FROM reading
   json    : 2
+>> SELECT json_array(sensor_id, value) FROM reading
   키 값   : [('[7,1]',), ('[7,1.0]',)]
 
 == 실행계획: 인덱스 없음 ==
@@ -91,6 +114,7 @@ QUERY PLAN
 QUERY PLAN
 |--USE TEMP B-TREE FOR count(DISTINCT)
 `--SCAN visit
+>> CREATE INDEX idx_visit_store_customer ON visit (store_code, customer_code)
 
 == 실행계획: (store_code, customer_code) 인덱스 ==
 QUERY PLAN
@@ -108,6 +132,7 @@ QUERY PLAN
 `--SCAN visit
 
 == 매장별 고객 수는 컬럼이 하나라 그대로 된다 ==
+>> SELECT store_code, COUNT(DISTINCT customer_code), COUNT(*) FROM visit GROUP BY store_code ORDER BY store_code
    ('A1', 3, 6)
    ('A12', 1, 1)
    ('B2', 2, 4)

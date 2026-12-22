@@ -8,7 +8,27 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE author (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE post (
+>>     id        INTEGER PRIMARY KEY,
+>>     author_id INTEGER NOT NULL REFERENCES author(id),
+>>     title     TEXT NOT NULL
+>> );
+>> BEGIN
+>> INSERT INTO author VALUES (1, '저자0001')
+>> INSERT INTO author VALUES (2, '저자0002')
+>> INSERT INTO author VALUES (3, '저자0003')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> INSERT INTO post (author_id, title) VALUES (1, '글0001-1')
+>> INSERT INTO post (author_id, title) VALUES (1, '글0001-2')
+>> INSERT INTO post (author_id, title) VALUES (1, '글0001-3')
+>> -- 위와 같은 문장을 값만 바꿔 9번 더
+>> COMMIT
 ================================================================
 환경
 ================================================================
@@ -87,17 +107,89 @@
 
 == 4. 저자 수를 늘리면 ==
   저자 |      방식 | 문장 수 | VDBE 명령 수 | 경과(ms)
+>> CREATE TABLE author (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE post (
+>>     id        INTEGER PRIMARY KEY,
+>>     author_id INTEGER NOT NULL REFERENCES author(id),
+>>     title     TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 40번 더
+>> COMMIT
     10 |     지연 로딩 |      11 |          246 |     0.03
     10 |      JOIN |       1 |          187 |     0.02
     10 |     IN 묶음 |       2 |          267 |     0.03
+>> CREATE TABLE author (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE post (
+>>     id        INTEGER PRIMARY KEY,
+>>     author_id INTEGER NOT NULL REFERENCES author(id),
+>>     title     TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 400번 더
+>> COMMIT
    100 |     지연 로딩 |     101 |        2,406 |     0.32
    100 |      JOIN |       1 |        1,807 |     0.16
    100 |     IN 묶음 |       2 |        2,517 |     0.21
+>> CREATE TABLE author (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE post (
+>>     id        INTEGER PRIMARY KEY,
+>>     author_id INTEGER NOT NULL REFERENCES author(id),
+>>     title     TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 4,000번 더
+>> COMMIT
   1000 |     지연 로딩 |    1001 |       24,006 |     3.36
   1000 |      JOIN |       1 |       18,007 |     1.55
   1000 |     IN 묶음 |       2 |       25,017 |     2.15
 
 == 5. unittest 로 돌리면 ==
+>> CREATE TABLE author (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE post (
+>>     id        INTEGER PRIMARY KEY,
+>>     author_id INTEGER NOT NULL REFERENCES author(id),
+>>     title     TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 80번 더
+>> COMMIT
+>> CREATE TABLE author (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE post (
+>>     id        INTEGER PRIMARY KEY,
+>>     author_id INTEGER NOT NULL REFERENCES author(id),
+>>     title     TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 80번 더
+>> COMMIT
+>> CREATE TABLE author (
+>>     id   INTEGER PRIMARY KEY,
+>>     name TEXT NOT NULL
+>> );
+>> CREATE TABLE post (
+>>     id        INTEGER PRIMARY KEY,
+>>     author_id INTEGER NOT NULL REFERENCES author(id),
+>>     title     TEXT NOT NULL
+>> );
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 80번 더
+>> COMMIT
   test_lazy_loading ... FAIL
     AssertionError: 같은 모양의 문장이 20번 실행됐다 (허용 2): SELECT name FROM author WHERE id = ?
   test_join ... ok

@@ -8,7 +8,24 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE exam (
+>>     student TEXT    NOT NULL,
+>>     class   TEXT    NOT NULL,
+>>     score   INTEGER
+>> );
+>> INSERT INTO exam (student, class, score) VALUES
+>>   ('가온', 'A반', 95),
+>>   ('나래', 'A반', 88),
+>>   ('다온', 'A반', 88),
+>>   ('라온', 'A반', 88),
+>>   ('마루', 'A반', 76),
+>>   ('바름', 'B반', 91),
+>>   ('사름', 'B반', 70),
+>>   ('아름', 'B반', 64),
+>>   ('자람', 'B반', 52),
+>>   ('차오', 'C반', 80);
 ================================================================
 환경
 ================================================================
@@ -64,6 +81,12 @@ ORDER BY score, student
   가온    |    95 |  10 | 10 |                1.0 |  1.0
 
 ### 2. 공식으로 손 계산한 값과 맞춰 보기 (n = 10)
+>> SELECT student, score,
+>>        RANK() OVER (ORDER BY score)         AS rnk,
+>>        COUNT(*) OVER (ORDER BY score)       AS peers_upto,
+>>        PERCENT_RANK() OVER (ORDER BY score) AS pct_rank,
+>>        CUME_DIST() OVER (ORDER BY score)    AS cume
+>> FROM exam ORDER BY score, student
   자람  52  (1-1)/(10-1)=0.0000 vs 0.0000   1/10=0.1000 vs 0.1000   일치=True
   아름  64  (2-1)/(10-1)=0.1111 vs 0.1111   2/10=0.2000 vs 0.2000   일치=True
   사름  70  (3-1)/(10-1)=0.2222 vs 0.2222   3/10=0.3000 vs 0.3000   일치=True
@@ -114,8 +137,12 @@ ORDER BY score DESC, student
   자람    |    52 |       1.0 |                 0.9
 
 ### 5. 손으로 (rank-1)/(n-1) 을 쓰면 — 정수 나눗셈
+>> SELECT (RANK() OVER (ORDER BY score) - 1) / (COUNT(*) OVER () - 1) FROM exam ORDER BY score
   정수끼리 나눔: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+>> SELECT (RANK() OVER (ORDER BY score) - 1) * 1.0 / (COUNT(*) OVER () - 1) FROM exam ORDER BY score
   한쪽을 실수로: [0.0, 0.1111111111111111, 0.2222222222222222, 0.3333333333333333, 0.4444444444444444, 0.5555555555555556, 0.5555555555555556, 0.5555555555555556, 0.8888888888888888, 1.0]
+>> BEGIN
+>> INSERT INTO exam (student, class, score) VALUES ('카람', 'B반', NULL)
 
 ### 6. 점수가 NULL 인 학생이 끼면 (11명)
 SELECT student, score,
@@ -151,6 +178,7 @@ LIMIT 3
   사름    |    70 | 0.2222222222222222
 
 ### 8. ORDER BY 를 빼면
+>> SELECT PERCENT_RANK() OVER (), CUME_DIST() OVER () FROM exam
   PERCENT_RANK 값 종류: [0.0]
   CUME_DIST 값 종류:    [1.0]
 

@@ -8,7 +8,31 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> CREATE TABLE price_history (
+>>     product_id TEXT    NOT NULL,
+>>     valid_from TEXT    NOT NULL,     -- 이 날부터 적용 (끝 날짜는 저장하지 않는다)
+>>     price      INTEGER NOT NULL,
+>>     PRIMARY KEY (product_id, valid_from)
+>> ) WITHOUT ROWID;
+>> INSERT INTO price_history VALUES
+>>     ('P01', '2026-01-01', 1000), ('P01', '2026-03-01', 1200),
+>>     ('P01', '2026-06-01', 1100),
+>>     ('P02', '2026-02-01', 5000), ('P02', '2026-05-01', 5500);
+>> CREATE TABLE orders (
+>>     order_id   INTEGER PRIMARY KEY,
+>>     product_id TEXT    NOT NULL,
+>>     order_date TEXT    NOT NULL,
+>>     qty        INTEGER NOT NULL
+>> );
+>> INSERT INTO orders VALUES
+>>     (1, 'P01', '2026-01-15', 2),   -- 1000 원 구간
+>>     (2, 'P01', '2026-03-01', 1),   -- 가격이 바뀐 바로 그날
+>>     (3, 'P01', '2026-05-31', 3),   -- 다음 가격 하루 전
+>>     (4, 'P01', '2026-07-10', 1),   -- 마지막 가격 구간
+>>     (5, 'P02', '2026-01-20', 1),   -- P02 이력이 시작되기 전
+>>     (6, 'P02', '2026-05-01', 2);
 ================================================================
 환경
 ================================================================
@@ -54,6 +78,13 @@
 
 [1] 흔한 실수 — 상품별 최신 가격을 모든 주문에 곱한다
   sql> SELECT o.order_id, o.product_id, o.order_date, o.qty, c.price, o.qty * c.price AS amount FROM orders o JOIN (SELECT product_id, price, MAX(valid_from) AS valid_from FROM  ...
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, c.price,
+>>        o.qty * c.price AS amount
+>> FROM orders o
+>> JOIN (SELECT product_id, price, MAX(valid_from) AS valid_from
+>>       FROM price_history GROUP BY product_id) c
+>>   ON c.product_id = o.product_id
+>> ORDER BY o.order_id
     ('order_id', 'product_id', 'order_date', 'qty', 'price', 'amount')
     (1, 'P01', '2026-01-15', 2, 1100, 2200)
     (2, 'P01', '2026-03-01', 1, 1100, 1100)
@@ -64,6 +95,12 @@
 
 [2] 방법 A — 상관 부질의: 주문일 이전 가격 중 가장 늦은 1건
   sql> SELECT o.order_id, o.product_id, o.order_date, o.qty, (SELECT p.price FROM price_history p WHERE p.product_id = o.product_id AND p.valid_from <= o.order_date ORDER BY p.v ...
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty,
+>>        (SELECT p.price FROM price_history p
+>>         WHERE p.product_id = o.product_id
+>>           AND p.valid_from <= o.order_date
+>>         ORDER BY p.valid_from DESC LIMIT 1) AS price
+>> FROM orders o ORDER BY o.order_id
     ('order_id', 'product_id', 'order_date', 'qty', 'price')
     (1, 'P01', '2026-01-15', 2, 1000)
     (2, 'P01', '2026-03-01', 1, 1200)
@@ -82,6 +119,18 @@
     ('P02', '2026-05-01', 5500, None)
 [3-1] 그 구간에 주문일을 넣어 조인 — 시작은 포함, 끝은 제외
   sql> WITH price_range AS ( SELECT product_id, valid_from, price, LEAD(valid_from) OVER (PARTITION BY product_id ORDER BY valid_from) AS valid_to FROM price_history) SELECT o.o ...
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, r.price
+>> FROM orders o
+>> JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date >= r.valid_from
+>>  AND (r.valid_to IS NULL OR o.order_date < r.valid_to)
+>> ORDER BY o.order_id
     ('order_id', 'product_id', 'order_date', 'qty', 'price')
     (1, 'P01', '2026-01-15', 2, 1000)
     (2, 'P01', '2026-03-01', 1, 1200)
@@ -91,6 +140,15 @@
 
 [4] 방법 C — 주문일 이전 가격을 전부 붙이고 ROW_NUMBER 로 1건
   sql> SELECT order_id, product_id, order_date, qty, price FROM (SELECT o.order_id, o.product_id, o.order_date, o.qty, p.price, ROW_NUMBER() OVER (PARTITION BY o.order_id ORDER  ...
+>> SELECT order_id, product_id, order_date, qty, price
+>> FROM (SELECT o.order_id, o.product_id, o.order_date, o.qty, p.price,
+>>              ROW_NUMBER() OVER (PARTITION BY o.order_id
+>>                                 ORDER BY p.valid_from DESC) AS rn
+>>       FROM orders o
+>>       JOIN price_history p
+>>         ON p.product_id = o.product_id
+>>        AND p.valid_from <= o.order_date)
+>> WHERE rn = 1 ORDER BY order_id
     ('order_id', 'product_id', 'order_date', 'qty', 'price')
     (1, 'P01', '2026-01-15', 2, 1000)
     (2, 'P01', '2026-03-01', 1, 1200)
@@ -99,11 +157,50 @@
     (6, 'P02', '2026-05-01', 2, 5500)
 
 [5] 이력 시작 전 주문(order_id 5) — 방법별 결과 행 수
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty,
+>>        (SELECT p.price FROM price_history p
+>>         WHERE p.product_id = o.product_id
+>>           AND p.valid_from <= o.order_date
+>>         ORDER BY p.valid_from DESC LIMIT 1) AS price
+>> FROM orders o ORDER BY o.order_id
     A 상관 부질의       6행  order_id=[1, 2, 3, 4, 5, 6]
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, r.price
+>> FROM orders o
+>> JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date >= r.valid_from
+>>  AND (r.valid_to IS NULL OR o.order_date < r.valid_to)
+>> ORDER BY o.order_id
     B 구간 조인        5행  order_id=[1, 2, 3, 4, 6]
+>> SELECT order_id, product_id, order_date, qty, price
+>> FROM (SELECT o.order_id, o.product_id, o.order_date, o.qty, p.price,
+>>              ROW_NUMBER() OVER (PARTITION BY o.order_id
+>>                                 ORDER BY p.valid_from DESC) AS rn
+>>       FROM orders o
+>>       JOIN price_history p
+>>         ON p.product_id = o.product_id
+>>        AND p.valid_from <= o.order_date)
+>> WHERE rn = 1 ORDER BY order_id
     C ROW_NUMBER   5행  order_id=[1, 2, 3, 4, 6]
 [5-1] 방법 B 를 LEFT JOIN 으로 바꾸면 주문 5 가 price NULL 로 남는다
   sql> WITH price_range AS ( SELECT product_id, valid_from, price, LEAD(valid_from) OVER (PARTITION BY product_id ORDER BY valid_from) AS valid_to FROM price_history) SELECT o.o ...
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, r.price
+>> FROM orders o
+>> LEFT JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date >= r.valid_from
+>>  AND (r.valid_to IS NULL OR o.order_date < r.valid_to)
+>> ORDER BY o.order_id
     ('order_id', 'product_id', 'order_date', 'qty', 'price')
     (1, 'P01', '2026-01-15', 2, 1000)
     (2, 'P01', '2026-03-01', 1, 1200)
@@ -114,6 +211,17 @@
 
 [6] 양 끝을 BETWEEN 으로 닫으면 — 가격이 바뀐 날의 주문 2·6 이 두 줄
   sql> WITH price_range AS ( SELECT product_id, valid_from, price, LEAD(valid_from) OVER (PARTITION BY product_id ORDER BY valid_from) AS valid_to FROM price_history) SELECT o.o ...
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.order_date, r.valid_from, r.valid_to, r.price
+>> FROM orders o
+>> JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date BETWEEN r.valid_from AND COALESCE(r.valid_to, '9999-12-31')
+>> ORDER BY o.order_id, r.valid_from
     ('order_id', 'order_date', 'valid_from', 'valid_to', 'price')
     (1, '2026-01-15', '2026-01-01', '2026-03-01', 1000)
     (2, '2026-03-01', '2026-01-01', '2026-03-01', 1000)
@@ -149,15 +257,139 @@
 
 [8] 행을 늘려 잰다 — 상품 200개, 주문 20,000건, 3회 중 가장 빠른 값
      ('changes_per_product', 'method', 'rows', 'seconds')
+>> CREATE TABLE price_history (
+>>     product_id TEXT NOT NULL, valid_from TEXT NOT NULL, price INTEGER NOT NULL,
+>>     PRIMARY KEY (product_id, valid_from)) WITHOUT ROWID;
+>> CREATE TABLE orders (
+>>     order_id INTEGER PRIMARY KEY, product_id TEXT NOT NULL,
+>>     order_date TEXT NOT NULL, qty INTEGER NOT NULL);
+>> BEGIN
+>> INSERT INTO price_history VALUES ('P0000', '2026-01-01', 2000)
+>> INSERT INTO price_history VALUES ('P0000', '2026-01-18', 4700)
+>> INSERT INTO price_history VALUES ('P0000', '2026-09-05', 5100)
+>> -- 위와 같은 문장을 값만 바꿔 997번 더
+>> INSERT INTO orders VALUES (1, 'P0095', '2026-08-21', 3)
+>> INSERT INTO orders VALUES (2, 'P0038', '2026-09-19', 4)
+>> INSERT INTO orders VALUES (3, 'P0068', '2026-07-11', 1)
+>> -- 위와 같은 문장을 값만 바꿔 19,997번 더
+>> COMMIT
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty,
+>>        (SELECT p.price FROM price_history p
+>>         WHERE p.product_id = o.product_id
+>>           AND p.valid_from <= o.order_date
+>>         ORDER BY p.valid_from DESC LIMIT 1) AS price
+>> FROM orders o ORDER BY o.order_id
+>> -- 위 문장을 3번 수행
      (5, 'A', 20000, 0.019)
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, r.price
+>> FROM orders o
+>> JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date >= r.valid_from
+>>  AND (r.valid_to IS NULL OR o.order_date < r.valid_to)
+>> ORDER BY o.order_id
+>> -- 위 문장을 3번 수행
      (5, 'B', 20000, 0.025)
+>> SELECT order_id, product_id, order_date, qty, price
+>> FROM (SELECT o.order_id, o.product_id, o.order_date, o.qty, p.price,
+>>              ROW_NUMBER() OVER (PARTITION BY o.order_id
+>>                                 ORDER BY p.valid_from DESC) AS rn
+>>       FROM orders o
+>>       JOIN price_history p
+>>         ON p.product_id = o.product_id
+>>        AND p.valid_from <= o.order_date)
+>> WHERE rn = 1 ORDER BY order_id
+>> -- 위 문장을 3번 수행
      (5, 'C', 20000, 0.048)
      가격 이력 1000행 — 세 방법의 결과가 같은가: True
+>> CREATE TABLE price_history (
+>>     product_id TEXT NOT NULL, valid_from TEXT NOT NULL, price INTEGER NOT NULL,
+>>     PRIMARY KEY (product_id, valid_from)) WITHOUT ROWID;
+>> CREATE TABLE orders (
+>>     order_id INTEGER PRIMARY KEY, product_id TEXT NOT NULL,
+>>     order_date TEXT NOT NULL, qty INTEGER NOT NULL);
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 30,000번 더
+>> COMMIT
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty,
+>>        (SELECT p.price FROM price_history p
+>>         WHERE p.product_id = o.product_id
+>>           AND p.valid_from <= o.order_date
+>>         ORDER BY p.valid_from DESC LIMIT 1) AS price
+>> FROM orders o ORDER BY o.order_id
+>> -- 위 문장을 3번 수행
      (50, 'A', 20000, 0.019)
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, r.price
+>> FROM orders o
+>> JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date >= r.valid_from
+>>  AND (r.valid_to IS NULL OR o.order_date < r.valid_to)
+>> ORDER BY o.order_id
+>> -- 위 문장을 3번 수행
      (50, 'B', 20000, 0.087)
+>> SELECT order_id, product_id, order_date, qty, price
+>> FROM (SELECT o.order_id, o.product_id, o.order_date, o.qty, p.price,
+>>              ROW_NUMBER() OVER (PARTITION BY o.order_id
+>>                                 ORDER BY p.valid_from DESC) AS rn
+>>       FROM orders o
+>>       JOIN price_history p
+>>         ON p.product_id = o.product_id
+>>        AND p.valid_from <= o.order_date)
+>> WHERE rn = 1 ORDER BY order_id
+>> -- 위 문장을 3번 수행
      (50, 'C', 20000, 0.246)
      가격 이력 10000행 — 세 방법의 결과가 같은가: True
+>> CREATE TABLE price_history (
+>>     product_id TEXT NOT NULL, valid_from TEXT NOT NULL, price INTEGER NOT NULL,
+>>     PRIMARY KEY (product_id, valid_from)) WITHOUT ROWID;
+>> CREATE TABLE orders (
+>>     order_id INTEGER PRIMARY KEY, product_id TEXT NOT NULL,
+>>     order_date TEXT NOT NULL, qty INTEGER NOT NULL);
+>> BEGIN
+>> -- 위와 같은 문장을 값만 바꿔 80,000번 더
+>> COMMIT
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty,
+>>        (SELECT p.price FROM price_history p
+>>         WHERE p.product_id = o.product_id
+>>           AND p.valid_from <= o.order_date
+>>         ORDER BY p.valid_from DESC LIMIT 1) AS price
+>> FROM orders o ORDER BY o.order_id
+>> -- 위 문장을 3번 수행
      (300, 'A', 20000, 0.022)
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, r.price
+>> FROM orders o
+>> JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date >= r.valid_from
+>>  AND (r.valid_to IS NULL OR o.order_date < r.valid_to)
+>> ORDER BY o.order_id
+>> -- 위 문장을 3번 수행
      (300, 'B', 20000, 0.464)
+>> SELECT order_id, product_id, order_date, qty, price
+>> FROM (SELECT o.order_id, o.product_id, o.order_date, o.qty, p.price,
+>>              ROW_NUMBER() OVER (PARTITION BY o.order_id
+>>                                 ORDER BY p.valid_from DESC) AS rn
+>>       FROM orders o
+>>       JOIN price_history p
+>>         ON p.product_id = o.product_id
+>>        AND p.valid_from <= o.order_date)
+>> WHERE rn = 1 ORDER BY order_id
+>> -- 위 문장을 3번 수행
      (300, 'C', 20000, 1.349)
      가격 이력 60000행 — 세 방법의 결과가 같은가: True

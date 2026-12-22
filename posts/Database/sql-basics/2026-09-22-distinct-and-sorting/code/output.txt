@@ -9,6 +9,7 @@
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : SQLite 3.49.1, Python 3.13.5
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
 ================================================================
 환경
@@ -18,6 +19,12 @@
   OS      Windows 11
 
 ==============================================================
+>> CREATE TABLE employee ( id INTEGER PRIMARY KEY, name TEXT NOT NULL, team TEXT NOT NULL, grade TEXT NOT NULL)
+>> BEGIN
+>> INSERT INTO employee (name, team, grade) VALUES ('김서연', '개발', '선임')
+>> INSERT INTO employee (name, team, grade) VALUES ('박지훈', '개발', '선임')
+>> INSERT INTO employee (name, team, grade) VALUES ('강민수', '개발', '책임')
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
 ================================================================
 스키마와 데이터 — 아래 질의는 전부 이 표를 대상으로 한다
 ================================================================
@@ -96,6 +103,7 @@
   `--SCAN employee
 
 ## 3. 인덱스를 만들면 달라지는가
+>> CREATE INDEX ix_employee_team ON employee (team)
 [3-1 DISTINCT]
   SQL : SELECT DISTINCT team FROM employee
   QUERY PLAN
@@ -107,6 +115,7 @@
   |--SCAN employee USING INDEX ix_employee_team
   `--USE TEMP B-TREE FOR DISTINCT
 
+>> CREATE INDEX ix_employee_team_grade ON employee (team, grade)
 [3-3 두 컬럼 인덱스 생성 후]
   SQL : SELECT DISTINCT team, grade FROM employee
   QUERY PLAN
@@ -155,4 +164,3 @@
   SQL : SELECT id FROM employee
   QUERY PLAN
   `--SCAN employee USING COVERING INDEX ix_employee_team
-

@@ -8,7 +8,11 @@
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄. 같은 예제를 한 번 더 돌려 얻었고, 결과와 측정값은 위 수행 시각의 것이다
 
+>> INSERT INTO product (product_id, sku, name, price, barcode)
+>> VALUES (1, 'A-100', '연필', 500, '880001'),
+>>        (2, 'A-200', '지우개', 300, NULL);
 ================================================================
 환경
 ================================================================
@@ -35,6 +39,7 @@
            2 | A-200 | 지우개 |   300 | NULL    | draft
 
 [product 정의문]
+>> SELECT sql FROM sqlite_master WHERE name = 'product'
 CREATE TABLE product (
   product_id INTEGER PRIMARY KEY,
   sku        TEXT    NOT NULL UNIQUE,
@@ -62,8 +67,10 @@ CREATE TABLE product (
 
 -- 4. CHECK — 거짓이면 막고, NULL 이면 통과시킨다
    INSERT INTO product (product_id, sku, name, price) VALUES (6, 'A-600', '가위', 0)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    에러: CHECK constraint failed: price > 0
    INSERT INTO product (product_id, sku, name, price) VALUES (6, 'A-600', '가위', NULL)
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    성공 · 바뀐 행 1
    UPDATE product SET price = -100 WHERE product_id = 1
    에러: CHECK constraint failed: price > 0
@@ -78,14 +85,17 @@ CREATE TABLE product (
 
 -- 6. 타입 — 선언한 타입과 다른 값
    INSERT INTO product (product_id, sku, name, price) VALUES (8, 'A-800', '클립', '1500')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    성공 · 바뀐 행 1
    INSERT INTO product (product_id, sku, name, price) VALUES (9, 'A-900', '핀', '천원')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    성공 · 바뀐 행 1
    SELECT product_id, price, typeof(price) FROM product WHERE product_id IN (8, 9)
    8 | 1500 | integer
    9 | 천원 | text
 
 -- 7. 타입 — STRICT 표에서는 막는다
+>> CREATE TABLE product_strict (product_id INTEGER PRIMARY KEY, price INTEGER) STRICT
    INSERT INTO product_strict VALUES (1, '1500')
    성공 · 바뀐 행 1
    INSERT INTO product_strict VALUES (2, '천원')
