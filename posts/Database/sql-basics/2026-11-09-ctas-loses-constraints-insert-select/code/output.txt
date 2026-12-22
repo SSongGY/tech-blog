@@ -101,6 +101,7 @@
   IntegrityError: CHECK constraint failed: price >= 0
 
   sql> INSERT INTO product(product_id, name, price, sku) VALUES (12, 'same sku', 10, 'A-01')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   IntegrityError: UNIQUE constraint failed: product.sku
 
   -- 대상: product_copy
@@ -114,6 +115,7 @@
   (바뀐 행 수: 1)
 
   sql> INSERT INTO product_copy(product_id, name, price, sku) VALUES (12, 'same sku', 10, 'A-01')
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   (바뀐 행 수: 1)
 
   -- price 를 빼고 넣으면 기본값이 들어가는가
@@ -194,18 +196,22 @@
 
 == 6) 인덱스가 없으니 실행계획이 바뀐다 ==
   sql> SELECT name FROM product WHERE price > 2500
+>> EXPLAIN QUERY PLAN SELECT name FROM product WHERE price > 2500
   QUERY PLAN
   `--SEARCH product USING INDEX ix_product_price (price>?)
 
   sql> SELECT name FROM product_copy WHERE price > 2500
+>> EXPLAIN QUERY PLAN SELECT name FROM product_copy WHERE price > 2500
   QUERY PLAN
   `--SCAN product_copy
 
   sql> SELECT name FROM product WHERE product_id = 3
+>> EXPLAIN QUERY PLAN SELECT name FROM product WHERE product_id = 3
   QUERY PLAN
   `--SEARCH product USING INTEGER PRIMARY KEY (rowid=?)
 
   sql> SELECT name FROM product_copy WHERE product_id = 3
+>> EXPLAIN QUERY PLAN SELECT name FROM product_copy WHERE product_id = 3
   QUERY PLAN
   `--SCAN product_copy
 

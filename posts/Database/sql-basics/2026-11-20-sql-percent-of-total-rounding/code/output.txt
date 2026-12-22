@@ -406,6 +406,15 @@
     (None, 'null', None)
 
 [8-1] 실행계획 — 스칼라 부질의
+>> EXPLAIN QUERY PLAN
+>>     SELECT category, amount,
+>>            ROUND(amount * 100.0 / (SELECT SUM(amount) FROM sale), 2) AS pct
+>>     FROM (
+>>     SELECT category, SUM(amount) AS amount
+>>     FROM sale
+>>     GROUP BY category
+>> )
+>>     ORDER BY category
     QUERY PLAN
     |--CO-ROUTINE (subquery-2)
     |  |--SCAN sale
@@ -416,6 +425,16 @@
     `--USE TEMP B-TREE FOR ORDER BY
 
 [8-2] 실행계획 — CROSS JOIN
+>> EXPLAIN QUERY PLAN
+>>     SELECT c.category, c.amount,
+>>            ROUND(c.amount * 100.0 / t.total, 2) AS pct
+>>     FROM (
+>>     SELECT category, SUM(amount) AS amount
+>>     FROM sale
+>>     GROUP BY category
+>> ) AS c
+>>     CROSS JOIN (SELECT SUM(amount) AS total FROM sale) AS t
+>>     ORDER BY c.category
     QUERY PLAN
     |--CO-ROUTINE c
     |  |--SCAN sale
@@ -427,6 +446,12 @@
     `--USE TEMP B-TREE FOR ORDER BY
 
 [8-3] 실행계획 — SUM(SUM(amount)) OVER ()
+>> EXPLAIN QUERY PLAN
+>> SELECT category, SUM(amount) AS amount,
+>>        ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 2) AS pct
+>> FROM sale
+>> GROUP BY category
+>> ORDER BY category
     QUERY PLAN
     |--CO-ROUTINE (subquery-2)
     |  |--SCAN sale

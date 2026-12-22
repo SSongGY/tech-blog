@@ -122,9 +122,11 @@ VES는 EX 위에 효율을 얹을 뿐이므로 EX의 거짓 양성을 그대로 
 
 ```text
 gold:
+>> EXPLAIN QUERY PLAN SELECT sum(amount) FROM sales WHERE sold_on >= '2026-01-01' AND sold_on < '2026-02-01'
 QUERY PLAN
 `--SEARCH sales USING INDEX ix_sales_sold_on (sold_on>? AND sold_on<?)
 pred:
+>> EXPLAIN QUERY PLAN SELECT sum(amount) FROM sales WHERE strftime('%Y-%m', sold_on) = '2026-01'
 QUERY PLAN
 `--SCAN sales
 ```

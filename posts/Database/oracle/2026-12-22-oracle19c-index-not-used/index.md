@@ -71,6 +71,8 @@ B-Tree 인덱스가 쓸모를 잃는 조건 자체는 엔진과 무관하다. **
 Oracle에만 나타난 계획이 하나 있다.
 
 ```text
+>> EXPLAIN PLAN FOR SELECT user_id FROM app_user WHERE status = 'locked' AND created_at >= DATE '2025-07-29';
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
 | Id  | Operation	       | Name			       |
 ----------------------------------------------------------------
 |   0 | SELECT STATEMENT       |			       |

@@ -208,6 +208,12 @@
     (6, 'mina', 210)
 
 [7-1] 실행계획 — 창 함수
+>> EXPLAIN QUERY PLAN
+>> SELECT play_id, player, score FROM (
+>>     SELECT play_id, player, score, MAX(score) OVER (PARTITION BY player ORDER BY play_id
+>>                  ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_best
+>>     FROM play_log)
+>> WHERE prev_best IS NULL OR score > prev_best
   QUERY PLAN
   |--CO-ROUTINE (subquery-1)
   |  |--CO-ROUTINE (subquery-3)
@@ -216,6 +222,12 @@
   |  `--SCAN (subquery-3)
   `--SCAN (subquery-1)
 [7-2] 실행계획 — NOT EXISTS
+>> EXPLAIN QUERY PLAN
+>> SELECT p.play_id, p.player, p.score
+>> FROM play_log AS p
+>> WHERE NOT EXISTS (SELECT 1 FROM play_log AS e
+>>                   WHERE e.player = p.player AND e.play_id < p.play_id
+>>                     AND e.score >= p.score)
   QUERY PLAN
   |--SCAN p
   `--CORRELATED SCALAR SUBQUERY 1

@@ -65,6 +65,11 @@ SQLite 문서는 이 경우 "전체 결과는 NULL"이라고 못 박는다. 즉
 집계를 빼면 이 장치가 작동하지 않는다. 실제로 돌려 보면 그 차이가 바로 보인다.
 
 ```text
+SELECT region,
+       CASE WHEN quarter = 1 THEN amount END AS q1,
+       CASE WHEN quarter = 2 THEN amount END AS q2
+  FROM sale
+ WHERE region = '서울'
   region | q1   | q2
   -------+------+-----
     서울 |  120 | NULL
@@ -141,6 +146,13 @@ ORDER BY region, quarter
 건수를 세고 싶으면 `COUNT`를 쓴다. `COUNT`는 같은 자리에서 `0`을 낸다.
 
 ```text
+SELECT region,
+       COUNT(CASE WHEN quarter = 4 THEN amount END) AS q4_cnt,
+       SUM(CASE WHEN quarter = 4 THEN amount END)   AS q4_sum,
+       COALESCE(SUM(CASE WHEN quarter = 4 THEN amount END), 0) AS q4_zero
+  FROM sale
+ GROUP BY region
+ ORDER BY region
   region | q4_cnt | q4_sum | q4_zero
   -------+--------+--------+--------
     대구 |      0 |   NULL |       0
@@ -167,6 +179,17 @@ QUERY PLAN
 `SCAN sale`이 네 번 나온다. 분기 번호 목록을 만들어 교차 조인(CROSS JOIN, 두 표의 행을 모든 조합으로 짝짓는 조인)하면 한 번으로 준다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> WITH quarter_no(quarter) AS (VALUES (1), (2), (3), (4))
+>> SELECT w.region,
+>>        q.quarter,
+>>        CASE q.quarter WHEN 1 THEN w.q1 WHEN 2 THEN w.q2
+>>                       WHEN 3 THEN w.q3 ELSE w.q4 END AS amount
+>>   FROM sale_wide AS w
+>>   CROSS JOIN quarter_no AS q
+>>  WHERE CASE q.quarter WHEN 1 THEN w.q1 WHEN 2 THEN w.q2
+>>                       WHEN 3 THEN w.q3 ELSE w.q4 END IS NOT NULL
+>>  ORDER BY w.region, q.quarter
 QUERY PLAN
 |--CO-ROUTINE sale_wide
 |  |--SCAN sale

@@ -74,6 +74,10 @@ print("  ROLLBACK 뒤   :", list_objects(conn))
 
 ```text
 [4] DDL 과 DML 을 섞어 한 트랜잭션으로 묶은 뒤 ROLLBACK
+>> INSERT INTO price_log SELECT product_id, price FROM product
+>> UPDATE product SET price = price * 2
+>> SELECT type, name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name
+>> SELECT SUM(price) FROM product
   트랜잭션 안   : ['table:price_log', 'table:product'] (90000,)
   ROLLBACK 뒤   : ['table:product'] (45000,)
 
@@ -81,6 +85,7 @@ print("  ROLLBACK 뒤   :", list_objects(conn))
   COMMIT 뒤     : ['table:memo', 'table:product']
 
 [6] 다른 연결에서 보이는 시점 (파일 DB)
+>> SELECT name FROM sqlite_master WHERE name = 't'
   쓰는 쪽 COMMIT 전, 읽는 쪽 : []
   쓰는 쪽 COMMIT 후, 읽는 쪽 : [('t',)]
 ```

@@ -39,8 +39,12 @@
 status 분포: active=210,390, dormant=74,660, locked=14,950
 >> SELECT COUNT(DISTINCT channel) FROM app_event
 channel 서로 다른 값: 12개
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_status_created WHERE status = ? AND created_at >= ?
+>> -- 바인딩: ('locked', 1748649600)
 >> SELECT event_id FROM app_event INDEXED BY ix_event_status_created WHERE status = 'locked' AND created_at >= 1748649600
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_created_status WHERE status = ? AND created_at >= ?
+>> -- 바인딩: ('locked', 1748649600)
 >> SELECT event_id FROM app_event INDEXED BY ix_event_created_status WHERE status = 'locked' AND created_at >= 1748649600
 >> -- 위 문장을 5번 수행
 
@@ -52,8 +56,12 @@ channel 서로 다른 값: 12개
 >> SELECT COUNT(*) FROM app_event WHERE status = 'locked' AND created_at >= 1748649600
 >> SELECT COUNT(*) FROM app_event WHERE created_at >= 1748649600
   훑는 범위: (status, created_at) = 2,523행  /  (created_at, status) = 50,075행  → 19.8배
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE channel = ? AND status = ?
+>> -- 바인딩: ('ch03', 'locked')
 >> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE channel = 'ch03' AND status = 'locked'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = ? AND channel = ?
+>> -- 바인딩: ('locked', 'ch03')
 >> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = 'locked' AND channel = 'ch03'
 >> -- 위 문장을 5번 수행
 
@@ -65,8 +73,12 @@ channel 서로 다른 값: 12개
 >> SELECT COUNT(*) FROM app_event WHERE channel = 'ch03' AND status = 'locked'
 >> SELECT COUNT(*) FROM app_event WHERE channel = 'ch03'
   훑는 범위: 두 컬럼 모두 seek = 1,226행  /  선행 컬럼만 seek = 25,181행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = ?
+>> -- 바인딩: ('locked',)
 >> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = 'locked'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE channel = ?
+>> -- 바인딩: ('ch03',)
 >> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE channel = 'ch03'
 >> -- 위 문장을 5번 수행
 
@@ -75,8 +87,12 @@ channel 서로 다른 값: 12개
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (ANY(channel) AND status=?)
   [선행 컬럼만 (channel)]     6.16ms  결과 25,181행
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (channel=?)
+>> EXPLAIN QUERY PLAN SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_created WHERE status = ? ORDER BY created_at LIMIT 20
+>> -- 바인딩: ('locked',)
 >> SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_created WHERE status = 'locked' ORDER BY created_at LIMIT 20
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_amount WHERE status = ? ORDER BY created_at LIMIT 20
+>> -- 바인딩: ('locked',)
 >> SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_amount WHERE status = 'locked' ORDER BY created_at LIMIT 20
 >> -- 위 문장을 5번 수행
 
@@ -101,6 +117,8 @@ channel 서로 다른 값: 12개
 >> CREATE INDEX ix_event_channel_status ON app_event(channel, status)
 >> CREATE INDEX ix_event_status_amount ON app_event(status, amount)
 >> ANALYZE
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = ?
+>> -- 바인딩: ('locked',)
   ANALYZE=True  -> SEARCH app_event USING COVERING INDEX ix_event_channel_status (ANY(channel) AND status=?)
 >> CREATE TABLE app_event (
 >>     event_id   INTEGER PRIMARY KEY,
@@ -115,4 +133,6 @@ channel 서로 다른 값: 12개
 >> CREATE INDEX ix_event_created_status ON app_event(created_at, status)
 >> CREATE INDEX ix_event_channel_status ON app_event(channel, status)
 >> CREATE INDEX ix_event_status_amount ON app_event(status, amount)
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = ?
+>> -- 바인딩: ('locked',)
   ANALYZE=False -> SCAN app_event USING COVERING INDEX ix_event_channel_status

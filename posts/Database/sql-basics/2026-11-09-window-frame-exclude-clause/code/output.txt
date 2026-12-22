@@ -170,8 +170,10 @@ ORDER BY salary, emp_name
   라온     |    500 |  4 |   4 | 가온
 
 ### 7. 문법 — EXCLUDE 는 프레임 경계 뒤에만 온다
+>> SELECT COUNT(*) OVER (ORDER BY salary EXCLUDE TIES) FROM employee
   ORDER BY 뒤에 바로   실패   — ORDER BY salary EXCLUDE TIES
                     OperationalError: near "EXCLUDE": syntax error
+>> SELECT COUNT(*) OVER (ORDER BY salary EXCLUDE TIES ROWS UNBOUNDED PRECEDING) FROM employee
   경계 앞에            실패   — ORDER BY salary EXCLUDE TIES ROWS UNBOUNDED PRECEDING
                     OperationalError: near "EXCLUDE": syntax error
 >> SELECT COUNT(*) OVER (ORDER BY salary ROWS UNBOUNDED PRECEDING EXCLUDE TIES) FROM employee
@@ -179,12 +181,14 @@ ORDER BY salary, emp_name
 
 ### 8. 실행계획 — EXCLUDE 유무
 -- EXCLUDE 없음
+>> EXPLAIN QUERY PLAN SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM employee
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN employee
 |  `--USE TEMP B-TREE FOR ORDER BY
 `--SCAN (subquery-2)
 -- EXCLUDE CURRENT ROW
+>> EXPLAIN QUERY PLAN SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN employee

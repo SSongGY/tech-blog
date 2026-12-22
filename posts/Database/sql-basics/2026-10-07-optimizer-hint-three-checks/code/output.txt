@@ -103,6 +103,8 @@
 >> SELECT COUNT(*) FROM orders WHERE customer_id = 42
    실제 분포: status = 'DONE' 99,000행, customer_id = 42 1,000행
 -- 1-a 낡은 통계로 고른 계획  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -113,6 +115,8 @@
    시간 중앙값 = 4.76 ms
 
 -- 1-b 힌트로 customer_id 인덱스를 강제  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_customer_id WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_customer_id WHERE status = 'DONE' AND customer_id = 42
@@ -129,6 +133,8 @@
    orders | ix_orders_status      | 100000 9091
    product | ix_product_code       | 4 1
 -- 1-c ANALYZE 뒤 힌트 없이  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -148,6 +154,8 @@
 >> SELECT COUNT(*) FROM orders WHERE customer_id = 42
    실제 분포: status = 'S041' 100행, customer_id = 42 1,000행
 -- 2-a 지금 데이터에서 옵티마이저가 고른 계획  (status = 'S041')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'S041'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'S041' AND customer_id = 42
@@ -159,6 +167,8 @@
    시간 중앙값 = 0.02 ms
 
 -- 2-b 같은 계획을 힌트로 못 박음  (status = 'S041')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'S041'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = 'S041' AND customer_id = 42
@@ -177,6 +187,8 @@
 >> SELECT COUNT(*) FROM orders WHERE customer_id = 42
    실제 분포: status = 'DONE' 99,000행, customer_id = 42 1,000행
 -- 2-c 힌트 없는 질의 — 새 통계로 계획을 바꿨다  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -186,6 +198,8 @@
    시간 중앙값 = 0.21 ms
 
 -- 2-d 못 박아 둔 힌트 — 그대로 status 인덱스  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = 'DONE' AND customer_id = 42
@@ -198,6 +212,8 @@
 == 확인 3. 스키마가 바뀌어도 사는가 — INDEXED BY 는 요구이지 권고가 아니다
    (질의에서 status 조건이 빠졌다. 힌트는 그대로 status 인덱스를 가리킨다)
 -- 3-a 힌트 없이  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM orders WHERE customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING COVERING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*) FROM orders WHERE customer_id = 42
@@ -208,6 +224,8 @@
    시간 중앙값 = 0.02 ms
 
 -- 3-b 조건이 못 쓰는 인덱스를 힌트로 지정  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM orders INDEXED BY ix_orders_status WHERE customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SCAN orders USING INDEX ix_orders_status
 >> SELECT COUNT(*) FROM orders INDEXED BY ix_orders_status WHERE customer_id = 42
@@ -221,6 +239,8 @@
 >> CREATE INDEX ix_orders_done_customer ON orders (customer_id) WHERE status = 'DONE'
 >> ANALYZE
 -- 3-c 부분 인덱스 힌트, 조건 값 'DONE' 을 글자로 적음  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_done_customer WHERE status = 'DONE' AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_done_customer (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_done_customer WHERE status = 'DONE' AND customer_id = 42
@@ -231,9 +251,13 @@
    시간 중앙값 = 0.18 ms
 
 -- 3-d 같은 힌트, 조건 값 'S041' 을 글자로 적음  (status = 'S041')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_done_customer WHERE status = 'S041' AND customer_id = 42
+>> -- 바인딩: {'status': 'S041'}
    -> OperationalError: no query solution
 
 -- 3-d' 같은 힌트, 조건 값을 바인딩 변수로 넘김 (값은 'DONE')  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_done_customer WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    -> OperationalError: no query solution
 
    (운영자가 status 인덱스를 새 이름으로 다시 만들었다. ANALYZE 는 돌리지 않았다)
@@ -245,6 +269,8 @@
    orders | ix_orders_customer_id | 100000 1000
    product | ix_product_code       | 4 1
 -- 3-e 힌트 없는 질의 — 통계 없는 새 인덱스를 골랐다  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status_v2 (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -254,6 +280,8 @@
    시간 중앙값 = 4.57 ms
 
 -- 3-f 옛 이름을 적은 힌트 — 질의 자체가 실패한다  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    -> OperationalError: no such index: ix_orders_status
 
 >> ANALYZE
@@ -263,6 +291,8 @@
    orders | ix_orders_status_v2   | 100000 9091
    product | ix_product_code       | 4 1
 -- 3-g ANALYZE 뒤 힌트 없는 질의  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -272,6 +302,8 @@
    시간 중앙값 = 0.20 ms
 
 -- 3-h NOT INDEXED — 인덱스를 전부 막는다  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders NOT INDEXED WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SCAN orders
 >> SELECT COUNT(*), SUM(amount) FROM orders NOT INDEXED WHERE status = 'DONE' AND customer_id = 42
@@ -284,24 +316,29 @@
 == 덤. 단항 + 는 인덱스만 막는 것이 아니다 — 타입 친화도도 벗긴다
 -- 4-a code = 5 (TEXT 컬럼에 숫자 리터럴)
    SELECT sku, code FROM product WHERE code = 5
+>> EXPLAIN QUERY PLAN SELECT sku, code FROM product WHERE code = 5
    QUERY PLAN
    `--SEARCH product USING COVERING INDEX ix_product_code (code=?)
    결과 1행: [(1, '5')]
 
 -- 4-b +code = 5 (인덱스를 막으려고 + 를 붙였다)
    SELECT sku, code FROM product WHERE +code = 5
+>> EXPLAIN QUERY PLAN SELECT sku, code FROM product WHERE +code = 5
    QUERY PLAN
    `--SCAN product USING COVERING INDEX ix_product_code
    결과 0행: []
 
 -- 4-c +code = '5' (문자열 리터럴이면 같은 결과)
    SELECT sku, code FROM product WHERE +code = '5'
+>> EXPLAIN QUERY PLAN SELECT sku, code FROM product WHERE +code = '5'
    QUERY PLAN
    `--SCAN product USING COVERING INDEX ix_product_code
    결과 1행: [(1, '5')]
 
 == 덤. likelihood() — 확률을 알려주는 힌트는 인덱스가 없어져도 질의를 깨뜨리지 않는다
 -- 5-a 힌트 없이 (통계: customer_id 1,000행, status 9,091행)  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -311,6 +348,8 @@
    시간 중앙값 = 0.21 ms
 
 -- 5-b customer_id = 42 가 90% 참이라고 알려줌  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND likelihood(customer_id = 42, 0.9)
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status_v2 (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND likelihood(customer_id = 42, 0.9)
@@ -322,6 +361,8 @@
 
 >> DROP INDEX ix_orders_status_v2
 -- 5-c status 인덱스를 지운 뒤 같은 질의 — 계획만 바뀌고 실패하지 않는다  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND likelihood(customer_id = 42, 0.9)
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SCAN orders
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND likelihood(customer_id = 42, 0.9)

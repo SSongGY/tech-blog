@@ -90,12 +90,24 @@ SQLite 문서는 검색 CASE를 이렇게 정한다. `WHEN`을 **왼쪽부터** 
 
 ```text
 [1-A 검색 CASE — 위에서부터 첫 번째로 맞는 WHEN]
+>> SELECT id, amount,
+>>        CASE WHEN amount >= 100 THEN '대형'
+>>             WHEN amount >= 50  THEN '중형'
+>>             ELSE '소형'
+>>        END AS size_grade
+>> FROM sale ORDER BY id
   id | amount | size_grade
   (1, 120, '대형')
   (8, 150, '대형')
   (9, None, '소형')
 
 [1-B WHEN 순서를 뒤집으면]
+>> SELECT id, amount,
+>>        CASE WHEN amount >= 50  THEN '중형'
+>>             WHEN amount >= 100 THEN '대형'
+>>             ELSE '소형'
+>>        END AS size_grade
+>> FROM sale ORDER BY id
   id | amount | size_grade
   (1, 120, '중형')
   (8, 150, '중형')
@@ -113,11 +125,17 @@ SQLite 문서는 검색 CASE를 이렇게 정한다. `WHEN`을 **왼쪽부터** 
 
 ```text
 [2-A 단순 CASE 로 NULL 을 찾으면]
+>> SELECT id, amount,
+>>        CASE amount WHEN NULL THEN '미확정' ELSE '확정' END AS state
+>> FROM sale WHERE id IN (8, 9) ORDER BY id
   id | amount | state
   (8, 150, '확정')
   (9, None, '확정')
 
 [2-B 검색 CASE 에 IS NULL]
+>> SELECT id, amount,
+>>        CASE WHEN amount IS NULL THEN '미확정' ELSE '확정' END AS state
+>> FROM sale WHERE id IN (8, 9) ORDER BY id
   id | amount | state
   (8, 150, '확정')
   (9, None, '미확정')
@@ -130,18 +148,34 @@ SQLite 문서는 검색 CASE를 이렇게 정한다. `WHEN`을 **왼쪽부터** 
 
 ```text
 [3-B CASE 피벗 — ELSE 없음]
+>> SELECT sale_month,
+>>        SUM(CASE WHEN branch = '서울' THEN amount END) AS seoul,
+>>        SUM(CASE WHEN branch = '부산' THEN amount END) AS busan,
+>>        SUM(CASE WHEN branch = '대구' THEN amount END) AS daegu
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul | busan | daegu
   ('2026-01', 200, 40, 55)
   ('2026-02', 95, None, 30)
   ('2026-03', 60, 150, None)
 
 [3-C CASE 피벗 — ELSE 0]
+>> SELECT sale_month,
+>>        SUM(CASE WHEN branch = '서울' THEN amount ELSE 0 END) AS seoul,
+>>        SUM(CASE WHEN branch = '부산' THEN amount ELSE 0 END) AS busan,
+>>        SUM(CASE WHEN branch = '대구' THEN amount ELSE 0 END) AS daegu
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul | busan | daegu
   ('2026-01', 200, 40, 55)
   ('2026-02', 95, 0, 30)
   ('2026-03', 60, 150, 0)
 
 [3-D CASE 피벗의 실행계획]
+>> EXPLAIN QUERY PLAN
+>> SELECT sale_month,
+>>        SUM(CASE WHEN branch = '서울' THEN amount END) AS seoul,
+>>        SUM(CASE WHEN branch = '부산' THEN amount END) AS busan,
+>>        SUM(CASE WHEN branch = '대구' THEN amount END) AS daegu
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   QUERY PLAN
   |--SCAN sale
   `--USE TEMP B-TREE FOR GROUP BY
@@ -158,12 +192,18 @@ NULL이어서** 비었다. 3-C처럼 `ELSE 0`을 붙이면 두 칸이 모두 0�
 
 ```text
 [4-A COUNT(CASE ... THEN 1 END)]
+>> SELECT sale_month,
+>>        COUNT(CASE WHEN branch = '서울' THEN 1 END) AS seoul_cnt
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul_cnt
   ('2026-01', 2)
   ('2026-02', 1)
   ('2026-03', 1)
 
 [4-B COUNT(CASE ... THEN 1 ELSE 0 END)]
+>> SELECT sale_month,
+>>        COUNT(CASE WHEN branch = '서울' THEN 1 ELSE 0 END) AS seoul_cnt
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   sale_month | seoul_cnt
   ('2026-01', 4)
   ('2026-02', 2)

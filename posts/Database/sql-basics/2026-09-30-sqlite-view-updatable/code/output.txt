@@ -118,6 +118,7 @@
 >>     INSERT INTO member (member_id, name, phone, active)
 >>     VALUES (NEW.member_id, NEW.member_name, NEW.phone, 0);
 >> END
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    [성공] UPDATE v_active_member SET phone = '010-2222' WHERE member_id = 2
           → rowcount = 0
    [실패] UPDATE v_active_member SET member_name = '이둘' WHERE member_id = 2
@@ -127,6 +128,7 @@
    2 | 이두리 | 010-2222
 
 -- 5. 트리거가 넣은 행이 뷰 조건에 안 맞으면 — 넣었는데 뷰에 안 보인다
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
    [성공] INSERT INTO v_active_member VALUES (4, '최네모', NULL)
           → rowcount = 0
    SELECT * FROM v_active_member
@@ -144,9 +146,11 @@
           → OperationalError: near "WITH": syntax error
 
 -- 6. 뷰를 조회해도 원본 표의 인덱스를 쓴다
+>> EXPLAIN QUERY PLAN SELECT * FROM v_active_member WHERE member_id = 3
    QUERY PLAN
    `--SEARCH member USING INTEGER PRIMARY KEY (rowid=?)
 
+>> EXPLAIN QUERY PLAN SELECT * FROM v_member_total WHERE member_id = 3
    QUERY PLAN
    |--CO-ROUTINE v_member_total
    |  |--SEARCH m USING INTEGER PRIMARY KEY (rowid=?)

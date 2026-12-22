@@ -99,6 +99,7 @@ topic_id: bas-010
 
 ```text
 [2-A sale 만 GROUP BY]
+  SELECT t.name, s.sold_on, SUM(s.amount) FROM sale AS s INNER JOIN store AS t ON t.id = s.store_id GROUP BY t.id, s.sold_on ORDER BY t.id, s.sold_on
   ('강남점', '2026-09-01', 150)
   ('강남점', '2026-09-02', 80)
   ('강남점', '2026-09-03', 60)
@@ -108,6 +109,7 @@ topic_id: bas-010
   -> 6행
 
 [2-C 매장 CROSS JOIN 달력 LEFT JOIN sale]
+  WITH RECURSIVE calendar(day) AS ( SELECT '2026-09-01' UNION ALL SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-09-05' ) SELECT t.name, c.day, COALESCE(SUM(s.amount), 0) FROM store AS t CROSS JOIN calendar AS c LEFT JOIN sale AS s ON s.store_id = t.id AND s.sold_on = c.day GROUP BY t.id, c.day ORDER BY t.id, c.day
   ('강남점', '2026-09-01', 150)
   ('강남점', '2026-09-02', 80)
   ('강남점', '2026-09-03', 60)
@@ -127,6 +129,7 @@ topic_id: bas-010
 
 ```text
 [2-B 달력 LEFT JOIN sale (매장 구분 없이)]
+  WITH RECURSIVE calendar(day) AS ( SELECT '2026-09-01' UNION ALL SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-09-05' ) SELECT c.day, s.store_id, COALESCE(SUM(s.amount), 0) FROM calendar AS c LEFT JOIN sale AS s ON s.sold_on = c.day GROUP BY c.day, s.store_id ORDER BY c.day, s.store_id
   ('2026-09-01', 1, 150)
   ('2026-09-01', 2, 50)
   ('2026-09-02', 1, 80)
@@ -144,11 +147,13 @@ topic_id: bas-010
 
 ```text
 [3-A 조인 조건 있음]
+  SELECT t.name, SUM(s.amount) FROM store AS t, sale AS s WHERE s.store_id = t.id GROUP BY t.id ORDER BY t.id
   ('강남점', 380)
   ('판교점', 120)
   -> 2행
 
 [3-B 조인 조건 빠짐]
+  SELECT t.name, SUM(s.amount) FROM store AS t, sale AS s GROUP BY t.id ORDER BY t.id
   ('강남점', 500)
   ('판교점', 500)
   -> 2행
@@ -162,6 +167,7 @@ topic_id: bas-010
 
 ```text
 [4-A INNER JOIN]
+  SELECT e.name, m.name AS manager FROM employee AS e INNER JOIN employee AS m ON m.id = e.manager_id ORDER BY e.id
   ('오민재', '한지우')
   ('윤서아', '오민재')
   ('장하준', '오민재')
@@ -169,6 +175,7 @@ topic_id: bas-010
   -> 4행
 
 [4-B LEFT JOIN]
+  SELECT e.name, m.name AS manager FROM employee AS e LEFT JOIN employee AS m ON m.id = e.manager_id ORDER BY e.id
   ('한지우', None)
   ('오민재', '한지우')
   ('윤서아', '오민재')
@@ -177,6 +184,7 @@ topic_id: bas-010
   -> 5행
 
 [4-C 상사보다 급여가 많은 직원]
+  SELECT e.name, e.salary, m.name, m.salary FROM employee AS e INNER JOIN employee AS m ON m.id = e.manager_id WHERE e.salary > m.salary
   ('윤서아', 750, '오민재', 700)
   -> 1행
 ```
@@ -191,6 +199,7 @@ topic_id: bas-010
 
 ```text
 [5-B a.id <> b.id]
+  SELECT a.name, b.name FROM employee AS a INNER JOIN employee AS b ON b.dept = a.dept AND a.id <> b.id WHERE a.dept = '개발' ORDER BY a.id, b.id
   ('오민재', '윤서아')
   ('오민재', '장하준')
   ('윤서아', '오민재')
@@ -200,6 +209,7 @@ topic_id: bas-010
   -> 6행
 
 [5-C a.id < b.id]
+  SELECT a.name, b.name FROM employee AS a INNER JOIN employee AS b ON b.dept = a.dept AND a.id < b.id WHERE a.dept = '개발' ORDER BY a.id, b.id
   ('오민재', '윤서아')
   ('오민재', '장하준')
   ('윤서아', '장하준')
@@ -215,11 +225,13 @@ topic_id: bas-010
 
 ```text
 [6-A store INNER JOIN sale]
+  SELECT s.id, t.name FROM store AS t INNER JOIN sale AS s ON s.store_id = t.id
   QUERY PLAN
   |--SCAN s
   `--SEARCH t USING INTEGER PRIMARY KEY (rowid=?)
 
 [6-B store CROSS JOIN sale]
+  SELECT s.id, t.name FROM store AS t CROSS JOIN sale AS s WHERE s.store_id = t.id
   QUERY PLAN
   |--SCAN t
   |--BLOOM FILTER ON s (store_id=?)

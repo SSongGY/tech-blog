@@ -112,12 +112,23 @@ SELECT manager_id FROM employee ORDER BY manager_id NULLS LAST LIMIT 6;
 ### PRIMARY KEY를 걸었는데 NULL이 들어간다
 
 ```text
+>> INSERT INTO member VALUES (2, NULL)
+>> INSERT INTO member VALUES (3, NULL)
+>> SELECT count(*) FROM member
 UNIQUE 컬럼에 NULL 세 번 삽입 : 3 행
+>> INSERT INTO member VALUES (10, 'a@b.c')
+>> INSERT INTO member VALUES (11, 'a@b.c')
 같은 값 두 번 삽입              : IntegrityError: UNIQUE constraint failed: member.email
 
+>> INSERT INTO t1 VALUES (NULL, 'x')
+>> INSERT INTO t1 VALUES (NULL, 'y')
+>> SELECT count(*) FROM t1
 PK 가 TEXT · 일반 rowid 표 : NULL 두 번 통과 (2행)
+>> INSERT INTO t2 VALUES (NULL, 'x')
 PK 가 TEXT · WITHOUT ROWID : NOT NULL constraint failed: t2.code
+>> INSERT INTO t3 VALUES (NULL, 'x')
 PK 가 TEXT · STRICT        : NOT NULL constraint failed: t3.code
+>> INSERT INTO t4 VALUES (NULL, 'x')
 PK 가 TEXT · NOT NULL 명시 : NOT NULL constraint failed: t4.code
 ```
 

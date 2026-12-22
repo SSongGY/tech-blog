@@ -83,19 +83,23 @@
 
 -- 8. 두 방식의 실행 계획
    OFFSET
+>> EXPLAIN QUERY PLAN SELECT id, title FROM article ORDER BY id LIMIT 10 OFFSET 100000
    QUERY PLAN
    `--SCAN article
    키셋
+>> EXPLAIN QUERY PLAN SELECT id, title FROM article WHERE id > 100000 ORDER BY id LIMIT 10
    QUERY PLAN
    `--SEARCH article USING INTEGER PRIMARY KEY (rowid>?)
 
 -- 9. ORDER BY 없는 LIMIT 은 어느 행이 나올지 정해져 있지 않다
 >> SELECT id FROM article LIMIT 3
    인덱스 없음       결과 [1, 2, 3]
+>> EXPLAIN QUERY PLAN SELECT id FROM article LIMIT 3
    QUERY PLAN
    `--SCAN article
 >> CREATE INDEX ix_article_view_count ON article (view_count)
 >> SELECT id FROM article LIMIT 3
    인덱스 생성 후     결과 [1000, 2000, 3000]
+>> EXPLAIN QUERY PLAN SELECT id FROM article LIMIT 3
    QUERY PLAN
    `--SCAN article USING COVERING INDEX ix_article_view_count

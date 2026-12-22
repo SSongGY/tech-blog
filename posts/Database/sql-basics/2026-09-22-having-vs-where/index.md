@@ -80,12 +80,20 @@ topic_id: bas-007
 ### 같은 조건을 어디에 두느냐로 숫자가 갈린다
 
 ```text
-WHERE channel = '온라인' → GROUP BY region
+SELECT region, COUNT(*) AS cnt, SUM(amount) AS total
+FROM sale
+WHERE channel = '온라인'
+GROUP BY region
+ORDER BY region
    ('대구', 2, 300)
    ('부산', 1, 150)
    ('서울', 2, 320)
 
-GROUP BY region → HAVING COUNT(*) >= 2
+SELECT region, COUNT(*) AS cnt, SUM(amount) AS total
+FROM sale
+GROUP BY region
+HAVING COUNT(*) >= 2
+ORDER BY region
    ('대구', 2, 300)
    ('부산', 2, 240)
    ('서울', 3, 400)
@@ -121,7 +129,11 @@ SELECT COUNT(*), SUM(amount) FROM sale HAVING SUM(amount) > 100000
 ### 그룹 안에서 값이 갈리는 컬럼을 HAVING에 쓰면
 
 ```text
-GROUP BY region → HAVING channel = '온라인'
+SELECT region, COUNT(*) AS cnt, GROUP_CONCAT(channel) AS channels
+FROM sale
+GROUP BY region
+HAVING channel = '온라인'
+ORDER BY region
    ('대구', 2, '온라인,온라인')
    ('부산', 2, '온라인,오프라인')
    ('서울', 3, '온라인,오프라인,온라인')

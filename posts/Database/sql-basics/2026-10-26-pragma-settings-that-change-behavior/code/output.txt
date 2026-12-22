@@ -151,6 +151,7 @@
   PRAGMA foreign_key_list(book);
     (0, 0, 'author', 'author_id', 'author_id', 'NO ACTION', 'NO ACTION', 'NONE')
   같은 값을 SELECT 로도 읽는다 — pragma_ 접두 함수
+>> SELECT name FROM pragma_table_info('book') WHERE notnull = 1
     WHERE notnull = 1          -> OperationalError: near "notnull": syntax error
 >> SELECT name, type FROM pragma_table_info('book') WHERE "notnull" = 1
     WHERE "notnull" = 1        -> [('title', 'TEXT')]

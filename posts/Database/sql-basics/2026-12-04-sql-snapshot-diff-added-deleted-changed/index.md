@@ -94,6 +94,18 @@ FULL OUTER JOIN이 없는 3.39 미만에서는 `LEFT JOIN`으로 삭제·변경�
     (6, 'added')
 
 [2] 같은 질의를 <> 로 쓰면
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  <> c.name
+>>              OR p.price <> c.price
+>>              OR p.stock <> c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
     ('product_id', 'diff_state')
     (1, 'same')
     (2, 'changed')
@@ -141,6 +153,72 @@ NULL이고, `CASE`는 NULL을 참으로 보지 않으므로 `ELSE 'same'`으로 
 ```text
 [8-4] VDBE 명령 수 — 어제 N 행, 5% 변경·5% 삭제·5% 추가 (시드 고정)
            N     FULL JOIN        EXCEPT      EXCEPT+키    LEFT+UNION  같음
+```
+
+```text
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
+>> WITH diff_key AS (
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>>     )
+>>     UNION
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>>     )
+>> )
+>> SELECT k.product_id,
+>>        CASE
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_prev AS p
+>>                             WHERE p.product_id = k.product_id) THEN 'added'
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_curr AS c
+>>                             WHERE c.product_id = k.product_id) THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM diff_key AS k
+>> ORDER BY 1
+>> SELECT p.product_id,
+>>        CASE
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> LEFT JOIN product_curr AS c ON c.product_id = p.product_id
+>> UNION ALL
+>> SELECT c.product_id, 'added'
+>> FROM product_curr AS c
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM product_prev AS p WHERE p.product_id = c.product_id
+>> )
+>> ORDER BY 1
        1,000        41,169        77,921        32,555        38,899  True
       10,000       411,939     5,210,432       326,475       389,403  True
      100,000     4,121,715   496,350,827     3,265,802     3,897,283  True
@@ -150,6 +228,22 @@ EXCEPT 방식만 행이 10배 늘 때 명령 수가 약 95배 늘었다. 실행�
 
 ```text
 [8-2] 실행계획 — EXCEPT 두 방향 (끝부분)
+>> EXPLAIN QUERY PLAN
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
     |--SCAN n
     |--SCAN o LEFT-JOIN
     |--RIGHT-JOIN old_side

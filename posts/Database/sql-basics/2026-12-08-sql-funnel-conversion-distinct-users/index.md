@@ -73,12 +73,16 @@ NULL을 건너뛰므로, "그 단계 행에서만 값을 꺼내 집계한다"는
 
 ```text
 [1] 단계별 COUNT(*) — 이벤트 수
+>> SELECT step, COUNT(*) AS events FROM event GROUP BY step ORDER BY CASE step WHEN 'view' THEN 1 WHEN 'cart' THEN 2 ELSE 3 END
     ('step', 'events')
     ('view', 9)
     ('cart', 5)
     ('purchase', 5)
 
 [2] 단계별 COUNT(DISTINCT user_id) — 그 단계를 한 번이라도 한 사람 수
+>> SELECT step, COUNT(DISTINCT user_id) AS users,
+>>        group_concat(DISTINCT user_id) AS who
+>> FROM event GROUP BY step ORDER BY CASE step WHEN 'view' THEN 1 WHEN 'cart' THEN 2 ELSE 3 END
     ('step', 'users', 'who')
     ('view', 7, '1,2,3,4,6,7,8')
     ('cart', 5, '1,2,4,6,7')
@@ -89,6 +93,15 @@ NULL을 건너뛰므로, "그 단계 행에서만 값을 꺼내 집계한다"는
 
 ```text
 [3] 사용자별 단계마다 첫 시각 (MIN(CASE ...))
+>>     WITH user_first AS (
+>>         SELECT user_id,
+>>                MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>                MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>                MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>         FROM event
+>>         GROUP BY user_id
+>>     )
+>> SELECT * FROM user_first ORDER BY user_id
     ('user_id', 'first_view', 'first_cart', 'first_purchase')
     (1, '2026-12-01 09:00', '2026-12-01 09:05', '2026-12-01 09:10')
     (2, '2026-12-01 10:00', '2026-12-01 10:03', None)
@@ -104,10 +117,54 @@ NULL을 건너뛰므로, "그 단계 행에서만 값을 꺼내 집계한다"는
 
 ```text
 [4] 순서를 지킨 퍼널 — 앞 단계 첫 시각보다 뒤에 일어난 것만
+>> WITH user_first AS (
+>>     SELECT user_id,
+>>            MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>            MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>            MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>     FROM event
+>>     GROUP BY user_id
+>> )
+>>      , ordered AS (
+>>          SELECT user_id,
+>>                 first_view IS NOT NULL AS did_view,
+>>                 first_view IS NOT NULL AND first_cart > first_view AS did_cart,
+>>                 first_view IS NOT NULL AND first_cart > first_view
+>>                     AND first_purchase > first_cart AS did_purchase
+>>          FROM user_first
+>>      )
+>>      SELECT SUM(did_view) AS viewed, SUM(did_cart) AS carted,
+>>             SUM(did_purchase) AS purchased,
+>>             group_concat(CASE WHEN did_purchase THEN user_id END) AS purchased_who
+>>      FROM ordered
     ('viewed', 'carted', 'purchased', 'purchased_who')
     (7, 4, 2, '1,4')
+```
 
+```text
 [4-1] [2] 와 [4] 가 갈린 사람 — 무엇 때문에 빠졌나
+>> WITH user_first AS (
+>>     SELECT user_id,
+>>            MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>            MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>            MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>     FROM event
+>>     GROUP BY user_id
+>> )
+>>      SELECT user_id, first_view, first_cart, first_purchase,
+>>             CASE
+>>                 WHEN first_view IS NULL THEN '조회 기록 없음'
+>>                 WHEN first_cart IS NOT NULL AND first_cart < first_view
+>>                     THEN '장바구니가 조회보다 먼저'
+>>                 WHEN first_purchase IS NOT NULL AND first_cart IS NOT NULL
+>>                      AND first_purchase < first_cart THEN '구매가 장바구니보다 먼저'
+>>             END AS reason
+>>      FROM user_first
+>>      WHERE first_view IS NULL
+>>         OR (first_cart IS NOT NULL AND first_cart < first_view)
+>>         OR (first_purchase IS NOT NULL AND first_cart IS NOT NULL
+>>             AND first_purchase < first_cart)
+>>      ORDER BY user_id
     ('user_id', 'first_view', 'first_cart', 'first_purchase', 'reason')
     (5, None, None, '2026-12-01 13:00', '조회 기록 없음')
     (6, '2026-12-01 14:05', '2026-12-01 14:00', None, '장바구니가 조회보다 먼저')
@@ -120,6 +177,27 @@ NULL을 건너뛰므로, "그 단계 행에서만 값을 꺼내 집계한다"는
 
 ```text
 [5] 전환율 — 정수끼리 나누면 소수점이 버려진다
+>> WITH user_first AS (
+>>     SELECT user_id,
+>>            MIN(CASE WHEN step = 'view'     THEN occurred_at END) AS first_view,
+>>            MIN(CASE WHEN step = 'cart'     THEN occurred_at END) AS first_cart,
+>>            MIN(CASE WHEN step = 'purchase' THEN occurred_at END) AS first_purchase
+>>     FROM event
+>>     GROUP BY user_id
+>> )
+>>      , counted AS (
+>>          SELECT SUM(first_view IS NOT NULL) AS viewed,
+>>                 SUM(first_view IS NOT NULL AND first_cart > first_view) AS carted,
+>>                 SUM(first_view IS NOT NULL AND first_cart > first_view
+>>                     AND first_purchase > first_cart) AS purchased
+>>          FROM user_first
+>>      )
+>>      SELECT carted / viewed AS cart_rate_int,
+>>             carted * 1.0 / viewed AS cart_rate_real,
+>>             ROUND(100.0 * carted / viewed, 1) AS cart_pct,
+>>             ROUND(100.0 * purchased / carted, 1) AS purchase_pct_of_cart,
+>>             ROUND(100.0 * purchased / viewed, 1) AS purchase_pct_of_view
+>>      FROM counted
     ('cart_rate_int', 'cart_rate_real', 'cart_pct', 'purchase_pct_of_cart', 'purchase_pct_of_view')
     (0, 0.5714285714285714, 57.1, 50.0, 28.6)
 ```
@@ -135,6 +213,10 @@ NULL을 건너뛰므로, "그 단계 행에서만 값을 꺼내 집계한다"는
 
 ```text
 [6] 한 줄 피벗 — CASE 에 ELSE 0 을 붙이면 COUNT(DISTINCT) 가 0 도 값으로 센다
+>> SELECT COUNT(DISTINCT CASE WHEN step = 'cart' THEN user_id END) AS cart_null,
+>>        COUNT(DISTINCT CASE WHEN step = 'cart' THEN user_id ELSE 0 END) AS cart_else0,
+>>        COUNT(CASE WHEN step = 'cart' THEN user_id END) AS cart_no_distinct
+>> FROM event
     ('cart_null', 'cart_else0', 'cart_no_distinct')
     (5, 6, 5)
 ```
@@ -156,12 +238,14 @@ NULL을 건너뛰므로, "그 단계 행에서만 값을 꺼내 집계한다"는
 
 ```text
 [7-1] 실행계획 — 인덱스 없이 단계별 COUNT(DISTINCT)
+>> EXPLAIN QUERY PLAN SELECT step, COUNT(DISTINCT user_id) FROM event GROUP BY step
     QUERY PLAN
     |--SCAN event
     |--USE TEMP B-TREE FOR GROUP BY
     `--USE TEMP B-TREE FOR count(DISTINCT)
 
 [7-2] 실행계획 — (step, user_id) 인덱스를 만든 뒤
+>> CREATE INDEX ix_event_step_user_id ON event (step, user_id)
     QUERY PLAN
     `--SCAN event USING COVERING INDEX ix_event_step_user_id
 ```

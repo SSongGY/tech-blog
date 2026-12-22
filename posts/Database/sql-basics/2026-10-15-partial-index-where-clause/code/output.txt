@@ -67,6 +67,12 @@
 >> VACUUM
 >> PRAGMA page_count
 [인덱스 없음]  표만 있을 때 1508 페이지
+>> EXPLAIN QUERY PLAN
+>> SELECT id, customer_id, ordered_at
+>>   FROM order_tbl
+>>  WHERE status = 'pending'
+>>  ORDER BY ordered_at
+>>  LIMIT 20
 QUERY PLAN
 |--SCAN order_tbl
 `--USE TEMP B-TREE FOR ORDER BY
@@ -82,6 +88,12 @@ QUERY PLAN
 >> PRAGMA page_count
 [전체 인덱스]  CREATE INDEX idx_full ON order_tbl(status, ordered_at)
   2681 페이지 — 인덱스 몫 1173 페이지 (4692 KB)
+>> EXPLAIN QUERY PLAN
+>> SELECT id, customer_id, ordered_at
+>>   FROM order_tbl
+>>  WHERE status = 'pending'
+>>  ORDER BY ordered_at
+>>  LIMIT 20
 QUERY PLAN
 `--SEARCH order_tbl USING INDEX idx_full (status=?)
 >> SELECT id, customer_id, ordered_at
@@ -98,6 +110,12 @@ QUERY PLAN
 >> PRAGMA page_count
 [부분 인덱스]  CREATE INDEX idx_pending ON order_tbl(ordered_at) WHERE status = 'pending'
   1519 페이지 — 인덱스 몫 11 페이지 (44 KB)
+>> EXPLAIN QUERY PLAN
+>> SELECT id, customer_id, ordered_at
+>>   FROM order_tbl
+>>  WHERE status = 'pending'
+>>  ORDER BY ordered_at
+>>  LIMIT 20
 QUERY PLAN
 `--SCAN order_tbl USING INDEX idx_pending
 >> SELECT id, customer_id, ordered_at
@@ -120,33 +138,49 @@ QUERY PLAN
 ================================================================
 인덱스: CREATE INDEX idx_pending ON order_tbl(ordered_at) WHERE status = 'pending'
 
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'pending' ORDER BY ordered_at
 조건에 리터럴 'pending' 을 그대로 쓴다  →  쓴다
   SELECT id FROM order_tbl WHERE status = 'pending' ORDER BY ordered_at
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'pending' ORDER BY ordered_at
     SCAN order_tbl USING COVERING INDEX idx_pending
 
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = ? ORDER BY ordered_at
+>> -- 바인딩: ('pending',)
 같은 조건을 바인딩 파라미터로 넘긴다  →  쓴다
   SELECT id FROM order_tbl WHERE status = ? ORDER BY ordered_at
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = ? ORDER BY ordered_at
+>> -- 바인딩: ('pending',)
     SCAN order_tbl USING COVERING INDEX idx_pending
 
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'pending' AND amount > 50000
 AND 로 다른 조건이 더 붙는다  →  쓴다
   SELECT id FROM order_tbl WHERE status = 'pending' AND amount > 50000
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'pending' AND amount > 50000
     SCAN order_tbl USING INDEX idx_pending
 
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'pending' OR status = 'done'
 OR 로 다른 상태를 함께 찾는다  →  안 쓴다
   SELECT id FROM order_tbl WHERE status = 'pending' OR status = 'done'
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'pending' OR status = 'done'
     SCAN order_tbl
 
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status IN ('pending')
 IN 으로 하나만 적는다  →  안 쓴다
   SELECT id FROM order_tbl WHERE status IN ('pending')
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status IN ('pending')
     SCAN order_tbl
 
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'done' ORDER BY ordered_at
 색인 밖의 상태를 찾는다  →  안 쓴다
   SELECT id FROM order_tbl WHERE status = 'done' ORDER BY ordered_at
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl WHERE status = 'done' ORDER BY ordered_at
     SCAN order_tbl
     USE TEMP B-TREE FOR ORDER BY
 
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl ORDER BY ordered_at
 상태 조건이 아예 없다  →  안 쓴다
   SELECT id FROM order_tbl ORDER BY ordered_at
+>> EXPLAIN QUERY PLAN SELECT id FROM order_tbl ORDER BY ordered_at
     SCAN order_tbl
     USE TEMP B-TREE FOR ORDER BY
 

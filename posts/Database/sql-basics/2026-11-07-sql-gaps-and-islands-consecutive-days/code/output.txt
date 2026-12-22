@@ -289,6 +289,18 @@
 
 == 5) 행 번호 차이 방식의 실행계획 ==
   [인덱스 없음]
+>> EXPLAIN QUERY PLAN
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
   QUERY PLAN
   |--CO-ROUTINE numbered
   |  |--CO-ROUTINE (subquery-3)
@@ -300,6 +312,18 @@
   `--USE TEMP B-TREE FOR ORDER BY
 >> CREATE INDEX ix_attendance_user_id_attend_date ON attendance(user_id, attend_date)
   [(user_id, attend_date) 인덱스 뒤]
+>> EXPLAIN QUERY PLAN
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
   QUERY PLAN
   |--CO-ROUTINE numbered
   |  |--CO-ROUTINE (subquery-3)

@@ -146,18 +146,38 @@
 === 4. 실행계획 ===
 
 [4-A 스칼라 (비상관)]
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name, e.salary,
+>>        (SELECT AVG(salary) FROM employee WHERE tick()) AS company_avg
+>> FROM employee AS e
+>> ORDER BY e.id
   QUERY PLAN
   |--SCAN e
   `--SCALAR SUBQUERY 1
      `--SCAN employee
 
 [4-B 상관]
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name, e.dept_id, e.salary
+>> FROM employee AS e
+>> WHERE e.salary > (SELECT AVG(x.salary) FROM employee AS x
+>>                   WHERE tick() AND x.dept_id = e.dept_id)
+>> ORDER BY e.id
   QUERY PLAN
   |--SCAN e
   `--CORRELATED SCALAR SUBQUERY 1
      `--SCAN x
 
 [4-C 인라인 뷰]
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name, e.dept_id, e.salary, d.avg_salary
+>> FROM employee AS e
+>> INNER JOIN (SELECT dept_id, AVG(salary) AS avg_salary
+>>             FROM employee WHERE tick()
+>>             GROUP BY dept_id) AS d
+>>         ON d.dept_id = e.dept_id
+>> WHERE e.salary > d.avg_salary
+>> ORDER BY e.id
   QUERY PLAN
   |--CO-ROUTINE d
   |  |--SCAN employee
@@ -170,6 +190,12 @@
 >> CREATE INDEX ix_employee_dept_id ON employee(dept_id)
 
 [5-A 상관 (인덱스 있음)]
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name, e.dept_id, e.salary
+>> FROM employee AS e
+>> WHERE e.salary > (SELECT AVG(x.salary) FROM employee AS x
+>>                   WHERE tick() AND x.dept_id = e.dept_id)
+>> ORDER BY e.id
   QUERY PLAN
   |--SCAN e
   `--CORRELATED SCALAR SUBQUERY 1

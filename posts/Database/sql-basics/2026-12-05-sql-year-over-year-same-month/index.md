@@ -68,6 +68,14 @@ SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방
 
 ```text
 [1] LAG(amount, 12) — 2026 년 행만 보면
+>> SELECT * FROM (
+>>     SELECT sale_month,
+>>            amount,
+>>            LAG(sale_month, 12) OVER (ORDER BY sale_month) AS lag_month,
+>>            LAG(amount, 12)     OVER (ORDER BY sale_month) AS lag_amount
+>>     FROM month_total
+>>     ORDER BY sale_month
+>> ) WHERE sale_month >= '2026-01-01'
     ('sale_month', 'amount', 'lag_month', 'lag_amount')
     ('2026-01-01', 130, None, None)
     ('2026-02-01', 125, '2025-01-01', 120)
@@ -75,6 +83,16 @@ SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방
     ('2026-04-01', 155, '2025-04-01', 150)
 
 [2] date(월, '-1 year') 로 LEFT JOIN
+>> SELECT c.sale_month,
+>>        c.amount,
+>>        p.sale_month AS prev_month,
+>>        p.amount     AS prev_amount,
+>>        ROUND(100.0 * (c.amount - p.amount) / p.amount, 1) AS growth_pct
+>> FROM month_total AS c
+>> LEFT JOIN month_total AS p
+>>        ON p.sale_month = date(c.sale_month, '-1 year')
+>> WHERE c.sale_month >= '2026-01-01'
+>> ORDER BY c.sale_month
     ('sale_month', 'amount', 'prev_month', 'prev_amount', 'growth_pct')
     ('2026-01-01', 130, '2025-01-01', 120, 8.3)
     ('2026-02-01', 125, '2025-02-01', 110, 13.6)
@@ -88,6 +106,14 @@ SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방
 
 ```text
 [3] date 수정자 결과
+>> SELECT '2024-02-29 -1 year'        , date('2024-02-29', '-1 year')
+>> UNION ALL SELECT '2024-02-29 -1 year floor'  , date('2024-02-29', '-1 year', 'floor')
+>> UNION ALL SELECT '2024-02-29 +1 year'        , date('2024-02-29', '+1 year')
+>> UNION ALL SELECT '2025-03-31 -1 month'       , date('2025-03-31', '-1 month')
+>> UNION ALL SELECT '2025-03-31 -1 month floor' , date('2025-03-31', '-1 month', 'floor')
+>> UNION ALL SELECT '2025-03-31 start of month -1 month',
+>>                  date('2025-03-31', 'start of month', '-1 month')
+>> UNION ALL SELECT '2024-03-01 -365 days'      , date('2024-03-01', '-365 days')
     ('2024-02-29 -1 year', '2023-03-01')
     ('2024-02-29 -1 year floor', '2023-02-28')
     ('2025-03-31 -1 month', '2025-03-03')
@@ -103,6 +129,21 @@ SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방
 
 ```text
 [5] 2024-02-27 ~ 03-02 와 전년 같은 기간의 합계
+>> SELECT SUM(c.amount), SUM(p.amount)
+>> FROM daily_sale AS c
+>> LEFT JOIN daily_sale AS p
+>>        ON p.sale_date = date(c.sale_date, '-1 year' )
+>> WHERE c.sale_date BETWEEN '2024-02-27' AND '2024-03-02'
+>> SELECT SUM(c.amount), SUM(p.amount)
+>> FROM daily_sale AS c
+>> LEFT JOIN daily_sale AS p
+>>        ON p.sale_date = date(c.sale_date, '-1 year' , 'floor')
+>> WHERE c.sale_date BETWEEN '2024-02-27' AND '2024-03-02'
+>> SELECT (SELECT SUM(amount) FROM daily_sale
+>>          WHERE sale_date BETWEEN '2024-02-27' AND '2024-03-02'),
+>>        (SELECT SUM(amount) FROM daily_sale
+>>          WHERE sale_date BETWEEN date('2024-02-27', '-1 year')
+>>                              AND date('2024-03-02', '-1 year'))
     조인 합계(ceiling) : 올해 75, 전년 93
     조인 합계(floor)   : 올해 75, 전년 74
     범위 합계          : 올해 75, 전년 63
@@ -122,9 +163,17 @@ SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방
 
 ```text
 [6-1] 실행계획 — 전년 쪽 키를 그대로 두고 올해 쪽에 date()
+>> EXPLAIN QUERY PLAN
+>> SELECT c.sale_month, p.amount
+>> FROM month_total AS c
+>> LEFT JOIN month_total AS p ON p.sale_month = date(c.sale_month, '-1 year')
     |--SCAN c USING COVERING INDEX sqlite_autoindex_month_total_1
     `--SEARCH p USING INDEX sqlite_autoindex_month_total_1 (sale_month=?) LEFT-JOIN
 [6-2] 실행계획 — 전년 쪽 컬럼에 date() 를 씌우면
+>> EXPLAIN QUERY PLAN
+>> SELECT c.sale_month, p.amount
+>> FROM month_total AS c
+>> LEFT JOIN month_total AS p ON date(p.sale_month, '+1 year') = c.sale_month
     |--SCAN c USING COVERING INDEX sqlite_autoindex_month_total_1
     `--SCAN p LEFT-JOIN
 ```

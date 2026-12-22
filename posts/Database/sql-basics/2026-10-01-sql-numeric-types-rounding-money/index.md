@@ -80,6 +80,7 @@ SQL의 숫자 값은 크게 **정수**와 **실수**로 나뉜다. 정수(`INTEG
 
 ```text
 [1-A typeof — 저장 부류]
+  SELECT id, typeof(amount_real), typeof(amount_dec), typeof(amount_cents) FROM price ORDER BY id
   (1, 'real', 'real', 'integer')
   (4, 'real', 'integer', 'integer')
 [1-B 0.1 은 실제로 어떤 값인가]
@@ -95,15 +96,19 @@ SQLite의 `printf`는 기본으로 유효숫자 16자리까지만 보여 주고 
 
 ```text
 [2-A 아메리카노 + 시럽]
+  SELECT SUM(amount_real), SUM(amount_dec), SUM(amount_cents) FROM price WHERE id IN (1, 2)
   (0.30000000000000004, 0.30000000000000004, 30)
 [2-B 합계가 0.30 과 같은가]
+  SELECT SUM(amount_real) = 0.3, SUM(amount_dec) = 0.3, SUM(amount_cents) = 30 FROM price WHERE id IN (1, 2)
   (0, 0, 1)
 [2-C 0.1 을 열 번 더하면]
   SELECT SUM(0.1), SUM(0.1) = 1.0, SUM(10) FROM n
   (1.0, 1, 100)
 [2-D 같은 열 번을 + 로 이어 쓰면]
+  SELECT 0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1
   (0.9999999999999999,)
 [2-F decimal 확장이 들어 있는가]
+  SELECT decimal_sum(amount_real) FROM price
   에러: OperationalError: no such function: decimal_sum
 ```
 
@@ -128,6 +133,7 @@ SQLite 문서가 정확한 합계용으로 권하는 `decimal_sum()`은 확장 �
   SELECT round(0.125, 2), round(1.005, 2), round(2.675, 2)
   (0.13, 1.0, 2.67)
 [4-C 그 값들이 실제로 저장된 모양]
+  SELECT printf('%!.20f', 0.125), printf('%!.20f', 1.005), printf('%!.20f', 2.675)
   ('0.125', '1.004999999999999893', '2.674999999999999823')
 [4-D 같은 값을 파이썬 round 에 넣으면]
   (0, 2, 2, -2)
@@ -145,6 +151,7 @@ SQLite의 `round()`는 정확히 반인 값을 0에서 먼 쪽으로 올렸다(`
 
 ```text
 [5-A 곱한 결과]
+  SELECT amount_real * 100, printf('%.2f', amount_real * 100), printf('%!.20f', amount_real * 100) FROM price WHERE id = 3
   (1998.9999999999998, '1999.00', '1998.999999999999772')
 [5-B CAST 는 버린다]
   SELECT CAST(amount_real * 100 AS INTEGER), CAST(round(amount_real * 100) AS INTEGER), CAST(-19.99 AS INTEGER)
@@ -158,8 +165,11 @@ SQLite의 `round()`는 정확히 반인 값을 0에서 먼 쪽으로 올렸다(`
 
 ```text
 [6-A SUM 이 64비트를 넘으면]
+>> INSERT INTO big VALUES (1)
+  SELECT SUM(v) FROM big
   에러: OperationalError: integer overflow
 [6-B total 은 실수로 더한다]
+  SELECT total(v), typeof(total(v)) FROM big
   (9.223372036854776e+18, 'real')
 ```
 

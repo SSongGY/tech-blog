@@ -117,6 +117,7 @@ SQLite에서 에러 없이 돌았지만, 결과의 세 줄은 각각 여러 행�
 
 ```text
 -- 15b. 부서별 base_salary의 최소·최대
+   SELECT dept, MIN(base_salary) AS lo, MAX(base_salary) AS hi FROM employee GROUP BY dept ORDER BY dept
    ('개발', 3800000, 4200000)
    ('영업', 3500000, 4500000)
    ('운영', 3200000, 3200000)
@@ -133,6 +134,7 @@ SQLite에서 에러 없이 돌았지만, 결과의 세 줄은 각각 여러 행�
 
 ```text
 -- 18. ... UNION ALL ... ORDER BY amount * -1
+   SELECT emp_name AS who, base_salary AS amount FROM employee WHERE dept = '개발' UNION ALL SELECT emp_name, base_salary FROM employee WHERE dept = '영업' ORDER BY amount * -1
 [OperationalError] 1st ORDER BY term does not match any column in the result set
 ```
 

@@ -90,6 +90,7 @@ FROM exam_score;
 ```
 
 ```text
+  sql> SELECT student, max(mid_score, final_score) AS naive, max(coalesce(mid_score, final_score), coalesce(final_score, mid_score)) AS fixed FROM exam_score
   student | naive | fixed
   'kim' | 85 | 85
   'lee' | 90 | 90

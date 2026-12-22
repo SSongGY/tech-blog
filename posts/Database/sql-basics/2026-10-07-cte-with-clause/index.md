@@ -96,8 +96,16 @@ CTE를 쓰면 SQLite가 그 결과를 따로 만들어 두는지, 아니면 서�
 ### 중첩 서브쿼리를 CTE로 펴기
 
 실습 2번(중첩)과 3번(CTE)은 둘 다 아래 3행을 냈다. 결과는 같고, CTE 쪽은 집계를 한 번만 적었다.
+아래 질의가 3번이다.
 
 ```text
+   WITH region_total AS (
+       SELECT region, SUM(amount) AS total FROM sales GROUP BY region
+   )
+   SELECT region, total
+   FROM region_total
+   WHERE total > (SELECT AVG(total) FROM region_total)
+   ORDER BY total DESC
    => region | total
       서울 | 700
       광주 | 500
@@ -119,6 +127,9 @@ CTE 이름 뒤에 괄호로 컬럼 이름을 줄 수도 있다(실습 5번). 안
 
 ```text
 -- 13. 중첩 서브쿼리
+>> EXPLAIN QUERY PLAN
+>> SELECT COUNT(*) FROM (SELECT region, SUM(amount) AS total FROM sales GROUP BY region)
+>> WHERE total > (SELECT AVG(total) FROM (SELECT region, SUM(amount) AS total FROM sales GROUP BY region))
    QUERY PLAN
    |--CO-ROUTINE (subquery-1)
    |  |--SCAN sales USING INDEX idx_sales_region
@@ -134,6 +145,12 @@ CTE 이름 뒤에 괄호로 컬럼 이름을 줄 수도 있다(실습 5번). 안
    결과 [(3,)] / VDBE 명령 528개
 
 -- 12. 두 번 쓰는 CTE — 힌트 없음
+>> EXPLAIN QUERY PLAN
+>> WITH region_total AS (
+>>     SELECT region, SUM(amount) AS total FROM sales GROUP BY region
+>> )
+>> SELECT COUNT(*) FROM region_total
+>> WHERE total > (SELECT AVG(total) FROM region_total)
    QUERY PLAN
    |--MATERIALIZE region_total
    |  `--SCAN sales USING INDEX idx_sales_region
@@ -154,11 +171,19 @@ CTE 쪽은 집계를 한 번 만들어 두 번 읽었다. SQLite는 실행 비�
 
 ```text
 -- 10. 힌트 없음
+   WITH all_sales AS (
+       SELECT seller, region, amount FROM sales
+   )
+   SELECT SUM(amount) FROM all_sales WHERE region = '서울'
    QUERY PLAN
    `--SEARCH sales USING INDEX idx_sales_region (region=?)
    결과 [(700,)] / VDBE 명령 27개
 
 -- 11. MATERIALIZED
+   WITH all_sales AS MATERIALIZED (
+       SELECT seller, region, amount FROM sales
+   )
+   SELECT SUM(amount) FROM all_sales WHERE region = '서울'
    QUERY PLAN
    |--MATERIALIZE all_sales
    |  `--SCAN sales

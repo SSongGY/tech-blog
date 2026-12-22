@@ -74,6 +74,8 @@
 
 -- ANALYZE 전
 QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
 `--SCAN people
 
 ================================================================
@@ -87,6 +89,8 @@ QUERY PLAN
 
 -- ANALYZE 후
 QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
 `--SEARCH people USING INDEX idx_people (ANY(grade) AND phone=?)
 
 ================================================================
@@ -125,6 +129,8 @@ QUERY PLAN
 
 -- 데이터만 바뀐 뒤
 QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
 `--SEARCH people USING INDEX idx_people (ANY(grade) AND phone=?)
 
 ================================================================
@@ -138,6 +144,8 @@ QUERY PLAN
 
 -- 재-ANALYZE 후
 QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
 `--SCAN people
 
   평균 2행은 어느 등급도 설명하지 못한다 — vip·gold·basic 은 각각 10,000행이다.
@@ -160,6 +168,8 @@ QUERY PLAN
 >> -- 위와 같은 문장을 값만 바꿔 35,997번 더
 >> ANALYZE
 >> SELECT stat FROM sqlite_stat1
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
     10 | 36000 10 1       | SCAN people
 >> CREATE TABLE people (
 >>     grade TEXT NOT NULL,
@@ -170,6 +180,8 @@ QUERY PLAN
 >> -- 위와 같은 문장을 값만 바꿔 36,000번 더
 >> ANALYZE
 >> SELECT stat FROM sqlite_stat1
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
     15 | 36000 15 1       | SCAN people
 >> CREATE TABLE people (
 >>     grade TEXT NOT NULL,
@@ -180,6 +192,8 @@ QUERY PLAN
 >> -- 위와 같은 문장을 값만 바꿔 36,000번 더
 >> ANALYZE
 >> SELECT stat FROM sqlite_stat1
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
     17 | 36000 17 1       | SCAN people
 >> CREATE TABLE people (
 >>     grade TEXT NOT NULL,
@@ -190,6 +204,8 @@ QUERY PLAN
 >> -- 위와 같은 문장을 값만 바꿔 36,000번 더
 >> ANALYZE
 >> SELECT stat FROM sqlite_stat1
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
     18 | 36000 18 1       | SEARCH people USING INDEX idx_people (ANY(grade) AND phone=?)
 >> CREATE TABLE people (
 >>     grade TEXT NOT NULL,
@@ -200,6 +216,8 @@ QUERY PLAN
 >> -- 위와 같은 문장을 값만 바꿔 36,000번 더
 >> ANALYZE
 >> SELECT stat FROM sqlite_stat1
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
     19 | 36000 19 1       | SEARCH people USING INDEX idx_people (ANY(grade) AND phone=?)
 >> CREATE TABLE people (
 >>     grade TEXT NOT NULL,
@@ -210,4 +228,6 @@ QUERY PLAN
 >> -- 위와 같은 문장을 값만 바꿔 36,000번 더
 >> ANALYZE
 >> SELECT stat FROM sqlite_stat1
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
     25 | 36000 25 1       | SEARCH people USING INDEX idx_people (ANY(grade) AND phone=?)

@@ -74,6 +74,9 @@ SQLite는 데이터베이스를 열 때 `sqlite_schema`를 읽어 그 안의 `CR
 
 ```text
 1. sqlite_master — 이 데이터베이스에 무엇이 들어 있는가
+>> SELECT type, name, tbl_name, sql IS NULL AS sql_is_null
+>> FROM sqlite_master
+>> ORDER BY type, name
   type    | name                      | tbl_name      | sql_is_null
   --------+---------------------------+---------------+------------
   index   | ix_book_cheap             | book          | 0
@@ -144,6 +147,11 @@ SQLite는 데이터베이스를 열 때 `sqlite_schema`를 읽어 그 안의 `CR
 
 ```text
 8. pragma_ 테이블 값 함수 — 모든 표의 컬럼을 한 번에
+>> SELECT m.name AS tbl, c.cid, c.name AS col, c.type, c."notnull", c."dflt_value"
+>> FROM sqlite_master AS m
+>> JOIN pragma_table_info(m.name) AS c
+>> WHERE m.type = 'table'
+>> ORDER BY m.name, c.cid
   tbl    | cid | col       | type    | notnull | dflt_value
   -------+-----+-----------+---------+---------+-----------
   author | 0   | author_id | INTEGER | 0       | NULL
@@ -156,6 +164,7 @@ SQLite는 데이터베이스를 열 때 `sqlite_schema`를 읽어 그 안의 `CR
 
 ```text
 10. author_id 는 PK 인데 notnull 이 0 이다 — 정말 NULL 이 들어가나
+>> SELECT author_id, name FROM author ORDER BY author_id
   author_id | name
   ----------+------------------
   1         | 김연수

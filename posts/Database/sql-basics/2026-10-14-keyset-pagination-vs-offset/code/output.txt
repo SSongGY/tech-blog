@@ -274,13 +274,34 @@ id 를 정렬키에 더해 커서를 (posted_at, id) 로 잡으면 둘 다 생�
 4. 실행계획 — 같은 인덱스를 쓰는데 하는 일이 다르다
 ================================================================
 OFFSET 방식
+>> EXPLAIN QUERY PLAN
+>> SELECT id, posted_at, title
+>>   FROM article
+>>  ORDER BY posted_at DESC, id DESC
+>>  LIMIT ? OFFSET ?
+>> -- 바인딩: (20, 100000)
 QUERY PLAN
 `--SCAN article USING INDEX idx_article_posted
 
 키셋 방식 (행 값 비교)
+>> EXPLAIN QUERY PLAN
+>> SELECT id, posted_at, title
+>>   FROM article
+>>  WHERE (posted_at, id) < (?, ?)
+>>  ORDER BY posted_at DESC, id DESC
+>>  LIMIT ?
+>> -- 바인딩: ('2020-01-01 12:00', 100000, 20)
 QUERY PLAN
 `--SEARCH article USING INDEX idx_article_posted (posted_at<?)
 
 키셋 방식 (OR 로 풀어 쓴 것)
+>> EXPLAIN QUERY PLAN
+>> SELECT id, posted_at, title
+>>   FROM article
+>>  WHERE posted_at < ?
+>>     OR (posted_at = ? AND id < ?)
+>>  ORDER BY posted_at DESC, id DESC
+>>  LIMIT ?
+>> -- 바인딩: ('2020-01-01 12:00', '2020-01-01 12:00', 100000, 20)
 QUERY PLAN
 `--SCAN article USING INDEX idx_article_posted

@@ -68,12 +68,18 @@
   SQL  : SELECT name, score FROM seoul ORDER BY score DESC
   SQL  : UNION ALL
   SQL  : SELECT name, score FROM busan
+>> SELECT name, score FROM seoul ORDER BY score DESC
+>> UNION ALL
+>> SELECT name, score FROM busan
   에러 : OperationalError: ORDER BY clause should come after UNION ALL not before
 
 [왼쪽 SELECT 에 LIMIT]
   SQL  : SELECT name, score FROM seoul LIMIT 2
   SQL  : UNION ALL
   SQL  : SELECT name, score FROM busan
+>> SELECT name, score FROM seoul LIMIT 2
+>> UNION ALL
+>> SELECT name, score FROM busan
   에러 : OperationalError: LIMIT clause should come after UNION ALL not before
 
 ================================================================
@@ -199,6 +205,10 @@
   SQL  : UNION ALL
   SQL  : SELECT name FROM busan
   SQL  : ORDER BY score
+>> SELECT name FROM seoul
+>> UNION ALL
+>> SELECT name FROM busan
+>> ORDER BY score
   에러 : OperationalError: 1st ORDER BY term does not match any column in the result set
 
 [출력 컬럼에 없는 표현식]
@@ -206,6 +216,10 @@
   SQL  : UNION ALL
   SQL  : SELECT name, score FROM busan
   SQL  : ORDER BY score * -1
+>> SELECT name, score FROM seoul
+>> UNION ALL
+>> SELECT name, score FROM busan
+>> ORDER BY score * -1
   에러 : OperationalError: 1st ORDER BY term does not match any column in the result set
 
 [출력 컬럼과 글자까지 같은 표현식]
@@ -280,6 +294,11 @@
 6. 실행계획 — 어디서 정렬하고 어디서 중복을 지우는가
 ================================================================
 [UNION ALL + 전체 ORDER BY]
+>> EXPLAIN QUERY PLAN
+>> SELECT name, score FROM seoul
+>> UNION ALL
+>> SELECT name, score FROM busan
+>> ORDER BY score DESC
   QUERY PLAN
   `--MERGE (UNION ALL)
      |--LEFT
@@ -290,6 +309,11 @@
         `--USE TEMP B-TREE FOR ORDER BY
 
 [UNION (중복 제거) + LIMIT]
+>> EXPLAIN QUERY PLAN
+>> SELECT name, score FROM seoul
+>> UNION
+>> SELECT name, score FROM busan
+>> LIMIT 5
   QUERY PLAN
   `--COMPOUND QUERY
      |--LEFT-MOST SUBQUERY
@@ -298,6 +322,10 @@
         `--SCAN busan
 
 [서브쿼리로 피연산자마다 LIMIT]
+>> EXPLAIN QUERY PLAN
+>> SELECT * FROM (SELECT name, score FROM seoul ORDER BY score DESC LIMIT 2)
+>> UNION ALL
+>> SELECT * FROM (SELECT name, score FROM busan ORDER BY score DESC LIMIT 2)
   QUERY PLAN
   `--COMPOUND QUERY
      |--LEFT-MOST SUBQUERY

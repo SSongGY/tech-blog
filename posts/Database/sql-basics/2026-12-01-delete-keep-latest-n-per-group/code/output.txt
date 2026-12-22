@@ -230,8 +230,10 @@ ENABLE_UPDATE_DELETE_LIMIT 컴파일 옵션: False
     내림차순으로 넣음 · (customer_id, ordered_at DESC)  고객 2 남은 주문: 7,9,10
 
 [5] 창 함수를 DELETE 의 WHERE 에 바로 쓰면
+>> DELETE FROM order_log WHERE ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_at DESC) > 3
     OperationalError: misuse of window function ROW_NUMBER()
 [6-1] DELETE ... ORDER BY ... LIMIT
+>> DELETE FROM order_log ORDER BY ordered_at LIMIT 2
     OperationalError: near "ORDER": syntax error
 [6-2] 같은 일을 부질의로 — rowid IN (SELECT ... ORDER BY ... LIMIT)
 >> BEGIN
@@ -240,6 +242,14 @@ ENABLE_UPDATE_DELETE_LIMIT 컴파일 옵션: False
 >> ROLLBACK
 
 [7-1] 실행계획 — 방법 A (ROW_NUMBER)
+>> EXPLAIN QUERY PLAN
+>>     DELETE FROM order_log
+>>     WHERE order_id IN (SELECT order_id FROM (
+>>     SELECT order_id, customer_id, ordered_at,
+>>            ROW_NUMBER() OVER (PARTITION BY customer_id
+>>                               ORDER BY ordered_at DESC, order_id DESC) AS rn
+>>     FROM order_log
+>> ) WHERE rn > 3)
     QUERY PLAN
     |--SEARCH order_log USING INTEGER PRIMARY KEY (rowid=?)
     `--LIST SUBQUERY 2
@@ -252,6 +262,11 @@ ENABLE_UPDATE_DELETE_LIMIT 컴파일 옵션: False
        `--CREATE BLOOM FILTER
 [7-2] 실행계획 — 방법 B (상관 COUNT), (customer_id, ordered_at) 인덱스 있음
 >> CREATE INDEX order_log_customer_time ON order_log (customer_id, ordered_at)
+>> EXPLAIN QUERY PLAN
+>> DELETE FROM order_log AS o
+>> WHERE (SELECT COUNT(*) FROM order_log AS newer
+>>        WHERE newer.customer_id = o.customer_id
+>>          AND newer.ordered_at > o.ordered_at) >= 3
     QUERY PLAN
     |--SCAN o
     `--CORRELATED SCALAR SUBQUERY 1

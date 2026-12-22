@@ -182,16 +182,19 @@
 
 -- 21. LIKE 'a%' (기본 설정)
    SELECT product_id, product_name FROM product WHERE product_name LIKE 'a%'
+>> EXPLAIN QUERY PLAN SELECT product_id, product_name FROM product WHERE product_name LIKE 'a%'
    QUERY PLAN
    `--SCAN product USING COVERING INDEX ix_product_name
 
 -- 22. GLOB 'A*' — 대소문자를 가리는 앞자리 고정
    SELECT product_id, product_name FROM product WHERE product_name GLOB 'A*'
+>> EXPLAIN QUERY PLAN SELECT product_id, product_name FROM product WHERE product_name GLOB 'A*'
    QUERY PLAN
    `--SEARCH product USING COVERING INDEX ix_product_name (product_name>? AND product_name<?)
 
 -- 23. GLOB '*e' — 앞자리가 와일드카드
    SELECT product_id, product_name FROM product WHERE product_name GLOB '*e'
+>> EXPLAIN QUERY PLAN SELECT product_id, product_name FROM product WHERE product_name GLOB '*e'
    QUERY PLAN
    `--SCAN product USING COVERING INDEX ix_product_name
 

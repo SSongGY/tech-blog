@@ -165,6 +165,11 @@ QUERY PLAN
 중복 제거가 붙으면 모양이 달라진다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT name, score FROM seoul
+>> UNION
+>> SELECT name, score FROM busan
+>> LIMIT 5
 QUERY PLAN
 `--COMPOUND QUERY
    |--LEFT-MOST SUBQUERY
@@ -229,6 +234,10 @@ ORDER BY score DESC
 일어난다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT * FROM (SELECT name, score FROM seoul ORDER BY score DESC LIMIT 2)
+>> UNION ALL
+>> SELECT * FROM (SELECT name, score FROM busan ORDER BY score DESC LIMIT 2)
 QUERY PLAN
 `--COMPOUND QUERY
    |--LEFT-MOST SUBQUERY

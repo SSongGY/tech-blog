@@ -65,6 +65,12 @@ topic_id: or-003
 `ORDER BY`가 있는데 윈도우 절을 안 쓰면 기본값이 **적용된다.** 아무 묶음도 없는 것이 아니다.
 
 ```text
+>> SELECT sale_day, amount,
+>> 	    SUM(amount) OVER (ORDER BY sale_day)			 AS 생략,
+>> 	    SUM(amount) OVER (ORDER BY sale_day
+>> 		 RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)	 AS 명시,
+>> 	    SUM(amount) OVER () 					 AS 정렬없음
+>>   FROM daily_sale ORDER BY sale_day;
   SALE_DAY     AMOUNT       생략       명시   정렬없음
 ---------- ---------- ---------- ---------- ----------
 	 1	  100	     100	100	  2900
@@ -84,6 +90,16 @@ topic_id: or-003
 3·6·7일이 비어 있는 표다.
 
 ```text
+>> SELECT sale_day, amount,
+>> 	    SUM(amount) OVER (ORDER BY sale_day
+>> 		 ROWS  BETWEEN 2 PRECEDING AND CURRENT ROW)  AS rows_2,
+>> 	    COUNT(*)	OVER (ORDER BY sale_day
+>> 		 ROWS  BETWEEN 2 PRECEDING AND CURRENT ROW)  AS rows_cnt,
+>> 	    SUM(amount) OVER (ORDER BY sale_day
+>> 		 RANGE BETWEEN 2 PRECEDING AND CURRENT ROW)  AS range_2,
+>> 	    COUNT(*)	OVER (ORDER BY sale_day
+>> 		 RANGE BETWEEN 2 PRECEDING AND CURRENT ROW)  AS range_cnt
+>>   FROM daily_sale ORDER BY sale_day;
   SALE_DAY     AMOUNT	  ROWS_2   ROWS_CNT    RANGE_2	RANGE_CNT
 ---------- ---------- ---------- ---------- ---------- ----------
 	 1	  100	     100	  1	   100		1
@@ -105,6 +121,19 @@ topic_id: or-003
 등급 2가 세 행인 표다.
 
 ```text
+>> INSERT INTO tie_sale VALUES (1, 10);
+>> INSERT INTO tie_sale VALUES (2, 20);
+>> INSERT INTO tie_sale VALUES (2, 30);
+>> INSERT INTO tie_sale VALUES (2, 40);
+>> INSERT INTO tie_sale VALUES (3, 50);
+>> SELECT grade, amount,
+>> 	    SUM(amount) OVER (ORDER BY grade)				  AS range_기본,
+>> 	    SUM(amount) OVER (ORDER BY grade
+>> 		 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)	  AS rows_명시,
+>> 	    ROW_NUMBER() OVER (ORDER BY grade)				  AS rn,
+>> 	    RANK()	 OVER (ORDER BY grade)				  AS rnk,
+>> 	    DENSE_RANK() OVER (ORDER BY grade)				  AS dns
+>>   FROM tie_sale ORDER BY grade, amount;
      GRADE     AMOUNT RANGE_기본  ROWS_명시         RN        RNK        DNS
 ---------- ---------- ---------- ---------- ---------- ---------- ----------
 	 1	   10	      10	 10	     1		1	   1
@@ -123,6 +152,12 @@ topic_id: or-003
 ### LAST_VALUE 가 마지막 값을 안 주는 이유
 
 ```text
+>> SELECT sale_day, amount,
+>> 	    FIRST_VALUE(amount) OVER (ORDER BY sale_day)		  AS first_기본,
+>> 	    LAST_VALUE(amount)	OVER (ORDER BY sale_day)		  AS last_기본,
+>> 	    LAST_VALUE(amount)	OVER (ORDER BY sale_day
+>> 		 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_전체
+>>   FROM daily_sale ORDER BY sale_day;
   SALE_DAY     AMOUNT FIRST_기본  LAST_기본  LAST_전체
 ---------- ---------- ---------- ---------- ----------
 	 1	  100	     100	100	   900
@@ -154,12 +189,20 @@ SUM(amount) OVER (ORDER BY grade, amount RANGE BETWEEN 1 PRECEDING AND CURRENT R
 ```
 
 ```text
+>> SELECT grade, amount,
+>> 	    SUM(amount) OVER (ORDER BY grade, amount
+>> 		 RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) AS bad
+>>   FROM tie_sale;
 ORA-30486: invalid window aggregation group in the window specification
 ```
 
 같은 질의를 `ROWS`로 바꾸면 그대로 돈다. `ROWS`는 행을 세기만 하므로 정렬 키가 몇 개든 상관없다.
 
 ```text
+>> SELECT grade, amount,
+>> 	    SUM(amount) OVER (ORDER BY grade, amount
+>> 		 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)  AS ok
+>>   FROM tie_sale ORDER BY grade, amount;
      GRADE     AMOUNT	      OK
 ---------- ---------- ----------
 	 1	   10	      10

@@ -85,9 +85,13 @@ SQLite 문서는 연산자가 **피연산자 중 하나라도 NULL이면 NULL**�
 
 ```text
 [1-A 정가 - 할인액]
+  SELECT id, list_price, discount, list_price - discount AS pay FROM customer_order ORDER BY id
+  (1, 30000, 3000, 27000)
   (2, 45000, None, None)
   (4, 28000, None, None)
 [1-B COALESCE(할인액, 0)으로 바꿔 빼면]
+  SELECT id, list_price - COALESCE(discount, 0) AS pay FROM customer_order ORDER BY id
+  (1, 27000)
   (2, 45000)
   (4, 28000)
 ```
@@ -99,11 +103,14 @@ SQLite 문서는 연산자가 **피연산자 중 하나라도 NULL이면 NULL**�
 
 ```text
 [2-A discount = NULL]
+  SELECT id FROM customer_order WHERE discount = NULL
   -> 0행
 [2-B discount IS NULL]
+  SELECT id FROM customer_order WHERE discount IS NULL
   (2,)
   (4,)
 [2-C discount <> 3000 (할인 3000원이 아닌 주문)]
+  SELECT id FROM customer_order WHERE discount <> 3000 ORDER BY id
   (3,)
   (5,)
 [2-D 비교식 자체의 값]
@@ -119,12 +126,16 @@ SQLite 문서는 연산자가 **피연산자 중 하나라도 NULL이면 NULL**�
 
 ```text
 [3-A COUNT(*) 와 COUNT(discount)]
+  SELECT COUNT(*), COUNT(discount) FROM customer_order
   (5, 3)
 [3-B SUM·AVG 할인액]
+  SELECT SUM(discount), AVG(discount) FROM customer_order
   (8000, 2666.6666666666665)
 [3-C NULL을 0으로 치고 평균]
+  SELECT AVG(COALESCE(discount, 0)) FROM customer_order
   (1600.0,)
 [3-D 조건에 맞는 행이 없을 때 SUM]
+  SELECT SUM(discount), COALESCE(SUM(discount), 0) FROM customer_order WHERE list_price > 100000
   (None, 0)
 ```
 
@@ -136,9 +147,11 @@ SQLite 문서는 연산자가 **피연산자 중 하나라도 NULL이면 NULL**�
 
 ```text
 [4-A COALESCE(mobile, home_phone, '연락처 없음')]
+  SELECT id, COALESCE(mobile, home_phone, '연락처 없음') AS contact FROM customer_order ORDER BY id
   (2, '')
   (5, '')
 [5-B COALESCE(NULLIF(mobile, ''), home_phone, '연락처 없음')]
+  SELECT id, COALESCE(NULLIF(mobile, ''), home_phone, '연락처 없음') AS contact FROM customer_order ORDER BY id
   (2, '02-333-4444')
   (5, '연락처 없음')
 ```
@@ -150,8 +163,14 @@ SQLite 문서는 연산자가 **피연산자 중 하나라도 NULL이면 NULL**�
 
 ```text
 [5-C 수량 0으로 나누기]
+  SELECT id, list_price / quantity AS unit_price FROM customer_order ORDER BY id
+  (1, 30000)
+  (2, 22500)
   (3, None)
 [5-D NULLIF로 0을 NULL로 바꾼 뒤 나누기]
+  SELECT id, list_price / NULLIF(quantity, 0) AS unit_price FROM customer_order ORDER BY id
+  (1, 30000)
+  (2, 22500)
   (3, None)
 ```
 

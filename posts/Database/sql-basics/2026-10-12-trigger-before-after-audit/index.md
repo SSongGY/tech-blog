@@ -84,6 +84,7 @@ SQLite 문서는 **`FOR EACH ROW` 트리거만 지원하고 문장 단위 트리
 새 계좌, 출금, 세 행 이자, 잔액이 그대로인 `UPDATE`, 이름만 바꾸는 `UPDATE`, 해지를 차례로 했다.
 
 ```text
+>> SELECT * FROM account_history ORDER BY history_id
 history_id | account_id | action | old_balance | new_balance
 1 | 4 | INSERT | NULL | 30000
 2 | 1 | UPDATE | 50000 | 40000
@@ -135,6 +136,13 @@ rowcount=2, total_changes 증가분=4
 ### 숨은 비용 — 10만 행
 
 ```text
+>> INSERT INTO bulk_account VALUES (1, 1)
+>> INSERT INTO bulk_account VALUES (2, 2)
+>> CREATE TRIGGER tr_bulk_update AFTER UPDATE ON bulk_account
+>> BEGIN
+>>     INSERT INTO bulk_history (account_id, old_balance, new_balance)
+>>     VALUES (NEW.account_id, OLD.balance, NEW.balance);
+>> END
 트리거 없음       6.2 ms
 트리거 있음      36.3 ms   (5.9배)
 ```

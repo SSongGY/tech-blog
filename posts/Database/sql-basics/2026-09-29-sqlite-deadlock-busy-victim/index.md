@@ -73,6 +73,7 @@ SQLite는 여기서 그래프를 탐색하지 않는다. busy handler(잠금에 
 ### 1. 교착이 없는 경합 — 기다린다
 
 ```text
+>> INSERT INTO account VALUES (1, 'A', 100), (2, 'B', 100);
   A  BEGIN IMMEDIATE                                                 성공                     0.000s  트랜잭션 열림
   A  UPDATE account SET balance = balance - 10 WHERE account_id = 1  성공                     0.001s  트랜잭션 열림
   B  BEGIN IMMEDIATE                                                 SQLITE_BUSY            1.202s  트랜잭션 없음

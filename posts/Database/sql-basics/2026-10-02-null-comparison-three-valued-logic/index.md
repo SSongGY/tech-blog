@@ -95,6 +95,7 @@ topic_id: db-019
 
 ```text
 [1-A AND · OR]
+  WITH v(x) AS (VALUES (1), (0), (NULL)) SELECT a.x AS p, b.x AS q, a.x AND b.x AS p_and_q, a.x OR b.x AS p_or_q FROM v a, v b
   ('p', 'q', 'p_and_q', 'p_or_q')
   (1, 1, 1, 1)
   (1, 0, 0, 1)
@@ -106,6 +107,7 @@ topic_id: db-019
   (None, 0, 0, None)
   (None, None, None, None)
 [1-C NULL과의 비교는 전부 NULL]
+  SELECT NULL = NULL, NULL <> NULL, NULL = 1, NULL > 1, 1 IN (NULL), 1 IN (1, NULL)
   ('NULL = NULL', 'NULL <> NULL', 'NULL = 1', 'NULL > 1', '1 IN (NULL)', '1 IN (1, NULL)')
   (None, None, None, None, None, 1)
 ```
@@ -185,6 +187,7 @@ CHECK는 "거짓이면 거부", WHERE는 "참이면 남김"이라 알 수 없음
 
 ```text
 [4-A CASE x WHEN NULL 은 NULL 을 못 잡는다]
+  SELECT id, grade, CASE grade WHEN NULL THEN '미지정' ELSE '지정' END AS by_value, CASE WHEN grade IS NULL THEN '미지정' ELSE '지정' END AS by_is_null FROM member
   ('id', 'grade', 'by_value', 'by_is_null')
   (1, 'gold', '지정', '지정')
   (2, 'silver', '지정', '지정')

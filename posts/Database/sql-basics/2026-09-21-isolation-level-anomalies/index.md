@@ -70,9 +70,15 @@ B가 아직 `SHARED` 락을 보유하고 있으니 A의 커밋도 거부된다.
 ## 동작 원리
 
 읽기를 두 번 하는 사이에 다른 연결이 커밋하도록 순서를 고정해 놓고, 트랜잭션 경계만
-바꿔 가며 재 봤다.
+바꿔 가며 재 봤다. `1회차`·`2회차`는 첫 번째 `SELECT`, `COUNT`는 두 번째 `SELECT`의 결과이고,
+`쓰기`·`삽입`은 그 사이에 다른 연결이 돌린 `UPDATE`·`INSERT`다.
 
 ```text
+>> SELECT balance FROM account WHERE id = 1
+>> UPDATE account SET balance = 2000 WHERE id = 1
+>> SELECT COUNT(*) FROM account WHERE balance >= 1000
+>> INSERT INTO account VALUES (99, 5000)
+
 journal_mode = delete
   [트랜잭션 안] 쓰기 거부(database is locked)   1회차 1000 → 2회차 1000 → 끝난 뒤 1000
   [autocommit ] 쓰기 성공                       1회차 1000 → 2회차 2000 → 끝난 뒤 2000
@@ -108,8 +114,14 @@ journal_mode = wal
 하고 `read_uncommitted`를 직접 켜야 한다.
 
 ```text
+>> UPDATE account SET balance = 9999 WHERE id = 1
+>> SELECT balance FROM account WHERE id = 1
 기본(캐시 비공유)                커밋 전 읽기 = 1000
+>> PRAGMA read_uncommitted = 1
+>> UPDATE account SET balance = 9999 WHERE id = 1
+>> SELECT balance FROM account WHERE id = 1
 공유 캐시 + read_uncommitted=1   커밋 전 읽기 = 9999
+>> SELECT balance FROM account WHERE id = 1
 그 트랜잭션이 롤백된 뒤          다시 읽기 = 1000
 ```
 

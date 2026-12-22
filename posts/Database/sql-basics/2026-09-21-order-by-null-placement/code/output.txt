@@ -108,10 +108,12 @@
 -- 8. 동점 행의 순서는 왜 믿으면 안 되는가
 >> SELECT name FROM employee WHERE bonus = 300 ORDER BY bonus DESC
    인덱스 없음         결과: ['강민수', '박지훈']
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE bonus = 300 ORDER BY bonus DESC
    QUERY PLAN
    `--SCAN employee
 >> CREATE INDEX idx_bonus_name ON employee(bonus, name DESC)
 >> SELECT name FROM employee WHERE bonus = 300 ORDER BY bonus DESC
    인덱스 생성 후       결과: ['박지훈', '강민수']
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE bonus = 300 ORDER BY bonus DESC
    QUERY PLAN
    `--SEARCH employee USING COVERING INDEX idx_bonus_name (bonus=?)

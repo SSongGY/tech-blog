@@ -160,6 +160,9 @@
 == 5. 실행계획 ==
 
 [5-A IN]
+>> EXPLAIN QUERY PLAN
+>> SELECT c.id FROM customer AS c
+>> WHERE c.id IN (SELECT p.customer_id FROM purchase AS p)
   QUERY PLAN
   |--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
   `--LIST SUBQUERY 1
@@ -167,12 +170,18 @@
      `--CREATE BLOOM FILTER
 
 [5-B EXISTS]
+>> EXPLAIN QUERY PLAN
+>> SELECT c.id FROM customer AS c
+>> WHERE EXISTS (SELECT 1 FROM purchase AS p WHERE p.customer_id = c.id)
   QUERY PLAN
   |--SCAN c
   `--CORRELATED SCALAR SUBQUERY 1
      `--SCAN p
 
 [5-C NOT IN]
+>> EXPLAIN QUERY PLAN
+>> SELECT c.id FROM customer AS c
+>> WHERE c.id NOT IN (SELECT p.customer_id FROM purchase AS p)
   QUERY PLAN
   |--SCAN c
   `--LIST SUBQUERY 1
@@ -180,6 +189,9 @@
      `--CREATE BLOOM FILTER
 
 [5-D NOT EXISTS]
+>> EXPLAIN QUERY PLAN
+>> SELECT c.id FROM customer AS c
+>> WHERE NOT EXISTS (SELECT 1 FROM purchase AS p WHERE p.customer_id = c.id)
   QUERY PLAN
   |--SCAN c
   `--CORRELATED SCALAR SUBQUERY 1

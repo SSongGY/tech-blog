@@ -98,6 +98,10 @@ SQLite는 먼저 `PARTITION BY` 값으로 행을 나누고, 파티션마다 `ORD
 
 ```text
 -- 2. PARTITION BY 없이 두 매장을 한꺼번에
+   SELECT store, sales_month, amount,
+          LAG(amount) OVER (ORDER BY store, sales_month) AS prev_amount
+   FROM monthly_sales
+   ORDER BY store, sales_month
    => store | sales_month | amount | prev_amount
       강남점 | 2026-05 | 160 | None
       판교점 | 2026-01 | 80 | 160
@@ -110,6 +114,12 @@ SQLite는 먼저 `PARTITION BY` 값으로 행을 나누고, 파티션마다 `ORD
 
 ```text
 -- 4. 기본값 인자 LAG(amount, 1, 0)
+   SELECT store, sales_month, amount,
+          LAG(amount, 1, 0) OVER (PARTITION BY store ORDER BY sales_month) AS prev_or_zero,
+          amount - LAG(amount, 1, 0) OVER (PARTITION BY store ORDER BY sales_month) AS diff
+   FROM monthly_sales
+   WHERE store = '강남점'
+   ORDER BY sales_month
    => store | sales_month | amount | prev_or_zero | diff
       강남점 | 2026-01 | 120 | 0 | 120
       ...
@@ -124,6 +134,12 @@ SQLite는 먼저 `PARTITION BY` 값으로 행을 나누고, 파티션마다 `ORD
 
 ```text
 -- 6. 빠진 달 — 앞 행의 달도 같이 꺼내 본다
+   SELECT store, sales_month, amount,
+          LAG(sales_month) OVER (PARTITION BY store ORDER BY sales_month) AS prev_month,
+          LAG(amount)      OVER (PARTITION BY store ORDER BY sales_month) AS prev_amount
+   FROM monthly_sales
+   WHERE store = '판교점'
+   ORDER BY sales_month
    => store | sales_month | amount | prev_month | prev_amount
       판교점 | 2026-04 | 110 | 2026-02 | 95
 ```
@@ -137,6 +153,9 @@ NULL 행으로 들어오고, 4월의 앞 행 값도 NULL이 된다.
 
 ```text
 -- 10. offset 에 음수를 주면
+   SELECT sales_month, LAG(amount, -1) OVER (ORDER BY sales_month) AS prev_amount
+   FROM monthly_sales
+   WHERE store = '판교점'
    => sales_month | prev_amount
       2026-01 | 95
       2026-02 | 110

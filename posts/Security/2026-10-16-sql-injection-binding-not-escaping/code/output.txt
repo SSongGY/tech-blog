@@ -129,6 +129,8 @@
      문자열 상수 하나로 해석되어 모든 행의 정렬 키가 같아진다
   SQL   : SELECT login FROM ?
   바인딩: ('member',)
+>> SELECT login FROM ?
+>> -- 바인딩: ('member',)
   결과  : OperationalError: near "?": syntax error
 
   SQL   : SELECT login, role FROM member ORDER BY role, member_id

@@ -153,6 +153,7 @@ WINDOW w AS (ORDER BY salary ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
 ================================================================
 ⑥ IGNORE NULLS 는 SQLite 가 받지 않는다
 ================================================================
+>> SELECT LAST_VALUE(salary IGNORE NULLS) OVER (ORDER BY salary) FROM employee
   sqlite3.OperationalError: near "IGNORE": syntax error
 
 ================================================================
@@ -160,6 +161,7 @@ WINDOW w AS (ORDER BY salary ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
 ================================================================
 SELECT emp_name, LAST_VALUE(salary) OVER (PARTITION BY dept_name ORDER BY salary) FROM employee
 
+>> EXPLAIN QUERY PLAN SELECT emp_name, LAST_VALUE(salary) OVER (PARTITION BY dept_name ORDER BY salary) FROM employee
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN employee

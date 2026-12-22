@@ -51,6 +51,10 @@ SQLite 에서 기본키를 `BLOB PRIMARY KEY` 로 선언한 일반 표는 B-Tree
 
 ```text
 [v4-rowid]  삽입 0.78초 · 파일 1629페이지 (6.4 MB) · WAL 프레임 31780 (커밋당 317.8)
+>> PRAGMA wal_autocheckpoint=0
+>> INSERT INTO t(id, payload) VALUES (x'bdd640fb06674ad19c80317fa3b1799d', 'payload-000000')
+>> INSERT INTO t(id, payload) VALUES (x'23b8c1e9392446debeb13b9046685257', 'payload-000001')
+>> SELECT type, name, rootpage FROM sqlite_master ORDER BY rootpage
   table t                         958        4      104.4    99.2%
   index sqlite_autoindex_t_1      660        6      150.5    90.9%
 

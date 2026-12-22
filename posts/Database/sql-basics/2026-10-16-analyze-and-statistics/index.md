@@ -72,6 +72,8 @@ topic_id: db-061
 `ANALYZE` 전에 `WHERE phone = ?`를 돌리면 인덱스를 쓰지 못한다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
 QUERY PLAN
 `--SCAN people
 ```
@@ -79,10 +81,14 @@ QUERY PLAN
 `ANALYZE`를 한 줄 넣고 같은 질의를 돌리면 계획이 바뀐다.
 
 ```text
+>> ANALYZE
+>> SELECT tbl, idx, stat FROM sqlite_stat1
   tbl    | idx        | stat
   -------+------------+-------------
   people | idx_people | 30000 10000 1
 
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
 QUERY PLAN
 `--SEARCH people USING INDEX idx_people (ANY(grade) AND phone=?)
 ```
@@ -98,6 +104,10 @@ QUERY PLAN
 ```text
   중복 | stat             | 계획
   -----+------------------+----------------------------------------------
+>> INSERT INTO people VALUES ('g0', '010-0000001', '회원00001')
+>> SELECT stat FROM sqlite_stat1
+>> EXPLAIN QUERY PLAN SELECT name FROM people WHERE phone = ?
+>> -- 바인딩: ('010-0000123',)
     10 | 36000 10 1       | SCAN people
     15 | 36000 15 1       | SCAN people
     17 | 36000 17 1       | SCAN people

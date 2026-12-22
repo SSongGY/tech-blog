@@ -107,6 +107,12 @@ SQLite는 `OVER (ORDER BY score DESC)`에 맞춰 행을 정렬한 뒤 위에서�
 
 ```text
 -- 1. 세 함수를 한 결과에 나란히 (전체, 점수 내림차순)
+   SELECT name, score,
+          ROW_NUMBER() OVER (ORDER BY score DESC) AS row_num,
+          RANK()       OVER (ORDER BY score DESC) AS rnk,
+          DENSE_RANK() OVER (ORDER BY score DESC) AS dense_rnk
+   FROM exam_score
+   ORDER BY score DESC, student_id
    => name | score | row_num | rnk | dense_rnk
       김하늘 | 95 | 1 | 1 | 1
       이도윤 | 88 | 2 | 2 | 2
@@ -130,6 +136,11 @@ SQLite는 `OVER (ORDER BY score DESC)`에 맞춰 행을 정렬한 뒤 위에서�
 
 ```text
 -- 2. 상위 3등까지 — RANK() <= 3
+   SELECT name, score, pos
+   FROM (SELECT name, score,
+                RANK() OVER (ORDER BY score DESC) AS pos
+         FROM exam_score)
+   WHERE pos <= 3
    => name | score | pos
       김하늘 | 95 | 1
       이도윤 | 88 | 2
@@ -137,6 +148,11 @@ SQLite는 `OVER (ORDER BY score DESC)`에 맞춰 행을 정렬한 뒤 위에서�
    (3행)
 
 -- 2. 상위 3등까지 — DENSE_RANK() <= 3
+   SELECT name, score, pos
+   FROM (SELECT name, score,
+                DENSE_RANK() OVER (ORDER BY score DESC) AS pos
+         FROM exam_score)
+   WHERE pos <= 3
    => name | score | pos
       김하늘 | 95 | 1
       이도윤 | 88 | 2
@@ -152,6 +168,11 @@ SQLite는 `OVER (ORDER BY score DESC)`에 맞춰 행을 정렬한 뒤 위에서�
 
 ```text
 -- 3. 반별로 따로 매기기 — PARTITION BY class_name
+   SELECT class_name, name, score,
+          RANK()       OVER (PARTITION BY class_name ORDER BY score DESC) AS rnk,
+          DENSE_RANK() OVER (PARTITION BY class_name ORDER BY score DESC) AS dense_rnk
+   FROM exam_score
+   ORDER BY class_name, score DESC, student_id
    => class_name | name | score | rnk | dense_rnk
       ...
       1반 | 정민호 | 75 | 5 | 4
@@ -170,6 +191,10 @@ SQLite는 `OVER (ORDER BY score DESC)`에 맞춰 행을 정렬한 뒤 위에서�
 
 ```text
 -- 5. 오름차순이면 NULL 은 어디로 가는가
+   SELECT name, score,
+          RANK() OVER (ORDER BY score) AS rnk
+   FROM exam_score
+   ORDER BY score, student_id
    => name | score | rnk
       오세린 | None | 1
       서지안 | None | 1
@@ -186,6 +211,12 @@ SQLite는 정렬할 때 NULL을 **다른 어떤 값보다 작게** 본다. 그�
 
 ```text
 -- 8. 동점 처리 기준을 하나 더 주면 — ORDER BY score DESC, name
+   SELECT name, score,
+          RANK()       OVER (ORDER BY score DESC, name) AS rnk,
+          DENSE_RANK() OVER (ORDER BY score DESC, name) AS dense_rnk
+   FROM exam_score
+   WHERE score IN (88, 75)
+   ORDER BY score DESC, name
    => name | score | rnk | dense_rnk
       박서준 | 88 | 1 | 1
       이도윤 | 88 | 2 | 2

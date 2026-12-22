@@ -59,6 +59,10 @@ SQL 한 번이면 되지만, 그렇게 짠 질의가 에러 없이 틀리는 자
 
 ```text
 [1] LEAD 로 다음 변경 시각을 끝으로 붙인다
+>> SELECT ticket_id, status, changed_at AS started_at,
+>>        LEAD(changed_at) OVER (PARTITION BY ticket_id ORDER BY changed_at) AS ended_at
+>> FROM ticket_status_log
+>> ORDER BY ticket_id, changed_at
       ticket_id | status      | started_at       | ended_at
       ----------+-------------+------------------+-----------------
               1 | open        | 2026-12-01 09:00 | 2026-12-01 13:00
@@ -76,6 +80,17 @@ SQL 한 번이면 되지만, 그렇게 짠 질의가 에러 없이 틀리는 자
 
 ```text
 [2] 상태별 합계 — 끝이 NULL 인 행은 sum() 에서 빠진다
+>> WITH intervals AS (
+>>     SELECT ticket_id, status, changed_at AS started_at,
+>>            LEAD(changed_at) OVER (PARTITION BY ticket_id ORDER BY changed_at) AS ended_at
+>>     FROM ticket_status_log
+>> )
+>> SELECT ticket_id, status, count(*) AS rows_in,
+>>        count(ended_at) AS closed_rows,
+>>        sum(unixepoch(ended_at) - unixepoch(started_at)) / 3600.0 AS hours
+>> FROM intervals
+>> GROUP BY ticket_id, status
+>> ORDER BY ticket_id, status
       ticket_id | status      | rows_in | closed_rows | hours
       ----------+-------------+---------+-------------+------
               1 | in_progress |       2 |           2 |  44.0

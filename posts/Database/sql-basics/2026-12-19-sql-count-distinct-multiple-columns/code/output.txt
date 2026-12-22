@@ -105,28 +105,33 @@ SELECT COUNT(DISTINCT (store_code, customer_code)) FROM visit
   키 값   : [('[7,1]',), ('[7,1.0]',)]
 
 == 실행계획: 인덱스 없음 ==
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM (SELECT DISTINCT store_code, customer_code FROM visit)
 QUERY PLAN
 |--CO-ROUTINE (subquery-1)
 |  |--SCAN visit
 |  `--USE TEMP B-TREE FOR DISTINCT
 `--SCAN (subquery-1)
 
+>> EXPLAIN QUERY PLAN SELECT COUNT(DISTINCT store_code || '|' || customer_code) FROM visit
 QUERY PLAN
 |--USE TEMP B-TREE FOR count(DISTINCT)
 `--SCAN visit
 >> CREATE INDEX idx_visit_store_customer ON visit (store_code, customer_code)
 
 == 실행계획: (store_code, customer_code) 인덱스 ==
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM (SELECT DISTINCT store_code, customer_code FROM visit)
 QUERY PLAN
 |--CO-ROUTINE (subquery-1)
 |  `--SCAN visit USING COVERING INDEX idx_visit_store_customer
 `--SCAN (subquery-1)
 
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM (SELECT 1 FROM visit GROUP BY store_code, customer_code)
 QUERY PLAN
 |--CO-ROUTINE (subquery-1)
 |  `--SCAN visit USING COVERING INDEX idx_visit_store_customer
 `--SCAN (subquery-1)
 
+>> EXPLAIN QUERY PLAN SELECT COUNT(DISTINCT store_code || '|' || customer_code) FROM visit
 QUERY PLAN
 |--USE TEMP B-TREE FOR count(DISTINCT)
 `--SCAN visit

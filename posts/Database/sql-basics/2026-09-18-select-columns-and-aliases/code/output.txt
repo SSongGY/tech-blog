@@ -71,10 +71,14 @@
 >> SELECT * FROM book WHERE genre = 'science'
 >> -- 위 문장을 5번 수행
   SELECT *          51.64ms  40,262행
+>> EXPLAIN QUERY PLAN SELECT * FROM book WHERE genre = ?
+>> -- 바인딩: ('science',)
       SEARCH book USING INDEX ix_book_genre_title (genre=?)
 >> SELECT title FROM book WHERE genre = 'science'
 >> -- 위 문장을 5번 수행
   SELECT title      10.53ms  40,262행
+>> EXPLAIN QUERY PLAN SELECT title FROM book WHERE genre = ?
+>> -- 바인딩: ('science',)
       SEARCH book USING COVERING INDEX ix_book_genre_title (genre=?)
 
 ### 2. 별칭을 쓸 수 있는 자리

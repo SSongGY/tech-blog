@@ -391,6 +391,17 @@
          4000 |           42 | True       |  100248 |       478000 |     88585600 |             1299000 |             2.72
 
 [8] 실행계획 — 사건 누적 합 (큰 표)
+>> EXPLAIN QUERY PLAN
+>> WITH event AS (
+>>     SELECT start_min AS event_at, 1 AS delta FROM big_session
+>>     UNION ALL
+>>     SELECT end_min, -1 FROM big_session
+>> ),
+>> net AS (
+>>     SELECT event_at, sum(delta) AS net_delta FROM event GROUP BY event_at
+>> )
+>> SELECT max(open_count)
+>> FROM (SELECT sum(net_delta) OVER (ORDER BY event_at) AS open_count FROM net)
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE (subquery-6)
@@ -409,6 +420,16 @@
     `--SEARCH (subquery-4)
 
 [8-1] 실행계획 — 자기 조인 (큰 표, start_min 인덱스 있음)
+>> EXPLAIN QUERY PLAN
+>> SELECT max(open_count)
+>> FROM (
+>>     SELECT count(*) AS open_count
+>>     FROM big_session a
+>>     JOIN big_session b
+>>       ON b.start_min <= a.start_min
+>>      AND b.end_min   >  a.start_min
+>>     GROUP BY a.session_id
+>> )
     QUERY PLAN
     |--CO-ROUTINE (subquery-1)
     |  |--SCAN b

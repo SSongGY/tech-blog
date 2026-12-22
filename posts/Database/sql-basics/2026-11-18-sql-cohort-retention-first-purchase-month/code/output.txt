@@ -114,6 +114,11 @@
     (2, '2026-01-31', '2026-01-31')
     (2, '2026-02-01', '2026-01-31')
   plan> SELECT o.customer_id FROM customer_order AS o JOIN ( SELECT customer_i ...
+>> EXPLAIN QUERY PLAN SELECT o.customer_id FROM customer_order AS o JOIN (
+>>     SELECT customer_id, MIN(order_date) AS first_date
+>>     FROM customer_order
+>>     GROUP BY customer_id
+>> ) AS f USING (customer_id)
     QUERY PLAN
     |--CO-ROUTINE f
     |  |--SCAN customer_order
@@ -122,6 +127,12 @@
     |--BLOOM FILTER ON f (customer_id=?)
     `--SEARCH f USING AUTOMATIC COVERING INDEX (customer_id=?)
   plan> SELECT customer_id, order_date, MIN(order_date) OVER (PARTITION BY cus ...
+>> EXPLAIN QUERY PLAN
+>> SELECT customer_id, order_date,
+>>        MIN(order_date) OVER (PARTITION BY customer_id) AS first_date
+>> FROM customer_order
+>> WHERE customer_id IN (1, 2)
+>> ORDER BY customer_id, order_date
     QUERY PLAN
     |--CO-ROUTINE (subquery-2)
     |  |--SCAN customer_order

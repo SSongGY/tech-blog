@@ -56,6 +56,8 @@ SQLite 는 오랫동안 `LEFT JOIN` 만 지원했다. `RIGHT JOIN` 과 `FULL OUT
 `EXPLAIN QUERY PLAN` 이 `FULL OUTER JOIN` 을 어떻게 보여 주는지 찍은 것이다.
 
 ```text
+SELECT o.order_id, p.payment_id
+FROM customer_order o FULL OUTER JOIN payment p ON p.order_id = o.order_id
 SCAN o
 SCAN p LEFT-JOIN
 RIGHT-JOIN payment
@@ -94,6 +96,9 @@ SCAN p
 `NULL` 인 입금 13이 맨 위에 나왔다. SQLite 는 `NULL` 을 가장 작은 값으로 정렬한다.
 
 ```text
+SELECT o.order_id, o.amount, p.payment_id, p.paid
+FROM customer_order o FULL OUTER JOIN payment p ON p.order_id = o.order_id
+ORDER BY o.order_id, p.payment_id
 (None, None, 13, 700)
 (1, 1000, 10, 1000)
 (2, 2000, 11, 2000)

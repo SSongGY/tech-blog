@@ -162,6 +162,12 @@
   ('2026-03', 60, 150, 0)
 
 [3-D CASE 피벗의 실행계획]
+>> EXPLAIN QUERY PLAN
+>> SELECT sale_month,
+>>        SUM(CASE WHEN branch = '서울' THEN amount END) AS seoul,
+>>        SUM(CASE WHEN branch = '부산' THEN amount END) AS busan,
+>>        SUM(CASE WHEN branch = '대구' THEN amount END) AS daegu
+>> FROM sale GROUP BY sale_month ORDER BY sale_month
   QUERY PLAN
   |--SCAN sale
   `--USE TEMP B-TREE FOR GROUP BY

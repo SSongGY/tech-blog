@@ -97,12 +97,14 @@ PostgreSQL 문서는 이것을 두 단계로 적는다. 먼저 `INNER JOIN`을 �
 
 ```text
 [2-A 조건을 WHERE 에]
+  SELECT c.name, o.id, o.status FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id WHERE o.status = '완료' ORDER BY c.id, o.id
   ('김서준', 101, '완료')
   ('김서준', 102, '완료')
   ('박도윤', 105, '완료')
   -> 3행
 
 [2-B 조건을 ON 에]
+  SELECT c.name, o.id, o.status FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료' ORDER BY c.id, o.id
   ('김서준', 101, '완료')
   ('김서준', 102, '완료')
   ('이하윤', None, None)
@@ -111,6 +113,7 @@ PostgreSQL 문서는 이것을 두 단계로 적는다. 먼저 `INNER JOIN`을 �
   -> 5행
 
 [2-C WHERE 에 OR IS NULL 을 덧붙이면]
+  SELECT c.name, o.id, o.status FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id WHERE o.status = '완료' OR o.id IS NULL ORDER BY c.id, o.id
   ('김서준', 101, '완료')
   ('김서준', 102, '완료')
   ('박도윤', 105, '완료')
@@ -129,12 +132,14 @@ PostgreSQL 문서는 이것을 두 단계로 적는다. 먼저 `INNER JOIN`을 �
 
 ```text
 [7-A LEFT JOIN, 조건을 ON 에]
+  SELECT c.name, o.id FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료'
   QUERY PLAN
   |--SCAN c
   |--BLOOM FILTER ON o (customer_id=? AND status=?)
   `--SEARCH o USING AUTOMATIC PARTIAL COVERING INDEX (customer_id=? AND status=?) LEFT-JOIN
 
 [7-B LEFT JOIN, 조건을 WHERE 에]
+  SELECT c.name, o.id FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id WHERE o.status = '완료'
   QUERY PLAN
   |--SCAN o
   `--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
@@ -150,18 +155,21 @@ PostgreSQL 문서는 이것을 두 단계로 적는다. 먼저 `INNER JOIN`을 �
 
 ```text
 [3-A COUNT(*)]
+  SELECT c.name, COUNT(*) FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료' GROUP BY c.id ORDER BY c.id
   ('김서준', 2)
   ('이하윤', 1)
   ('박도윤', 1)
   ('최시우', 1)
 
 [3-B COUNT(o.id)]
+  SELECT c.name, COUNT(o.id) FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료' GROUP BY c.id ORDER BY c.id
   ('김서준', 2)
   ('이하윤', 0)
   ('박도윤', 1)
   ('최시우', 0)
 
 [3-C SUM 은 0 이 아니라 NULL]
+  SELECT c.name, SUM(o.amount), COALESCE(SUM(o.amount), 0) FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료' GROUP BY c.id ORDER BY c.id
   ('김서준', 200, 200)
   ('이하윤', None, 0)
   ('박도윤', 90, 90)
@@ -177,10 +185,12 @@ NULL을 돌려주므로(3-C의 가운데 칸), 화면에 0을 보여야 하면 `
 
 ```text
 [4-A 키 컬럼으로 IS NULL]
+  SELECT c.name FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id WHERE o.id IS NULL
   ('최시우',)
   -> 1행
 
 [4-B 비어 있을 수 있는 컬럼으로 IS NULL]
+  SELECT c.name, o.id FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id WHERE o.coupon_code IS NULL ORDER BY c.id, o.id
   ('김서준', 102)
   ('김서준', 103)
   ('박도윤', 105)
@@ -196,11 +206,13 @@ NULL을 돌려주므로(3-C의 가운데 칸), 화면에 0을 보여야 하면 `
 
 ```text
 [6-B 이어서 INNER JOIN shipment]
+  SELECT c.name, o.id, s.id FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료' INNER JOIN shipment AS s ON s.order_id = o.id ORDER BY c.id, o.id
   ('김서준', 101, 301)
   ('박도윤', 105, 302)
   -> 2행
 
 [6-C 이어서 LEFT JOIN shipment]
+  SELECT c.name, o.id, s.id FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료' LEFT JOIN shipment AS s ON s.order_id = o.id ORDER BY c.id, o.id
   ('김서준', 101, 301)
   ('김서준', 102, None)
   ('이하윤', None, None)

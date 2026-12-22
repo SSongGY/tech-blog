@@ -242,14 +242,23 @@
 == 7) 실행계획 — (year, month) 인덱스 ==
 >> CREATE INDEX idx_sales_ym ON monthly_sales(year, month)
   sql> SELECT * FROM monthly_sales WHERE (year, month) >= (2025, 11) AND (year, month) <= (2026, 2)
+>> EXPLAIN QUERY PLAN
+>> SELECT * FROM monthly_sales
+>> WHERE (year, month) >= (2025, 11) AND (year, month) <= (2026, 2)
   QUERY PLAN
   `--SEARCH monthly_sales USING INDEX idx_sales_ym ((year,month)>(?,?) AND (year,month)<(?,?))
 
   sql> SELECT * FROM monthly_sales WHERE year >= 2025 AND month >= 11 AND year <= 2026 AND month <= 2
+>> EXPLAIN QUERY PLAN
+>> SELECT * FROM monthly_sales
+>> WHERE year >= 2025 AND month >= 11 AND year <= 2026 AND month <= 2
   QUERY PLAN
   `--SEARCH monthly_sales USING INDEX idx_sales_ym (year>? AND year<?)
 
   sql> SELECT * FROM monthly_sales WHERE (year, month) IN (SELECT year, month FROM closed_month)
+>> EXPLAIN QUERY PLAN
+>> SELECT * FROM monthly_sales
+>> WHERE (year, month) IN (SELECT year, month FROM closed_month)
   QUERY PLAN
   |--SEARCH monthly_sales USING INDEX idx_sales_ym (year=? AND month=?)
   `--LIST SUBQUERY 3

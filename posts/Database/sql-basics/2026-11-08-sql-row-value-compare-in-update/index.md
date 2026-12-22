@@ -142,9 +142,11 @@ kim 은 `('sales', 4)`, lee 는 `('platform', 3)` 이 되고 park 은 그대로�
 **실행계획.** `(year, month)` 인덱스를 만들고 두 기간 조건을 비교했다.
 
 ```text
+  sql> SELECT * FROM monthly_sales WHERE (year, month) >= (2025, 11) AND (year, month) <= (2026, 2)
 QUERY PLAN
 `--SEARCH monthly_sales USING INDEX idx_sales_ym ((year,month)>(?,?) AND (year,month)<(?,?))
 
+  sql> SELECT * FROM monthly_sales WHERE year >= 2025 AND month >= 11 AND year <= 2026 AND month <= 2
 QUERY PLAN
 `--SEARCH monthly_sales USING INDEX idx_sales_ym (year>? AND year<?)
 ```

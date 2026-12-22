@@ -55,8 +55,11 @@ topic_id: pe-009
 담당교수 P, 성적 G)`에 5행을 넣고 돌린 결과다.
 
 ```text
+>> SELECT COUNT(*) FROM enrollment WHERE dept = '컴퓨터'
 갱신 이상: 컴퓨터학과 사무실 한 곳을 옮기면 고쳐야 할 행 4개
+>> SELECT DISTINCT dept_office FROM enrollment WHERE dept = '컴퓨터' ORDER BY dept_office
   1행만 고치자 컴퓨터학과 사무실이 둘로 갈렸다: [('3층 301호',), ('5층 501호',)]
+>> SELECT COUNT(*) FROM enrollment WHERE dept = '전자'
 삭제 이상: 박도윤의 수강 1건을 지우자 전자학과가 남은 행 0개
 삽입 이상: 수강 과목 없는 학생 등록 -> IntegrityError: NOT NULL constraint failed: enrollment.course_id
 ```

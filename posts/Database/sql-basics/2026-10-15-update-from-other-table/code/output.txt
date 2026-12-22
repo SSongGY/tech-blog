@@ -459,6 +459,7 @@ UPDATE product
 >>     ('가나상사', 3, 198000),
 >>     ('다라유통', 3, 203000);
 -- ② 상관 서브쿼리 + WHERE EXISTS
+>> EXPLAIN QUERY PLAN UPDATE product SET unit_price = (SELECT sp.unit_price FROM supplier_price sp WHERE sp.product_id = product.product_id AND sp.supplier_name = '가나상사') WHERE EXISTS (SELECT 1 FROM supplier_price sp WHERE sp.product_id = product.product_id AND sp.supplier_name = '가나상사')
 QUERY PLAN
 |--SCAN product
 |--CORRELATED SCALAR SUBQUERY 2
@@ -467,6 +468,7 @@ QUERY PLAN
    `--SCAN sp
 
 -- ③ UPDATE … FROM
+>> EXPLAIN QUERY PLAN UPDATE product SET unit_price = sp.unit_price FROM supplier_price sp WHERE sp.product_id = product.product_id AND sp.supplier_name = '가나상사'
 QUERY PLAN
 |--SCAN sp
 `--SEARCH product USING INTEGER PRIMARY KEY (rowid=?)

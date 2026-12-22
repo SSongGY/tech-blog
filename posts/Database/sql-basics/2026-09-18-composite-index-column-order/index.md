@@ -68,9 +68,19 @@ topic_id: db-002
 ```text
 ### 등치 + 범위 — WHERE status = 'locked' AND created_at >= cutoff
   [ix_event_status_created]     0.58ms  결과 2,523행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_status_created WHERE status = ? AND created_at >= ?
+>> -- 바인딩: ('locked', 1748649600)
+>> SELECT event_id FROM app_event INDEXED BY ix_event_status_created WHERE status = 'locked' AND created_at >= 1748649600
+>> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_created_status WHERE status = ? AND created_at >= ?
+>> -- 바인딩: ('locked', 1748649600)
+>> SELECT event_id FROM app_event INDEXED BY ix_event_created_status WHERE status = 'locked' AND created_at >= 1748649600
+>> -- 위 문장을 5번 수행
       SEARCH app_event USING COVERING INDEX ix_event_status_created (status=? AND created_at>?)
   [ix_event_created_status]     2.01ms  결과 2,523행
       SEARCH app_event USING COVERING INDEX ix_event_created_status (created_at>?)
+>> SELECT COUNT(*) FROM app_event WHERE status = 'locked' AND created_at >= 1748649600
+>> SELECT COUNT(*) FROM app_event WHERE created_at >= 1748649600
   훑는 범위: (status, created_at) = 2,523행  /  (created_at, status) = 50,075행  → 19.8배
 ```
 
@@ -89,10 +99,14 @@ topic_id: db-002
 
 ```text
 ### 등치 + 등치 — WHERE 절에 쓴 순서를 바꿔도 같은가
-  [channel = ? AND status = ?]     0.28ms  결과 1,226행
+>> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE channel = 'ch03' AND status = 'locked'
+  [channel = ? AND status = ?]     0.29ms  결과 1,226행
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (channel=? AND status=?)
-  [status = ? AND channel = ?]     0.29ms  결과 1,226행
+>> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = 'locked' AND channel = 'ch03'
+  [status = ? AND channel = ?]     0.28ms  결과 1,226행
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (channel=? AND status=?)
+>> SELECT COUNT(*) FROM app_event WHERE channel = 'ch03' AND status = 'locked'
+>> SELECT COUNT(*) FROM app_event WHERE channel = 'ch03'
   훑는 범위: 두 컬럼 모두 seek = 1,226행  /  선행 컬럼만 seek = 25,181행
 ```
 
@@ -110,6 +124,14 @@ topic_id: db-002
 ```text
 ### 선행 컬럼을 생략했을 때 — ix_event_channel_status(channel, status)
   [후행 컬럼만 (status)]     3.66ms  결과 14,950행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = ?
+>> -- 바인딩: ('locked',)
+>> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = 'locked'
+>> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE channel = ?
+>> -- 바인딩: ('ch03',)
+>> SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE channel = 'ch03'
+>> -- 위 문장을 5번 수행
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (ANY(channel) AND status=?)
   [선행 컬럼만 (channel)]     6.16ms  결과 25,181행
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (channel=?)
@@ -123,6 +145,11 @@ topic_id: db-002
 
 ```text
 ### 같은 질의, ANALYZE 유무만 다를 때
+>> CREATE INDEX ix_event_created_status ON app_event(created_at, status)
+>> CREATE INDEX ix_event_channel_status ON app_event(channel, status)
+>> CREATE INDEX ix_event_status_amount ON app_event(status, amount)
+>> EXPLAIN QUERY PLAN SELECT event_id FROM app_event INDEXED BY ix_event_channel_status WHERE status = ?
+>> -- 바인딩: ('locked',)
   ANALYZE=True  -> SEARCH app_event USING COVERING INDEX ix_event_channel_status (ANY(channel) AND status=?)
   ANALYZE=False -> SCAN app_event USING COVERING INDEX ix_event_channel_status
 ```
@@ -135,6 +162,14 @@ topic_id: db-002
 ```text
 ### WHERE status = 'locked' ORDER BY created_at LIMIT 20 — 정렬이 남는가
   [ix_event_status_created]     0.01ms  결과 20행
+>> EXPLAIN QUERY PLAN SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_created WHERE status = ? ORDER BY created_at LIMIT 20
+>> -- 바인딩: ('locked',)
+>> SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_created WHERE status = 'locked' ORDER BY created_at LIMIT 20
+>> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_amount WHERE status = ? ORDER BY created_at LIMIT 20
+>> -- 바인딩: ('locked',)
+>> SELECT event_id, created_at FROM app_event INDEXED BY ix_event_status_amount WHERE status = 'locked' ORDER BY created_at LIMIT 20
+>> -- 위 문장을 5번 수행
       SEARCH app_event USING COVERING INDEX ix_event_status_created (status=?)
   [ix_event_status_amount]     4.37ms  결과 20행
       SEARCH app_event USING INDEX ix_event_status_amount (status=?) / USE TEMP B-TREE FOR ORDER BY

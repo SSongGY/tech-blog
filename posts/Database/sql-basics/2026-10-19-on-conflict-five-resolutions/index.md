@@ -90,6 +90,16 @@ INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
 
 ```text
 [OR ROLLBACK]
+>> INSERT INTO inventory (sku, qty, note) VALUES
+>> ('A-100', 10, '정상'),
+>> ('A-200', 20, '재고조사 대상');
+>> INSERT OR ROLLBACK INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
   결과        IntegrityError: UNIQUE constraint failed: inventory.sku
   트랜잭션    끝났음 (되감김)
   남은 sku    ['A-100', 'A-200']
@@ -99,6 +109,11 @@ INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
   뒤따른 B-030 사라짐
 
 [OR ABORT]
+>> INSERT OR ABORT INTO inventory (sku, qty, note) VALUES
+>> ('B-010', 1, '신규'),
+>> ('B-020', 2, '신규'),
+>> ('A-100', 99, '중복'),
+>> ('B-030', 3, '신규')
   결과        IntegrityError: UNIQUE constraint failed: inventory.sku
   트랜잭션    열려 있음
   남은 sku    ['A-100', 'A-200', 'T-001']
@@ -106,8 +121,12 @@ INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
   선행 T-001  남음
   앞선 B-010  사라짐
   뒤따른 B-030 사라짐
+```
 
+```text
 [OR FAIL]
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
   결과        IntegrityError: UNIQUE constraint failed: inventory.sku
   트랜잭션    열려 있음
   남은 sku    ['A-100', 'A-200', 'B-010', 'B-020', 'T-001']
@@ -122,6 +141,8 @@ INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
 
 ```text
 [OR IGNORE]
+>> SELECT sku FROM inventory ORDER BY sku
+>> SELECT qty FROM inventory WHERE sku = 'A-100'
   기존 A-100  qty=10  (원래 10, 배치가 넣으려던 값은 99)
 [OR REPLACE]
   기존 A-100  qty=99  (원래 10, 배치가 넣으려던 값은 99)
@@ -132,6 +153,8 @@ INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
 `REPLACE`가 덮는 방식도 `UPDATE`와 다르다. 적지 않은 컬럼이 이어지지 않는다.
 
 ```text
+>> SELECT rowid, sku, qty, note FROM inventory WHERE sku = 'A-200'
+>> INSERT OR REPLACE INTO inventory (sku, qty) VALUES ('A-200', 55)
 [REPLACE 전]  rowid=2  qty=20  note='재고조사 대상'
 [REPLACE 후]  rowid=3  qty=55  note='정상'
 ```
@@ -142,13 +165,17 @@ INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
 `IGNORE`가 건너뛰는 범위도 확인해 둘 만하다. 키 중복만 건너뛰는 게 아니다.
 
 ```text
+>> SELECT id, point FROM score ORDER BY id
 [OR IGNORE 로 4행 투입 — NULL 1행, CHECK 위반 1행 포함]  남은 행 → [(1, 10), (4, 40)]
 ```
 
 마지막으로 표 정의와 문장이 다른 알고리즘을 말할 때는 **문장 쪽이 이긴다.**
 
 ```text
+>> INSERT INTO tagged VALUES ('X', '처음');
+>> SELECT memo FROM tagged WHERE code = 'X'
 [표 정의 IGNORE, 문장은 그냥 INSERT]  남은 memo → '처음'
+>> INSERT OR REPLACE INTO tagged VALUES ('X', '문장의 OR REPLACE')
 [문장에 OR REPLACE 를 적으면]        남은 memo → '문장의 OR REPLACE'
 ```
 

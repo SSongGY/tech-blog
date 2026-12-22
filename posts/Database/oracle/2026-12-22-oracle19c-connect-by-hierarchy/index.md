@@ -59,6 +59,12 @@ topic_id: or-002
 
 ```text
 -- (2-1) WHERE 에 둔다: 다 내려간 뒤에 거른다
+>> SELECT LEVEL, emp_name
+>>   FROM org_member
+>>  WHERE emp_name <> '오세훈'
+>>  START WITH mgr_id IS NULL
+>>  CONNECT BY PRIOR emp_id = mgr_id
+>>  ORDER SIBLINGS BY emp_id;
      LEVEL EMP_NAME
 ---------- ----------------------
          1 한지원
@@ -69,6 +75,11 @@ topic_id: or-002
          3 서아린
 
 -- (2-2) CONNECT BY 에 둔다: 그 가지로 내려가지 않는다
+>> SELECT LEVEL, emp_name
+>>   FROM org_member
+>>  START WITH mgr_id IS NULL
+>>  CONNECT BY PRIOR emp_id = mgr_id AND emp_name <> '오세훈'
+>>  ORDER SIBLINGS BY emp_id;
      LEVEL EMP_NAME
 ---------- ----------------------
          1 한지원
@@ -83,12 +94,20 @@ topic_id: or-002
 셋이 고리를 이룬 표(10 → 11 → 12 → 10)에서 그냥 내려가면 멈추지 않는다.
 
 ```text
+>> SELECT LEVEL, emp_id, emp_name FROM cyc_member
+>>  START WITH emp_id = 10
+>>  CONNECT BY PRIOR emp_id = mgr_id;
+ERROR:
 ORA-01436: CONNECT BY loop in user data
 ```
 
 `NOCYCLE`을 붙이면 고리를 닫는 지점에서 멈추고, `CONNECT_BY_ISCYCLE`이 그 행을 가리킨다.
 
 ```text
+>> SELECT LEVEL, emp_id, emp_name, CONNECT_BY_ISCYCLE AS is_cycle
+>>   FROM cyc_member
+>>  START WITH emp_id = 10
+>>  CONNECT BY NOCYCLE PRIOR emp_id = mgr_id;
      LEVEL     EMP_ID EMP_NAME		       IS_CYCLE
 ---------- ---------- ---------------------- ----------
          1         10 문가영                          0
@@ -99,6 +118,10 @@ ORA-01436: CONNECT BY loop in user data
 `NOCYCLE` 없이 `CONNECT_BY_ISCYCLE`만 쓰면 막힌다. 오류 메시지가 무엇을 빠뜨렸는지 그대로 알려준다.
 
 ```text
+>> SELECT LEVEL, emp_id, CONNECT_BY_ISCYCLE AS is_cycle
+>>   FROM cyc_member
+>>  START WITH emp_id = 10
+>>  CONNECT BY PRIOR emp_id = mgr_id;
 ORA-30930: NOCYCLE keyword is required with CONNECT_BY_ISCYCLE pseudocolumn
 ```
 
@@ -119,6 +142,9 @@ ORA-30930: NOCYCLE keyword is required with CONNECT_BY_ISCYCLE pseudocolumn
 - **2개**(`PRIOR emp_id = mgr_id AND PRIOR dept_name = dept_name`)면 두 조건이 모두 적용된다. 개발 부서장에서 출발하면 **부서가 같은 자식만 따라 내려가** 4행이 나온다.
 
 ```text
+>> SELECT LEVEL, emp_name, dept_name FROM org_member
+>>  START WITH emp_id = 2
+>>  CONNECT BY PRIOR emp_id = mgr_id AND PRIOR dept_name = dept_name;
      LEVEL EMP_NAME		  DEPT_NAME
 ---------- ---------------------- ----------
          1 오세훈                 개발
@@ -164,6 +190,11 @@ SELECT LEVEL,
 실행계획에는 전용 연산으로 찍힌다.
 
 ```text
+>> EXPLAIN PLAN FOR
+>> SELECT LEVEL, emp_name FROM org_member
+>>  START WITH mgr_id IS NULL
+>>  CONNECT BY PRIOR emp_id = mgr_id;
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
 --------------------------------------------------------------
 | Id  | Operation				| Name	     |
 --------------------------------------------------------------

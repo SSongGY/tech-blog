@@ -109,6 +109,7 @@ conn.create_function("norm", 1, norm, deterministic=True)
 `SEARCH ... (<expr>>? AND <expr><?)` 가 됐다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM member WHERE norm(email) LIKE 'user1%'
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_norm (<expr>>? AND <expr><?)
 ```

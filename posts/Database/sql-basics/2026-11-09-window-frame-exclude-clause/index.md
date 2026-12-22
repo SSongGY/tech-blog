@@ -95,6 +95,18 @@ SQLite는 프레임을 두 단계로 정한다. 먼저 경계(`UNBOUNDED PRECEDI
 **1. 네 가지를 나란히.** 프레임을 파티션 전체로 두고 `group_concat`으로 남는 사람을 찍었다.
 
 ```text
+SELECT emp_name, salary,
+  group_concat(emp_name, ',') OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+                                    EXCLUDE NO OTHERS)  AS no_others,
+  group_concat(emp_name, ',') OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+                                    EXCLUDE CURRENT ROW) AS current_row,
+  group_concat(emp_name, ',') OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+                                    EXCLUDE GROUP)       AS grp,
+  group_concat(emp_name, ',') OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+                                    EXCLUDE TIES)        AS ties
+FROM employee
+WHERE dept_name = '개발'
+ORDER BY salary, emp_name
   emp_name | salary | no_others           | current_row    | grp            | ties
   ---------+--------+---------------------+----------------+----------------+--------------------
   가온     |    300 | 가온,나래,다온,라온 | 나래,다온,라온 | 나래,다온,라온 | 가온,나래,다온,라온
@@ -115,6 +127,15 @@ AVG(salary) OVER (PARTITION BY dept_name
 ```
 
 ```text
+SELECT dept_name, emp_name, salary,
+  AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+                    EXCLUDE CURRENT ROW)                AS others_avg,
+  (SUM(salary) OVER (PARTITION BY dept_name) - salary)
+    / (COUNT(*) OVER (PARTITION BY dept_name) - 1)      AS by_formula,
+  (SUM(salary) OVER (PARTITION BY dept_name) - salary) * 1.0
+    / (COUNT(*) OVER (PARTITION BY dept_name) - 1)      AS by_formula_real
+FROM employee
+ORDER BY dept_name, salary, emp_name
   dept_name | emp_name | salary | others_avg        | by_formula | by_formula_real
   ----------+----------+--------+-------------------+------------+------------------
   개발      | 가온     |    300 | 433.3333333333333 |        433 | 433.3333333333333
@@ -129,6 +150,23 @@ AVG(salary) OVER (PARTITION BY dept_name
 **3. 기본 프레임(`RANGE`)에서는 동점이 남는다.** `ORDER BY`만 적은 누적합에 `EXCLUDE CURRENT ROW`를 붙였다.
 
 ```text
+SELECT emp_name, salary,
+  SUM(salary) OVER (ORDER BY salary)                         AS running,
+  SUM(salary) OVER (ORDER BY salary
+                    RANGE UNBOUNDED PRECEDING
+                    EXCLUDE CURRENT ROW)                     AS range_excl,
+  SUM(salary) OVER (ORDER BY salary
+                    ROWS UNBOUNDED PRECEDING
+                    EXCLUDE CURRENT ROW)                     AS rows_excl,
+  COUNT(*)    OVER (ORDER BY salary
+                    RANGE UNBOUNDED PRECEDING
+                    EXCLUDE CURRENT ROW)                     AS range_cnt,
+  COUNT(*)    OVER (ORDER BY salary
+                    ROWS UNBOUNDED PRECEDING
+                    EXCLUDE CURRENT ROW)                     AS rows_cnt
+FROM employee
+WHERE dept_name = '개발'
+ORDER BY salary, emp_name
   emp_name | salary | running | range_excl | rows_excl | range_cnt | rows_cnt
   ---------+--------+---------+------------+-----------+-----------+---------
   가온     |    300 |     300 |       NULL |      NULL |         0 |        0
@@ -145,6 +183,12 @@ AVG(salary) OVER (PARTITION BY dept_name
 **1. `ORDER BY` 없이 `EXCLUDE GROUP`을 쓰면 프레임이 빈다.** 파티션 전체가 동점이라 전부 빠진다.
 
 ```text
+SELECT dept_name, emp_name,
+  COUNT(*) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) AS excl_cur,
+  COUNT(*) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE GROUP)       AS excl_grp,
+  COUNT(*) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE TIES)        AS excl_ties
+FROM employee
+ORDER BY dept_name, emp_name
   dept_name | emp_name | excl_cur | excl_grp | excl_ties
   ----------+----------+----------+----------+----------
   개발      | 가온     |        3 |        0 |         1
@@ -156,8 +200,10 @@ AVG(salary) OVER (PARTITION BY dept_name
 **2. `EXCLUDE`만 단독으로 쓸 수 없다.** 기본 프레임이 있으니 될 것 같지만 경계를 적어야 한다.
 
 ```text
+>> SELECT COUNT(*) OVER (ORDER BY salary EXCLUDE TIES) FROM employee
   ORDER BY 뒤에 바로   실패   — ORDER BY salary EXCLUDE TIES
                     OperationalError: near "EXCLUDE": syntax error
+>> SELECT COUNT(*) OVER (ORDER BY salary ROWS UNBOUNDED PRECEDING EXCLUDE TIES) FROM employee
   경계 뒤에            OK     — ORDER BY salary ROWS UNBOUNDED PRECEDING EXCLUDE TIES
 ```
 
@@ -168,6 +214,12 @@ AVG(salary) OVER (PARTITION BY dept_name
 수(SQLite 가상 머신이 실행한 명령 개수)를 세면 차이가 크다.
 
 ```text
+>> INSERT INTO employee VALUES ('e0', '개발', 300)
+>> INSERT INTO employee VALUES ('e1', '개발', 337)
+>> SELECT AVG(salary) OVER (PARTITION BY dept_name ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) FROM employee
+>> SELECT (SUM(salary) OVER w - salary) * 1.0 / (COUNT(*) OVER w - 1) FROM employee WINDOW w AS (PARTITION BY dept_name)
+>> DELETE FROM employee
+>> -- 위와 같은 문장을 값만 바꿔 1,000번 더
   n    | EXCLUDE 명령 수 | 공식 명령 수 | EXCLUDE ms | 공식 ms
   -----+-----------------+--------------+------------+--------
    500 |         1516041 |        20040 |        7.4 |     0.3

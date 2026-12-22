@@ -82,15 +82,19 @@ SQLite는 패턴을 왼쪽부터 한 칸씩 읽으며 값과 맞춰 본다. 보�
 
 ```text
 -- 8. '100%' 를 찾으려고 '%100%%'
+   SELECT product_id, product_name FROM product WHERE product_name LIKE '%100%%'
       8 | 100% 면 티셔츠
       9 | 1000원 균일
 -- 9. ESCAPE '!' 로 % 를 글자로   ... LIKE '%100!%%' ESCAPE '!'
+   SELECT product_id, product_name FROM product WHERE product_name LIKE '%100!%%' ESCAPE '!'
       8 | 100% 면 티셔츠
 
 -- 10. '_off' 를 찾으려고 '%_off%'
+   SELECT product_id, product_name FROM product WHERE product_name LIKE '%_off%'
       10 | 50_off 쿠폰
       11 | coffee 원두
 -- 10-1. ESCAPE 로 _ 를 글자로    ... LIKE '%!_off%' ESCAPE '!'
+   SELECT product_id, product_name FROM product WHERE product_name LIKE '%!_off%' ESCAPE '!'
       10 | 50_off 쿠폰
 ```
 
@@ -102,6 +106,7 @@ SQLite는 패턴을 왼쪽부터 한 칸씩 읽으며 값과 맞춰 본다. 보�
 
 ```text
 -- 17. '%' 는 모든 행인가 — 14행 중 몇 행?
+   SELECT COUNT(*) FROM product WHERE product_name LIKE '%'
       13
 -- 1번(LIKE 'a%') 6행 + 20번(NOT LIKE 'a%') 7행 = 13행
 ```
@@ -113,8 +118,10 @@ LIKE 결과가 NULL이면 `NOT`으로 뒤집어도 NULL이기 때문이다. 빈 
 
 ```text
 -- 14. SELECT 'a' LIKE 'A', 'Æ' LIKE 'æ', '가' LIKE '가'
+   SELECT 'a' LIKE 'A', 'Æ' LIKE 'æ', '가' LIKE '가'
       1 | 0 | 1
 -- 19. INTEGER 컬럼 sku 에 LIKE '100%'
+   SELECT product_id, sku, typeof(sku) FROM product WHERE sku LIKE '100%'
       1 | 1001 | integer
       2 | 1002 | integer
       3 | 1003 | integer
@@ -127,9 +134,11 @@ ASCII 글자는 대소문자를 가리지 않지만 `Æ`와 `æ`는 다른 글�
 
 ```text
 -- 22. GLOB 'A*'
+>> EXPLAIN QUERY PLAN SELECT product_id, product_name FROM product WHERE product_name GLOB 'A*'
    QUERY PLAN
    `--SEARCH product USING COVERING INDEX ix_product_name (product_name>? AND product_name<?)
 -- 23. GLOB '*e'
+>> EXPLAIN QUERY PLAN SELECT product_id, product_name FROM product WHERE product_name GLOB '*e'
    QUERY PLAN
    `--SCAN product USING COVERING INDEX ix_product_name
 ```

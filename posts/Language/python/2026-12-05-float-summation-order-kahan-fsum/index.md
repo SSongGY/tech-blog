@@ -113,8 +113,14 @@ Kahan을 직접 구현했다면 Neumaier로 바꾸거나 `math.fsum`을 쓴다.
 **③ SQLite `sum()`도 단순 합처럼 동작하지 않았다.** SQLite 3.49.1에서 같은 입력을 넣었다.
 
 ```text
+>> DELETE FROM measure
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
+>> SELECT sum(val), total(val) FROM measure
     SQLite 1e16,1,-1e16      sum() 1.0                  total() 1.0
     SQLite 1,1e100,1,-1e100  sum() 2.0                  total() 2.0
+>> INSERT INTO measure VALUES (-725.800688623233)
+>> INSERT INTO measure VALUES (-0.0189791890714387)
+>> SELECT sum(val) FROM measure
     SQLite 10만 개 sum() 상대 오차 5.386e-17
 ```
 

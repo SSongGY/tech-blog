@@ -134,6 +134,10 @@
 == 3. 실행계획 ==
 
 [3-A UNION ALL]
+>> EXPLAIN QUERY PLAN
+>> SELECT email FROM online_member
+>> UNION ALL
+>> SELECT email FROM store_member
   QUERY PLAN
   `--COMPOUND QUERY
      |--LEFT-MOST SUBQUERY
@@ -142,6 +146,10 @@
         `--SCAN store_member
 
 [3-B UNION]
+>> EXPLAIN QUERY PLAN
+>> SELECT email FROM online_member
+>> UNION
+>> SELECT email FROM store_member
   QUERY PLAN
   `--COMPOUND QUERY
      |--LEFT-MOST SUBQUERY

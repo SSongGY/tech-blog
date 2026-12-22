@@ -210,10 +210,14 @@
   자연키 결과 [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1)]
 >> SELECT a.meeting_no, a.attended FROM attendance a JOIN enrollment e ON a.enrollment_id = e.enrollment_id JOIN student s ON e.student_id = s.student_id JOIN course c ON e.course_id = c.course_id WHERE s.student_code = 'S000000' AND c.course_code = 'CS-2026-0000' ORDER BY a.meeting_no
   대리키 결과 [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1)]
+>> EXPLAIN QUERY PLAN SELECT meeting_no, attended FROM attendance WHERE student_code = ? AND course_code = ? ORDER BY meeting_no
+>> -- 바인딩: ('S000000', 'CS-2026-0000')
 
 -- 자연키 스키마
   QUERY PLAN
   `-- SEARCH attendance USING INDEX sqlite_autoindex_attendance_1 (student_code=? AND course_code=?)
+>> EXPLAIN QUERY PLAN SELECT a.meeting_no, a.attended FROM attendance a JOIN enrollment e ON a.enrollment_id = e.enrollment_id JOIN student s ON e.student_id = s.student_id JOIN course c ON e.course_id = c.course_id WHERE s.student_code = ? AND c.course_code = ? ORDER BY a.meeting_no
+>> -- 바인딩: ('S000000', 'CS-2026-0000')
 
 -- 대리키 스키마
   QUERY PLAN
@@ -277,11 +281,13 @@
 >> SELECT c.course_code, AVG(a.attended) FROM attendance a JOIN enrollment e ON a.enrollment_id = e.enrollment_id JOIN course c ON e.course_id = c.course_id GROUP BY c.course_code
 >> -- 위 문장을 3번 수행
     대리키 :    52.6 ms (3회 평균)
+>> EXPLAIN QUERY PLAN SELECT course_code, AVG(attended) FROM attendance GROUP BY course_code
 
 -- 자연키 집계
   QUERY PLAN
   |-- SCAN attendance
   `-- USE TEMP B-TREE FOR GROUP BY
+>> EXPLAIN QUERY PLAN SELECT c.course_code, AVG(a.attended) FROM attendance a JOIN enrollment e ON a.enrollment_id = e.enrollment_id JOIN course c ON e.course_id = c.course_id GROUP BY c.course_code
 
 -- 대리키 집계
   QUERY PLAN

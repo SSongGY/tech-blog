@@ -58,6 +58,7 @@ SQLite 문서는 정수끼리 나누면 결과가 정수이고 **0 쪽으로 잘
 **[1] `BETWEEN` 으로 구간을 적으면 경계값이 두 번 세진다.**
 
 ```text
+  sql> SELECT SUM(temp BETWEEN 0 AND 5) AS b_0_5, SUM(temp BETWEEN 5 AND 10) AS b_5_10, SUM(temp BETWEEN 0 AND 10) AS b_0_10 FROM reading
   b_0_5 | b_5_10 | b_0_10
   4 | 2 | 5
 ```
@@ -67,6 +68,7 @@ SQLite 문서는 정수끼리 나누면 결과가 정수이고 **0 쪽으로 잘
 **[2] `(temp / 5) * 5` 의 결과.**
 
 ```text
+  sql> SELECT (temp / ?) * ? AS bucket_start, COUNT(*) AS n, group_concat(temp, ',') AS members FROM reading GROUP BY bucket_start ORDER BY bucket_start
   bucket_start | n | members
   -10 | 1 | -12
   -5 | 2 | -7,-5
@@ -83,6 +85,7 @@ SQLite 문서는 정수끼리 나누면 결과가 정수이고 **0 쪽으로 잘
 **[3] 음수의 몫과 나머지.**
 
 ```text
+  sql> SELECT temp, temp / 5 AS div, temp % 5 AS rem, (temp / 5) * 5 + temp % 5 AS restored FROM reading WHERE temp < 1 ORDER BY temp
   temp | div | rem | restored
   -12 | -2 | -2 | -12
   -7 | -1 | -2 | -7
@@ -94,6 +97,7 @@ SQLite 문서는 정수끼리 나누면 결과가 정수이고 **0 쪽으로 잘
 **[5] 빈 칸 채우기와 막대.** 재귀 CTE(`WITH RECURSIVE`, 앞에서 만든 행으로 다음 행을 이어 만드는 문법)로 -15 부터 30 까지 칸 시작값을 만들고 `LEFT JOIN` 한 뒤 `COUNT(t.temp)` 로 셌다. `COUNT(*)` 를 쓰면 짝이 없는 칸도 1 이 되므로 오른쪽 표의 컬럼을 센다. 예상과 달랐던 것은 막대 칸이다.
 
 ```text
+  sql> WITH RECURSIVE bucket(start) AS ( SELECT -15 UNION ALL SELECT start + ? FROM bucket WHERE start + ? <= 30 ), tagged AS ( SELECT temp, (temp / ? - (temp % ? < 0)) * ? AS start FROM reading ) SELECT b.start AS bucket_start, b.start + ? - 1 AS bucket_end, COUNT(t.temp) AS n, printf('%.*c', COUNT(t.temp), '#') AS bar_printf, substr('##########', 1, COUNT(t.temp)) AS bar_substr FROM bucket AS b LEFT JOIN tagged AS t ON t.start = b.start GROUP BY b.start ORDER BY b.start
   bucket_start | bucket_end | n | bar_printf | bar_substr
   20 | 24 | 2 | ## | ##
   25 | 29 | 0 | # | 
@@ -101,6 +105,7 @@ SQLite 문서는 정수끼리 나누면 결과가 정수이고 **0 쪽으로 잘
 ```
 
 ```text
+  sql> SELECT printf('[%.*c]', 0, '#') AS zero, printf('[%.*c]', 1, '#') AS one, printf('[%.*c]', 3, '#') AS three, printf('[%.*c]', -1, '#') AS minus_one
   zero | one | three | minus_one
   [#] | [#] | [###] | [#]
 ```

@@ -58,6 +58,9 @@ SQLite 문서의 `DEFAULT` 절 설명은 이 값이 현재 **UTC** 날짜·시�
 
 ```text
 [1] DEFAULT CURRENT_TIMESTAMP 가 찍은 값
+>> INSERT INTO clock_check DEFAULT VALUES
+>> SELECT created_at FROM clock_check
+>> SELECT round((julianday(created_at, 'localtime') - julianday(created_at)) * 24, 2) FROM clock_check
     저장된 문자열              : 2026-12-16 10:10:01  (길이 19)
     파이썬 UTC 현재 시각과 차이 : 0초 이내 → True
     운영체제 시간대 이름        : 대한민국 표준시
@@ -68,6 +71,8 @@ SQLite 문서의 `DEFAULT` 절 설명은 이 값이 현재 **UTC** 날짜·시�
 
 ```text
 [2-A] date(created_at) 로 묶는다 — UTC 날짜
+>> SELECT date(created_at) AS day, count(*) AS orders, sum(amount) AS total
+>> FROM purchase GROUP BY day ORDER BY day
       day        | orders | total
       -----------+--------+------
       2026-11-30 |      2 | 20000
@@ -75,6 +80,8 @@ SQLite 문서의 `DEFAULT` 절 설명은 이 값이 현재 **UTC** 날짜·시�
       2026-12-02 |      1 | 13000
 
 [2-B] date(created_at, '+9 hours') 로 묶는다 — 한국 날짜
+>> SELECT date(created_at, '+9 hours') AS day, count(*) AS orders, sum(amount) AS total
+>> FROM purchase GROUP BY day ORDER BY day
       day        | orders | total
       -----------+--------+------
       2026-12-01 |      5 | 60000
@@ -87,10 +94,16 @@ SQLite 문서의 `DEFAULT` 절 설명은 이 값이 현재 **UTC** 날짜·시�
 
 ```text
 [3-A] 한국 12-01 주문 — 컬럼 쪽에 '+9 hours'
+>> SELECT purchase_id, created_at FROM purchase WHERE date(created_at, '+9 hours') = '2026-12-01'
+>> EXPLAIN QUERY PLAN SELECT purchase_id, created_at FROM purchase WHERE date(created_at, ?) = ?
+>> -- 바인딩: ('+9 hours', '2026-12-01')
     QUERY PLAN
     `--SCAN purchase USING COVERING INDEX ix_purchase_created_at
 
 [3-B] 한국 12-01 주문 — 경계값을 UTC 로 바꿔 둔다
+>> SELECT purchase_id, created_at FROM purchase WHERE created_at >= datetime('2026-12-01', '-9 hours') AND created_at < datetime('2026-12-02', '-9 hours')
+>> EXPLAIN QUERY PLAN SELECT purchase_id, created_at FROM purchase WHERE created_at >= datetime(?, ?) AND created_at < datetime(?, ?)
+>> -- 바인딩: ('2026-12-01', '-9 hours', '2026-12-02', '-9 hours')
     QUERY PLAN
     `--SEARCH purchase USING COVERING INDEX ix_purchase_created_at (created_at>? AND created_at<?)
 ```
@@ -101,6 +114,14 @@ SQLite 문서의 `DEFAULT` 절 설명은 이 값이 현재 **UTC** 날짜·시�
 
 ```text
 [3-D] 경계에 걸친 값 — 두 조건이 같은 답을 내는가
+>> WITH probe(created_at) AS (VALUES
+>>     ('2026-11-30 14:59:59'), ('2026-11-30 15:00:00'),
+>>     ('2026-12-01 14:59:59'), ('2026-12-01 15:00:00'))
+>> SELECT created_at,
+>>        date(created_at, '+9 hours') = '2026-12-01' AS on_column,
+>>        (created_at >= datetime('2026-12-01', '-9 hours')
+>>         AND created_at < datetime('2026-12-02', '-9 hours')) AS on_bounds
+>> FROM probe
       created_at          | on_column | on_bounds
       --------------------+-----------+----------
       2026-11-30 14:59:59 |         0 |         0

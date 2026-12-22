@@ -80,8 +80,22 @@ HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
 
 ```text
 == 2) 필수가 아닌 과목까지 세면 ==
+>> SELECT course FROM enrollment WHERE student_id = 2 ORDER BY course
   lee 의 수강 과목: ['ai', 'db', 'os']
+>> SELECT s.name
+>> FROM student AS s
+>> JOIN enrollment AS e ON e.student_id = s.student_id
+>> GROUP BY s.student_id
+>> HAVING COUNT(*) = (SELECT COUNT(*) FROM required_course)
+>> ORDER BY s.name
   required_course 와 조인하지 않고 COUNT(*) : ['kim', 'lee']
+>> SELECT s.name
+>> FROM student AS s
+>> JOIN enrollment AS e ON e.student_id = s.student_id
+>> JOIN required_course AS r ON r.course = e.course
+>> GROUP BY s.student_id
+>> HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
+>> ORDER BY s.name
   required_course 와 조인한 GROUP BY       : ['kim']
 ```
 
@@ -89,9 +103,33 @@ HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
 
 ```text
 == 3) park 이 db 를 한 번 더 들으면 ==
+>> SELECT course, term FROM enrollment WHERE student_id = 3 ORDER BY enrollment_id
   park 의 수강 행: [('db', '2025-1'), ('network', '2025-2'), ('db', '2026-1')]
+>> SELECT s.name
+>> FROM student AS s
+>> JOIN enrollment AS e ON e.student_id = s.student_id
+>> JOIN required_course AS r ON r.course = e.course
+>> GROUP BY s.student_id
+>> HAVING COUNT(*) = (SELECT COUNT(*) FROM required_course)
+>> ORDER BY s.name
   COUNT(*)              : ['kim', 'park']
+>> SELECT s.name
+>> FROM student AS s
+>> JOIN enrollment AS e ON e.student_id = s.student_id
+>> JOIN required_course AS r ON r.course = e.course
+>> GROUP BY s.student_id
+>> HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
+>> ORDER BY s.name
   COUNT(DISTINCT course): ['kim']
+>> SELECT s.name
+>> FROM student AS s
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM required_course AS r
+>>     WHERE NOT EXISTS (
+>>         SELECT 1 FROM enrollment AS e
+>>         WHERE e.student_id = s.student_id
+>>           AND e.course = r.course))
+>> ORDER BY s.name
   NOT EXISTS            : ['kim']
 ```
 
@@ -99,9 +137,35 @@ HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
 
 ```text
 == 4) 필수 과목이 하나도 없으면 ==
+>> SAVEPOINT empty_divisor
+>> DELETE FROM required_course
+>> SELECT COUNT(*) FROM required_course
   required_course 행 수: 0
+>> SELECT s.name
+>> FROM student AS s
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM required_course AS r
+>>     WHERE NOT EXISTS (
+>>         SELECT 1 FROM enrollment AS e
+>>         WHERE e.student_id = s.student_id
+>>           AND e.course = r.course))
+>> ORDER BY s.name
   NOT EXISTS : ['choi', 'kim', 'lee', 'park']
+>> SELECT s.name
+>> FROM student AS s
+>> JOIN enrollment AS e ON e.student_id = s.student_id
+>> JOIN required_course AS r ON r.course = e.course
+>> GROUP BY s.student_id
+>> HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
+>> ORDER BY s.name
   GROUP BY   : []
+>> SELECT s.name
+>> FROM student AS s
+>> WHERE NOT EXISTS (
+>>     SELECT course FROM required_course
+>>     EXCEPT
+>>     SELECT e.course FROM enrollment AS e WHERE e.student_id = s.student_id)
+>> ORDER BY s.name
   EXCEPT     : ['choi', 'kim', 'lee', 'park']
 ```
 
@@ -110,6 +174,16 @@ HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
 **인덱스가 없으면 안쪽 부질의가 매번 수강 표 전체를 훑는다.** 이중 `NOT EXISTS` 의 실행계획이다. SQLite 는 `EXISTS` 부질의를 `CORRELATED SCALAR SUBQUERY` 로 표시했다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT s.name
+>> FROM student AS s
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM required_course AS r
+>>     WHERE NOT EXISTS (
+>>         SELECT 1 FROM enrollment AS e
+>>         WHERE e.student_id = s.student_id
+>>           AND e.course = r.course))
+>> ORDER BY s.name
 QUERY PLAN
 |--SCAN s
 |--CORRELATED SCALAR SUBQUERY 2
@@ -122,6 +196,17 @@ QUERY PLAN
 맨 안쪽이 `SCAN e` 다. 학생 4명 × 필수 3과목, 최대 12번 수강 표를 처음부터 끝까지 읽는다. `(student_id, course)` 인덱스를 만들고 다시 보면 같은 자리가 인덱스 탐색으로 바뀐다. 인덱스에 두 컬럼이 다 있어서 표를 읽지 않는 커버링 인덱스로 쓰였다.
 
 ```text
+>> CREATE INDEX ix_enrollment_student_id_course ON enrollment(student_id, course)
+>> EXPLAIN QUERY PLAN
+>> SELECT s.name
+>> FROM student AS s
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM required_course AS r
+>>     WHERE NOT EXISTS (
+>>         SELECT 1 FROM enrollment AS e
+>>         WHERE e.student_id = s.student_id
+>>           AND e.course = r.course))
+>> ORDER BY s.name
 |  `--CORRELATED SCALAR SUBQUERY 1
 |     `--SEARCH e USING COVERING INDEX ix_enrollment_student_id_course (student_id=? AND course=?)
 ```

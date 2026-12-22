@@ -61,8 +61,12 @@
 >> CREATE INDEX ix_big_created ON big(created)
 >> ANALYZE
   OFFSET 방식 계획:
+>> EXPLAIN QUERY PLAN SELECT id, payload FROM big ORDER BY created LIMIT ? OFFSET ?
+>> -- 바인딩: (5, 100000)
     SCAN big USING INDEX ix_big_created
   키셋 방식 계획:
+>> EXPLAIN QUERY PLAN SELECT id, payload FROM big WHERE created > ? ORDER BY created LIMIT ?
+>> -- 바인딩: (100000, 5)
     SEARCH big USING INDEX ix_big_created (created>?)
 
   OFFSET        OFFSET 방식 ms   키셋 방식 ms   같은 결과
@@ -71,9 +75,7 @@
 >> SELECT id, payload FROM big WHERE created > -1 ORDER BY created LIMIT 5
 >> -- 위 문장을 20번 수행
         0           0.005          0.005   True
->> -- 위와 같은 문장을 값만 바꿔 20번 더
->> SELECT id, payload FROM big WHERE created > 999 ORDER BY created LIMIT 5
->> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 40번 더
      1000           0.019          0.006   True
 >> -- 위와 같은 문장을 값만 바꿔 40번 더
     10000           0.148          0.006   True

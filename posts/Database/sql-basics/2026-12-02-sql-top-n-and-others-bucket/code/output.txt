@@ -333,6 +333,26 @@
     ('마우스', 150)
     ('기타', 420)
 [7-2] 실행계획 — ROW_NUMBER + CASE
+>> EXPLAIN QUERY PLAN
+>>     WITH product_total AS (
+>>         SELECT product_name, SUM(amount) AS total
+>>         FROM sale
+>>         WHERE store = :store
+>>         GROUP BY product_name
+>>     ),
+>>     ranked AS (
+>>         SELECT product_name, total,
+>>                ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>         FROM product_total
+>>     )
+>>     SELECT CASE WHEN rn <= :top_count THEN product_name ELSE :others END AS label,
+>>            SUM(total) AS total,
+>>            COUNT(*)   AS product_count,
+>>            ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>>     FROM ranked
+>>     GROUP BY label
+>>     ORDER BY MIN(rn)
+>> -- 바인딩: {'store': '강남', 'top_count': 3, 'others': '기타'}
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE ranked
@@ -348,6 +368,28 @@
     |--SCAN (subquery-4)
     `--USE TEMP B-TREE FOR ORDER BY
 [7-3] 실행계획 — LIMIT + UNION ALL
+>> EXPLAIN QUERY PLAN
+>>     WITH product_total AS (
+>>         SELECT product_name, SUM(amount) AS total
+>>         FROM sale
+>>         WHERE store = :store
+>>         GROUP BY product_name
+>>     ),
+>>     top_product AS (
+>>         SELECT product_name, total
+>>         FROM product_total
+>>         ORDER BY total DESC, product_name
+>>         LIMIT :top_count
+>>     )
+>>     SELECT label, total FROM (
+>>         SELECT product_name AS label, total, 0 AS is_others FROM top_product
+>>         UNION ALL
+>>         SELECT :others, SUM(total), 1
+>>         FROM product_total
+>>         WHERE product_name NOT IN (SELECT product_name FROM top_product)
+>>     )
+>>     ORDER BY is_others, total DESC, label
+>> -- 바인딩: {'store': '강남', 'top_count': 3, 'others': '기타'}
     QUERY PLAN
     |--CO-ROUTINE (subquery-5)
     |  `--COMPOUND QUERY

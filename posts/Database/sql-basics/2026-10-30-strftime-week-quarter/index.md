@@ -56,6 +56,11 @@ SQLite에는 날짜 타입이 없다. 공식 문서는 전용 date/time 자료�
 `%y`(두 자리 연도)가 전부 그렇다. 실행해 보면 이렇게 나온다.
 
 ```text
+SELECT strftime('%a', t) AS "%a",
+               strftime('%b', t) AS "%b",
+               strftime('%y', t) AS "%y",
+               strftime('%D', t) AS "%D"
+        FROM (SELECT '2026-01-03' AS t)
   %a   | %b   | %y   | %D
   -----+------+------+-----
   None | None | None | None
@@ -88,6 +93,16 @@ SQLite에는 날짜 타입이 없다. 공식 문서는 전용 date/time 자료�
 2025년 12월 29일부터 31일까지가 전자의 경우다.
 
 ```text
+SELECT ordered,
+               strftime('%u', ordered) AS iso요일,
+               strftime('%Y', ordered) AS 달력연도,
+               strftime('%U', ordered) AS "%U",
+               strftime('%V', ordered) AS "%V",
+               strftime('%W', ordered) AS "%W",
+               strftime('%G', ordered) AS "%G"
+        FROM orders
+        WHERE ordered BETWEEN '2025-12-28' AND '2026-01-05'
+        ORDER BY ordered
   ordered    | iso요일 | 달력연도 | %U | %V | %W | %G
   -----------+-------+------+----+----+----+-----
   2025-12-28 | 7     | 2025 | 52 | 52 | 51 | 2025
@@ -139,6 +154,11 @@ ORDER BY 분기
 정수 몫이 `675`다.
 
 ```text
+SELECT typeof(strftime('%m', '2026-10-30'))        AS 반환타입,
+               strftime('%m', '2026-01-30') > 9            AS "'01' > 9",
+               CAST(strftime('%m', '2026-01-30') AS INTEGER) > 9 AS "CAST 후",
+               '2026-Q1' / 3                               AS "'2026-Q1' / 3",
+               CAST('2026-Q1' AS INTEGER)                  AS "CAST('2026-Q1')"
   반환타입 | '01' > 9 | CAST 후 | '2026-Q1' / 3 | CAST('2026-Q1')
   -----+----------+--------+---------------+----------------
   text | 1        | 0      | 675           | 2026
@@ -154,6 +174,13 @@ ORDER BY 분기
 ```
 
 ```text
+SELECT strftime('%Y', ordered) || '-Q'
+                 || ((CAST(strftime('%m', ordered) AS INTEGER) + 2) / 3) AS 분기,
+               COUNT(*) AS 건수,
+               SUM(amount) AS 합계
+        FROM orders
+        GROUP BY 분기
+        ORDER BY 분기
   분기      | 건수 | 합계
   --------+----+------
   2025-Q4 | 3  | 50000
@@ -169,6 +196,14 @@ ORDER BY 분기
 이번 주 월요일을 넘기지 않는다.
 
 ```text
+SELECT strftime('%G-W%V', ordered) AS iso주,
+               date(ordered, '-6 days', 'weekday 1') AS 주시작,
+               COUNT(*) AS 건수,
+               SUM(amount) AS 합계
+        FROM orders
+        WHERE ordered < '2026-02-01'
+        GROUP BY iso주
+        ORDER BY iso주
   iso주     | 주시작        | 건수 | 합계
   ---------+------------+----+------
   2025-W52 | 2025-12-22 | 1  | 12000
@@ -189,6 +224,14 @@ ORDER BY 분기
 없으므로 사흘이 넘쳐 3월로 간다.
 
 ```text
+SELECT d,
+               date(d, '+1 month') AS 기본값,
+               date(d, '+1 month', 'floor') AS floor,
+               date(d, '+1 month', 'ceiling') AS ceiling
+        FROM (SELECT '2026-01-31' AS d
+              UNION ALL SELECT '2026-03-31'
+              UNION ALL SELECT '2024-01-29')
+        ORDER BY d
   d          | 기본값        | floor      | ceiling
   -----------+------------+------------+-----------
   2024-01-29 | 2024-02-29 | 2024-02-29 | 2024-02-29
@@ -204,6 +247,9 @@ ORDER BY 분기
 들어온 것이라 3.49.1에서는 값이 없다.
 
 ```text
+SELECT date('2026-03-15', 'end of month') AS "end of month",
+               strftime('%Q', '2026-03-15')       AS "%Q",
+               date('2026-03-15', 'weekday -1')   AS "weekday -1"
   end of month | %Q   | weekday -1
   -------------+------+-----------
   None         | None | None

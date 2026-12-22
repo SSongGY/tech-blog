@@ -67,8 +67,11 @@ SQL에서 순서는 **`NOT` → `AND` → `OR`**이다. `AND`가 `OR`보다 높�
 20,000행짜리 주문 테이블로 같은 조건을 세 가지 방식으로 세어 봤다.
 
 ```text
+>> SELECT COUNT(*) FROM customer_order WHERE status = 'canceled' OR status = 'pending' AND amount > 50000
    9,982행  WHERE status = 'canceled' OR status = 'pending' AND amount > 50000
+>> SELECT COUNT(*) FROM customer_order WHERE (status = 'canceled' OR status = 'pending') AND amount > 50000
    6,703행  WHERE (status = 'canceled' OR status = 'pending') AND amount > 50000
+>> SELECT COUNT(*) FROM customer_order WHERE status = 'canceled' OR (status = 'pending' AND amount > 50000)
    9,982행  WHERE status = 'canceled' OR (status = 'pending' AND amount > 50000)
   괄호 없음 == AND 먼저 : True
   괄호 없음 == OR 먼저  : False
@@ -81,8 +84,11 @@ SQL에서 순서는 **`NOT` → `AND` → `OR`**이다. `AND`가 `OR`보다 높�
 `NOT`은 `AND`보다도 먼저 묶인다. 그래서 `NOT`은 바로 뒤 조건 하나만 뒤집는다.
 
 ```text
+>> SELECT COUNT(*) FROM customer_order WHERE NOT status = 'paid' AND amount > 50000
    6,703행  WHERE NOT status = 'paid' AND amount > 50000
+>> SELECT COUNT(*) FROM customer_order WHERE (NOT status = 'paid') AND amount > 50000
    6,703행  WHERE (NOT status = 'paid') AND amount > 50000
+>> SELECT COUNT(*) FROM customer_order WHERE NOT (status = 'paid' AND amount > 50000)
   16,702행  WHERE NOT (status = 'paid' AND amount > 50000)
   괄호 없음 == NOT 먼저 : True
   괄호 없음 == 전체 부정: False
@@ -95,6 +101,7 @@ DB가 조건을 어떻게 묶었는지는 `EXPLAIN QUERY PLAN`으로도 드러�
 
 ```text
   WHERE status = 'canceled' OR status = 'pending' AND amount > 50000
+>> EXPLAIN QUERY PLAN SELECT id FROM customer_order WHERE status = 'canceled' OR status = 'pending' AND amount > 50000
       QUERY PLAN
       `--MULTI-INDEX OR
          |--INDEX 1
@@ -115,8 +122,13 @@ DB가 조건을 어떻게 묶었는지는 `EXPLAIN QUERY PLAN`으로도 드러�
 `= 'CP1'`과 `<> 'CP1'`을 각각 세어 봤다.
 
 ```text
+>> SELECT COUNT(*) FROM customer_order WHERE 1=1
+>> SELECT COUNT(*) FROM customer_order WHERE coupon_code IS NOT NULL
+>> SELECT COUNT(*) FROM customer_order WHERE coupon_code IS NULL
   쿠폰 있음 5,986행 / 쿠폰 NULL 14,014행 / 합계 20,000행
+>> SELECT COUNT(*) FROM customer_order WHERE coupon_code = 'CP1'
    1,238행  WHERE coupon_code = 'CP1'
+>> SELECT COUNT(*) FROM customer_order WHERE coupon_code <> 'CP1'
    4,748행  WHERE coupon_code <> 'CP1'
   = 와 <> 의 합 5,986행 → 전체 20,000행과 같은가: False
 ```
@@ -128,7 +140,9 @@ DB가 조건을 어떻게 묶었는지는 `EXPLAIN QUERY PLAN`으로도 드러�
 이 "알 수 없음"을 `AND`와 `OR`은 다르게 삼킨다.
 
 ```text
+>> SELECT COUNT(*) FROM customer_order WHERE coupon_code = 'CP1' OR 1 = 1
   20,000행  WHERE coupon_code = 'CP1' OR 1 = 1
+>> SELECT COUNT(*) FROM customer_order WHERE coupon_code = 'CP1' AND 1 = 0
        0행  WHERE coupon_code = 'CP1' AND 1 = 0
 ```
 
@@ -151,16 +165,19 @@ DB가 조건을 어떻게 묶었는지는 `EXPLAIN QUERY PLAN`으로도 드러�
   다른 컬럼과 묶인 `OR`은 전체 스캔(full scan, 테이블을 처음부터 끝까지 읽는 것)이 됐다.
 
 ```text
-
+>> EXPLAIN QUERY PLAN SELECT id FROM customer_order WHERE status = 'canceled' OR status = 'pending' AND amount > 50000
   WHERE status = 'paid' AND amount > 50000
+>> EXPLAIN QUERY PLAN SELECT id FROM customer_order WHERE status = 'paid' AND amount > 50000
       QUERY PLAN
       `--SEARCH customer_order USING INDEX ix_customer_order_status (status=?)
 
   WHERE status = 'paid' OR amount > 50000
+>> EXPLAIN QUERY PLAN SELECT id FROM customer_order WHERE status = 'paid' OR amount > 50000
       QUERY PLAN
       `--SCAN customer_order
 
   WHERE status = 'paid' OR status = 'pending'
+>> EXPLAIN QUERY PLAN SELECT id FROM customer_order WHERE status = 'paid' OR status = 'pending'
       QUERY PLAN
       `--SEARCH customer_order USING COVERING INDEX ix_customer_order_status (status=?)
 ```

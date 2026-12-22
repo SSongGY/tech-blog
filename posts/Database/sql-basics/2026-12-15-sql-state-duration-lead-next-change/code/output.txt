@@ -223,6 +223,34 @@
     파이썬 쪽 (티켓, 상태) 조합 6개, SQL 쪽 6개
 
 [7] 실행계획 — [5] 질의
+>> EXPLAIN QUERY PLAN
+>> WITH marked AS (
+>>     SELECT ticket_id, status, changed_at,
+>>            status IS NOT LAG(status) OVER (PARTITION BY ticket_id ORDER BY changed_at)
+>>                AS is_change
+>>     FROM ticket_status_log
+>> ),
+>> changes AS (
+>>     SELECT ticket_id, status, changed_at FROM marked WHERE is_change
+>> ),
+>> intervals AS (
+>>     SELECT ticket_id, status, changed_at AS started_at,
+>>            coalesce(LEAD(changed_at) OVER (PARTITION BY ticket_id ORDER BY changed_at),
+>>                     '2026-12-08 00:00') AS ended_at
+>>     FROM changes
+>> ),
+>> clipped AS (
+>>     SELECT ticket_id, status,
+>>            max(started_at, '2026-12-01 00:00') AS clip_start,
+>>            min(ended_at, '2026-12-08 00:00') AS clip_end
+>>     FROM intervals
+>>     WHERE ended_at > '2026-12-01 00:00' AND started_at < '2026-12-08 00:00'
+>> )
+>> SELECT ticket_id, status, count(*) AS visits,
+>>        sum(unixepoch(clip_end) - unixepoch(clip_start)) / 3600.0 AS hours
+>> FROM clipped
+>> GROUP BY ticket_id, status
+>> ORDER BY ticket_id, status
     QUERY PLAN
     |--CO-ROUTINE intervals
     |  |--CO-ROUTINE (subquery-6)

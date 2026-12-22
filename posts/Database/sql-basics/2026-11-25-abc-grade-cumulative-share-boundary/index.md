@@ -58,6 +58,7 @@ SUM(sales) OVER ()                      -- 괄호가 비면 전체 합
 한꺼번에 더해진 것이다. `GROUPS`는 동료 행을 한 묶음으로 세는 프레임이라 같은 결과가 나왔다.
 
 ```text
+  sql> SELECT product_id, sales, SUM(sales) OVER (ORDER BY sales DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum_range, SUM(sales) OVER (ORDER BY sales  ...
 ('product_id', 'sales', 'cum_range', 'cum_rows', 'cum_groups')
 ('P03', 150, 750, 750, 750)
 ('P04', 80, 910, 830, 910)
@@ -74,6 +75,7 @@ SUM(sales) OVER ()                      -- 괄호가 비면 전체 합
 `P04`의 누적 전이 750이 아니라 830이 된다. 80% 이상이므로 `P04`와 `P05`가 **함께** A에서 빠진다.
 
 ```text
+  sql> SELECT product_id, sales, cum - sales AS prev_cum, cum, CASE WHEN (cum - sales) * 100 < 80 * total THEN 'A' ELSE '-' END AS grade FROM (SELECT product_id, sales ...
 ('P04', 80, 830, 910, '-')
 ('P05', 80, 830, 910, '-')
 ```
@@ -108,6 +110,7 @@ ORDER BY cum;
 `WINDOW` 절 형태는 [8]에서 실제로 돌렸다.
 
 ```text
+  sql> SELECT product_id, sales, cum, prev_cum, total, CASE WHEN prev_cum * 100 < 80 * total THEN 'A' WHEN prev_cum * 100 < 95 * total THEN 'B' ELSE 'C' END AS grade F ...
 ('product_id', 'sales', 'cum', 'prev_cum', 'total', 'grade')
 ('P03', 150, 750, 600, 1000, 'A')
 ('P04', 80, 830, 750, 1000, 'A')

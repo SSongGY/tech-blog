@@ -67,6 +67,7 @@
   WITHOUT ROWID : ['btree', 'index', 'page', 'rowid', 'sqlite']
 >> SELECT rowid, word FROM wordcount_rowid
   일반 표의 숨은 rowid: [(2, 'btree'), (4, 'index'), (3, 'page'), (5, 'rowid'), (1, 'sqlite')]
+>> SELECT rowid FROM wordcount_norowid
   WITHOUT ROWID 에서 rowid 를 읽으면: OperationalError: no such column: rowid
 
 2. 스키마에 생긴 객체 — sqlite_schema
@@ -89,11 +90,15 @@
 >> INSERT INTO wordcount VALUES ('apsrghvjb', 2)
 >> -- 위와 같은 문장을 값만 바꿔 7번 더
 >> COMMIT
+>> EXPLAIN QUERY PLAN SELECT cnt FROM wordcount WHERE word = ?
+>> -- 바인딩: ('abc',)
   일반 표         : ['SEARCH wordcount USING INDEX sqlite_autoindex_wordcount_1 (word=?)']
 >> CREATE TABLE wordcount (word TEXT PRIMARY KEY, cnt INTEGER) WITHOUT ROWID
 >> BEGIN
 >> -- 위와 같은 문장을 값만 바꿔 10번 더
 >> COMMIT
+>> EXPLAIN QUERY PLAN SELECT cnt FROM wordcount WHERE word = ?
+>> -- 바인딩: ('abc',)
   WITHOUT ROWID: ['SEARCH wordcount USING PRIMARY KEY (word=?)']
 
 5. 크기 — 행 20,000개, 페이지 4096 바이트
@@ -150,6 +155,7 @@
   일반 표 기본키에 NULL 두 번: [(None, 'a'), (None, 'b')]
 >> INSERT INTO strict_pk VALUES (NULL, 'a')
   WITHOUT ROWID 기본키에 NULL: IntegrityError: NOT NULL constraint failed: strict_pk.code
+>> CREATE TABLE seq (seq_id INTEGER PRIMARY KEY AUTOINCREMENT, v TEXT) WITHOUT ROWID
   AUTOINCREMENT 를 붙이면     : OperationalError: AUTOINCREMENT not allowed on WITHOUT ROWID tables
 >> CREATE TABLE ipk_rowid (item_id INTEGER PRIMARY KEY, v TEXT)
 >> CREATE TABLE ipk_norowid (item_id INTEGER PRIMARY KEY, v TEXT) WITHOUT ROWID

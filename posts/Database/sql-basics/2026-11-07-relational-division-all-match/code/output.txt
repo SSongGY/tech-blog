@@ -203,6 +203,16 @@
 >> RELEASE empty_divisor
 
 == 5) 실행계획 ==
+>> EXPLAIN QUERY PLAN
+>> SELECT s.name
+>> FROM student AS s
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM required_course AS r
+>>     WHERE NOT EXISTS (
+>>         SELECT 1 FROM enrollment AS e
+>>         WHERE e.student_id = s.student_id
+>>           AND e.course = r.course))
+>> ORDER BY s.name
   [이중 NOT EXISTS]
   QUERY PLAN
   |--SCAN s
@@ -212,6 +222,14 @@
   |     `--SCAN e
   `--USE TEMP B-TREE FOR ORDER BY
 
+>> EXPLAIN QUERY PLAN
+>> SELECT s.name
+>> FROM student AS s
+>> JOIN enrollment AS e ON e.student_id = s.student_id
+>> JOIN required_course AS r ON r.course = e.course
+>> GROUP BY s.student_id
+>> HAVING COUNT(DISTINCT e.course) = (SELECT COUNT(*) FROM required_course)
+>> ORDER BY s.name
   [GROUP BY HAVING]
   QUERY PLAN
   |--SCAN e
@@ -225,6 +243,16 @@
 
 == 6) (student_id, course) 인덱스를 만든 뒤 ==
 >> CREATE INDEX ix_enrollment_student_id_course ON enrollment(student_id, course)
+>> EXPLAIN QUERY PLAN
+>> SELECT s.name
+>> FROM student AS s
+>> WHERE NOT EXISTS (
+>>     SELECT 1 FROM required_course AS r
+>>     WHERE NOT EXISTS (
+>>         SELECT 1 FROM enrollment AS e
+>>         WHERE e.student_id = s.student_id
+>>           AND e.course = r.course))
+>> ORDER BY s.name
   [이중 NOT EXISTS]
   QUERY PLAN
   |--SCAN s

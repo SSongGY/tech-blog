@@ -87,18 +87,21 @@
 ## 2. 인덱스가 없을 때의 실행계획
 [2-1 DISTINCT]
   SQL : SELECT DISTINCT team FROM employee
+>> EXPLAIN QUERY PLAN SELECT DISTINCT team FROM employee
   QUERY PLAN
   |--SCAN employee
   `--USE TEMP B-TREE FOR DISTINCT
 
 [2-2 GROUP BY]
   SQL : SELECT team FROM employee GROUP BY team
+>> EXPLAIN QUERY PLAN SELECT team FROM employee GROUP BY team
   QUERY PLAN
   |--SCAN employee
   `--USE TEMP B-TREE FOR GROUP BY
 
 [2-3 그냥 SELECT]
   SQL : SELECT team FROM employee
+>> EXPLAIN QUERY PLAN SELECT team FROM employee
   QUERY PLAN
   `--SCAN employee
 
@@ -106,11 +109,13 @@
 >> CREATE INDEX ix_employee_team ON employee (team)
 [3-1 DISTINCT]
   SQL : SELECT DISTINCT team FROM employee
+>> EXPLAIN QUERY PLAN SELECT DISTINCT team FROM employee
   QUERY PLAN
   `--SCAN employee USING COVERING INDEX ix_employee_team
 
 [3-2 DISTINCT 두 컬럼]
   SQL : SELECT DISTINCT team, grade FROM employee
+>> EXPLAIN QUERY PLAN SELECT DISTINCT team, grade FROM employee
   QUERY PLAN
   |--SCAN employee USING INDEX ix_employee_team
   `--USE TEMP B-TREE FOR DISTINCT
@@ -118,6 +123,7 @@
 >> CREATE INDEX ix_employee_team_grade ON employee (team, grade)
 [3-3 두 컬럼 인덱스 생성 후]
   SQL : SELECT DISTINCT team, grade FROM employee
+>> EXPLAIN QUERY PLAN SELECT DISTINCT team, grade FROM employee
   QUERY PLAN
   `--SCAN employee USING COVERING INDEX ix_employee_team_grade
 
@@ -137,6 +143,7 @@
 
 [4-3 위 질의의 계획]
   SQL : SELECT DISTINCT grade, team FROM employee
+>> EXPLAIN QUERY PLAN SELECT DISTINCT grade, team FROM employee
   QUERY PLAN
   `--SCAN employee USING COVERING INDEX ix_employee_team_grade
 
@@ -150,6 +157,7 @@
 
 [4-5 그때의 계획]
   SQL : SELECT DISTINCT grade, team FROM employee ORDER BY grade, team
+>> EXPLAIN QUERY PLAN SELECT DISTINCT grade, team FROM employee ORDER BY grade, team
   QUERY PLAN
   |--SCAN employee USING COVERING INDEX ix_employee_team_grade
   `--USE TEMP B-TREE FOR ORDER BY
@@ -157,10 +165,12 @@
 ## 5. DISTINCT가 지워지는 경우
 [5-1 PK에 DISTINCT]
   SQL : SELECT DISTINCT id FROM employee
+>> EXPLAIN QUERY PLAN SELECT DISTINCT id FROM employee
   QUERY PLAN
   `--SCAN employee USING COVERING INDEX ix_employee_team
 
 [5-2 PK에 DISTINCT 없이]
   SQL : SELECT id FROM employee
+>> EXPLAIN QUERY PLAN SELECT id FROM employee
   QUERY PLAN
   `--SCAN employee USING COVERING INDEX ix_employee_team

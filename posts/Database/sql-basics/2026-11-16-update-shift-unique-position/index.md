@@ -68,10 +68,17 @@ SQLite 의 충돌 처리 방식 기본값은 **ABORT** 다. 문서는 ABORT 가 
 
 ```text
 [3-A] 인덱스를 쓰지 않게 하면 (rowid 순서로 읽는다)
+>> EXPLAIN QUERY PLAN UPDATE playlist_item NOT INDEXED SET position = position + 1 WHERE position >= 2
   plan> SCAN playlist_item
+  sql> UPDATE playlist_item NOT INDEXED SET position = position + 1 WHERE position >= 2
   IntegrityError: UNIQUE constraint failed: playlist_item.position
 
 [3-B] rowid 가 position 과 반대 순서인 표에서 같은 UPDATE
+>> DELETE FROM playlist_item;
+>> INSERT INTO playlist_item (item_id, position, title) VALUES
+>>     (1, 5, 'Outro'), (2, 4, 'Night'), (3, 3, 'Rain'),
+>>     (4, 2, 'Blue'), (5, 1, 'Intro');
+>> SELECT position FROM playlist_item NOT INDEXED WHERE position >= 2
   읽는 순서(position): 5, 4, 3, 2
   성공, 바뀐 행 4
 ```

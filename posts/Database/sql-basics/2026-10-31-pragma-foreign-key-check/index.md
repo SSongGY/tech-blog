@@ -111,6 +111,7 @@ conn.executescript(SEED)   # team 30, employee 99, employee 77 은 없는 값
 `employee` 두 줄의 `fkid` 가 각각 1 과 0 인데, 이 번호가 선언 순서와 반대다.
 
 ```text
+>> PRAGMA foreign_key_list(employee)
    컬럼: ['id', 'seq', 'table', 'from', 'to', 'on_update', 'on_delete', 'match']
     (0, 0, 'employee', 'mentor_id', 'emp_id', 'NO ACTION', 'NO ACTION', 'NONE')
     (1, 0, 'team', 'team_id', 'team_id', 'NO ACTION', 'NO ACTION', 'NONE')
@@ -126,6 +127,7 @@ conn.executescript(SEED)   # team 30, employee 99, employee 77 은 없는 값
 0행이 된다. 그 뒤로는 새 위반이 들어오지 못한다.
 
 ```text
+>> INSERT INTO employee VALUES (6, '한지우', 40, NULL)
    sqlite3.IntegrityError: FOREIGN KEY constraint failed
 ```
 

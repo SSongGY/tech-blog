@@ -71,6 +71,7 @@ SQLite 문서는 `LIKE`·`GLOB`의 앞부분이 와일드카드(wildcard, `%`나
 
 ```text
 [2] 구분자 없이 저장한 경로에서 전자제품(1) 아래를 '1%' 로 찾으면
+>> SELECT category_id, path FROM category_no_slash WHERE path LIKE '1%' ORDER BY category_id
     ('category_id', 'path')
     (1, '1')
     (2, '1/2')
@@ -95,12 +96,21 @@ SQLite 문서는 `LIKE`·`GLOB`의 앞부분이 와일드카드(wildcard, `%`나
 
 ```text
 [4] LIKE — 기본 설정, path 의 UNIQUE 색인(BINARY)만 있을 때
+>> CREATE INDEX idx_big_parent ON big_category(parent_id)
+>> INSERT INTO big_category VALUES (1, NULL, '/1/')
+>> INSERT INTO big_category VALUES (2, 1, '/1/2/')
+    SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
+    QUERY PLAN
     `--SCAN big_category USING COVERING INDEX sqlite_autoindex_big_category_1
 [4-1] GLOB — 같은 BINARY 색인
+    SELECT category_id FROM big_category WHERE path GLOB '/1/2/*'
+    QUERY PLAN
     `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
 [4-3] PRAGMA case_sensitive_like = ON 뒤의 LIKE
     `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
 [4-4] path COLLATE NOCASE 색인을 더 만든 뒤의 LIKE
+>> PRAGMA case_sensitive_like = OFF
+>> CREATE INDEX idx_big_path_nocase ON big_category(path COLLATE NOCASE)
     `--SEARCH big_category USING COVERING INDEX idx_big_path_nocase (path>? AND path<?)
 ```
 
@@ -110,6 +120,7 @@ SQLite 문서는 `LIKE`·`GLOB`의 앞부분이 와일드카드(wildcard, `%`나
 ```text
 [5] 큰 트리(3,906개)에서 노드 2 아래 전체 — 행 수와 VDBE 명령 수
     LIKE (NOCASE 색인 없음, SCAN) :   781행   17,195
+>> CREATE INDEX idx_big_path_nocase ON big_category(path COLLATE NOCASE)
     LIKE (NOCASE 색인)             :   781행    3,923
     GLOB                           :   781행    3,141
     범위 조건                      :   781행    3,141

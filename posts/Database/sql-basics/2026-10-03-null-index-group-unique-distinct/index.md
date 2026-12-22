@@ -92,19 +92,23 @@ SQLite 문서는 이 조합을 다른 엔진들과 맞춘 결과라고 설명한
 
 ```text
 [1-C 자기 자신과 조인해도 NULL 행끼리는 짝이 안 된다]
+  SELECT a.coupon_code, COUNT(*) AS pairs FROM orders a JOIN orders b ON a.coupon_code = b.coupon_code GROUP BY a.coupon_code ORDER BY a.coupon_code
   ('coupon_code', 'pairs')
   ('VIP', 1)
   ('WELCOME', 4)
 
 [2-A GROUP BY]
+  SELECT coupon_code, COUNT(*) AS cnt FROM orders GROUP BY coupon_code
   ('coupon_code', 'cnt')
   (None, 3)
   ('VIP', 1)
   ('WELCOME', 2)
 
 [2-D ORDER BY: NULL 은 맨 앞, NULLS LAST 로 뒤로 보낸다]
+  SELECT group_concat(quote(coupon_code), ' ') AS asc_default FROM (SELECT coupon_code FROM orders ORDER BY coupon_code)
   ("NULL NULL NULL 'VIP' 'WELCOME' 'WELCOME'",)
 [2-E]
+  SELECT group_concat(quote(coupon_code), ' ') AS asc_nulls_last FROM (SELECT coupon_code FROM orders ORDER BY coupon_code NULLS LAST)
   ("'VIP' 'WELCOME' 'WELCOME' NULL NULL NULL",)
 ```
 
@@ -121,6 +125,7 @@ NULL 비율 90%, 20만 행 표에 쿠폰 코드 인덱스를 걸고 실행계획
 
 ```text
 [5-A 일반 인덱스 · IS NULL]
+  SELECT id FROM orders WHERE coupon_code IS NULL
   QUERY PLAN
   `--SEARCH orders USING COVERING INDEX ix_coupon (coupon_code=?)
 

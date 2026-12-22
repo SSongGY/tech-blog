@@ -93,6 +93,11 @@ CREATE TABLE order_item (
 
 ```text
 -- 3-A. 고친 뒤
+   UPDATE order_item SET quantity = 4, ordered_at = '2026-11-05 11:00:00'
+   WHERE order_item_id = 1
+   (결과 없음)
+   SELECT order_item_id, quantity, line_total, ordered_at, order_month
+   FROM order_item WHERE order_item_id = 1
    => order_item_id | quantity | line_total | ordered_at | order_month
       1 | 4 | 180000 | 2026-11-05 11:00:00 | 2026-11
 ```
@@ -101,10 +106,15 @@ CREATE TABLE order_item (
 
 ```text
 -- 4-A. 생성 컬럼에 값을 직접 넣으면
+   INSERT INTO order_item (product, unit_price, quantity, ordered_at, line_total)
+   VALUES ('독', 1000, 1, '2026-10-03 00:00:00', 999)
    에러: cannot INSERT into generated column "line_total"
 -- 4-B. UPDATE 로 바꾸려 해도
+   UPDATE order_item SET line_total = 0 WHERE order_item_id = 2
    에러: cannot UPDATE generated column "line_total"
 -- 5-B. STORED 는 더할 수 없다
+   ALTER TABLE order_item
+   ADD COLUMN line_total_stored INTEGER GENERATED ALWAYS AS (unit_price * quantity) STORED
    에러: cannot add a STORED column
 ```
 
@@ -122,11 +132,21 @@ CREATE TABLE order_item (
 
 ```text
 -- 7-B. 순환 참조
+   CREATE TABLE probe (
+       a INTEGER AS (b + 1),
+       b INTEGER AS (a + 1),
+       c INTEGER
+   )
    에러: generated column loop on "b"
+   CREATE TABLE probe (x INTEGER, y INTEGER AS (x * 2) DEFAULT 0)
 -- 8-A. DEFAULT        에러: cannot use DEFAULT on a generated column
+   CREATE TABLE probe (x INTEGER, y INTEGER AS (x * 2) PRIMARY KEY)
 -- 8-B. PRIMARY KEY    에러: generated columns cannot be part of the PRIMARY KEY
+   CREATE TABLE probe (x INTEGER, y INTEGER AS (x + random()))
 -- 8-C. random()       에러: non-deterministic functions prohibited in generated columns
+   CREATE TABLE probe (x INTEGER, y INTEGER AS ((SELECT MAX(order_item_id) FROM order_item)))
 -- 8-D. 서브쿼리        에러: subqueries prohibited in generated columns
+   CREATE TABLE probe (y INTEGER AS (1 + 1))
 -- 8-E. 생성 컬럼만     에러: must have at least one non-generated column
 ```
 

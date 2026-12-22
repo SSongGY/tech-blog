@@ -124,6 +124,22 @@ FROM s JOIN r ON r.item = s.item
 
 ```text
 [1] 겹치는 길이 = 가져간 수량 (r_start < s_end AND s_start < r_end)
+>>    WITH r AS (
+>>        SELECT lot_id, item, recv_date, qty, unit_cost,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING) - qty AS r_start,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING)       AS r_end
+>>        FROM receipt
+>>    ), s AS (
+>>        SELECT ship_id, item, ship_date, qty,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING) - qty AS s_start,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING)       AS s_end
+>>        FROM shipment
+>>    )
+>>    SELECT s.item, s.ship_id, r.lot_id,
+>>           MIN(r.r_end, s.s_end) - MAX(r.r_start, s.s_start) AS take_qty,
+>>           r.unit_cost
+>>    FROM s JOIN r ON r.item = s.item AND r.r_start < s.s_end AND s.s_start < r.r_end
+>> ORDER BY s.item, s.ship_id, r.lot_id
     ('item', 'ship_id', 'lot_id', 'take_qty', 'unit_cost')
     ('A', 1, 1, 4, 100)
     ('A', 2, 1, 6, 100)
@@ -142,11 +158,60 @@ FROM s JOIN r ON r.item = s.item
 
 ```text
 [2-1] 출고별 매출원가와 모자란 수량
+>>     WITH r AS (
+>>         SELECT lot_id, item, recv_date, qty, unit_cost,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING) - qty AS r_start,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING)       AS r_end
+>>         FROM receipt
+>>     ), s AS (
+>>         SELECT ship_id, item, ship_date, qty,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING) - qty AS s_start,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING)       AS s_end
+>>         FROM shipment
+>>     )
+>>     , m AS (
+>>     SELECT s.item, s.ship_id, r.lot_id,
+>>            MIN(r.r_end, s.s_end) - MAX(r.r_start, s.s_start) AS take_qty,
+>>            r.unit_cost
+>>     FROM s JOIN r ON r.item = s.item AND r.r_start < s.s_end AND s.s_start < r.r_end
+>> )
+>>     SELECT s.item, s.ship_id, s.qty AS ship_qty,
+>>            COALESCE(SUM(m.take_qty), 0)               AS matched_qty,
+>>            s.qty - COALESCE(SUM(m.take_qty), 0)        AS short_qty,
+>>            COALESCE(SUM(m.take_qty * m.unit_cost), 0)  AS cogs
+>>     FROM s LEFT JOIN m ON m.ship_id = s.ship_id
+>>     GROUP BY s.item, s.ship_id
+>>     ORDER BY s.item, s.ship_id
     ('item', 'ship_id', 'ship_qty', 'matched_qty', 'short_qty', 'cogs')
     ('A', 2, 9, 9, 0, 960)
     ('B', 5, 5, 5, 0, 1020)
     ('B', 6, 2, 0, 2, 0)
+```
+
+```text
 [2-2] 입고별 남은 재고
+>>     WITH r AS (
+>>         SELECT lot_id, item, recv_date, qty, unit_cost,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING) - qty AS r_start,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING)       AS r_end
+>>         FROM receipt
+>>     ), s AS (
+>>         SELECT ship_id, item, ship_date, qty,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING) - qty AS s_start,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING)       AS s_end
+>>         FROM shipment
+>>     )
+>>     , m AS (
+>>     SELECT s.item, s.ship_id, r.lot_id,
+>>            MIN(r.r_end, s.s_end) - MAX(r.r_start, s.s_start) AS take_qty,
+>>            r.unit_cost
+>>     FROM s JOIN r ON r.item = s.item AND r.r_start < s.s_end AND s.s_start < r.r_end
+>> )
+>>     SELECT r.item, r.lot_id, r.qty, COALESCE(SUM(m.take_qty), 0) AS taken,
+>>            r.qty - COALESCE(SUM(m.take_qty), 0) AS remaining
+>>     FROM r LEFT JOIN m ON m.lot_id = r.lot_id
+>>     GROUP BY r.item, r.lot_id
+>>     ORDER BY r.item, r.lot_id
     ('item', 'lot_id', 'qty', 'taken', 'remaining')
     ('A', 3, 8, 6, 2)
     ('C', 7, 6, 1, 5)
@@ -161,6 +226,9 @@ FROM s JOIN r ON r.item = s.item
 ```text
 [7] 반복문 FIFO 와 대조 (품목 20개, 시드 고정)
         품목당 입고     입고 행     출고 행      짝 수      VDBE 명령 수  반복문과 일치
+>> INSERT INTO receipt VALUES (2, 'I000', '00001', 38, 102)
+>> INSERT INTO shipment VALUES (1, 'I000', '00000', 15)
+>> INSERT INTO shipment VALUES (2, 'I000', '00000', 17)
             50    1,000    1,533    2,332        728,083  True
            200    4,000    5,982    9,297      8,551,759  True
            800   16,000   23,976   37,512    125,763,426  True
@@ -174,9 +242,37 @@ FROM s JOIN r ON r.item = s.item
 
 ```text
 [4-1] 같은 날 입고 둘 — ORDER BY recv_date 만, 프레임 생략(기본 RANGE)
+>> WITH r AS (
+>>     SELECT lot_id, item, recv_date, qty, unit_cost,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY recv_date ) - qty AS r_start,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY recv_date )       AS r_end
+>>     FROM receipt
+>> ), s AS (
+>>     SELECT ship_id, item, ship_date, qty,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ) - qty AS s_start,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id )       AS s_end
+>>     FROM shipment
+>> )
+>> SELECT lot_id, item, recv_date, qty, r_start, r_end FROM r WHERE item = 'C' ORDER BY lot_id
     (6, 'C', '11-01', 4, 6, 10)
     (7, 'C', '11-01', 6, 4, 10)
 [4-2] 그 구간으로 짝지으면
+>> WITH r AS (
+>>     SELECT lot_id, item, recv_date, qty, unit_cost,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY recv_date ) - qty AS r_start,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY recv_date )       AS r_end
+>>     FROM receipt
+>> ), s AS (
+>>     SELECT ship_id, item, ship_date, qty,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ) - qty AS s_start,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id )       AS s_end
+>>     FROM shipment
+>> )
+>> SELECT s.item, s.ship_id, r.lot_id,
+>>        MIN(r.r_end, s.s_end) - MAX(r.r_start, s.s_start) AS take_qty,
+>>        r.unit_cost
+>> FROM s JOIN r ON r.item = s.item AND r.r_start < s.s_end AND s.s_start < r.r_end
+>> WHERE s.item = 'C' ORDER BY s.ship_id, r.lot_id
     ('C', 7, 7, 1, 60)
 ```
 
@@ -188,9 +284,41 @@ FROM s JOIN r ON r.item = s.item
 
 ```text
 [3] 닫힌 조건 (<=) 으로 겹침을 판정하면
+>>    WITH r AS (
+>>        SELECT lot_id, item, recv_date, qty, unit_cost,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING) - qty AS r_start,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING)       AS r_end
+>>        FROM receipt
+>>    ), s AS (
+>>        SELECT ship_id, item, ship_date, qty,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING) - qty AS s_start,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING)       AS s_end
+>>        FROM shipment
+>>    )
+>>    SELECT s.item, s.ship_id, r.lot_id,
+>>           MIN(r.r_end, s.s_end) - MAX(r.r_start, s.s_start) AS take_qty,
+>>           r.unit_cost
+>>    FROM s JOIN r ON r.item = s.item AND r.r_start <= s.s_end AND s.s_start <= r.r_end
+>> ORDER BY s.item, s.ship_id, r.lot_id
     ('A', 3, 3, 0, 110)
     ('A', 4, 2, 0, 120)
     ('B', 6, 5, 0, 210)
+>>    WITH r AS (
+>>        SELECT lot_id, item, recv_date, qty, unit_cost,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING) - qty AS r_start,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING)       AS r_end
+>>        FROM receipt
+>>    ), s AS (
+>>        SELECT ship_id, item, ship_date, qty,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING) - qty AS s_start,
+>>               SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING)       AS s_end
+>>        FROM shipment
+>>    )
+>>    SELECT s.item, s.ship_id, r.lot_id,
+>>           MIN(r.r_end, s.s_end) - MAX(r.r_start, s.s_start) AS take_qty,
+>>           r.unit_cost
+>>    FROM s JOIN r ON r.item = s.item AND r.r_start < s.s_end AND s.s_start < r.r_end
+>> ORDER BY s.item, s.ship_id, r.lot_id
     짝 12개 중 수량 0 인 짝 3개 (열린 조건은 9개)
 ```
 
@@ -202,6 +330,22 @@ FROM s JOIN r ON r.item = s.item
 
 ```text
 [5] 품목 B — 누적 합은 날짜를 보지 않는다
+>> WITH r AS (
+>>     SELECT lot_id, item, recv_date, qty, unit_cost,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING) - qty AS r_start,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY recv_date, lot_id ROWS UNBOUNDED PRECEDING)       AS r_end
+>>     FROM receipt
+>> ), s AS (
+>>     SELECT ship_id, item, ship_date, qty,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING) - qty AS s_start,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY ship_date, ship_id ROWS UNBOUNDED PRECEDING)       AS s_end
+>>     FROM shipment
+>> )
+>> SELECT s.ship_id, s.ship_date, r.lot_id, r.recv_date,
+>>        MIN(r.r_end, s.s_end) - MAX(r.r_start, s.s_start) AS take_qty,
+>>        CASE WHEN r.recv_date > s.ship_date THEN '입고 전 출고' ELSE '' END AS note
+>> FROM s JOIN r ON r.item = s.item AND r.r_start < s.s_end AND s.s_start < r.r_end
+>> WHERE s.item = 'B' ORDER BY s.ship_id, r.lot_id
     (5, '11-02', 4, '11-01', 3, '')
     (5, '11-02', 5, '11-04', 2, '입고 전 출고')
 ```

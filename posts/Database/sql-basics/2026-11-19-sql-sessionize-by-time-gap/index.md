@@ -59,6 +59,7 @@ topic_id: db-128
 **[3] 간격·표시·세션 번호.** 사용자 1은 세션 3개, 사용자 2는 2개로 나뉘었다.
 
 ```text
+  sql> SELECT *, SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no FROM ( SELECT *, CASE WHEN gap_ ...
     ('click_id', 'user_id', 'clicked_at', 'gap_sec', 'is_new', 'session_no')
     (1, 1, '2026-11-19 09:00:00', None, 1, 1)
     (3, 1, '2026-11-19 09:10:00', 600, 0, 1)
@@ -74,6 +75,7 @@ topic_id: db-128
 **[4] 세션마다 묶기.** 세션 번호가 생기면 나머지는 평범한 `GROUP BY` 다.
 
 ```text
+  sql> SELECT user_id, session_no, MIN(clicked_at) AS started_at, MAX(clicked_at) AS ended_at, COUNT(*) AS clicks, unixepoch(MAX(clicked_at)) - unixepoch(MIN ...
     ('user_id', 'session_no', 'started_at', 'ended_at', 'clicks', 'length_sec')
     (1, 1, '2026-11-19 09:00:00', '2026-11-19 10:09:59', 4, 4199)
     (1, 2, '2026-11-19 11:00:00', '2026-11-19 11:00:00', 1, 0)
@@ -85,6 +87,7 @@ topic_id: db-128
 **[5-1] 경계.** 클릭 6은 앞 클릭과 정확히 1800초 차이다. `> 1800` 이면 0, `>= 1800` 이면 1 이다.
 
 ```text
+  sql> SELECT click_id, user_id, gap_sec, gap_sec > 1800 AS gt, gap_sec >= 1800 AS ge FROM ( SELECT click_id, user_id, clicked_at, unixepoch(clicked_at) - un ...
     ('click_id', 'user_id', 'gap_sec', 'gt', 'ge')
     (4, 1, 1799, 0, 0)
     (6, 1, 1800, 0, 1)
@@ -93,6 +96,7 @@ topic_id: db-128
 **[5-2] 첫 줄의 NULL 을 그대로 두면.** `gap_sec > 1800` 만 쓰면 첫 줄은 `NULL > 1800`, 곧 `NULL` 이다. `SUM` 은 `NULL` 을 건너뛰므로 첫 줄의 세션 번호가 `NULL`, 그다음 줄이 0 이 된다.
 
 ```text
+  sql> SELECT click_id, user_id, gap_sec, is_new, SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_n ...
     ('click_id', 'user_id', 'gap_sec', 'is_new', 'session_no')
     (2, 2, None, None, None)
     (5, 2, 900, 0, 0)
@@ -104,6 +108,7 @@ topic_id: db-128
 **[5-4] 시각 문자열을 그대로 빼면.** 30분 차이인데 0 이 나왔다.
 
 ```text
+  sql> SELECT '2026-11-19 10:09:59' - '2026-11-19 09:39:59' AS text_minus, unixepoch('2026-11-19 10:09:59') - unixepoch('2026-11-19 09:39:59') AS unixepoch_m ...
     ('text_minus', 'unixepoch_minus', 'type')
     (0, 1800, 'integer')
 ```
@@ -113,6 +118,20 @@ SQLite 는 글자를 숫자로 바꿀 때 **앞에서부터 숫자로 읽히는 
 **[6] 인덱스와 실행계획.** `(user_id, clicked_at, click_id)` 인덱스를 만들면 가장 안쪽의 `USE TEMP B-TREE FOR ORDER BY` 가 사라지고 인덱스 순서로 읽는다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>>     SELECT *,
+>>            SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE (subquery-1)

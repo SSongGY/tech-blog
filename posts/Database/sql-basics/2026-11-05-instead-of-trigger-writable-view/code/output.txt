@@ -70,12 +70,17 @@
 
 
 [1] 트리거가 없을 때 뷰에 쓰기
+>> INSERT INTO member_wallet VALUES (3, '다은', 100)
 INSERT: OperationalError: cannot modify member_wallet because it is a view
+>> UPDATE member_wallet SET balance = 0 WHERE member_id = 1
 UPDATE: OperationalError: cannot modify member_wallet because it is a view
+>> DELETE FROM member_wallet WHERE member_id = 1
 DELETE: OperationalError: cannot modify member_wallet because it is a view
 
 [2] 뷰에는 BEFORE/AFTER 트리거를 만들 수 없다
+>> CREATE TRIGGER t1 BEFORE INSERT ON member_wallet BEGIN SELECT 1; END
 BEFORE: OperationalError: cannot create BEFORE trigger on view: member_wallet
+>> CREATE TRIGGER t2 AFTER INSERT ON member_wallet BEGIN SELECT 1; END
 AFTER: OperationalError: cannot create AFTER trigger on view: member_wallet
 >> COMMIT
 >> CREATE TRIGGER member_wallet_ins INSTEAD OF INSERT ON member_wallet
@@ -100,8 +105,8 @@ AFTER: OperationalError: cannot create AFTER trigger on view: member_wallet
 [3] INSTEAD OF INSERT 한 줄이 두 표에 나뉘어 들어간다
 >> BEGIN
 >> INSERT INTO member_wallet VALUES (3, '다은', 100)
->> -- 위 문장을 3번 수행
->> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> -- 위 문장을 2번 수행
+>> -- 위와 같은 문장을 값만 바꿔 3번 더
 INSERT: 성공, rowcount=0
   member:
 >> SELECT * FROM member ORDER BY member_id

@@ -50,12 +50,16 @@
 ================================================================
 >> SELECT id, title FROM note WHERE body LIKE '%디스크%'
   LIKE '%디스크%'  -> [(1, '백업 실패'), (2, '공간 정리')]
+>> EXPLAIN QUERY PLAN SELECT id FROM note WHERE body LIKE '%디스크%'
   실행계획(detail 원문): SCAN note
 
 >> CREATE INDEX idx_note_body ON note(body)
   인덱스를 만든 뒤에도
+>> EXPLAIN QUERY PLAN SELECT id FROM note WHERE body LIKE '%디스크%'
     body LIKE '%디스크%'                             SCAN note USING COVERING INDEX idx_note_body
+>> EXPLAIN QUERY PLAN SELECT id FROM note WHERE body LIKE '야간%'
     body LIKE '야간%'                               SCAN note USING COVERING INDEX idx_note_body
+>> EXPLAIN QUERY PLAN SELECT id FROM note WHERE body = '네트워크 지연이 사라졌다'
     body = '네트워크 지연이 사라졌다'                        SEARCH note USING COVERING INDEX idx_note_body (body=?)
 
 ================================================================
@@ -64,15 +68,18 @@
 >> CREATE TABLE t(v TEXT);
 >> INSERT INTO t VALUES ('야간 백업이 밀렸다');
 >> CREATE INDEX i ON t(v)
+>> EXPLAIN QUERY PLAN SELECT v FROM t WHERE v LIKE '야간%'
   기본                       LIKE '야간%'  -> SCAN t
 >> CREATE TABLE t(v TEXT);
 >> INSERT INTO t VALUES ('야간 백업이 밀렸다');
 >> CREATE INDEX i ON t(v)
 >> PRAGMA case_sensitive_like = ON
+>> EXPLAIN QUERY PLAN SELECT v FROM t WHERE v LIKE '야간%'
   case_sensitive_like=ON   LIKE '야간%'  -> SEARCH t USING COVERING INDEX i (v>? AND v<?)
 >> CREATE TABLE t(v TEXT COLLATE NOCASE);
 >> INSERT INTO t VALUES ('야간 백업이 밀렸다');
 >> CREATE INDEX i ON t(v COLLATE NOCASE)
+>> EXPLAIN QUERY PLAN SELECT v FROM t WHERE v LIKE '야간%'
   COLLATE NOCASE 인덱스       LIKE '야간%'  -> SEARCH t USING COVERING INDEX i (v>? AND v<?)
 
 ================================================================
@@ -87,6 +94,7 @@
 >> INSERT INTO note_fts(note_fts) VALUES ('rebuild');
 >> SELECT rowid, title FROM note_fts WHERE note_fts MATCH '디스크'
   MATCH '디스크'  -> [(1, '백업 실패'), (2, '공간 정리')]
+>> EXPLAIN QUERY PLAN SELECT rowid FROM note_fts WHERE note_fts MATCH '디스크'
   실행계획(detail 원문): SCAN note_fts VIRTUAL TABLE INDEX 0:M2
 
 >> SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'note_fts%' ORDER BY name

@@ -61,6 +61,7 @@ topic_id: db-129
 **[1] 정수끼리 나누면.** 100 을 어디서 곱하느냐에 따라 결과가 셋으로 갈렸다.
 
 ```text
+  sql> SELECT category, amount, amount / (SELECT SUM(amount) FROM sale) * 100 AS div_then_mul, amount * 100 / (SELECT SUM(amount) FROM sale) AS mul_then_div, ...
     ('category', 'amount', 'div_then_mul', 'mul_then_div', 'real_pct')
     ('book', 2000, 0, 16, 16.666666666666668)
     ('clothes', 3000, 0, 25, 25.0)
@@ -75,6 +76,15 @@ topic_id: db-129
 
 ```text
 [8-1] 실행계획 — 스칼라 부질의
+>> EXPLAIN QUERY PLAN
+>>     SELECT category, amount,
+>>            ROUND(amount * 100.0 / (SELECT SUM(amount) FROM sale), 2) AS pct
+>>     FROM (
+>>     SELECT category, SUM(amount) AS amount
+>>     FROM sale
+>>     GROUP BY category
+>> )
+>>     ORDER BY category
     QUERY PLAN
     |--CO-ROUTINE (subquery-2)
     |  |--SCAN sale
@@ -85,6 +95,12 @@ topic_id: db-129
     `--USE TEMP B-TREE FOR ORDER BY
 
 [8-3] 실행계획 — SUM(SUM(amount)) OVER ()
+>> EXPLAIN QUERY PLAN
+>> SELECT category, SUM(amount) AS amount,
+>>        ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (), 2) AS pct
+>> FROM sale
+>> GROUP BY category
+>> ORDER BY category
     QUERY PLAN
     |--CO-ROUTINE (subquery-2)
     |  |--SCAN sale
@@ -98,6 +114,7 @@ topic_id: db-129
 **[3] 지역 안에서의 비율.** `OVER (PARTITION BY region)` 으로 바꾸면 분모가 지역 합이 된다.
 
 ```text
+  sql> SELECT region, category, SUM(amount) AS amount, ROUND(SUM(amount) * 100.0 / SUM(SUM(amount)) OVER (PARTITION BY region), 2) AS pct_in_region, ROUND(SU ...
     ('region', 'category', 'amount', 'pct_in_region', 'pct_of_all')
     ('busan', 'food', 1400, 33.33, 11.67)
     ('seoul', 'food', 3800, 48.72, 31.67)
@@ -109,10 +126,12 @@ topic_id: db-129
 
 ```text
 [4-2] 세 몫이 똑같을 때 (1:1:1)
+  sql> SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact, ROUND(amount * 100.0 / SUM(amount) OVER (), 0) AS pct_round0 FROM (SELECT 'a' AS c ...
     ('category', 'pct_exact', 'pct_round0')
     ('a', 33.333333333333336, 33.0)
     ('b', 33.333333333333336, 33.0)
     ('c', 33.333333333333336, 33.0)
+  sql> SELECT SUM(pct_round0) AS sum_round0 FROM ( SELECT category, amount * 100.0 / SUM(amount) OVER () AS pct_exact, ROUND(amount * 100.0 / SUM(amount) OVE ...
     ('sum_round0',)
     (99.0,)
 
@@ -139,6 +158,7 @@ ROW_NUMBER() OVER (ORDER BY remainder DESC, category) <= seats_left  -- 이면 +
 
 ```text
 [5-1] sale 표
+  sql> WITH raw AS ( SELECT category, SUM(amount) * 100.0 / SUM(SUM(amount)) OVER () AS exact_pct FROM (SELECT category, amount FROM sale) GROUP BY category  ...
     ('category', 'exact_pct', 'floor_pct', 'remainder', 'remainder_rank', 'final_pct')
     ('book', 16.6667, 16, 0.6667, 2, 17)
     ('clothes', 25.0, 25, 0.0, 5, 25)

@@ -94,14 +94,21 @@ SELECT COUNT(DISTINCT (store_code, customer_code)) FROM visit
 
 ```text
 == 같은 질문, 다섯 가지 답 ==
+>> SELECT COUNT(*) FROM (SELECT DISTINCT store_code, customer_code FROM visit)
  10  [1] DISTINCT 부질의
+>> SELECT COUNT(*) FROM (SELECT 1 FROM visit GROUP BY store_code, customer_code)
  10  [2] GROUP BY 부질의
+>> SELECT COUNT(DISTINCT store_code || customer_code) FROM visit
   7  [3] 구분자 없이 ||
+>> SELECT COUNT(DISTINCT store_code || '|' || customer_code) FROM visit
   7  [4] 구분자 '|' 를 넣어 ||
+>> SELECT COUNT(DISTINCT json_array(store_code, customer_code)) FROM visit
  10  [5] json_array 로 묶기
 
 == 이어 붙인 키가 겹친 것 ==
+>> SELECT store_code || customer_code AS joined_key, COUNT(DISTINCT store_code) FROM visit WHERE customer_code IS NOT NULL GROUP BY joined_key HAVING COUNT(DISTINCT store_code) > 1
   구분자 없음 : ('A123', 2)
+>> SELECT store_code || '|' || customer_code AS joined_key, COUNT(DISTINCT store_code) FROM visit WHERE customer_code IS NOT NULL GROUP BY joined_key HAVING COUNT(DISTINCT store_code) > 1
   구분자 '|'  : ('K|1|2', 2)
 ```
 
@@ -111,15 +118,22 @@ SELECT COUNT(DISTINCT (store_code, customer_code)) FROM visit
 
 ```text
 == 정수 1 과 실수 1.0 — DISTINCT 와 json_array 가 갈린다 ==
+>> INSERT INTO reading VALUES (7, 1)
+>> INSERT INTO reading VALUES (7, 1.0)
+>> SELECT sensor_id, value, typeof(value) FROM reading
   행      : [(7, 1, 'integer'), (7, 1.0, 'real')]
+>> SELECT COUNT(*) FROM (SELECT DISTINCT sensor_id, value FROM reading)
   DISTINCT: 1
+>> SELECT COUNT(DISTINCT json_array(sensor_id, value)) FROM reading
   json    : 2
+>> SELECT json_array(sensor_id, value) FROM reading
   키 값   : [('[7,1]',), ('[7,1.0]',)]
 ```
 
 `DISTINCT`는 정수 1과 실수 1.0을 같은 수로 보고 하나로 묶었다. `json_array`는 둘을 `'[7,1]'`과 `'[7,1.0]'`이라는 다른 글자로 만들어 따로 셌다. 마지막으로 실행계획이다. 인덱스가 없을 때 [1]은 임시 B-Tree(질의 동안만 값을 정렬해 담아 두는 트리 구조)로 중복을 지운다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM (SELECT DISTINCT store_code, customer_code FROM visit)
 QUERY PLAN
 |--CO-ROUTINE (subquery-1)
 |  |--SCAN visit
@@ -130,11 +144,13 @@ QUERY PLAN
 `(store_code, customer_code)` 인덱스를 만들면 [1]과 [2]는 인덱스를 차례로 읽기만 하고 임시 B-Tree가 사라진다. [4]는 인덱스가 있어도 계획이 그대로다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM (SELECT 1 FROM visit GROUP BY store_code, customer_code)
 QUERY PLAN
 |--CO-ROUTINE (subquery-1)
 |  `--SCAN visit USING COVERING INDEX idx_visit_store_customer
 `--SCAN (subquery-1)
 
+>> EXPLAIN QUERY PLAN SELECT COUNT(DISTINCT store_code || '|' || customer_code) FROM visit
 QUERY PLAN
 |--USE TEMP B-TREE FOR count(DISTINCT)
 `--SCAN visit

@@ -68,8 +68,10 @@ SQLite 문서는 문자열(TEXT) 비교에 **콜레이션**(collation, 문자열
 **[6] 접두어와 숫자를 떼어 정렬한다.**
 
 ```text
+  sql> SELECT file_name, rtrim(file_name, '0123456789') AS prefix, CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER) AS num FROM scan_file WHERE file_id IN (3, 7, 9, 10)
     ('img007', 'img', 7)
     ('img7', 'img', 7)
+  sql> SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
   결과: doc3, doc12, img1, img2, img007, img7, img9, img10, img20, img100
 ```
 

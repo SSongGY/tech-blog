@@ -86,6 +86,7 @@ DEFAULT가 쓰이는 경우가 하나 더 있다. 이미 행이 있는 표에 `A
   성공  INSERT INTO member (id, email) VALUES (4, 'd@example.com')
   에러  INSERT INTO member (id, email, nickname) VALUES (5, 'e@example.com', NULL)
         -> IntegrityError: NOT NULL constraint failed: member.nickname
+>> INSERT INTO member (id, email, nickname) VALUES (6, 'f@example.com', NULL)
   에러  INSERT INTO member (id, email, nickname) VALUES (?, ?, ?)   값=(6, 'f@example.com', None)
         -> IntegrityError: NOT NULL constraint failed: member.nickname
   에러  INSERT INTO member (id, email, nickname) VALUES (7, 'g@example.com', DEFAULT)
@@ -106,6 +107,7 @@ DEFAULT가 쓰이는 경우가 하나 더 있다. 이미 행이 있는 표에 `A
   성공  INSERT OR REPLACE INTO member (id, email, nickname) VALUES (9, 'i@example.com', NULL)
 
 [4-A OR REPLACE 뒤의 값]
+  SELECT id, nickname FROM member WHERE id IN (1, 9)
   ('id', 'nickname')
   (1, '손님')
   (9, '손님')
@@ -119,6 +121,7 @@ DEFAULT가 쓰이는 경우가 하나 더 있다. 이미 행이 있는 표에 `A
 
 ```text
 [2-B 세는 방법에 따라 '전화번호 없는 회원' 수가 갈린다]
+  SELECT COUNT(*) AS total, COUNT(phone) AS count_col, SUM(phone IS NULL) AS null_cnt, SUM(phone = '') AS empty_cnt, SUM(COALESCE(phone, '') = '') AS null_or_empty FROM member WHERE id <= 3
   ('total', 'count_col', 'null_cnt', 'empty_cnt', 'null_or_empty')
   (3, 2, 1, 1, 2)
 ```

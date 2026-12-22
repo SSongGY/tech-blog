@@ -132,14 +132,28 @@
 
 [6] 실행계획 — 20만 행 표
   sql> SELECT article_id, title, created_at FROM article WHERE category = 'db' ORDER BY created_at DESC LIMIT 3 OFFSET 0
+>> EXPLAIN QUERY PLAN
+>> SELECT article_id, title, created_at
+>> FROM article
+>> WHERE category = 'db'
+>> ORDER BY created_at DESC
+>> LIMIT 3 OFFSET 0
   QUERY PLAN
   `--SEARCH article USING INDEX ix_article_category_created_at (category=?)
 
   sql> SELECT COUNT(*) AS total FROM article WHERE category = 'db'
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) AS total FROM article WHERE category = 'db'
   QUERY PLAN
   `--SEARCH article USING COVERING INDEX ix_article_category_created_at (category=?)
 
   sql> SELECT article_id, title, created_at, COUNT(*) OVER () AS total FROM article WHERE category = 'db' ORDER BY created_at DESC LIMIT 3 OFFSET 0
+>> EXPLAIN QUERY PLAN
+>> SELECT article_id, title, created_at,
+>>        COUNT(*) OVER () AS total
+>> FROM article
+>> WHERE category = 'db'
+>> ORDER BY created_at DESC
+>> LIMIT 3 OFFSET 0
   QUERY PLAN
   |--CO-ROUTINE (subquery-2)
      `--SEARCH article USING INDEX ix_article_category_created_at (category=?)

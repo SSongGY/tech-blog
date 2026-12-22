@@ -82,6 +82,7 @@ SQLite 문서는 날짜를 세 형태 중 하나로 저장하라고 한다.
 
 ```text
 [1-A ORDER BY ordered_at — 글자 순서로 정렬된다]
+  SELECT id, ordered_at FROM orders ORDER BY ordered_at
   (1, '2026-09-05 09:30:00')
   (6, '2026-09-30')
   (5, '2026-09-30 23:59:59')
@@ -89,6 +90,7 @@ SQLite 문서는 날짜를 세 형태 중 하나로 저장하라고 한다.
   (2, '2026-9-5 14:00:00')
   (3, '2026/09/28 18:10:00')
 [1-B 9월 주문을 BETWEEN 으로 찾기]
+  SELECT id, ordered_at FROM orders WHERE ordered_at BETWEEN '2026-09-01' AND '2026-09-30'
   (1, '2026-09-05 09:30:00')
   (6, '2026-09-30')
 [1-D 형식 검사 — 알아보지 못한 행 찾기]
@@ -106,6 +108,7 @@ SQLite 문서는 날짜를 세 형태 중 하나로 저장하라고 한다.
 
 ```text
 [2-B BETWEEN 끝값에 날짜만 쓰면]
+  SELECT id, ordered_at FROM orders WHERE ordered_at BETWEEN '2026-09-01' AND '2026-09-30'
   (1, '2026-09-05 09:30:00')
   (2, '2026-09-05 14:00:00')
   (3, '2026-09-28 18:10:00')
@@ -123,6 +126,7 @@ SQLite 문서는 날짜를 세 형태 중 하나로 저장하라고 한다.
 
 ```text
 [3-A TEXT · REAL · INTEGER]
+  SELECT '2026-10-01 08:00:00' AS iso_text, julianday('2026-10-01 08:00:00') AS julian_day, unixepoch('2026-10-01 08:00:00') AS unix_time
   ('2026-10-01 08:00:00', 2461314.8333333335, 1790841600)
 [3-B 숫자에서 다시 글자로]
   SELECT datetime(jd), datetime(ux, 'unixepoch'), datetime(ux), datetime(ux, 'auto') FROM t
@@ -131,10 +135,13 @@ SQLite 문서는 날짜를 세 형태 중 하나로 저장하라고 한다.
   SELECT date('2026-01-31', '+1 month'), date('2026-01-31', 'start of month', '+1 month', '-1 day'), date('2026-01-31', '+1 month', 'floor')
   ('2026-03-03', '2026-01-31', '2026-02-28')
 [4-C 수식어는 왼쪽부터 차례로 적용된다]
+  SELECT date('2026-01-31', 'start of month', '+1 month'), date('2026-01-31', '+1 month', 'start of month')
   ('2026-02-01', '2026-03-01')
 [5-A 문자열끼리 빼면]
+  SELECT '2026-10-01' - '2026-09-05'
   (0,)
 [5-B julianday 차이(일)와 unixepoch 차이(초)]
+  SELECT julianday('2026-10-01') - julianday('2026-09-05'), unixepoch('2026-10-01 08:00:00') - unixepoch('2026-09-30 23:59:59')
   (26.0, 28801)
 ```
 

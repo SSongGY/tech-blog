@@ -157,22 +157,26 @@ CREATE TABLE member (
 
 -- 17. BINARY 인덱스, BINARY 비교
    SELECT member_id FROM member WHERE name = 'apple'
+>> EXPLAIN QUERY PLAN SELECT member_id FROM member WHERE name = 'apple'
    QUERY PLAN
    `--SEARCH member USING COVERING INDEX ix_member_name (name=?)
 
 -- 18. BINARY 인덱스, NOCASE 비교
    SELECT member_id FROM member WHERE name = 'apple' COLLATE NOCASE
+>> EXPLAIN QUERY PLAN SELECT member_id FROM member WHERE name = 'apple' COLLATE NOCASE
    QUERY PLAN
    `--SCAN member USING COVERING INDEX ix_member_name
 >> CREATE INDEX ix_member_name_nc ON member (name COLLATE NOCASE)
 
 -- 19. NOCASE 인덱스를 하나 더 만든 뒤 같은 질의
    SELECT member_id FROM member WHERE name = 'apple' COLLATE NOCASE
+>> EXPLAIN QUERY PLAN SELECT member_id FROM member WHERE name = 'apple' COLLATE NOCASE
    QUERY PLAN
    `--SEARCH member USING COVERING INDEX ix_member_name_nc (name=?)
 
 -- 20. ORDER BY name COLLATE NOCASE
    SELECT name FROM member ORDER BY name COLLATE NOCASE
+>> EXPLAIN QUERY PLAN SELECT name FROM member ORDER BY name COLLATE NOCASE
    QUERY PLAN
    `--SCAN member USING COVERING INDEX ix_member_name_nc
 >> CREATE TABLE login_id (user_id TEXT COLLATE NOCASE UNIQUE)

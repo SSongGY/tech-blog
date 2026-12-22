@@ -69,15 +69,18 @@ topic_id: db-094
 
 ```text
 -- as_int
+   SELECT id, as_int, typeof(as_int) FROM sample ORDER BY id
    (1, 42, 'integer')      <- '42'   -> 정수
    (3, 3.14, 'real')       <- '3.14' -> 실수
    (4, 7, 'integer')       <- '007'  -> 7 (앞의 0 이 사라진다)
    (5, 'abc', 'text')      <- 변환 실패, 에러 없이 문자열 그대로
    (6, 12, 'integer')      <- ' 12 ' -> 12 (앞뒤 공백은 무시된다)
 -- as_text
+   SELECT id, as_text, typeof(as_text) FROM sample ORDER BY id
    (1, '42', 'text')
    (7, '42', 'text')       <- 정수 42 도 문자열이 된다
 -- as_none  (BLOB 친화성)
+   SELECT id, as_none, typeof(as_none) FROM sample ORDER BY id
    (1, '42', 'text')
    (7, 42, 'integer')      <- 바인딩한 클래스 그대로
 ```

@@ -112,6 +112,20 @@ SELECT day FROM calendar;
 실행계획을 보면 이 달력이 임시 표로 쌓이지 않는다는 것이 보인다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>>         WITH RECURSIVE calendar(day) AS (
+>>             SELECT ?
+>>             UNION ALL
+>>             SELECT date(day, '+1 day') FROM calendar WHERE day < ?
+>>         )
+>>         SELECT c.day,
+>>                COUNT(o.order_id)          AS orders,
+>>                COALESCE(SUM(o.amount), 0) AS total
+>>           FROM calendar c
+>>           LEFT JOIN order_log o ON o.ordered_on = c.day
+>>          GROUP BY c.day
+>>          ORDER BY c.day
+>> -- 바인딩: ('2026-03-01', '2026-03-10')
 QUERY PLAN
 |-- CO-ROUTINE calendar
 |   |-- SETUP
@@ -188,6 +202,18 @@ SELECT date('2026-03-01', '+' || n || ' day') AS day
 실행계획은 재귀 쪽과 전혀 다른 모양이 된다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>>         WITH digit(d) AS (
+>>             VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9)
+>>         ),
+>>         seq(n) AS (
+>>             SELECT tens.d * 10 + ones.d FROM digit tens, digit ones
+>>         )
+>>         SELECT date(?, '+' || n || ' day') AS day
+>>           FROM seq
+>>          WHERE n <= CAST(julianday(?) - julianday(?) AS INTEGER)
+>>          ORDER BY day
+>> -- 바인딩: ('2026-03-01', '2026-03-10', '2026-03-01')
 QUERY PLAN
 |-- MATERIALIZE digit
 |   `-- SCAN 10 CONSTANT ROWS

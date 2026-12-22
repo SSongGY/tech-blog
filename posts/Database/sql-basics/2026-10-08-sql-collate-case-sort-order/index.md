@@ -71,10 +71,13 @@ SQLite에는 내장 규칙이 셋 있다.
 
 ```text
 -- 1. BINARY (기본값) — 바이트 값 순서
+   SELECT name FROM member ORDER BY name
       'APPLE', 'Banana', '_admin', 'apple', 'cherry', 'file10', 'file2', 'kim', 'kim ', 'Éclair', '가람', '나래'
 -- 2. COLLATE NOCASE — ASCII 대소문자 무시
+   SELECT name FROM member ORDER BY name COLLATE NOCASE, member_id
       '_admin', 'apple', 'APPLE', 'Banana', 'cherry', 'file10', 'file2', 'kim', 'kim ', 'Éclair', '가람', '나래'
 -- 3. 컬럼에 NOCASE 를 붙인 name_nc — COLLATE 없이 정렬
+   SELECT name_nc FROM member ORDER BY name_nc, member_id
       '_admin', 'apple', 'APPLE', 'Banana', 'cherry', 'file10', 'file2', 'kim', 'kim ', 'Éclair', '가람', '나래'
 ```
 
@@ -145,12 +148,16 @@ SQLite에는 내장 규칙이 셋 있다.
 
 ```text
 -- 17. BINARY 인덱스, BINARY 비교
+>> CREATE INDEX ix_member_name ON member (name)
+   SELECT member_id FROM member WHERE name = 'apple'
    QUERY PLAN
    `--SEARCH member USING COVERING INDEX ix_member_name (name=?)
 -- 18. BINARY 인덱스, NOCASE 비교
+   SELECT member_id FROM member WHERE name = 'apple' COLLATE NOCASE
    QUERY PLAN
    `--SCAN member USING COVERING INDEX ix_member_name
 -- 19. NOCASE 인덱스를 하나 더 만든 뒤 같은 질의
+>> CREATE INDEX ix_member_name_nc ON member (name COLLATE NOCASE)
    QUERY PLAN
    `--SEARCH member USING COVERING INDEX ix_member_name_nc (name=?)
 ```
@@ -163,12 +170,16 @@ NOCASE 비교(18번)는 원하는 값이 있는 구간을 정하지 못하고 �
 
 ```text
 -- 23. file2 와 file10 — BINARY
+   SELECT name FROM member WHERE name LIKE 'file%' ORDER BY name
       'file10', 'file2'
 -- 24. 규칙 이름을 natural 로 지으면
+   SELECT name FROM member WHERE name LIKE 'file%' ORDER BY name COLLATE natural
    에러: near "natural": syntax error
 -- 24-2. 키워드가 아닌 이름 natsort 로 등록
+   SELECT name FROM member WHERE name LIKE 'file%' ORDER BY name COLLATE natsort
       'file2', 'file10'
 -- 26. 규칙을 등록하지 않은 새 연결에서 같은 질의
+   SELECT title FROM doc ORDER BY title
    에러: no such collation sequence: natsort
 ```
 

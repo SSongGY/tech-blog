@@ -89,6 +89,7 @@ X가 NULL이 아닌 횟수를 센다고 적는다. 그래서 값이 있는 행�
 
 ```text
 [1] COALESCE(temp, LAG(temp)) — 빈 칸이 이어지면 둘째 칸부터 못 채운다
+  sql> SELECT sensor_id, ts, temp, COALESCE(temp, LAG(temp) OVER (PARTITION BY sensor_id ORDER BY ts)) AS filled FROM reading ORDER BY sensor_id, ts ...
     ('S1', '09:20', None, 21.5)
     ('S1', '09:30', None, None)
     ('S2', '09:10', None, 30.1)
@@ -96,6 +97,9 @@ X가 NULL이 아닌 횟수를 센다고 적는다. 그래서 값이 있는 행�
     ('S2', '09:30', None, None)
 
 [2] LAST_VALUE(temp IGNORE NULLS)
+>> SELECT sensor_id, ts,
+>>        LAST_VALUE(temp IGNORE NULLS) OVER (PARTITION BY sensor_id ORDER BY ts) AS filled
+>> FROM reading
   sqlite3.OperationalError: near "IGNORE": syntax error
 ```
 
@@ -114,6 +118,7 @@ FROM grouped ORDER BY sensor_id, ts;
 ```
 
 ```text
+  sql> WITH grouped AS ( SELECT sensor_id, ts, temp, COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts ROWS UNBOUNDED PRECEDING) AS grp FROM reading ) SEL ...
     ('sensor_id', 'ts', 'temp', 'grp', 'filled')
     ('S1', '09:00', None, 0, None)
     ('S1', '09:10', 21.5, 1, 21.5)
@@ -139,6 +144,45 @@ FROM grouped ORDER BY sensor_id, ts;
 ```text
 [8] 센서 20개 x 행 수, 빈 칸 비율 30% — VDBE 명령 수
        행 수       A 상관 부질의     B COUNT 묶음       C 재귀 CTE  결과 일치
+```
+
+```text
+>> INSERT INTO reading VALUES ('S000', '000001', NULL)
+>> SELECT sensor_id, ts, filled FROM (
+>>     SELECT r.sensor_id, r.ts, r.temp,
+>>            (SELECT p.temp FROM reading p
+>>              WHERE p.sensor_id = r.sensor_id
+>>                AND p.ts <= r.ts
+>>                AND p.temp IS NOT NULL
+>>              ORDER BY p.ts DESC LIMIT 1) AS filled
+>>     FROM reading r ORDER BY r.sensor_id, r.ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH RECURSIVE numbered AS (
+>>         SELECT sensor_id, ts, temp,
+>>                ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn
+>>         FROM reading
+>>     ),
+>>     walk(sensor_id, ts, temp, rn, filled) AS (
+>>         SELECT sensor_id, ts, temp, rn, temp FROM numbered WHERE rn = 1
+>>         UNION ALL
+>>         SELECT n.sensor_id, n.ts, n.temp, n.rn, COALESCE(n.temp, w.filled)
+>>         FROM walk w JOIN numbered n
+>>           ON n.sensor_id = w.sensor_id AND n.rn = w.rn + 1
+>>     )
+>>     SELECT sensor_id, ts, temp, filled FROM walk ORDER BY sensor_id, ts
+>> )
      1,000         29,811        116,362        102,470  True
      4,000        118,361        465,262        409,370  True
     16,000        472,925      1,860,871      1,636,969  True
@@ -149,6 +193,14 @@ FROM grouped ORDER BY sensor_id, ts;
 
 ```text
   [A 상관 부질의]
+>> EXPLAIN QUERY PLAN
+>> SELECT r.sensor_id, r.ts, r.temp,
+>>        (SELECT p.temp FROM reading p
+>>          WHERE p.sensor_id = r.sensor_id
+>>            AND p.ts <= r.ts
+>>            AND p.temp IS NOT NULL
+>>          ORDER BY p.ts DESC LIMIT 1) AS filled
+>> FROM reading r ORDER BY r.sensor_id, r.ts
     QUERY PLAN
     |--SCAN r USING INDEX sqlite_autoindex_reading_1
     `--CORRELATED SCALAR SUBQUERY 1
@@ -163,6 +215,17 @@ FROM grouped ORDER BY sensor_id, ts;
 
 ```text
 [9] 빈 칸이 길게 이어질 때 — 빈 칸 비율 90%, 16,000행
+>> SELECT sensor_id, ts, filled FROM (
+>>     WITH grouped AS (
+>>         SELECT sensor_id, ts, temp,
+>>                COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                                  ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM reading
+>>     )
+>>     SELECT sensor_id, ts, temp, grp,
+>>            MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>>     FROM grouped ORDER BY sensor_id, ts
+>> )
   A 상관 부질의 1,265,272   B COUNT 묶음 1,774,822
 
 [10] (sensor_id, ts) 인덱스가 없는 표 — 빈 칸 비율 30%
@@ -179,11 +242,18 @@ SQLite 기본값은 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`이고, `
 행(동등 행)은 한꺼번에 프레임에 들어간다. 같은 `ts`에 행이 둘 있는 표에서 돌려 보았다.
 
 ```text
+>> INSERT INTO reading_dup VALUES
+>>     ('S1', '09:00', 1, 20.0),
+>>     ('S1', '09:10', 1, NULL),
+>>     ('S1', '09:10', 2, 25.0),     -- 같은 시각에 값이 하나 더 들어왔다
+>>     ('S1', '09:20', 1, NULL);
   (6-1) 프레임을 적지 않음 — 기본 RANGE 는 같은 ts 를 한 덩어리로 센다
+  sql> SELECT ts, seq, temp, COUNT(temp) OVER (ORDER BY ts) AS grp FROM reading_dup ORDER BY ts, seq ...
     ('09:00', 1, 20.0, 1)
     ('09:10', 1, None, 2)
     ('09:10', 2, 25.0, 2)
   (6-2) ROWS UNBOUNDED PRECEDING, 정렬 키에 seq 까지
+  sql> SELECT ts, seq, temp, COUNT(temp) OVER (ORDER BY ts, seq ROWS UNBOUNDED PRECEDING) AS grp FROM reading_dup ORDER BY ts, seq ...
     ('09:10', 1, None, 1)
     ('09:10', 2, 25.0, 2)
 ```

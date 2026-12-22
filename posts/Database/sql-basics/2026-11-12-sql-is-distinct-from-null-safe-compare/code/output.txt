@@ -191,21 +191,26 @@
 [6] 실행계획 — phone 에 인덱스를 만든 뒤
 >> CREATE INDEX ix_customer_today_phone ON customer_today (phone)
   sql> SELECT customer_id FROM customer_today WHERE phone = '010-3000'
+>> EXPLAIN QUERY PLAN SELECT customer_id FROM customer_today WHERE phone = '010-3000'
   QUERY PLAN
   `--SEARCH customer_today USING COVERING INDEX ix_customer_today_phone (phone=?)
 
   sql> SELECT customer_id FROM customer_today WHERE phone IS '010-3000'
+>> EXPLAIN QUERY PLAN SELECT customer_id FROM customer_today WHERE phone IS '010-3000'
   QUERY PLAN
   `--SEARCH customer_today USING COVERING INDEX ix_customer_today_phone (phone=?)
 
   sql> SELECT customer_id FROM customer_today WHERE phone IS NULL
+>> EXPLAIN QUERY PLAN SELECT customer_id FROM customer_today WHERE phone IS NULL
   QUERY PLAN
   `--SEARCH customer_today USING COVERING INDEX ix_customer_today_phone (phone=?)
 
   sql> SELECT customer_id FROM customer_today WHERE phone IS NOT DISTINCT FROM '010-3000'
+>> EXPLAIN QUERY PLAN SELECT customer_id FROM customer_today WHERE phone IS NOT DISTINCT FROM '010-3000'
   QUERY PLAN
   `--SEARCH customer_today USING COVERING INDEX ix_customer_today_phone (phone=?)
 
   sql> SELECT customer_id FROM customer_today WHERE phone IS NOT NULL
+>> EXPLAIN QUERY PLAN SELECT customer_id FROM customer_today WHERE phone IS NOT NULL
   QUERY PLAN
   `--SEARCH customer_today USING COVERING INDEX ix_customer_today_phone (phone>?)

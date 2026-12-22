@@ -90,6 +90,8 @@
 >> -- 위와 같은 문장을 값만 바꿔 2,000번 더
   [A판] 인덱스 만든 순서: emp_no -> status
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE status = '재직' AND emp_no = ?
+>> -- 바인딩: ('E01234',)
   `--SEARCH employee USING INDEX idx_emp_status (status=?)
 >> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]
@@ -104,6 +106,8 @@
 >> -- 위와 같은 문장을 값만 바꿔 2,000번 더
   [B판] 인덱스 만든 순서: status -> emp_no
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE status = '재직' AND emp_no = ?
+>> -- 바인딩: ('E01234',)
   `--SEARCH employee USING INDEX idx_emp_emp_no (emp_no=?)
 >> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]
@@ -122,6 +126,8 @@ ANALYZE 실행 후 — 같은 질의, 같은 데이터, 같은 두 인덱스
 >> ANALYZE
   [A판] 인덱스 만든 순서: emp_no -> status
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE status = '재직' AND emp_no = ?
+>> -- 바인딩: ('E01234',)
   `--SEARCH employee USING INDEX idx_emp_emp_no (emp_no=?)
 >> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]
@@ -141,6 +147,8 @@ ANALYZE 실행 후 — 같은 질의, 같은 데이터, 같은 두 인덱스
 >> ANALYZE
   [B판] 인덱스 만든 순서: status -> emp_no
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE status = '재직' AND emp_no = ?
+>> -- 바인딩: ('E01234',)
   `--SEARCH employee USING INDEX idx_emp_emp_no (emp_no=?)
 >> SELECT name FROM employee WHERE status = '재직' AND emp_no = 'E01234'
   결과: [('사원1234',)]

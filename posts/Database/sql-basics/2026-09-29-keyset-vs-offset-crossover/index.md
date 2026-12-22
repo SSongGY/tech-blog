@@ -83,13 +83,20 @@ OFFSET 질의는 `LIMIT + OFFSET`행을, 키셋 질의는 `LIMIT`행만 유지�
 ### 1. 실행 계획 — B만 SCAN이다
 
 ```text
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 99999
    OFFSET
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?
+>> -- 바인딩: (10, 100000)
    QUERY PLAN
    `--SCAN post USING INDEX ix_post_created_at_id
    키셋 — 행 값 비교
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700025000, 100000, 10)
    QUERY PLAN
    `--SEARCH post USING INDEX ix_post_created_at_id (created_at<?)
    키셋 — OR 로 풀어 쓴 조건
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post WHERE created_at < ? OR (created_at = ? AND id < ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700025000, 1700025000, 100000, 10)
    QUERY PLAN
    `--SCAN post USING INDEX ix_post_created_at_id
 ```
@@ -100,10 +107,58 @@ OFFSET 질의는 `LIMIT + OFFSET`행을, 키셋 질의는 `LIMIT`행만 유지�
 
 ```text
    건너뛴 행 |            OFFSET |          키셋 A   |          키셋 B   |          키셋 C
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 10
+>> -- 위 문장을 6번 수행
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 9
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049997, 40889) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049997 OR (created_at = 1700049997 AND id < 40889) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049997 ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
           10 |       121   0.011 |       153   0.013 = |       193   0.014 = |        85   0.011 ≠
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 100
+>> -- 위 문장을 6번 수행
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 99
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049975, 32100) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049975 OR (created_at = 1700049975 AND id < 32100) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049975 ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
          100 |       391   0.012 |       165   0.013 = |       719   0.017 = |        83   0.011 =
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 10000
+>> -- 위 문장을 6번 수행
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 9999
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700047500, 10000) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700047500 OR (created_at = 1700047500 AND id < 10000) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700047500 ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위 문장을 6번 수행
       10,000 |    30,091   0.165 |       165   0.013 = |    60,119   0.320 = |        83   0.011 =
+```
+
+```text
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 100000
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 99999
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700025000, 100000) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700025000 OR (created_at = 1700025000 AND id < 100000) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700025000 ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
      100,000 |   300,091   1.581 |       165   0.013 = |   600,119   3.390 = |        83   0.012 =
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 199990
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 199989
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700000002, 176790) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700000002 OR (created_at = 1700000002 AND id < 176790) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700000002 ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
      199,990 |   600,061   3.282 |       151   0.014 = | 1,200,063   6.205 = |        70   0.011 ≠
 ```
 
@@ -120,17 +175,85 @@ OFFSET 질의는 `LIMIT + OFFSET`행을, 키셋 질의는 `LIMIT`행만 유지�
 묶음 한가운데에 떨어지면 묶음의 남은 행을 건너뛴다. 첫 페이지부터 끝까지 넘기면 이렇게 된다.
 
 ```text
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049997, 40889) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049995, 46420) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049992, 69630) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049990, 92840) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049987, 116050) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049985, 139260) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049982, 162470) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049980, 3359) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049977, 173532) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049975, 32100) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049972, 55310) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049970, 78520) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049967, 101730) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049965, 124940) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049962, 148150) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049960, 6718) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049957, 176891) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049955, 17780) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049952, 40990) ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049950, 64200) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 19,980번 더
    행 값 비교           페이지 20,000개  받은 행 200,000  빠진 행      0
+```
+
+```text
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049997 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049994 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049991 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049988 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049985 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049982 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049979 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049976 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049973 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049970 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049967 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049964 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049961 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049958 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049955 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049952 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049949 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049946 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049943 ORDER BY created_at DESC, id DESC LIMIT 10
+>> SELECT id, created_at, title FROM post WHERE created_at < 1700049940 ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 16,647번 더
    created_at 만 비교  페이지 16,667개  받은 행 166,668  빠진 행 33,332
 ```
 
 ### 3. 인덱스가 없을 때 — 순위가 1,000행 근처에서 바뀐다
 
 ```text
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 9
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049997, 40889) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
    건너뛴 행      10 | OFFSET 1,400,886   7.620 | 키셋 2,200,450   9.831 =
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 999
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 1000
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049750, 121000) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
    건너뛴 행   1,000 | OFFSET 1,424,512  10.456 | 키셋 2,197,504   9.744 =
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 9999
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 10000
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700047500, 10000) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
    건너뛴 행  10,000 | OFFSET 1,550,028  26.168 | 키셋 2,170,500   9.665 =
+>> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 99999
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 100000
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700025000, 100000) ORDER BY created_at DESC, id DESC LIMIT 10
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
    건너뛴 행 100,000 | OFFSET 1,977,352 534.658 | 키셋 1,900,452   7.610 =
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700000002, 176790, 10)
    QUERY PLAN
    |--SCAN post
    `--USE TEMP B-TREE FOR ORDER BY
@@ -143,12 +266,17 @@ OFFSET 질의는 `LIMIT + OFFSET`행을, 키셋 질의는 `LIMIT`행만 유지�
 바이트코드를 보면 이유가 나온다.
 
 ```text
+>> PRAGMA temp_store = DEFAULT
    OFFSET 질의의 바이트코드 (EXPLAIN) — 임시 B-트리 크기를 정하는 줄만
    addr  opcode         p1    p2    p3    p4
+>> EXPLAIN SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?
+>> -- 바인딩: (10, 100000)
    2     Integer        10    1     0
    5     OffsetLimit    1     3     2
    11    IfNotZero      3     15    0
    키셋 A 질의의 바이트코드 (EXPLAIN) — 임시 B-트리 크기를 정하는 줄만
+>> EXPLAIN SELECT id, created_at, title FROM post WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700000002, 176790, 10)
    2     Integer        10    1     0
    18    IfNotZero      1     22    0
 ```
@@ -161,6 +289,8 @@ OFFSET 질의는 `LIMIT + OFFSET`행을, 키셋 질의는 `LIMIT`행만 유지�
 1만에서 10만 사이의 급증(26 ms → 535 ms)은 임시 B-트리가 임시 파일로 나간 탓인지 가려 봤다.
 
 ```text
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 100000
+>> -- 위와 같은 문장을 값만 바꿔 5번 더
    temp_store=DEFAULT 건너뛴 행 100,000 | 1,977,352  525.139
    temp_store=MEMORY  건너뛴 행 100,000 | 1,977,352   90.942
 ```
@@ -170,7 +300,11 @@ OFFSET 질의는 `LIMIT + OFFSET`행을, 키셋 질의는 `LIMIT`행만 유지�
 ### 4. 페이지 사이에 새 글이 들어오면
 
 ```text
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 0
    1페이지 마지막 행  id=40889 created_at=1700049997
+>> SELECT MAX(created_at) FROM post
+>> SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT 10 OFFSET 10
+>> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700049997, 40889) ORDER BY created_at DESC, id DESC LIMIT 10
    2페이지 OFFSET 10 첫 행 id=40889  1페이지와 겹친 id [40889]
    2페이지 키셋        첫 행 id=23210  1페이지와 겹친 id []
 ```

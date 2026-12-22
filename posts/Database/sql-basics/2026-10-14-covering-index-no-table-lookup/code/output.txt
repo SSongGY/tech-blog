@@ -60,21 +60,29 @@
 
 SELECT email FROM member WHERE email = ?
   (인덱스에 있는 컬럼만 고른다)
+>> EXPLAIN QUERY PLAN SELECT email FROM member WHERE email = ?
+>> -- 바인딩: ('user_020000@example.com',)
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_email (email=?)
 
 SELECT id, email FROM member WHERE email = ?
   (id 는 INTEGER PRIMARY KEY — 인덱스 항목이 이미 갖고 있다)
+>> EXPLAIN QUERY PLAN SELECT id, email FROM member WHERE email = ?
+>> -- 바인딩: ('user_020000@example.com',)
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_email (email=?)
 
 SELECT signup_at FROM member WHERE email = ?
   (인덱스에 없는 컬럼을 하나 더했다)
+>> EXPLAIN QUERY PLAN SELECT signup_at FROM member WHERE email = ?
+>> -- 바인딩: ('user_020000@example.com',)
 QUERY PLAN
 `--SEARCH member USING INDEX idx_email (email=?)
 
 SELECT COUNT(*) FROM member WHERE email BETWEEN ? AND ?
   (세기만 한다 — 표를 볼 일이 없다)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM member WHERE email BETWEEN ? AND ?
+>> -- 바인딩: ('user_020000@example.com', 'user_060000@example.com')
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_email (email>? AND email<?)
 
@@ -108,6 +116,11 @@ QUERY PLAN
 >>  FROM member
 >> WHERE email BETWEEN 'user_020000@example.com' AND 'user_060000@example.com'
 >> -- 위 문장을 7번 수행
+>> EXPLAIN QUERY PLAN
+>> SELECT COUNT(*), MIN(signup_at), MAX(signup_at)
+>>   FROM member
+>>  WHERE email BETWEEN ? AND ?
+>> -- 바인딩: ('user_020000@example.com', 'user_060000@example.com')
 (없음)                      50.39ms          0쪽  SCAN member
 >> CREATE INDEX idx_e ON member(email)
 >> VACUUM
@@ -116,6 +129,11 @@ QUERY PLAN
 >>  FROM member
 >> WHERE email BETWEEN 'user_020000@example.com' AND 'user_060000@example.com'
 >> -- 위 문장을 7번 수행
+>> EXPLAIN QUERY PLAN
+>> SELECT COUNT(*), MIN(signup_at), MAX(signup_at)
+>>   FROM member
+>>  WHERE email BETWEEN ? AND ?
+>> -- 바인딩: ('user_020000@example.com', 'user_060000@example.com')
 member(email)               28.02ms        782쪽  SEARCH member USING INDEX idx_e (email>? AND email<?)
 >> DROP INDEX idx_e
 >> CREATE INDEX idx_es ON member(email, signup_at)
@@ -126,6 +144,11 @@ member(email)               28.02ms        782쪽  SEARCH member USING INDEX idx
 >> WHERE email BETWEEN 'user_020000@example.com' AND 'user_060000@example.com'
 >> -- 위 문장을 6번 수행
 >> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> EXPLAIN QUERY PLAN
+>> SELECT COUNT(*), MIN(signup_at), MAX(signup_at)
+>>   FROM member
+>>  WHERE email BETWEEN ? AND ?
+>> -- 바인딩: ('user_020000@example.com', 'user_060000@example.com')
 member(email, signup_at)     3.15ms      1,048쪽  SEARCH member USING COVERING INDEX idx_es (email>? AND email<?)
 >> DROP INDEX idx_es
 

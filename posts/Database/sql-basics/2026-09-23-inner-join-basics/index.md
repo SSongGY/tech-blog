@@ -111,8 +111,11 @@ INNER JOIN sale_order AS o ON o.customer_id = c.id ORDER BY o.id
 ### 짝이 없는 행 세 가지
 
 ```text
+  SELECT c.name FROM customer AS c INNER JOIN sale_order AS o ON o.customer_id = c.id WHERE c.id = 4
 c.id = 4  (주문이 없는 고객)          -> 0건
+  SELECT o.id FROM sale_order AS o INNER JOIN customer AS c ON o.customer_id = c.id WHERE o.id = 105
 o.id = 105 (없는 고객을 가리키는 주문) -> 0건
+  SELECT o.id FROM sale_order AS o INNER JOIN customer AS c ON o.customer_id = c.id WHERE o.id = 106
 o.id = 106 (customer_id 가 NULL)      -> 0건
 ```
 
@@ -144,6 +147,7 @@ WHERE o.customer_id = 1                                                   (960,)
 배송 표를 붙였을 뿐인데 합계가 두 배다. 조인 결과를 그대로 보면 이유가 보인다.
 
 ```text
+  SELECT o.id, s.id, o.amount FROM sale_order AS o INNER JOIN shipment AS s ON s.customer_id = o.customer_id WHERE o.customer_id = 1 ORDER BY o.id, s.id
 (101, 201, 120)   (101, 202, 120)
 (102, 201, 80)    (102, 202, 80)
 (103, 201, 200)   (103, 202, 200)
@@ -171,16 +175,19 @@ WHERE o.customer_id = 1                                                   (400,)
 
 ```text
 [인덱스 없음]
+  EXPLAIN QUERY PLAN SELECT c.name, o.amount FROM customer AS c INNER JOIN sale_order AS o ON o.customer_id = c.id
 QUERY PLAN
 |--SCAN o
 `--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
 
 [sale_order(customer_id) 에 인덱스를 만든 뒤]  — 계획이 같다
+  EXPLAIN QUERY PLAN SELECT c.name, o.amount FROM customer AS c INNER JOIN sale_order AS o ON o.customer_id = c.id
 QUERY PLAN
 |--SCAN o
 `--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
 
 [WHERE c.city = '서울' 을 붙이면]
+  EXPLAIN QUERY PLAN SELECT c.name, o.amount FROM customer AS c INNER JOIN sale_order AS o ON o.customer_id = c.id WHERE c.city = '서울'
 QUERY PLAN
 |--SCAN c
 `--SEARCH o USING INDEX ix_sale_order_customer_id (customer_id=?)

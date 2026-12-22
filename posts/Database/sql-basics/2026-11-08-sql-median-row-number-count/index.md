@@ -101,6 +101,7 @@ ORDER BY dept;
 ```
 
 ```text
+  sql> WITH ordered AS ( SELECT dept, salary, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary) AS rn, COUNT(*) OVER (PARTITION BY dept) AS cnt FROM employee WHERE salary IS NOT NULL ) SELECT dept, cnt, avg(salary) AS median FROM ordered WHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2) GROUP BY dept ORDER BY dept
   dept | cnt | median
   'dev' | 4 | 4550.5
   'ops' | 2 | 4100.0
@@ -128,6 +129,7 @@ SELECT avg(salary) AS median FROM (
 **첫째, NULL 을 먼저 걸러 낸다.** `WHERE salary IS NOT NULL` 을 빼고 ops 부서를 돌리면 결과가 4100 이 아니라 3900 이 된다.
 
 ```text
+  sql> SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary) AS rn, COUNT(*) OVER () AS cnt FROM employee WHERE dept = 'ops'
   name | salary | rn | cnt
   'oh' | NULL | 1 | 3
   'han' | 3900 | 2 | 3

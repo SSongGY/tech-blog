@@ -94,8 +94,10 @@ def measure(conn, path):
 기본 설정(`auto_vacuum = NONE`)의 결과다.
 
 ```text
+  PRAGMA auto_vacuum → 0
   적재 직후                     행 20,000 · 페이지 1,332 · freelist     0 · 파일 5,455,872 바이트
   90% 삭제 후                  행  2,000 · 페이지 1,332 · freelist 1,168 · 파일 5,455,872 바이트
+>> INSERT INTO order_log (placed_on, status, memo) VALUES ('2026-11-02', 'paid', '재입력 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
   5,000행 다시 넣은 뒤            행  7,000 · 페이지 1,332 · freelist   857 · 파일 5,455,872 바이트
   VACUUM 후                  행  7,000 · 페이지   445 · freelist     0 · 파일 1,822,720 바이트
 ```
@@ -108,7 +110,9 @@ VACUUM 을 돌리자 페이지가 445로 떨어지고 파일이 3분의 1로 줄
 `auto_vacuum = FULL` 은 VACUUM 없이도 삭제 시점에 파일을 줄인다.
 
 ```text
+  PRAGMA auto_vacuum → 1
   적재 직후                     행 20,000 · 페이지 1,334 · freelist     0 · 파일 5,464,064 바이트
+>> SELECT COUNT(*) FROM order_log
   90% 삭제 후                  행  2,000 · 페이지   165 · freelist     0 · 파일   675,840 바이트
 ```
 
@@ -116,10 +120,13 @@ VACUUM 을 돌리자 페이지가 445로 떨어지고 파일이 3분의 1로 줄
 부를 때만 돌려준다. 여기서 예상과 다른 결과가 나왔다.
 
 ```text
+>> SELECT COUNT(*) FROM order_log
   90% 삭제 후                  행  2,000 · 페이지 1,334 · freelist 1,168 · 파일 5,464,064 바이트
+>> PRAGMA incremental_vacuum(100)
   execute 만 (100 요청)        행  2,000 · 페이지 1,333 · freelist 1,167 · 파일 5,459,968 바이트
   fetchall (100 요청)         행  2,000 · 페이지 1,233 · freelist 1,067 · 파일 5,050,368 바이트
       ↑ 받은 결과 행 100개 — 돌려준 페이지 수와 같다
+>> PRAGMA incremental_vacuum
   fetchall (전부)             행  2,000 · 페이지   165 · freelist     0 · 파일   675,840 바이트
       ↑ 받은 결과 행 1067개
 ```

@@ -79,7 +79,9 @@ SQLite 문서의 연산자 절은 `LIKE`가 기본적으로 ASCII 글자의 대�
 [2] 'kim' 으로 시작하는 행 — 세 연산자의 대소문자 규칙
   LIKE 'kim%'  : [1, 2, 3]
   GLOB 'kim*'  : [1]
+>> SELECT member_id FROM member WHERE email GLOB '[kK]im*'
   GLOB '[kK]im*': [1, 2]
+>> SELECT 'ÄPFEL@obst.de' LIKE 'äpfel%'
   'ÄPFEL@obst.de' LIKE 'äpfel%' : 0
 ```
 
@@ -106,10 +108,13 @@ conn.create_function("regexp", 2, regexp_naive)
 ```text
 [4] NULL 을 NULL 로 돌려주게 고친 뒤
   REGEXP '^kim'      : [1]
+>> SELECT member_id FROM member WHERE email REGEXP '(?i)^kim'
   REGEXP '(?i)^kim'  : [1, 2, 3]
+>> SELECT member_id FROM member WHERE email REGEXP '[0-9]@'
   REGEXP '[0-9]@'    : [4, 5]
   첫 호출 인자 (pattern, value): ('^kim', 'kim@example.com')
   regexp() 호출 횟수 : 21 (질의 3개 × 7행)
+>> SELECT NULL REGEXP 'a', 'abc' REGEXP 'b', 'abc' LIKE NULL
   NULL REGEXP 'a', 'abc' REGEXP 'b', 'abc' LIKE NULL : (None, 1, None)
 ```
 

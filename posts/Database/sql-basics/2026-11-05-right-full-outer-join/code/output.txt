@@ -155,6 +155,9 @@ ORDER BY COALESCE(o.order_id, s.order_id)
 -- 8. 실행계획: FULL OUTER JOIN
 SELECT o.order_id, p.payment_id
 FROM customer_order o FULL OUTER JOIN payment p ON p.order_id = o.order_id
+>> EXPLAIN QUERY PLAN
+>> SELECT o.order_id, p.payment_id
+>> FROM customer_order o FULL OUTER JOIN payment p ON p.order_id = o.order_id
    SCAN o
    SCAN p LEFT-JOIN
    RIGHT-JOIN payment

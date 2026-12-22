@@ -137,10 +137,12 @@ RETURNING은 `'접수'`를 돌려줬지만 표에 실제로 남은 값은 `'검�
 
 ```text
 -- 7. 결과를 한 행만 읽어도 변경은 이미 전부 끝나 있다
+>> SELECT COUNT(*) FROM order_item
    읽은 첫 행 = (14,), 넣기 전 10행 -> 한 행만 읽은 뒤 13행
    남은 결과 = [(15,), (16,)]
 
 -- 11. rowcount 는 결과를 다 읽어야 바뀐다
+>> UPDATE order_item SET amount = amount + 1 WHERE customer = '서이슬' RETURNING order_id
    읽기 전 rowcount = 0
    fetchall() 3행 읽은 뒤 rowcount = 3
 ```

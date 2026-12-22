@@ -91,6 +91,7 @@ SQLite 는 이 문법을 지원하지 않는다. SQLite 의 식 문서에는 ALL
 **[2] 분류별로 MIN 이 무엇을 돌려주는가.**
 
 ```text
+  sql> SELECT p.category, (SELECT COUNT(*) FROM rival_offer r WHERE r.category = p.category) AS offer_rows, (SELECT COUNT(r.price) FROM rival_offer r WHERE r.category = p.category) AS priced_rows, (SELECT MIN(r.price) FROM rival_offer r WHERE r.category = p.category) AS min_price FROM (SELECT DISTINCT category FROM product) AS p ORDER BY p.category
   category | offer_rows | priced_rows | min_price
   ink | 0 | 0 | NULL
   note | 2 | 1 | 3000
@@ -110,6 +111,7 @@ note 는 행이 2개인데 가격이 있는 행은 1개고, MIN 은 3000 이다.
 [3-C]만 표준 ALL 의 결과(1, 4)와 같다. [5]에서 상품마다 판정값을 찍어 보면 차이가 어디서 나는지 보인다.
 
 ```text
+  sql> SELECT p.product_id, p.category, p.price, p.price < (SELECT MIN(r.price) FROM rival_offer r WHERE r.category = p.category) AS by_min, NOT EXISTS (SELECT 1 FROM rival_offer r WHERE r.category = p.category AND r.price <= p.price) AS by_not_exists, NOT EXISTS (SELECT 1 FROM rival_offer r WHERE r.category = p.category AND (p.price < r.price) IS NOT 1) AS by_strict FROM product AS p ORDER BY p.product_id
   product_id | category | price | by_min | by_not_exists | by_strict
   1 | pen | 1000 | 1 | 1 | 1
   2 | pen | 1300 | 0 | 0 | 0

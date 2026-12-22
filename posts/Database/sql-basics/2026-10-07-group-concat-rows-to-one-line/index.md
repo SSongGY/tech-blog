@@ -94,6 +94,11 @@ MySQL과 호환되는 이름이라고 적는다. 어느 이름을 쓰든 같은 
 
 ```text
 -- 2. group_concat 기본 — 구분자를 안 주면 쉼표
+   SELECT e.name, group_concat(s.skill) AS skills
+   FROM employee AS e
+   JOIN employee_skill AS s ON s.employee_id = e.employee_id
+   GROUP BY e.employee_id
+   ORDER BY e.employee_id
    => name | skills
       김하나 | SQL,Python,Go,SQL
       이두리 | Java,SQL
@@ -110,6 +115,13 @@ MySQL과 호환되는 이름이라고 적는다. 어느 이름을 쓰든 같은 
 
 ```text
 -- 5. 함수 안의 ORDER BY 가 문자열 안의 순서를 정한다 (SQLite 3.44.0+)
+   SELECT e.name,
+          group_concat(s.skill, ', ' ORDER BY s.skill)                    AS by_name,
+          group_concat(s.skill, ', ' ORDER BY s.level DESC, s.skill)      AS by_level
+   FROM employee AS e
+   JOIN employee_skill AS s ON s.employee_id = e.employee_id
+   GROUP BY e.employee_id
+   ORDER BY e.employee_id
    => name | by_name | by_level
       김하나 | Go, Python, SQL, SQL | SQL, Python, SQL, Go
       이두리 | Java, SQL | Java, SQL
@@ -126,10 +138,20 @@ MySQL과 호환되는 이름이라고 적는다. 어느 이름을 쓰든 같은 
 
 ```text
 -- 9-A. ORDER BY 없이 — 인덱스가 없을 때
+   SELECT employee_id, group_concat(skill) AS skills
+   FROM employee_skill
+   WHERE employee_id = 3
+   GROUP BY employee_id
       3 | Python,Spark,SQL
 -- 9-B. 같은 질의 — (employee_id, skill DESC) 인덱스를 만든 뒤
+>> CREATE INDEX idx_skill_employee_skill_desc ON employee_skill (employee_id, skill DESC)
       3 | Spark,SQL,Python
 -- 9-C. 계획
+>> EXPLAIN QUERY PLAN
+>> SELECT employee_id, group_concat(skill) AS skills
+>> FROM employee_skill
+>> WHERE employee_id = 3
+>> GROUP BY employee_id
    QUERY PLAN
    `--SEARCH employee_skill USING COVERING INDEX idx_skill_employee_skill_desc (employee_id=?)
 ```
@@ -156,8 +178,12 @@ SQLite에서 문자열 하나의 최대 길이는 컴파일 상수 `SQLITE_MAX_L
 
 ```text
 -- 11-A. 상한 안에 드는 길이
+   SELECT length(group_concat(skill, ', ')) AS total_length
+   FROM employee_skill
       58
 -- 11-B. 행마다 50글자를 붙여 상한을 넘기면
+   SELECT length(group_concat(skill || ' 설명 ' || printf('%50s', ''), ', ')) AS total_length
+   FROM employee_skill
    에러: string or blob too big
 ```
 

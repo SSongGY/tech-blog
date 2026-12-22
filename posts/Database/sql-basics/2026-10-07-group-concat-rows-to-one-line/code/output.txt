@@ -223,6 +223,11 @@
    (1행)
 
 -- 9-C. 계획 — 인덱스를 타면 읽는 순서가 인덱스 순서다
+>> EXPLAIN QUERY PLAN
+>> SELECT employee_id, group_concat(skill) AS skills
+>> FROM employee_skill
+>> WHERE employee_id = 3
+>> GROUP BY employee_id
    QUERY PLAN
    `--SEARCH employee_skill USING COVERING INDEX idx_skill_employee_skill_desc (employee_id=?)
 >> DROP INDEX idx_skill_employee_skill_desc

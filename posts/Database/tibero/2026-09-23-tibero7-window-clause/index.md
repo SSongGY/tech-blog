@@ -89,6 +89,14 @@ topic_id: tb-003
 ### 윈도우 절을 안 쓰면 무엇이 되는가
 
 ```text
+SQL> SELECT sale_day, amount,
+   2        SUM(amount) OVER (ORDER BY sale_day) AS default_win,
+   3        SUM(amount) OVER (ORDER BY sale_day
+   4             RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS range_win,
+   5        SUM(amount) OVER (ORDER BY sale_day
+   6             ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS rows_win
+   7   FROM sale_daily
+   8  ORDER BY sale_day, amount;
   SALE_DAY     AMOUNT DEFAULT_WIN  RANGE_WIN   ROWS_WIN
 ---------- ---------- ----------- ---------- ----------
          1         10          10         10         10
@@ -115,6 +123,17 @@ CURRENT ROW`다.**
 ### 구멍이 있으면 같은 2 PRECEDING이 갈린다
 
 ```text
+SQL> SELECT sale_day, amount,
+   2        SUM(amount) OVER (ORDER BY sale_day
+   3             ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS rows_2p,
+   4        COUNT(*) OVER (ORDER BY sale_day
+   5             ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS rows_cnt,
+   6        SUM(amount) OVER (ORDER BY sale_day
+   7             RANGE BETWEEN 2 PRECEDING AND CURRENT ROW) AS range_2p,
+   8        COUNT(*) OVER (ORDER BY sale_day
+   9             RANGE BETWEEN 2 PRECEDING AND CURRENT ROW) AS range_cnt
+  10   FROM sale_daily
+  11  ORDER BY sale_day, amount;
   SALE_DAY     AMOUNT    ROWS_2P   ROWS_CNT   RANGE_2P  RANGE_CNT
 ---------- ---------- ---------- ---------- ---------- ----------
          1         10         10          1         10          1
@@ -139,6 +158,13 @@ CURRENT ROW`다.**
 ### LAST_VALUE가 마지막 값을 안 주는 이유
 
 ```text
+SQL> SELECT sale_day, amount,
+   2        FIRST_VALUE(amount) OVER (ORDER BY sale_day) AS first_default,
+   3        LAST_VALUE(amount) OVER (ORDER BY sale_day) AS last_default,
+   4        LAST_VALUE(amount) OVER (ORDER BY sale_day
+   5             ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_full
+   6   FROM sale_daily
+   7  ORDER BY sale_day, amount;
   SALE_DAY     AMOUNT FIRST_DEFAULT LAST_DEFAULT  LAST_FULL
 ---------- ---------- ------------- ------------ ----------
          1         10            10           10         70

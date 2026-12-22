@@ -74,6 +74,8 @@
 >> SELECT COUNT(DISTINCT status), MAX(c) FROM (SELECT status, COUNT(*) AS c FROM orders GROUP BY status)
    실제 분포: status 서로 다른 값 1000개, 가장 많은 값의 행 수 100
 -- 1-a 옵티마이저가 고른 계획  (status = 'S041')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'S041'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'S041' AND customer_id = 42
@@ -84,6 +86,8 @@
    시간 중앙값 = 0.02 ms
 
 -- 1-b 고르지 않은 쪽 (customer_id 인덱스 고정)  (status = 'S041')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_customer_id WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'S041'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_customer_id WHERE status = 'S041' AND customer_id = 42
@@ -105,6 +109,8 @@
 >> SELECT COUNT(DISTINCT status), MAX(c) FROM (SELECT status, COUNT(*) AS c FROM orders GROUP BY status)
    실제 분포: status 서로 다른 값 11개, 가장 많은 값의 행 수 99000
 -- 2-a 낡은 통계로 고른 계획  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -115,6 +121,8 @@
    시간 중앙값 = 4.25 ms
 
 -- 2-b 고르지 않은 쪽 (customer_id 인덱스 고정)  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_customer_id WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_customer_id WHERE status = 'DONE' AND customer_id = 42
@@ -132,6 +140,8 @@
    orders | ix_orders_customer_id | 100000 1000
    orders | ix_orders_status      | 100000 9091
 -- 3-a 새 통계로 고른 계획  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
@@ -143,6 +153,8 @@
    시간 중앙값 = 0.21 ms
 
 -- 3-b 같은 통계에서 드문 값  (status = 'S100')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'S100'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'S100' AND customer_id = 42
@@ -152,6 +164,8 @@
    시간 중앙값 = 0.17 ms
 
 -- 3-c 드문 값에서 고르지 않은 쪽 (status 인덱스 고정)  (status = 'S100')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'S100'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = 'S100' AND customer_id = 42
@@ -174,6 +188,8 @@
    orders | ix_orders_customer_id | 100000 100000
    orders | ix_orders_status      | 100000 9091
 -- 4-a 조작한 통계  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
 >> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42

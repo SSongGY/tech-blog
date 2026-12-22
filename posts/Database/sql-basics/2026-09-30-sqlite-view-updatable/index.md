@@ -79,6 +79,7 @@ CREATE VIEW v_active_member (member_id, member_name, phone) AS
 ### 뷰는 데이터가 없다
 
 ```text
+   SELECT type, name, rootpage FROM sqlite_schema ORDER BY type, name
    type | name | rootpage
    table | member | 2
    table | orders | 3
@@ -128,11 +129,13 @@ SQLite 3.49.1에서 `near "WITH": syntax error`로 거절됐다.
 ### 뷰를 조회할 때의 실행계획
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT * FROM v_active_member WHERE member_id = 3
    QUERY PLAN
    `--SEARCH member USING INTEGER PRIMARY KEY (rowid=?)
 ```
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT * FROM v_member_total WHERE member_id = 3
    QUERY PLAN
    |--CO-ROUTINE v_member_total
    |  |--SEARCH m USING INTEGER PRIMARY KEY (rowid=?)

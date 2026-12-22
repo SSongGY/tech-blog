@@ -95,6 +95,12 @@ ORDER BY d.visit_date;
 
 ```text
 [1] 날짜별 고유 고객 수와, 그 값을 그냥 누적하면
+>> SELECT visit_date,
+>>        COUNT(DISTINCT customer_id) AS daily_distinct,
+>>        SUM(COUNT(DISTINCT customer_id)) OVER (ORDER BY visit_date) AS naive_running
+>> FROM visit
+>> GROUP BY visit_date
+>> ORDER BY visit_date
     ('visit_date', 'daily_distinct', 'naive_running')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 2, 4)
@@ -103,6 +109,9 @@ ORDER BY d.visit_date;
     ('2026-12-06', 2, 11)
 
 [2] COUNT(DISTINCT customer_id) OVER (ORDER BY visit_date)
+>> SELECT visit_date,
+>>        COUNT(DISTINCT customer_id) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM visit
     OperationalError: DISTINCT is not supported for window functions
 ```
 
@@ -111,6 +120,22 @@ SQLite 3.49.1은 창 함수 안의 `DISTINCT`를 받지 않는다.
 
 ```text
 [4] 방문이 있었던 날 목록에 LEFT JOIN — 신규 0 인 날도 남긴다
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
     ('visit_date', 'new_customers', 'running_distinct')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 1, 3)
@@ -120,6 +145,44 @@ SQLite 3.49.1은 창 함수 안의 `DISTINCT`를 받지 않는다.
 
 [6] 날짜마다 상관 부질의로 COUNT(DISTINCT)
     ...
+```
+
+```text
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
     [4]·[5]·[6] 결과 같음: True
 ```
 
@@ -133,6 +196,18 @@ SQLite 3.49.1은 창 함수 안의 `DISTINCT`를 받지 않는다.
 
 ```text
 [3] 첫 방문일로 줄이고 SUM OVER — 첫 방문일 기준으로 묶으면
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> )
+>> SELECT first_date AS visit_date,
+>>        COUNT(*) AS new_customers,
+>>        SUM(COUNT(*)) OVER (ORDER BY first_date) AS running_distinct
+>> FROM first_visit
+>> GROUP BY first_date
+>> ORDER BY first_date
     ('visit_date', 'new_customers', 'running_distinct')
     ('2026-12-01', 2, 2)
     ('2026-12-02', 1, 3)
@@ -149,8 +224,22 @@ SQLite 3.49.1은 창 함수 안의 `DISTINCT`를 받지 않는다.
 
 ```text
 [7-1] 상관 부질의 COUNT(DISTINCT)
+>> INSERT INTO visit VALUES (14, '2026-12-04', NULL)
     ... ('2026-12-06', 6)
 [7-2] ROW_NUMBER 첫 방문 표시 — NULL 을 거르지 않으면
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
     ('2026-12-01', 2, 2)
     ('2026-12-02', 2, 4)
     ('2026-12-03', 0, 4)
@@ -169,6 +258,46 @@ SQLite 3.49.1은 창 함수 안의 `DISTINCT`를 받지 않는다.
 ```text
 [8-4] VDBE 명령 수 — 하루 방문 50건, 고객 풀 2,000명, visit_date 인덱스 있음 (시드 고정)
       날짜 수     방문 행        첫 방문일   ROW_NUMBER         상관 부질의  같음
+```
+
+```text
+>> INSERT INTO visit (visit_date, customer_id) VALUES ('D00000', 1942)
+>> CREATE INDEX visit_date_idx ON visit (visit_date)
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
         30    1,500      186,120       96,848        176,165  True
        120    6,000    1,098,468      362,894      2,330,873  True
        480   24,000    4,412,820    1,389,579     31,586,789  True
@@ -184,6 +313,23 @@ SQLite 3.49.1은 창 함수 안의 `DISTINCT`를 받지 않는다.
 ```text
 [8-5] 실행계획 — 480일 표(visit_date 인덱스 있음)에서 다시 뽑으면
     첫 방문일 + LEFT JOIN
+>> EXPLAIN QUERY PLAN
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE visit_day

@@ -165,6 +165,7 @@
 >> INSERT INTO legacy VALUES (-1)
   [거부] legacy 에 -1 삽입
          IntegrityError: CHECK constraint failed: v > 0
+>> CREATE TABLE legacy2 (v INTEGER CHECK (v > 0) ON CONFLICT IGNORE)
   [거부] CREATE (컬럼 수준 + ON CONFLICT IGNORE)
          OperationalError: near "ON": syntax error
 
@@ -175,6 +176,7 @@
 >> CREATE TABLE score (id INTEGER PRIMARY KEY, name TEXT, v INTEGER);
 >> INSERT INTO score VALUES
 >>     (1, '김', 80), (2, '이', 150), (3, '박', -3), (4, '최', NULL);
+>> ALTER TABLE score ADD CONSTRAINT c CHECK (v BETWEEN 0 AND 100)
   [거부] ALTER TABLE ... ADD CONSTRAINT
          OperationalError: near "CONSTRAINT": syntax error
 

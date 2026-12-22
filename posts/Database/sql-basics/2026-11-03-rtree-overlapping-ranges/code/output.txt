@@ -81,6 +81,8 @@
 ==============================================================
 1. 겹침 조건을 B-tree 인덱스로 — 절반을 훑는다
 ==============================================================
+>> EXPLAIN QUERY PLAN SELECT booking_id FROM booking WHERE start_day <= ? AND end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 `--SEARCH booking USING COVERING INDEX ix_booking_start_end (start_day<?)
 >> SELECT COUNT(*) FROM booking WHERE start_day <= 18010
@@ -90,6 +92,8 @@ QUERY PLAN
 ==============================================================
 2. 같은 조건을 rtree 로 — 두 축을 한 번에 쓴다
 ==============================================================
+>> EXPLAIN QUERY PLAN SELECT booking_id FROM booking_span WHERE start_day <= ? AND end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 `--SCAN booking_span VIRTUAL TABLE INDEX 2:B0D1
 
@@ -109,6 +113,10 @@ QUERY PLAN
 4. 본 표와 조인 — ANALYZE 전후로 계획이 뒤집힌다
 ==============================================================
 -- ANALYZE 전: JOIN
+>> EXPLAIN QUERY PLAN
+>>         SELECT b.* FROM booking_span s JOIN booking b ON b.booking_id = s.booking_id
+>>         WHERE s.start_day <= ? AND s.end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 |--SCAN s VIRTUAL TABLE INDEX 2:B0D1
 `--SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
@@ -119,12 +127,20 @@ QUERY PLAN
    129건  평균    0.078 ms
 >> ANALYZE
 -- ANALYZE 후: JOIN
+>> EXPLAIN QUERY PLAN
+>>         SELECT b.* FROM booking_span s JOIN booking b ON b.booking_id = s.booking_id
+>>         WHERE s.start_day <= ? AND s.end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 |--SCAN b
 `--SCAN s VIRTUAL TABLE INDEX 1:
 >> -- 위와 같은 문장을 값만 바꿔 50번 더
    129건  평균  227.158 ms
 -- ANALYZE 후: CROSS JOIN 으로 순서를 고정
+>> EXPLAIN QUERY PLAN
+>>         SELECT b.* FROM booking_span s CROSS JOIN booking b ON b.booking_id = s.booking_id
+>>         WHERE s.start_day <= ? AND s.end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 |--SCAN s VIRTUAL TABLE INDEX 2:B0D1
 `--SEARCH b USING INTEGER PRIMARY KEY (rowid=?)

@@ -90,6 +90,13 @@ WINDOW w AS (PARTITION BY item ORDER BY moved_at, move_id ROWS UNBOUNDED PRECEDI
 
 ```text
 [1]·[2] SUM OVER 그대로, 그리고 max(0, …) 로 자르기
+>> SELECT move_id, item, qty,
+>>        SUM(qty) OVER w           AS run_sum,
+>>        max(0, SUM(qty) OVER w)   AS clipped
+>> FROM stock_move
+>> WINDOW w AS (PARTITION BY item ORDER BY moved_at, move_id
+>>              ROWS UNBOUNDED PRECEDING)
+>> ORDER BY item, moved_at, move_id
     ('move_id', 'item', 'qty', 'run_sum', 'clipped')
     (3, 'A', -9, -3, 0)
     (4, 'A', 5, 2, 2)
@@ -99,6 +106,19 @@ WINDOW w AS (PARTITION BY item ORDER BY moved_at, move_id ROWS UNBOUNDED PRECEDI
     (8, 'A', -3, -1, 0)
 
 [4] 창 함수 공식
+>> WITH s AS (
+>>     SELECT move_id, item, moved_at, qty,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY moved_at, move_id
+>>                           ROWS UNBOUNDED PRECEDING) AS run_sum
+>>     FROM stock_move
+>> )
+>> SELECT move_id, item, qty, run_sum,
+>>        -min(0, MIN(run_sum) OVER w)          AS short_total,
+>>        run_sum - min(0, MIN(run_sum) OVER w) AS balance
+>> FROM s
+>> WINDOW w AS (PARTITION BY item ORDER BY moved_at, move_id
+>>              ROWS UNBOUNDED PRECEDING)
+>> ORDER BY item, moved_at, move_id
     ('move_id', 'item', 'qty', 'run_sum', 'short_total', 'balance')
     (3, 'A', -9, -3, 3, 0)
     (4, 'A', 5, 2, 3, 5)
@@ -116,6 +136,33 @@ id 3에서 0이 된 재고에 5가 들어와 5여야 한다. 자른 값이 다�
 
 ```text
 [5] 대량 데이터 — 품목 수 × 품목당 기록 수
+>> WITH RECURSIVE numbered AS (
+>>     SELECT item, move_id, qty,
+>>            ROW_NUMBER() OVER (PARTITION BY item ORDER BY moved_at, move_id) AS rn
+>>     FROM stock_move
+>> ),
+>> walk(item, rn, move_id, qty, balance) AS (
+>>     SELECT item, rn, move_id, qty, max(0, qty)
+>>     FROM numbered WHERE rn = 1
+>>     UNION ALL
+>>     SELECT n.item, n.rn, n.move_id, n.qty, max(0, w.balance + n.qty)
+>>     FROM walk AS w
+>>     JOIN numbered AS n ON n.item = w.item AND n.rn = w.rn + 1
+>> )
+>> SELECT move_id, item, qty, balance FROM walk ORDER BY item, rn
+>> WITH s AS (
+>>     SELECT move_id, item, moved_at, qty,
+>>            SUM(qty) OVER (PARTITION BY item ORDER BY moved_at, move_id
+>>                           ROWS UNBOUNDED PRECEDING) AS run_sum
+>>     FROM stock_move
+>> )
+>> SELECT move_id, item, qty, run_sum,
+>>        -min(0, MIN(run_sum) OVER w)          AS short_total,
+>>        run_sum - min(0, MIN(run_sum) OVER w) AS balance
+>> FROM s
+>> WINDOW w AS (PARTITION BY item ORDER BY moved_at, move_id
+>>              ROWS UNBOUNDED PRECEDING)
+>> ORDER BY item, moved_at, move_id
      10 × 100 =  1000행 | 재귀      103,090 | 창 함수   110,270 | 결과 같음 True
      10 × 400 =  4000행 | 재귀      412,090 | 창 함수   440,270 | 결과 같음 True
      40 × 100 =  4000행 | 재귀      412,210 | 창 함수   440,900 | 결과 같음 True
@@ -131,6 +178,21 @@ id 3에서 0이 된 재고에 5가 들어와 5여야 한다. 자른 값이 다�
 
 ```text
 [6-3] 실행계획 — 자동 인덱스를 끈 재귀 CTE
+>> EXPLAIN QUERY PLAN
+>> WITH RECURSIVE numbered AS (
+>>     SELECT item, move_id, qty,
+>>            ROW_NUMBER() OVER (PARTITION BY item ORDER BY moved_at, move_id) AS rn
+>>     FROM stock_move
+>> ),
+>> walk(item, rn, move_id, qty, balance) AS (
+>>     SELECT item, rn, move_id, qty, max(0, qty)
+>>     FROM numbered WHERE rn = 1
+>>     UNION ALL
+>>     SELECT n.item, n.rn, n.move_id, n.qty, max(0, w.balance + n.qty)
+>>     FROM walk AS w
+>>     JOIN numbered AS n ON n.item = w.item AND n.rn = w.rn + 1
+>> )
+>> SELECT move_id, item, qty, balance FROM walk ORDER BY item, rn
     QUERY PLAN
     |--CO-ROUTINE walk
     |  |--SETUP
@@ -155,12 +217,41 @@ id 3에서 0이 된 재고에 5가 들어와 5여야 한다. 자른 값이 다�
 
 ```text
 [7-1] 재귀 CTE 에 min(용량, …) 을 더하면
+>> WITH RECURSIVE numbered AS (
+>>     SELECT item, move_id, qty,
+>>            ROW_NUMBER() OVER (PARTITION BY item ORDER BY moved_at, move_id) AS rn
+>>     FROM stock_move
+>> ),
+>> walk(item, rn, move_id, qty, balance) AS (
+>>     SELECT item, rn, move_id, qty, min(10, max(0, qty))
+>>     FROM numbered WHERE rn = 1
+>>     UNION ALL
+>>     SELECT n.item, n.rn, n.move_id, n.qty, min(10, max(0, w.balance + n.qty))
+>>     FROM walk AS w
+>>     JOIN numbered AS n ON n.item = w.item AND n.rn = w.rn + 1
+>> )
+>> SELECT move_id, item, qty, balance FROM walk ORDER BY item, rn
     ('move_id', 'item', 'qty', 'balance')
     (1, 'C', 8, 8)
     (2, 'C', 8, 10)
     (3, 'C', -5, 5)
 
 [7-2] 창 함수 공식 결과에 min(용량, …) 만 씌우면
+>> SELECT move_id, qty, balance, min(10, balance) AS capped FROM (
+>>     WITH s AS (
+>>         SELECT move_id, item, moved_at, qty,
+>>                SUM(qty) OVER (PARTITION BY item ORDER BY moved_at, move_id
+>>                               ROWS UNBOUNDED PRECEDING) AS run_sum
+>>         FROM stock_move
+>>     )
+>>     SELECT move_id, item, qty, run_sum,
+>>            -min(0, MIN(run_sum) OVER w)          AS short_total,
+>>            run_sum - min(0, MIN(run_sum) OVER w) AS balance
+>>     FROM s
+>>     WINDOW w AS (PARTITION BY item ORDER BY moved_at, move_id
+>>                  ROWS UNBOUNDED PRECEDING)
+>>     ORDER BY item, moved_at, move_id
+>> )
     ('move_id', 'qty', 'balance', 'capped')
     (1, 8, 8, 8)
     (2, 8, 16, 10)
@@ -174,7 +265,35 @@ id 3에서 0이 된 재고에 5가 들어와 5여야 한다. 자른 값이 다�
 
 ```text
 [8] 같은 시각(10:00) 두 건 — 동점을 무엇으로 푸느냐
+>> WITH RECURSIVE numbered AS (
+>>     SELECT item, move_id, qty,
+>>            ROW_NUMBER() OVER (PARTITION BY item ORDER BY moved_at, move_id) AS rn
+>>     FROM stock_move
+>> ),
+>> walk(item, rn, move_id, qty, balance) AS (
+>>     SELECT item, rn, move_id, qty, max(0, qty)
+>>     FROM numbered WHERE rn = 1 AND item = 'B'
+>>     UNION ALL
+>>     SELECT n.item, n.rn, n.move_id, n.qty, max(0, w.balance + n.qty)
+>>     FROM walk AS w
+>>     JOIN numbered AS n ON n.item = w.item AND n.rn = w.rn + 1
+>> )
+>> SELECT move_id, item, qty, balance FROM walk ORDER BY item, rn
     move_id 오름차순 (+5 먼저): id 9(+4)→4, id 11(+5)→9, id 12(-8)→1
+>> WITH RECURSIVE numbered AS (
+>>     SELECT item, move_id, qty,
+>>            ROW_NUMBER() OVER (PARTITION BY item ORDER BY moved_at, move_id DESC) AS rn
+>>     FROM stock_move
+>> ),
+>> walk(item, rn, move_id, qty, balance) AS (
+>>     SELECT item, rn, move_id, qty, max(0, qty)
+>>     FROM numbered WHERE rn = 1 AND item = 'B'
+>>     UNION ALL
+>>     SELECT n.item, n.rn, n.move_id, n.qty, max(0, w.balance + n.qty)
+>>     FROM walk AS w
+>>     JOIN numbered AS n ON n.item = w.item AND n.rn = w.rn + 1
+>> )
+>> SELECT move_id, item, qty, balance FROM walk ORDER BY item, rn
     move_id 내림차순 (-8 먼저): id 9(+4)→4, id 12(-8)→0, id 11(+5)→5
 ```
 

@@ -37,19 +37,29 @@ topic_id: db-093
 실습은 SQLite 3.49.1 에서 했다. 20만 행짜리 표를 `created` 인덱스 순으로 읽을 때 계획은 다음과 같았다. `OFFSET` 이 얼마든 계획 줄은 같다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT id, payload FROM big ORDER BY created LIMIT ? OFFSET ?
+>> -- 바인딩: (5, 100000)
 SCAN big USING INDEX ix_big_created
 ```
 
 인덱스를 따라 읽는다는 사실은 같지만, 어디서 읽기 시작하는지는 다르다. `OFFSET` 방식은 맨 앞에서 시작해 m행을 버리고, 키셋 방식(keyset, 직전 쪽의 마지막 정렬 값을 기억해 그다음부터 읽는 방법. `WHERE created > ?`)은 인덱스 트리를 내려가 그 위치에서 곧바로 시작한다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT id, payload FROM big WHERE created > ? ORDER BY created LIMIT ?
+>> -- 바인딩: (100000, 5)
 SEARCH big USING INDEX ix_big_created (created>?)
 ```
 
 같은 5행을 가져오는 데 걸린 시간은 20회 평균으로 이렇게 나왔다. 절대 값은 환경마다 다르지만 증가하는 모양이 중요하다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT id, payload FROM big WHERE created > ? ORDER BY created LIMIT ?
+>> -- 바인딩: (100000, 5)
   OFFSET        OFFSET 방식 ms   키셋 방식 ms   같은 결과
+>> SELECT id, payload FROM big ORDER BY created LIMIT 5 OFFSET 0
+>> -- 위 문장을 20번 수행
+>> SELECT id, payload FROM big WHERE created > -1 ORDER BY created LIMIT 5
+>> -- 위 문장을 20번 수행
         0           0.005          0.005   True
      1000           0.019          0.006   True
     10000           0.148          0.006   True
@@ -66,7 +76,14 @@ SEARCH big USING INDEX ix_big_created (created>?)
 두 번째 문제는 정렬에 **동률**이 있을 때다. 점수(`score`)가 같은 행이 여럿인 12행짜리 표를 `ORDER BY score DESC` 로 5건씩 끊었다. 동률 행끼리의 순서는 정해져 있지 않으므로 엔진이 계획을 바꾸면 달라질 수 있다. `score` 에 인덱스를 만들기 전과 후를 비교했다.
 
 ```text
+>> INSERT INTO post(title, score) VALUES
+>>     ('a', 10), ('b', 20), ('c', 20), ('d', 20), ('e', 30), ('f', 30),
+>>     ('g', 40), ('h', 40), ('i', 40), ('j', 50), ('k', 50), ('l', 60);
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 0
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 5
+>> SELECT title FROM post ORDER BY score DESC LIMIT 5 OFFSET 10
   인덱스 없음 : [['l', 'j', 'k', 'g', 'h'], ['i', 'e', 'f', 'b', 'c'], ['d', 'a']]
+>> CREATE INDEX ix_post_score ON post(score)
   인덱스 생성 후: [['l', 'k', 'j', 'i', 'h'], ['g', 'f', 'e', 'd', 'c'], ['b', 'a']]
 ```
 
@@ -75,6 +92,11 @@ SEARCH big USING INDEX ix_big_created (created>?)
 세 번째는 쪽을 넘기는 사이에 행이 들어올 때다. `ORDER BY id DESC` 로 1쪽을 받은 뒤 새 행 `m` 을 삽입하고 2쪽을 받았다.
 
 ```text
+>> INSERT INTO post(title, score) VALUES
+>>     ('a', 10), ('b', 20), ('c', 20), ('d', 20), ('e', 30), ('f', 30),
+>>     ('g', 40), ('h', 40), ('i', 40), ('j', 50), ('k', 50), ('l', 60);
+>> SELECT title FROM post ORDER BY id DESC LIMIT 5 OFFSET 0
+>> SELECT title FROM post ORDER BY id DESC LIMIT 5 OFFSET 5
   1쪽: ['l', 'k', 'j', 'i', 'h']
   (새 행 m 삽입)
   2쪽: ['h', 'g', 'f', 'e', 'd'] <- 1쪽의 마지막 행 h 이 또 나온다

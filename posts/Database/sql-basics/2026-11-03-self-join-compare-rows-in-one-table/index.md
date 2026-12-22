@@ -39,7 +39,9 @@ topic_id: db-091
 `name` 인지 가릴 수 없다. 실제로 돌리면 바로 막힌다.
 
 ```text
+>> SELECT name FROM employee JOIN employee ON employee.manager_id = employee.emp_id
   에러 별칭 없음: ambiguous column name: name
+>> SELECT e.name FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
   OK   별칭 e, m: 6행
 ```
 
@@ -73,6 +75,10 @@ SQLite 문서는 `FROM` 절 처리를 이렇게 적는다. `FROM` 에 항목이 
 번째 `employee` 를 어떻게 다루는지 보인다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name AS employee, m.name AS manager
+>> FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
+>> ORDER BY e.emp_id
 QUERY PLAN
 |--SCAN e
 `--SEARCH m USING INTEGER PRIMARY KEY (rowid=?)
@@ -95,10 +101,16 @@ QUERY PLAN
 
 ```text
 -- JOIN: 상사가 있는 직원만
+>> SELECT e.name AS employee, m.name AS manager
+>> FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
+>> ORDER BY e.emp_id
   이부장    상사 김대표
   박팀장    상사 이부장
   ...
 -- LEFT JOIN: 상사가 없는 대표까지
+>> SELECT e.name AS employee, COALESCE(m.name, '(없음)') AS manager
+>> FROM employee AS e LEFT JOIN employee AS m ON e.manager_id = m.emp_id
+>> ORDER BY e.emp_id
   김대표    상사 (없음)
   이부장    상사 김대표
   ...
@@ -108,6 +120,9 @@ QUERY PLAN
 한 줄로 끝난다. 애플리케이션으로 가져가면 반복문과 사전 조회가 필요했던 조건이다.
 
 ```text
+>> SELECT e.name, e.salary, m.name AS manager, m.salary AS manager_salary
+>> FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
+>> WHERE e.salary > m.salary
   정사원 520 > 박팀장 500
 ```
 
@@ -117,9 +132,17 @@ QUERY PLAN
 
 ```text
 -- a.emp_id <> b.emp_id : 14행
+>> SELECT a.dept, a.name, b.name
+>> FROM employee AS a JOIN employee AS b
+>>   ON a.dept = b.dept AND a.emp_id <> b.emp_id
+>> ORDER BY a.dept, a.emp_id, b.emp_id
   영업 한부장-오대리
   영업 오대리-한부장
 -- a.emp_id < b.emp_id : 7행
+>> SELECT a.dept, a.name, b.name
+>> FROM employee AS a JOIN employee AS b
+>>   ON a.dept = b.dept AND a.emp_id < b.emp_id
+>> ORDER BY a.dept, a.emp_id, b.emp_id
   영업 한부장-오대리
 ```
 
@@ -129,9 +152,17 @@ date(cur.sale_day, '-1 day')` 로 자기 조인한다. 3월 4일 행이 빠져 �
 
 ```text
 -- 자기 조인: prev.sale_day = date(cur.sale_day, '-1 day')
+>> SELECT cur.sale_day, cur.amount, prev.sale_day AS prev_day, prev.amount AS prev_amount
+>> FROM daily_sale AS cur
+>> LEFT JOIN daily_sale AS prev ON prev.sale_day = date(cur.sale_day, '-1 day')
+>> ORDER BY cur.sale_day
   2026-03-03   90  전날 2026-03-02  120
   2026-03-05  130  전날 None       None
 -- LAG(): 정렬 순서에서 바로 앞 행
+>> SELECT sale_day, amount,
+>>        LAG(sale_day) OVER (ORDER BY sale_day) AS prev_day,
+>>        LAG(amount)   OVER (ORDER BY sale_day) AS prev_amount
+>> FROM daily_sale ORDER BY sale_day
   2026-03-03   90  앞행 2026-03-02  120
   2026-03-05  130  앞행 2026-03-03   90
 ```
@@ -149,8 +180,11 @@ date(cur.sale_day, '-1 day')` 로 자기 조인한다. 3월 4일 행이 빠져 �
 행 수가 다르다.
 
 ```text
+>> SELECT e.name FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id WHERE dept = '개발'
   에러 WHERE dept = '개발' (별칭 없음): ambiguous column name: dept
+>> SELECT COUNT(*) FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id WHERE e.dept = '개발'
   WHERE e.dept = '개발' → 4행 (개발부 직원)
+>> SELECT COUNT(*) FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id WHERE m.dept = '개발'
   WHERE m.dept = '개발' → 3행 (상사가 개발부)
 ```
 
@@ -170,10 +204,14 @@ date(cur.sale_day, '-1 day')` 로 자기 조인한다. 3월 4일 행이 빠져 �
 
 ```text
 -- 짝짓기 조인: 부서에 인덱스가 없을 때
+>> EXPLAIN QUERY PLAN
+>> SELECT a.name, b.name FROM employee AS a JOIN employee AS b
+>>   ON a.dept = b.dept AND a.emp_id < b.emp_id
 QUERY PLAN
 |--SCAN a
 `--SEARCH b USING AUTOMATIC COVERING INDEX (dept=?)
 -- 부서에 인덱스를 만든 뒤
+>> CREATE INDEX ix_employee_dept ON employee(dept)
 QUERY PLAN
 |--SCAN a
 `--SEARCH b USING INDEX ix_employee_dept (dept=? AND rowid>?)

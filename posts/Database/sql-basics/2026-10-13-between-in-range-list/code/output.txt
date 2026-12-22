@@ -190,12 +190,15 @@
 >> ANALYZE
 -- 19. BETWEEN — 범위
    SELECT order_id FROM order_log WHERE amount BETWEEN 10000 AND 50000
+>> EXPLAIN QUERY PLAN SELECT order_id FROM order_log WHERE amount BETWEEN 10000 AND 50000
    SEARCH order_log USING COVERING INDEX ix_order_log_amount (amount>? AND amount<?)
 
 -- 20. IN 목록 — 값 세 개
    SELECT order_id FROM order_log WHERE status IN ('paid','shipped','pending')
+>> EXPLAIN QUERY PLAN SELECT order_id FROM order_log WHERE status IN ('paid','shipped','pending')
    SEARCH order_log USING COVERING INDEX ix_order_log_status (status=?)
 
 -- 21. 컬럼을 함수로 감싸면
    SELECT order_id FROM order_log WHERE abs(amount) BETWEEN 10000 AND 50000
+>> EXPLAIN QUERY PLAN SELECT order_id FROM order_log WHERE abs(amount) BETWEEN 10000 AND 50000
    SCAN order_log USING COVERING INDEX ix_order_log_amount

@@ -74,6 +74,7 @@ topic_id: db-055
 
 ```text
 -- 1. 표에 보이지 않는 rowid
+   SELECT rowid, email, name FROM member
    => rowid | email | name
       1 | sky@example.com | 김하늘
       2 | doyun@example.com | 이도윤
@@ -93,11 +94,20 @@ topic_id: db-055
 
 ```text
 -- 2. 같은 이메일이 두 번 이상인 것 — GROUP BY + HAVING
+   SELECT email, COUNT(*) AS dup_count
+   FROM member
+   GROUP BY email
+   HAVING COUNT(*) > 1
    => email | dup_count
       None | 2
       doyun@example.com | 2
       minjae@example.com | 3
 -- 3. NULL 을 빼고 다시 센다
+   SELECT email, COUNT(*) AS dup_count
+   FROM member
+   WHERE email IS NOT NULL
+   GROUP BY email
+   HAVING COUNT(*) > 1
    => email | dup_count
       doyun@example.com | 2
       minjae@example.com | 3
@@ -111,6 +121,8 @@ topic_id: db-055
 
 ```text
 -- 6. 지울 행 미리 보기 — NULL 조건을 빠뜨린 판
+   SELECT rowid, email, name
+   FROM member
    WHERE rowid NOT IN (SELECT MIN(rowid) FROM member GROUP BY email)
    => rowid | email | name
       3 | doyun@example.com | 이도윤
@@ -118,6 +130,10 @@ topic_id: db-055
       8 | minjae@example.com | 정민재
       9 | None | 한유나
 -- 7. 지울 행 미리 보기 — NULL 은 대상에서 뺀 판
+   SELECT rowid, email, name
+   FROM member
+   WHERE email IS NOT NULL
+     AND rowid NOT IN (SELECT MIN(rowid) FROM member GROUP BY email)
    => rowid | email | name
       3 | doyun@example.com | 이도윤
       7 | minjae@example.com | 정민재
@@ -136,14 +152,25 @@ topic_id: db-055
 
 ```text
 -- 9. 지우기 전에 UNIQUE 인덱스부터 만들면
+   CREATE UNIQUE INDEX ux_member_email ON member (email)
    에러: UNIQUE constraint failed: member.email
 -- 10. 트랜잭션 안에서 지운다 (7번 조건 그대로)
+   DELETE FROM member
+   WHERE email IS NOT NULL
+     AND rowid NOT IN (SELECT MIN(rowid) FROM member GROUP BY email)
    (바뀐 행 3)
 -- 11. 지운 뒤 다시 센다
+   SELECT email, COUNT(*) AS dup_count
+   FROM member
+   WHERE email IS NOT NULL
+   GROUP BY email
+   HAVING COUNT(*) > 1
    (0행)
 -- 13. 같은 이메일을 다시 넣으면
+   INSERT INTO member VALUES ('sky@example.com', '김하늘', '2026-10-13 07:00')
    에러: UNIQUE constraint failed: member.email
 -- 14. NULL 이메일은 몇 개라도 들어간다
+   INSERT INTO member VALUES (NULL, '오세린', '2026-10-13 07:01')
    (바뀐 행 1)
 ```
 
@@ -155,13 +182,21 @@ topic_id: db-055
 
 ```text
 -- 15. 대소문자만 다른 이메일 — 아직 남아 있다
+   SELECT rowid, email, name FROM member
+   WHERE lower(email) = 'jia@example.com'
    => rowid | email | name
       4 | jia@example.com | 최지아
       10 | Jia@Example.com | 최지아
 -- 16. lower() 로 묶으면 중복이 보인다
+   SELECT lower(email) AS email_key, COUNT(*) AS dup_count
+   FROM member
+   WHERE email IS NOT NULL
+   GROUP BY lower(email)
+   HAVING COUNT(*) > 1
    => email_key | dup_count
       jia@example.com | 2
 -- 19. 대문자로 다시 넣으면
+   INSERT INTO member VALUES ('SKY@example.com', '김하늘', '2026-10-13 07:02')
    에러: UNIQUE constraint failed: index 'ux_member_email_lower'
 ```
 

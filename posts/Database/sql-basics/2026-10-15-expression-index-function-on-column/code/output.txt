@@ -61,6 +61,8 @@
 ================================================================
 [함수 없이 비교]
   SQL  SELECT id FROM member WHERE email = ?
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE email = ?
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SCAN member
 >> SELECT id FROM member WHERE email = 'user120@example.com'
@@ -69,6 +71,8 @@ QUERY PLAN
 
 [함수를 씌워 비교]
   SQL  SELECT id FROM member WHERE norm(email) = ?
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE norm(email) = ?
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SCAN member
 >> SELECT id FROM member WHERE norm(email) = 'user120@example.com'
@@ -81,6 +85,8 @@ QUERY PLAN
 >> CREATE INDEX idx_member_email ON member(email)
 [함수 없이 비교]
   SQL  SELECT id FROM member WHERE email = ?
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE email = ?
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email (email=?)
 >> SELECT id FROM member WHERE email = 'user120@example.com'
@@ -89,6 +95,8 @@ QUERY PLAN
 
 [함수를 씌워 비교]
   SQL  SELECT id FROM member WHERE norm(email) = ?
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE norm(email) = ?
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email
 >> SELECT id FROM member WHERE norm(email) = 'user120@example.com'
@@ -97,6 +105,7 @@ QUERY PLAN
 
 [일반 인덱스에 쌓인 키의 앞 세 개]
   SQL  SELECT email FROM member ORDER BY email LIMIT 3
+>> EXPLAIN QUERY PLAN SELECT email FROM member ORDER BY email LIMIT 3
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email
   결과 [('User003@example.com',), ('User006@example.com',), ('User009@example.com',)]
@@ -108,6 +117,8 @@ QUERY PLAN
 >> CREATE INDEX idx_member_email_norm ON member(norm(email))
 [인덱스와 같은 표현식]
   SQL  SELECT id FROM member WHERE norm(email) = ?
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE norm(email) = ?
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_norm (<expr>=?)
 >> SELECT id FROM member WHERE norm(email) = 'user120@example.com'
@@ -116,6 +127,8 @@ QUERY PLAN
 
 [같은 뜻이지만 다르게 적은 표현식]
   SQL  SELECT id FROM member WHERE norm(email || '') = ?
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE norm(email || '') = ?
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email
 >> SELECT id FROM member WHERE norm(email || '') = 'user120@example.com'
@@ -124,6 +137,7 @@ QUERY PLAN
 
 [정렬에도 쓰이는지]
   SQL  SELECT id FROM member ORDER BY norm(email) LIMIT 3
+>> EXPLAIN QUERY PLAN SELECT id FROM member ORDER BY norm(email) LIMIT 3
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email_norm
   결과 [(1,), (2,), (3,)]
@@ -131,6 +145,7 @@ QUERY PLAN
 
 [표현식 인덱스에 쌓인 키의 앞 세 개]
   SQL  SELECT norm(email) FROM member ORDER BY norm(email) LIMIT 3
+>> EXPLAIN QUERY PLAN SELECT norm(email) FROM member ORDER BY norm(email) LIMIT 3
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email_norm
   결과 [('user001@example.com',), ('user002@example.com',), ('user003@example.com',)]
@@ -138,6 +153,7 @@ QUERY PLAN
 
 [앞부분 일치 (LIKE)]
   SQL  SELECT count(*) FROM member WHERE norm(email) LIKE 'user1%'
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM member WHERE norm(email) LIKE 'user1%'
 QUERY PLAN
 `--SCAN member USING COVERING INDEX idx_member_email_norm
   결과 [(100,)]
@@ -146,6 +162,7 @@ QUERY PLAN
 >> PRAGMA case_sensitive_like = ON
 [앞부분 일치 (LIKE) — case_sensitive_like = ON]
   SQL  SELECT count(*) FROM member WHERE norm(email) LIKE 'user1%'
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM member WHERE norm(email) LIKE 'user1%'
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_norm (<expr>>? AND <expr><?)
   결과 [(100,)]
@@ -154,6 +171,7 @@ QUERY PLAN
 >> PRAGMA case_sensitive_like = OFF
 [앞부분 일치를 범위로 직접 적으면]
   SQL  SELECT count(*) FROM member WHERE norm(email) >= 'user1' AND norm(email) < 'user2'
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM member WHERE norm(email) >= 'user1' AND norm(email) < 'user2'
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_norm (<expr>>? AND <expr><?)
   결과 [(100,)]
@@ -161,6 +179,7 @@ QUERY PLAN
 
 [범위 조건]
   SQL  SELECT count(*) FROM member WHERE norm(email) BETWEEN 'user100@example.com' AND 'user110@example.com'
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM member WHERE norm(email) BETWEEN 'user100@example.com' AND 'user110@example.com'
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_norm (<expr>>? AND <expr><?)
   결과 [(11,)]
@@ -176,18 +195,21 @@ QUERY PLAN
 >> CREATE INDEX idx_score_xy ON score(x + y);
 [인덱스와 같은 순서 x + y]
   SQL  SELECT count(*) FROM score WHERE x + y = 60
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM score WHERE x + y = 60
 QUERY PLAN
 `--SEARCH score USING COVERING INDEX idx_score_xy (<expr>=?)
   결과 (1,)
 
 [순서만 바꾼 y + x]
   SQL  SELECT count(*) FROM score WHERE y + x = 60
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM score WHERE y + x = 60
 QUERY PLAN
 `--SCAN score
   결과 (1,)
 
 [이항한 x = 60 - y]
   SQL  SELECT count(*) FROM score WHERE x = 60 - y
+>> EXPLAIN QUERY PLAN SELECT count(*) FROM score WHERE x = 60 - y
 QUERY PLAN
 `--SCAN score
   결과 (1,)
@@ -233,6 +255,8 @@ QUERY PLAN
 >> CREATE INDEX idx_member_email_nocase ON member(email COLLATE NOCASE)
 [COLLATE 를 붙인 비교]
   SQL  SELECT id FROM member WHERE email = ? COLLATE NOCASE
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE email = ? COLLATE NOCASE
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email_nocase (email=?)
 >> SELECT id FROM member WHERE email = 'user120@example.com' COLLATE NOCASE
@@ -240,6 +264,8 @@ QUERY PLAN
 
 [COLLATE 없이 비교]
   SQL  SELECT id FROM member WHERE email = ?
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE email = ?
+>> -- 바인딩: ('user120@example.com',)
 QUERY PLAN
 `--SEARCH member USING COVERING INDEX idx_member_email (email=?)
 >> SELECT id FROM member WHERE email = 'user120@example.com'

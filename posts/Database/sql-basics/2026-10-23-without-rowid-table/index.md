@@ -88,12 +88,17 @@ WITHOUT ROWID 표는 처음부터 **인덱스 B-트리 하나**에 저장된다.
 
 ```text
 1. 같은 다섯 행, 같은 SELECT * — ORDER BY 없이 읽은 순서
+>> SELECT * FROM wordcount_rowid
   일반 표        : ['sqlite', 'btree', 'page', 'index', 'rowid']
+>> SELECT * FROM wordcount_norowid
   WITHOUT ROWID : ['btree', 'index', 'page', 'rowid', 'sqlite']
+>> SELECT rowid, word FROM wordcount_rowid
   일반 표의 숨은 rowid: [(2, 'btree'), (4, 'index'), (3, 'page'), (5, 'rowid'), (1, 'sqlite')]
+>> SELECT rowid FROM wordcount_norowid
   WITHOUT ROWID 에서 rowid 를 읽으면: OperationalError: no such column: rowid
 
 2. 스키마에 생긴 객체 — sqlite_schema
+>> SELECT type, name, tbl_name FROM sqlite_schema ORDER BY name
    ('index', 'sqlite_autoindex_wordcount_rowid_1', 'wordcount_rowid')
    ('table', 'wordcount_norowid', 'wordcount_norowid')
    ('table', 'wordcount_rowid', 'wordcount_rowid')
@@ -103,6 +108,9 @@ WITHOUT ROWID 표는 처음부터 **인덱스 B-트리 하나**에 저장된다.
 
 ```text
 4. 단어 하나를 찾는 실행계획 (detail 원문)
+>> INSERT INTO wordcount VALUES ('wvmgklz', 1)
+>> EXPLAIN QUERY PLAN SELECT cnt FROM wordcount WHERE word = ?
+>> -- 바인딩: ('abc',)
   일반 표         : ['SEARCH wordcount USING INDEX sqlite_autoindex_wordcount_1 (word=?)']
   WITHOUT ROWID: ['SEARCH wordcount USING PRIMARY KEY (word=?)']
 ```
@@ -112,6 +120,7 @@ WITHOUT ROWID 표는 처음부터 **인덱스 B-트리 하나**에 저장된다.
 ```text
 5. 크기 — 행 20,000개, 페이지 4096 바이트
   짧은 행 (단어 + 정수)         일반     753,664  WITHOUT     364,544  비율 0.48
+>> INSERT INTO wordcount VALUES ('wvmgklz', 1, x'7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878')
   200바이트 BLOB 추가         일반   4,952,064  WITHOUT   5,201,920  비율 1.05
   2000바이트 BLOB 추가        일반  41,439,232  WITHOUT  93,736,960  비율 2.26
 ```
@@ -134,10 +143,16 @@ WITHOUT ROWID 표는 처음부터 **인덱스 B-트리 하나**에 저장된다.
 
 ```text
 6. 일반 표와 다르게 동작하는 제약
+>> INSERT INTO loose VALUES (NULL, 'b')
+>> SELECT * FROM loose
   일반 표 기본키에 NULL 두 번: [(None, 'a'), (None, 'b')]
+>> INSERT INTO strict_pk VALUES (NULL, 'a')
   WITHOUT ROWID 기본키에 NULL: IntegrityError: NOT NULL constraint failed: strict_pk.code
   AUTOINCREMENT 를 붙이면     : OperationalError: AUTOINCREMENT not allowed on WITHOUT ROWID tables
+>> INSERT INTO ipk_rowid (v) VALUES ('자동 번호')
+>> SELECT * FROM ipk_rowid
   일반 표 INTEGER PRIMARY KEY 생략: [(1, '자동 번호')]
+>> INSERT INTO ipk_norowid (v) VALUES ('자동 번호')
   WITHOUT ROWID 에서 생략      : IntegrityError: NOT NULL constraint failed: ipk_norowid.item_id
 ```
 

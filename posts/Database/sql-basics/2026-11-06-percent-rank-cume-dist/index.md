@@ -128,6 +128,12 @@ ORDER BY score, student
 열 줄 모두 같다. `COUNT(*) OVER (ORDER BY score)`가 동점 끝까지 세는 것을 이용해 *row-number*를 구했다.
 
 ```text
+>> SELECT student, score,
+>>        RANK() OVER (ORDER BY score)         AS rnk,
+>>        COUNT(*) OVER (ORDER BY score)       AS peers_upto,
+>>        PERCENT_RANK() OVER (ORDER BY score) AS pct_rank,
+>>        CUME_DIST() OVER (ORDER BY score)    AS cume
+>> FROM exam ORDER BY score, student
   나래  88  (6-1)/(10-1)=0.5556 vs 0.5556   8/10=0.8000 vs 0.8000   일치=True
   바름  91  (9-1)/(10-1)=0.8889 vs 0.8889   9/10=0.9000 vs 0.9000   일치=True
 ```
@@ -135,6 +141,11 @@ ORDER BY score, student
 `PARTITION BY class`를 붙이면 반마다 따로 센다. 한 명뿐인 C반이 눈에 띈다.
 
 ```text
+SELECT class, student, score,
+       PERCENT_RANK() OVER (PARTITION BY class ORDER BY score) AS pct_rank,
+       CUME_DIST()    OVER (PARTITION BY class ORDER BY score) AS cume
+FROM exam
+ORDER BY class, score
   class | student | score | pct_rank           | cume
   ------+---------+-------+--------------------+-----
   B반   | 바름    |    91 |                1.0 |  1.0
@@ -149,6 +160,11 @@ ORDER BY score, student
 **1. "상위 몇 %"는 내림차순 `CUME_DIST`로 구한다.** 오름차순 값을 1에서 빼면 될 것 같지만 둘은 다른 값이다.
 
 ```text
+SELECT student, score,
+       CUME_DIST() OVER (ORDER BY score DESC)       AS top_share,
+       1 - CUME_DIST() OVER (ORDER BY score)        AS one_minus_asc
+FROM exam
+ORDER BY score DESC, student
   student | score | top_share | one_minus_asc
   --------+-------+-----------+--------------------
   가온    |    95 |       0.1 |                 0.0
@@ -163,7 +179,9 @@ ORDER BY score, student
 **2. 손으로 공식을 쓰면 정수 나눗셈에 걸린다.** `RANK()`와 `COUNT(*)`는 둘 다 정수라 SQLite는 정수끼리 나눠 몫만 남긴다.
 
 ```text
+>> SELECT (RANK() OVER (ORDER BY score) - 1) / (COUNT(*) OVER () - 1) FROM exam ORDER BY score
   정수끼리 나눔: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+>> SELECT (RANK() OVER (ORDER BY score) - 1) * 1.0 / (COUNT(*) OVER () - 1) FROM exam ORDER BY score
   한쪽을 실수로: [0.0, 0.1111111111111111, 0.2222222222222222, ...]
 ```
 
@@ -172,6 +190,11 @@ ORDER BY score, student
 **3. NULL 한 명이 전원의 값을 바꾼다.** 점수가 NULL인 학생 한 명을 넣으면 오름차순에서 NULL이 맨 앞에 선다.
 
 ```text
+SELECT student, score,
+       PERCENT_RANK() OVER (ORDER BY score) AS pct_rank,
+       CUME_DIST()    OVER (ORDER BY score) AS cume
+FROM exam
+ORDER BY score, student
   student | score | pct_rank | cume
   --------+-------+----------+--------------------
   카람    |  NULL |      0.0 | 0.09090909090909091
@@ -186,6 +209,7 @@ ORDER BY score, student
 하나의 동점 묶음이 된다.
 
 ```text
+>> SELECT PERCENT_RANK() OVER (), CUME_DIST() OVER () FROM exam
   PERCENT_RANK 값 종류: [0.0]
   CUME_DIST 값 종류:    [1.0]
 ```
@@ -196,7 +220,9 @@ ORDER BY score, student
 얼마인가"(중앙값)는 답하지 않는다. 파이썬 내장 SQLite 3.49.1에서는 다른 DB에 있는 이름들이 전부 없었다.
 
 ```text
+>> SELECT median(score) FROM exam
   median(score) -> OperationalError: no such function: median
+>> SELECT percentile_cont(score, 0.5) FROM exam
   percentile_cont(score, 0.5) -> OperationalError: no such function: percentile_cont
 ```
 
@@ -205,6 +231,7 @@ ORDER BY score, student
 **6. 정렬 비용이 든다.** 실행계획에 `ORDER BY`용 임시 B-Tree가 뜬다. 정렬 컬럼에 인덱스가 없으면 파티션 전체를 정렬한다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT student, CUME_DIST() OVER (ORDER BY score) FROM exam
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN exam

@@ -225,13 +225,16 @@
 >> ANALYZE
 -- 22. ORDER BY base_salary
    SELECT emp_id FROM employee ORDER BY base_salary
+>> EXPLAIN QUERY PLAN SELECT emp_id FROM employee ORDER BY base_salary
    SCAN employee USING COVERING INDEX ix_employee_salary
 
 -- 23. ORDER BY 별칭(= 그냥 컬럼)
    SELECT base_salary AS pay FROM employee ORDER BY pay
+>> EXPLAIN QUERY PLAN SELECT base_salary AS pay FROM employee ORDER BY pay
    SCAN employee USING COVERING INDEX ix_employee_salary
 
 -- 24. ORDER BY 별칭(= 계산식)
    SELECT base_salary * 12 AS pay FROM employee ORDER BY pay
+>> EXPLAIN QUERY PLAN SELECT base_salary * 12 AS pay FROM employee ORDER BY pay
    SCAN employee USING COVERING INDEX ix_employee_salary
    USE TEMP B-TREE FOR ORDER BY

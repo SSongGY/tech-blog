@@ -72,6 +72,8 @@ topic_id: db-145
 
 ```text
 [2] min·max 로 정규화한 뒤 DISTINCT
+>> SELECT DISTINCT min(user_a, user_b) AS lo, max(user_a, user_b) AS hi
+>> FROM friend ORDER BY lo, hi
     ('lo', 'hi')
     (1, 2)
     (1, 3)
@@ -80,10 +82,17 @@ topic_id: db-145
     (3, 3)
 
 [2-1] 행 수 비교
+>> SELECT (SELECT COUNT(*) FROM friend) AS all_rows,
+>> (SELECT COUNT(*) FROM (SELECT DISTINCT user_a, user_b FROM friend)) AS distinct_rows,
+>> (SELECT COUNT(*) FROM (SELECT DISTINCT min(user_a, user_b), max(user_a, user_b)
+>>                        FROM friend)) AS undirected_pairs
     ('all_rows', 'distinct_rows', 'undirected_pairs')
     (8, 7, 5)
 
 [2-2] 정규화 키마다 몇 행이 들어 있나
+>> SELECT min(user_a, user_b) AS lo, max(user_a, user_b) AS hi, COUNT(*) AS n,
+>>        group_concat(user_a || '->' || user_b, ', ') AS stored_as
+>> FROM friend GROUP BY lo, hi HAVING COUNT(*) > 1 ORDER BY lo, hi
     ('lo', 'hi', 'n', 'stored_as')
     (1, 2, 2, '1->2, 2->1')
     (2, 3, 3, '2->3, 3->2, 2->3')
@@ -96,6 +105,7 @@ topic_id: db-145
 
 ```text
 [4-1] 사람별 친구 수 — user_a 로만 세기 (틀림)
+>> SELECT user_a AS person, COUNT(DISTINCT user_b) AS friends FROM friend GROUP BY user_a ORDER BY 1
     ('person', 'friends')
     (1, 2)
     (2, 2)
@@ -103,6 +113,17 @@ topic_id: db-145
     (4, 1)
 
 [4-2] 사람별 친구 수 — 정규화한 쌍을 양쪽으로 펼쳐 세기
+>> WITH pair AS (
+>>     SELECT DISTINCT min(user_a, user_b) AS lo, max(user_a, user_b) AS hi
+>>     FROM friend WHERE user_a <> user_b
+>> ),
+>> side AS (
+>>     SELECT lo AS person, hi AS other FROM pair
+>>     UNION ALL
+>>     SELECT hi, lo FROM pair
+>> )
+>> SELECT person, COUNT(*) AS friends, group_concat(other, ',') AS who
+>> FROM side GROUP BY person ORDER BY person
     ('person', 'friends', 'who')
     (1, 3, '2,3,4')
     (2, 2, '3,1')
@@ -133,11 +154,18 @@ WHERE rowid NOT IN (
 
 ```text
 [6] 다시 못 들어오게 막기
+>> CREATE UNIQUE INDEX friend_loose_pair
+>>     ON friend_loose (min(user_a, user_b), max(user_a, user_b));
     friend_strict (1,2) 정방향        → 들어감
+>> INSERT INTO friend_strict VALUES (2, 1, '2026-12-07')
     friend_strict (2,1) 반대 방향 그대로  → IntegrityError: CHECK constraint failed: user_a < user_b
+>> INSERT INTO friend_strict VALUES (3, 3, '2026-12-07')
     friend_strict (3,3) 자기 자신      → IntegrityError: CHECK constraint failed: user_a < user_b
+>> INSERT INTO friend_loose VALUES (1, 2, '2026-12-07')
     friend_loose  (1,2) 정방향        → 들어감
+>> INSERT INTO friend_loose VALUES (2, 1, '2026-12-07')
     friend_loose  (2,1) 반대 방향 그대로  → IntegrityError: UNIQUE constraint failed: index 'friend_loose_pair'
+>> INSERT INTO friend_loose VALUES (3, 3, '2026-12-07')
     friend_loose  (3,3) 자기 자신      → 들어감
 ```
 
@@ -152,10 +180,14 @@ WHERE rowid NOT IN (
 
 ```text
 [7-3] 실행계획 — 식 인덱스가 있는 friend_loose 에서 같은 식으로 찾기
+>> EXPLAIN QUERY PLAN SELECT * FROM friend_loose
+>> WHERE min(user_a, user_b) = 1 AND max(user_a, user_b) = 2
     QUERY PLAN
     `--SEARCH friend_loose USING INDEX friend_loose_pair (<expr>=? AND <expr>=?)
 
 [7-4] 실행계획 — 인자 순서만 바꿔 min(user_b, user_a) 로 쓰면
+>> EXPLAIN QUERY PLAN SELECT * FROM friend_loose
+>> WHERE min(user_b, user_a) = 1 AND max(user_b, user_a) = 2
     QUERY PLAN
     `--SCAN friend_loose
 ```
@@ -169,12 +201,16 @@ WHERE rowid NOT IN (
 
 ```text
 [8] NULL 이 섞인 행을 min·max 로 정규화
+>> INSERT INTO friend_null VALUES (5, NULL), (NULL, 6), (5, 6);
+>> SELECT user_a, user_b, min(user_a, user_b) AS lo, max(user_a, user_b) AS hi
+>> FROM friend_null
     ('user_a', 'user_b', 'lo', 'hi')
     (5, None, None, None)
     (None, 6, None, None)
     (5, 6, 5, 6)
 
 [8-1] 그 상태로 DISTINCT
+>> SELECT DISTINCT min(user_a, user_b) AS lo, max(user_a, user_b) AS hi FROM friend_null
     ('lo', 'hi')
     (None, None)
     (5, 6)

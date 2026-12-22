@@ -303,6 +303,19 @@
 >> INSERT INTO product_curr VALUES (4, 'item-4', 39900, 21)
 >> -- 위와 같은 문장을 값만 바꿔 992번 더
 >> COMMIT
+>> EXPLAIN QUERY PLAN
+>> SELECT COALESCE(c.product_id, p.product_id) AS product_id,
+>>        CASE
+>>            WHEN p.product_id IS NULL THEN 'added'
+>>            WHEN c.product_id IS NULL THEN 'deleted'
+>>            WHEN p.name  IS NOT c.name
+>>              OR p.price IS NOT c.price
+>>              OR p.stock IS NOT c.stock THEN 'changed'
+>>            ELSE 'same'
+>>        END AS diff_state
+>> FROM product_prev AS p
+>> FULL OUTER JOIN product_curr AS c ON c.product_id = p.product_id
+>> ORDER BY 1
     QUERY PLAN
     |--SCAN p
     |--SEARCH c USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN
@@ -311,6 +324,22 @@
     `--USE TEMP B-TREE FOR ORDER BY
 
 [8-2] 실행계획 — EXCEPT 두 방향
+>> EXPLAIN QUERY PLAN
+>> WITH new_side AS (
+>>     SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>> ),
+>> old_side AS (
+>>     SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>> )
+>> SELECT COALESCE(n.product_id, o.product_id) AS product_id,
+>>        CASE
+>>            WHEN o.product_id IS NULL THEN 'added'
+>>            WHEN n.product_id IS NULL THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM new_side AS n
+>> FULL OUTER JOIN old_side AS o ON o.product_id = n.product_id
+>> ORDER BY 1
     QUERY PLAN
     |--MATERIALIZE new_side
     |  `--COMPOUND QUERY
@@ -331,6 +360,26 @@
     `--USE TEMP B-TREE FOR ORDER BY
 
 [8-3] 실행계획 — EXCEPT 로 바뀐 키만 모으고 기본키로 확인
+>> EXPLAIN QUERY PLAN
+>> WITH diff_key AS (
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_curr EXCEPT SELECT * FROM product_prev
+>>     )
+>>     UNION
+>>     SELECT product_id FROM (
+>>         SELECT * FROM product_prev EXCEPT SELECT * FROM product_curr
+>>     )
+>> )
+>> SELECT k.product_id,
+>>        CASE
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_prev AS p
+>>                             WHERE p.product_id = k.product_id) THEN 'added'
+>>            WHEN NOT EXISTS (SELECT 1 FROM product_curr AS c
+>>                             WHERE c.product_id = k.product_id) THEN 'deleted'
+>>            ELSE 'changed'
+>>        END AS diff_state
+>> FROM diff_key AS k
+>> ORDER BY 1
     QUERY PLAN
     |--CO-ROUTINE diff_key
     |  `--COMPOUND QUERY

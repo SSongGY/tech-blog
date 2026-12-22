@@ -76,6 +76,9 @@
     ('S2', '09:40', 29.8, 29.8)
 
 [2] LAST_VALUE(temp IGNORE NULLS)
+>> SELECT sensor_id, ts,
+>>        LAST_VALUE(temp IGNORE NULLS) OVER (PARTITION BY sensor_id ORDER BY ts) AS filled
+>> FROM reading
   sqlite3.OperationalError: near "IGNORE": syntax error
 
 [3] 방법 A — 상관 부질의
@@ -216,11 +219,29 @@
 
 [7] 실행계획
   [A 상관 부질의]
+>> EXPLAIN QUERY PLAN
+>> SELECT r.sensor_id, r.ts, r.temp,
+>>        (SELECT p.temp FROM reading p
+>>          WHERE p.sensor_id = r.sensor_id
+>>            AND p.ts <= r.ts
+>>            AND p.temp IS NOT NULL
+>>          ORDER BY p.ts DESC LIMIT 1) AS filled
+>> FROM reading r ORDER BY r.sensor_id, r.ts
     QUERY PLAN
     |--SCAN r USING INDEX sqlite_autoindex_reading_1
     `--CORRELATED SCALAR SUBQUERY 1
        `--SEARCH p USING INDEX sqlite_autoindex_reading_1 (sensor_id=? AND ts<?)
   [B COUNT 묶음]
+>> EXPLAIN QUERY PLAN
+>> WITH grouped AS (
+>>     SELECT sensor_id, ts, temp,
+>>            COUNT(temp) OVER (PARTITION BY sensor_id ORDER BY ts
+>>                              ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM reading
+>> )
+>> SELECT sensor_id, ts, temp, grp,
+>>        MAX(temp) OVER (PARTITION BY sensor_id, grp) AS filled
+>> FROM grouped ORDER BY sensor_id, ts
     QUERY PLAN
     |--CO-ROUTINE (subquery-3)
     |  |--CO-ROUTINE grouped
@@ -232,6 +253,20 @@
     |--SCAN (subquery-3)
     `--USE TEMP B-TREE FOR ORDER BY
   [C 재귀 CTE]
+>> EXPLAIN QUERY PLAN
+>> WITH RECURSIVE numbered AS (
+>>     SELECT sensor_id, ts, temp,
+>>            ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts) AS rn
+>>     FROM reading
+>> ),
+>> walk(sensor_id, ts, temp, rn, filled) AS (
+>>     SELECT sensor_id, ts, temp, rn, temp FROM numbered WHERE rn = 1
+>>     UNION ALL
+>>     SELECT n.sensor_id, n.ts, n.temp, n.rn, COALESCE(n.temp, w.filled)
+>>     FROM walk w JOIN numbered n
+>>       ON n.sensor_id = w.sensor_id AND n.rn = w.rn + 1
+>> )
+>> SELECT sensor_id, ts, temp, filled FROM walk ORDER BY sensor_id, ts
     QUERY PLAN
     |--CO-ROUTINE walk
     |  |--SETUP
@@ -446,6 +481,14 @@
 >> )
    4,000행  A 상관 부질의   70,772,132   B COUNT 묶음    501,263
   [A 상관 부질의, 인덱스 없음]
+>> EXPLAIN QUERY PLAN
+>> SELECT r.sensor_id, r.ts, r.temp,
+>>        (SELECT p.temp FROM reading p
+>>          WHERE p.sensor_id = r.sensor_id
+>>            AND p.ts <= r.ts
+>>            AND p.temp IS NOT NULL
+>>          ORDER BY p.ts DESC LIMIT 1) AS filled
+>> FROM reading r ORDER BY r.sensor_id, r.ts
     QUERY PLAN
     |--SCAN r
     |--CORRELATED SCALAR SUBQUERY 1

@@ -72,8 +72,15 @@ topic_id: arch-002
 
 ```text
   적용 이벤트 수   복원 시간(ms)   이벤트당(마이크로초)   잔액
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version <= 2500 ORDER BY version
+>> -- 위 문장을 8번 수행
            2,500             3.3                  1.335   250,000
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version <= 5000 ORDER BY version
+>> -- 위 문장을 8번 수행
            5,000             6.5                  1.302   500,000
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version <= 10000 ORDER BY version
+>> -- 위 문장을 4번 수행
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
           10,000            12.8                  1.276   1,000,000
           20,000            26.6                  1.330   2,000,000
 ```
@@ -86,9 +93,57 @@ topic_id: arch-002
 1만 건마다 스냅샷을 둔 뒤 복원 지점을 옮겨 가며 쟀다.
 
 ```text
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' ORDER BY version
+>> INSERT INTO snapshot (aggregate_id, version, state) VALUES ('acct-000', 20000, '{"balance": 2000000, "applied": 20000}')
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-001' ORDER BY version
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-002' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-003' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-004' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-005' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-006' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-007' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-008' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-009' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-010' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-011' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-012' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-013' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-014' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-015' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-016' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-017' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-018' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
+>> SELECT version, event_type, payload FROM event_log WHERE aggregate_id = 'acct-019' ORDER BY version
+>> -- 위와 같은 문장을 값만 바꿔 2번 더
   복원 지점 버전   복원 시간(ms)   스냅샷 뒤로 적용한 이벤트 수
+```
+
+```text
+>> SELECT version, state FROM snapshot WHERE aggregate_id = 'acct-000' AND version <= 10001 ORDER BY version DESC LIMIT 1
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version > 10000 AND version <= 10001 ORDER BY version
           10,001             0.0                             1
+>> SELECT version, state FROM snapshot WHERE aggregate_id = 'acct-000' AND version <= 12500 ORDER BY version DESC LIMIT 1
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version > 10000 AND version <= 12500 ORDER BY version
           12,500             3.3                         2,500
+>> SELECT version, state FROM snapshot WHERE aggregate_id = 'acct-000' AND version <= 15000 ORDER BY version DESC LIMIT 1
+>> SELECT event_type, payload FROM event_log WHERE aggregate_id = 'acct-000' AND version > 10000 AND version <= 15000 ORDER BY version
           15,000             6.6                         5,000
           19,999            13.1                         9,999
 
@@ -104,6 +159,10 @@ topic_id: arch-002
 ### 읽기 모델 재구축은 스냅샷이 줄여 주지 않는다
 
 ```text
+>> SELECT COUNT(*) FROM event_log
+>> SELECT COUNT(*) FROM snapshot
+>> SELECT aggregate_id, event_type, payload FROM event_log ORDER BY seq
+>> -- 위 문장을 8번 수행
   저장소 전체 이벤트  400,000건
   보관 중인 스냅샷    40개
   재구축이 읽은 이벤트 400,000건  (= 전체의 100%)
@@ -120,12 +179,17 @@ topic_id: arch-002
 v2는 `amount` 정수에 담는다.
 
 ```text
+>> SELECT MAX(seq) FROM event_log
+>> INSERT INTO event_log (seq, aggregate_id, version, event_type, schema_ver, payload) VALUES (400002, 'acct-legacy', 2, 'Withdrawn', 1, '{"amount_str": "200"}')
+>> INSERT INTO event_log (seq, aggregate_id, version, event_type, schema_ver, payload) VALUES (400003, 'acct-legacy', 3, 'Deposited', 2, '{"amount": 300}')
+>> SELECT version, schema_ver, payload FROM event_log WHERE aggregate_id = 'acct-legacy' ORDER BY version
   acct-legacy 의 이벤트 (v1 2건 + v2 1건)
     v1  version=1  {"amount_str": "500"}
     v1  version=2  {"amount_str": "200"}
     v2  version=3  {"amount": 300}
 
   업캐스터 없이 복원: KeyError 'amount' — 옛 이벤트를 해석하지 못한다
+>> SELECT event_type, schema_ver, payload FROM event_log WHERE aggregate_id = 'acct-legacy' AND version <= 3 ORDER BY version
   업캐스터를 끼운 복원: 잔액 600 (500 - 200 + 300 = 600 과 일치)
 ```
 

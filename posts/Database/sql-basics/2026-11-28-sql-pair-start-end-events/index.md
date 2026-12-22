@@ -98,14 +98,42 @@ U1은 깨끗한 기록, U2는 09:10 로그인 뒤 로그아웃이 빠진 기록,
 
 ```text
 [1] 방법 A — 상관 부질의: 로그인 뒤 첫 로그아웃
+>> SELECT i.user_id, i.ts AS login_ts,
+>>        (SELECT MIN(o.ts) FROM login_event o
+>>          WHERE o.user_id = i.user_id
+>>            AND o.kind = 'out'
+>>            AND o.ts > i.ts) AS logout_ts
+>> FROM login_event i
+>> WHERE i.kind = 'in'
+>> ORDER BY i.user_id, i.ts
     ('U2', '2026-11-28 09:10', '2026-11-28 11:20')
     ('U2', '2026-11-28 11:00', '2026-11-28 11:20')
 
 [2] 방법 B — LEAD: 바로 다음 이벤트가 로그아웃일 때만
+>> WITH ordered AS (
+>>     SELECT user_id, ts, kind,
+>>            LEAD(kind) OVER w AS next_kind,
+>>            LEAD(ts)   OVER w AS next_ts
+>>     FROM login_event
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY ts, event_id)
+>> )
+>> SELECT user_id, ts AS login_ts,
+>>        CASE WHEN next_kind = 'out' THEN next_ts END AS logout_ts
+>> FROM ordered
+>> WHERE kind = 'in'
+>> ORDER BY user_id, ts
     ('U2', '2026-11-28 09:10', None)
     ('U2', '2026-11-28 11:00', '2026-11-28 11:20')
 
 [3] 짝 없는 로그아웃 — 바로 앞 이벤트가 로그인이 아닌 것
+>> WITH ordered AS (
+>>     SELECT user_id, ts, kind,
+>>            LAG(kind) OVER (PARTITION BY user_id ORDER BY ts, event_id) AS prev_kind
+>>     FROM login_event
+>> )
+>> SELECT user_id, ts, prev_kind
+>> FROM ordered
+>> WHERE kind = 'out' AND (prev_kind IS NULL OR prev_kind <> 'in')
     ('U3', '2026-11-28 09:05', None)
 ```
 
@@ -116,11 +144,67 @@ U1과 U3의 로그인은 두 방법이 같았다. 갈린 것은 U2 하나다. �
 
 ```text
 [4-1] 사용자별 접속 시간 — 방법 A 결과로
+>>         SELECT user_id,
+>>                COUNT(*) AS sessions,
+>>                COUNT(logout_ts) AS closed,
+>>                SUM(ROUND((julianday(logout_ts) - julianday(login_ts)) * 1440)) AS minutes
+>>         FROM (
+>>     SELECT i.user_id, i.ts AS login_ts,
+>>            (SELECT MIN(o.ts) FROM login_event o
+>>              WHERE o.user_id = i.user_id
+>>                AND o.kind = 'out'
+>>                AND o.ts > i.ts) AS logout_ts
+>>     FROM login_event i
+>>     WHERE i.kind = 'in'
+>>     ORDER BY i.user_id, i.ts
+>> )
+>>         GROUP BY user_id ORDER BY user_id
     ('U2', 2, 2, 150.0)
 [4-2] 사용자별 접속 시간 — 방법 B 결과로 (끝나지 않은 세션은 NULL)
+>>         SELECT user_id,
+>>                COUNT(*) AS sessions,
+>>                COUNT(logout_ts) AS closed,
+>>                SUM(ROUND((julianday(logout_ts) - julianday(login_ts)) * 1440)) AS minutes
+>>         FROM (
+>>     WITH ordered AS (
+>>         SELECT user_id, ts, kind,
+>>                LEAD(kind) OVER w AS next_kind,
+>>                LEAD(ts)   OVER w AS next_ts
+>>         FROM login_event
+>>         WINDOW w AS (PARTITION BY user_id ORDER BY ts, event_id)
+>>     )
+>>     SELECT user_id, ts AS login_ts,
+>>            CASE WHEN next_kind = 'out' THEN next_ts END AS logout_ts
+>>     FROM ordered
+>>     WHERE kind = 'in'
+>>     ORDER BY user_id, ts
+>> )
+>>         GROUP BY user_id ORDER BY user_id
     ('U2', 2, 1, 20.0)
     ('U3', 1, 0, None)
+```
+
+```text
 [4-3] 방법 B, 끝나지 않은 세션은 집계 시각 12:00 까지로 친다
+>>         SELECT user_id,
+>>                COUNT(*) AS sessions,
+>>                COUNT(logout_ts) AS closed,
+>>                SUM(ROUND((julianday(COALESCE(logout_ts, '2026-11-28 12:00')) - julianday(login_ts)) * 1440)) AS minutes
+>>         FROM (
+>>     WITH ordered AS (
+>>         SELECT user_id, ts, kind,
+>>                LEAD(kind) OVER w AS next_kind,
+>>                LEAD(ts)   OVER w AS next_ts
+>>         FROM login_event
+>>         WINDOW w AS (PARTITION BY user_id ORDER BY ts, event_id)
+>>     )
+>>     SELECT user_id, ts AS login_ts,
+>>            CASE WHEN next_kind = 'out' THEN next_ts END AS logout_ts
+>>     FROM ordered
+>>     WHERE kind = 'in'
+>>     ORDER BY user_id, ts
+>> )
+>>         GROUP BY user_id ORDER BY user_id
     ('U2', 2, 1, 190.0)
     ('U3', 1, 0, 140.0)
 ```
@@ -140,6 +224,27 @@ U1과 U3의 로그인은 두 방법이 같았다. 갈린 것은 U2 하나다. �
 ```text
 [6] 사용자 100명 x 세션 수 — VDBE 명령 수 (로그아웃 누락 없음)
      이벤트 수       A 상관 부질의       B LEAD  결과 일치
+>> INSERT INTO login_event (user_id, ts, kind) VALUES ('U0000', '00000074', 'out')
+>> SELECT i.user_id, i.ts AS login_ts,
+>>        (SELECT MIN(o.ts) FROM login_event o
+>>          WHERE o.user_id = i.user_id
+>>            AND o.kind = 'out'
+>>            AND o.ts > i.ts) AS logout_ts
+>> FROM login_event i
+>> WHERE i.kind = 'in'
+>> ORDER BY i.user_id, i.ts
+>> WITH ordered AS (
+>>     SELECT user_id, ts, kind,
+>>            LEAD(kind) OVER w AS next_kind,
+>>            LEAD(ts)   OVER w AS next_ts
+>>     FROM login_event
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY ts, event_id)
+>> )
+>> SELECT user_id, ts AS login_ts,
+>>        CASE WHEN next_kind = 'out' THEN next_ts END AS logout_ts
+>> FROM ordered
+>> WHERE kind = 'in'
+>> ORDER BY user_id, ts
      2,000         33,021      126,842  True
     32,000        528,021    2,016,842  True
 

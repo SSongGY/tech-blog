@@ -81,6 +81,7 @@ SQLite 가 커밋을 기록하는 방식은 저널 모드에 따라 다르다. *
 ```text
 1. journal_mode=WAL · synchronous=FULL — 커밋 횟수만 바꾼다
   커밋 횟수                             소요    1회 대비          최종 WAL 파일        프레임
+>> INSERT INTO measurement(label) VALUES ('row-1')
   1회 (10,000건마다)                0.010s    1.0x  WAL   177,192B  프레임    43
   10회 (1,000건마다)                0.012s    1.2x  WAL   288,432B  프레임    70
   100회 (100건마다)                 0.057s    5.7x  WAL   889,952B  프레임   216
@@ -156,6 +157,7 @@ SQLite 가 커밋을 기록하는 방식은 저널 모드에 따라 다르다. *
 
 ```text
 5. 한 번에 넣을 때 executemany 는 무엇을 줄이나
+>> INSERT INTO measurement(label) VALUES ('row-1')
   executemany · 커밋 1회          0.005s
   execute 반복 · 커밋 1회         0.009s
 ```

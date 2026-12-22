@@ -68,6 +68,9 @@
     ('2026-12-06', 2, 11)
 
 [2] COUNT(DISTINCT customer_id) OVER (ORDER BY visit_date)
+>> SELECT visit_date,
+>>        COUNT(DISTINCT customer_id) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM visit
     OperationalError: DISTINCT is not supported for window functions
 
 [3] 첫 방문일로 줄이고 SUM OVER — 첫 방문일 기준으로 묶으면
@@ -245,6 +248,23 @@
 >> ROLLBACK
 
 [8-1] 실행계획 — 첫 방문일 + LEFT JOIN
+>> EXPLAIN QUERY PLAN
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE visit_day
@@ -258,6 +278,20 @@
     |  `--USE TEMP B-TREE FOR GROUP BY
     `--SCAN (subquery-4)
 [8-2] 실행계획 — ROW_NUMBER
+>> EXPLAIN QUERY PLAN
+>> WITH flagged AS (
+>>     SELECT visit_date, customer_id,
+>>            CASE WHEN ROW_NUMBER() OVER (
+>>                     PARTITION BY customer_id ORDER BY visit_date, visit_id) = 1
+>>                 THEN 1 ELSE 0 END AS is_first
+>>     FROM visit
+>> )
+>> SELECT visit_date,
+>>        SUM(is_first) AS new_customers,
+>>        SUM(SUM(is_first)) OVER (ORDER BY visit_date) AS running_distinct
+>> FROM flagged
+>> GROUP BY visit_date
+>> ORDER BY visit_date
     QUERY PLAN
     |--CO-ROUTINE (subquery-3)
     |  |--CO-ROUTINE flagged
@@ -269,6 +303,13 @@
     |  `--USE TEMP B-TREE FOR GROUP BY
     `--SCAN (subquery-3)
 [8-3] 실행계획 — 상관 부질의
+>> EXPLAIN QUERY PLAN
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
     QUERY PLAN
     |--CO-ROUTINE d
     |  |--SCAN visit
@@ -431,6 +472,23 @@
 >> CREATE INDEX visit_date_idx ON visit (visit_date)
 >> COMMIT
     첫 방문일 + LEFT JOIN
+>> EXPLAIN QUERY PLAN
+>> WITH first_visit AS (
+>>     SELECT customer_id, MIN(visit_date) AS first_date
+>>     FROM visit
+>>     WHERE customer_id IS NOT NULL
+>>     GROUP BY customer_id
+>> ),
+>> visit_day AS (
+>>     SELECT DISTINCT visit_date FROM visit
+>> )
+>> SELECT d.visit_date,
+>>        COUNT(f.customer_id) AS new_customers,
+>>        SUM(COUNT(f.customer_id)) OVER (ORDER BY d.visit_date) AS running_distinct
+>> FROM visit_day AS d
+>> LEFT JOIN first_visit AS f ON f.first_date = d.visit_date
+>> GROUP BY d.visit_date
+>> ORDER BY d.visit_date
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE visit_day
@@ -443,6 +501,13 @@
     |  `--USE TEMP B-TREE FOR GROUP BY
     `--SCAN (subquery-4)
     상관 부질의
+>> EXPLAIN QUERY PLAN
+>> SELECT d.visit_date,
+>>        (SELECT COUNT(DISTINCT v.customer_id)
+>>         FROM visit AS v
+>>         WHERE v.visit_date <= d.visit_date) AS running_distinct
+>> FROM (SELECT DISTINCT visit_date FROM visit) AS d
+>> ORDER BY d.visit_date
     QUERY PLAN
     |--CO-ROUTINE d
     |  `--SCAN visit USING COVERING INDEX visit_date_idx

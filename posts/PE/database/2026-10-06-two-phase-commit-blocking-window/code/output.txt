@@ -63,9 +63,9 @@ SQLite 3.49.1
 >> -- 위와 같은 문장을 값만 바꿔 1번 더
 >> COMMIT
 >> BEGIN IMMEDIATE
->> UPDATE account SET balance = balance + -100000 WHERE id = 1
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
 >> BEGIN IMMEDIATE
->> UPDATE account SET balance = balance + 100000 WHERE id = 1
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
   조정자 멈춤 지점: VOTE-REQ 일부만 보낸 뒤 / 조정자 DT 로그: ['start-2PC']
   [멈춘 직후]
 >> SELECT balance FROM account WHERE id = 1
@@ -101,7 +101,7 @@ SQLite 3.49.1
 >> -- 위와 같은 문장을 값만 바꿔 1번 더
 >> COMMIT
 >> BEGIN IMMEDIATE
->> UPDATE account SET balance = balance + -100000 WHERE id = 1
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
 >> BEGIN IMMEDIATE
 >> -- 위와 같은 문장을 값만 바꿔 1번 더
 >> BEGIN IMMEDIATE

@@ -96,6 +96,17 @@ GROUP BY region, product;
 
 ```text
 -- 6. 묶는 컬럼별 그룹 수
+   SELECT 'region'                   AS group_columns, COUNT(*) AS groups
+     FROM (SELECT 1 FROM sale GROUP BY region)
+   UNION ALL
+   SELECT 'region, product',          COUNT(*)
+     FROM (SELECT 1 FROM sale GROUP BY region, product)
+   UNION ALL
+   SELECT 'region, product, channel', COUNT(*)
+     FROM (SELECT 1 FROM sale GROUP BY region, product, channel)
+   UNION ALL
+   SELECT 'sale_id',                  COUNT(*)
+     FROM (SELECT 1 FROM sale GROUP BY sale_id)
    => group_columns | groups
       region | 3
       region, product | 8
@@ -111,6 +122,13 @@ GROUP BY region, product;
 
 ```text
 -- 4. 그룹 수와 고유값 개수 비교
+   SELECT COUNT(DISTINCT region)  AS regions,
+          COUNT(DISTINCT product) AS products,
+          (SELECT COUNT(*) FROM (SELECT 1 FROM sale GROUP BY region, product))
+                                  AS region_product_groups,
+          (SELECT COUNT(*) FROM (SELECT 1 FROM sale GROUP BY product, region))
+                                  AS product_region_groups
+   FROM sale
    => regions | products | region_product_groups | product_region_groups
       3 | 3 | 8 | 8
 ```
@@ -143,6 +161,7 @@ GROUP BY region, product;
 ```text
 -- 12. 인덱스 (region, product) 를 만든 뒤 — 순서를 바꿔서
    SQL : SELECT product, region, COUNT(*) FROM sale GROUP BY product, region
+>> EXPLAIN QUERY PLAN SELECT product, region, COUNT(*) FROM sale GROUP BY product, region
    QUERY PLAN
    `--SCAN sale USING COVERING INDEX ix_sale_region_product
 ```

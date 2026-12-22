@@ -113,7 +113,9 @@ WHERE (SELECT COUNT(*) FROM cart_item AS c2
 ```
 
 ```text
+  sql> DELETE FROM cart_item WHERE (SELECT COUNT(*) FROM cart_item AS c2 WHERE c2.member_id = cart_item.member_id) >= 2
   지운 행 5
+>> SELECT member_id, product_id FROM cart_item ORDER BY 1, 2
   남은 행 (3,20)
 ```
 
@@ -124,12 +126,14 @@ WHERE (SELECT COUNT(*) FROM cart_item AS c2
 **⑥ 실행계획.** IN 과 EXISTS 는 결과는 같아도 계획 모양이 다르다.
 
 ```text
+  sql> DELETE FROM cart_item WHERE product_id IN (SELECT product_id FROM discontinued)
 QUERY PLAN
 |--SCAN cart_item
 `--USING ROWID SEARCH ON TABLE discontinued FOR IN-OPERATOR
 ```
 
 ```text
+  sql> DELETE FROM cart_item WHERE EXISTS (SELECT 1 FROM discontinued d WHERE d.product_id = cart_item.product_id)
 QUERY PLAN
 |--SCAN cart_item
 `--CORRELATED SCALAR SUBQUERY 1

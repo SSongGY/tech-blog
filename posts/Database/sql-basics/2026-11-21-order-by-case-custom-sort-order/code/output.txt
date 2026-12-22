@@ -215,15 +215,26 @@
 >> CREATE INDEX ticket_priority_created ON ticket (priority, created_at);
 
 [6-1] 실행계획 — 문자열 정렬은 인덱스 순서를 그대로 쓴다
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY priority, created_at LIMIT 3
     QUERY PLAN
     `--SCAN ticket USING COVERING INDEX ticket_priority_created
 
 [6-2] 실행계획 — ORDER BY CASE
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY CASE priority
+>>     WHEN 'high'   THEN 1
+>>     WHEN 'medium' THEN 2
+>>     WHEN 'low'    THEN 3
+>>     ELSE 9
+>> END, created_at LIMIT 3
     QUERY PLAN
     |--SCAN ticket USING COVERING INDEX ticket_priority_created
     `--USE TEMP B-TREE FOR ORDER BY
 
 [6-3] 실행계획 — 순서 표 LEFT JOIN
+>> EXPLAIN QUERY PLAN
+>> SELECT t.ticket_id FROM ticket AS t
+>> LEFT JOIN priority_rank AS r ON r.priority = t.priority
+>> ORDER BY COALESCE(r.sort_rank, 9), t.created_at LIMIT 3
     QUERY PLAN
     |--SCAN t USING COVERING INDEX ticket_priority_created
     |--SEARCH r USING INDEX sqlite_autoindex_priority_rank_1 (priority=?) LEFT-JOIN
@@ -236,6 +247,12 @@
 >> END, created_at);
 
 [7-1] 실행계획 — 같은 CASE 식으로 식 인덱스를 만든 뒤
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY CASE priority
+>>     WHEN 'high'   THEN 1
+>>     WHEN 'medium' THEN 2
+>>     WHEN 'low'    THEN 3
+>>     ELSE 9
+>> END, created_at LIMIT 3
     QUERY PLAN
     `--SCAN ticket USING INDEX ticket_rank_created
   sql> SELECT ticket_id, priority FROM ticket ORDER BY CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 9 END, created_at LIMIT 3 ...
@@ -245,6 +262,12 @@
     (4, 'medium')
 
 [7-2] 실행계획 — WHEN 순서만 바꾼 같은 뜻의 CASE
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY CASE priority
+>>     WHEN 'medium' THEN 2
+>>     WHEN 'high'   THEN 1
+>>     WHEN 'low'    THEN 3
+>>     ELSE 9
+>> END, created_at LIMIT 3
     QUERY PLAN
     |--SCAN ticket USING COVERING INDEX ticket_priority_created
     `--USE TEMP B-TREE FOR ORDER BY

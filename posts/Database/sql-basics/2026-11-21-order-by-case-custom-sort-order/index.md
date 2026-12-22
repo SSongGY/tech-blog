@@ -72,6 +72,7 @@ ORDER BY CASE priority
 
 ```text
 [3-1] 목록에 없는 값('later')과 NULL — ELSE 가 없으면
+  sql> SELECT ticket_id, priority, CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 END AS rank_value FROM ticket ORDER BY CASE priori ...
     ('ticket_id', 'priority', 'rank_value')
     (8, None, None)
     (7, 'later', None)
@@ -79,6 +80,7 @@ ORDER BY CASE priority
     ...
 [3-2] ELSE 9 를 붙이면
     ...
+  sql> SELECT ticket_id, priority, CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 9 END AS rank_value FROM ticket ORDER BY CASE ...
     (5, 'low', 3)
     (8, None, 9)
     (7, 'later', 9)
@@ -94,10 +96,18 @@ ORDER BY CASE priority
 
 ```text
 [6-1] 실행계획 — 문자열 정렬은 인덱스 순서를 그대로 쓴다
+>> CREATE INDEX ticket_priority_created ON ticket (priority, created_at);
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY priority, created_at LIMIT 3
     QUERY PLAN
     `--SCAN ticket USING COVERING INDEX ticket_priority_created
 
 [6-2] 실행계획 — ORDER BY CASE
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY CASE priority
+>>     WHEN 'high'   THEN 1
+>>     WHEN 'medium' THEN 2
+>>     WHEN 'low'    THEN 3
+>>     ELSE 9
+>> END, created_at LIMIT 3
     QUERY PLAN
     |--SCAN ticket USING COVERING INDEX ticket_priority_created
     `--USE TEMP B-TREE FOR ORDER BY
@@ -109,10 +119,28 @@ ORDER BY CASE priority
 
 ```text
 [7-1] 실행계획 — 같은 CASE 식으로 식 인덱스를 만든 뒤
+>> CREATE INDEX ticket_rank_created ON ticket (CASE priority
+>>     WHEN 'high'   THEN 1
+>>     WHEN 'medium' THEN 2
+>>     WHEN 'low'    THEN 3
+>>     ELSE 9
+>> END, created_at);
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY CASE priority
+>>     WHEN 'high'   THEN 1
+>>     WHEN 'medium' THEN 2
+>>     WHEN 'low'    THEN 3
+>>     ELSE 9
+>> END, created_at LIMIT 3
     QUERY PLAN
     `--SCAN ticket USING INDEX ticket_rank_created
 
 [7-2] 실행계획 — WHEN 순서만 바꾼 같은 뜻의 CASE
+>> EXPLAIN QUERY PLAN SELECT ticket_id, priority FROM ticket ORDER BY CASE priority
+>>     WHEN 'medium' THEN 2
+>>     WHEN 'high'   THEN 1
+>>     WHEN 'low'    THEN 3
+>>     ELSE 9
+>> END, created_at LIMIT 3
     QUERY PLAN
     |--SCAN ticket USING COVERING INDEX ticket_priority_created
     `--USE TEMP B-TREE FOR ORDER BY

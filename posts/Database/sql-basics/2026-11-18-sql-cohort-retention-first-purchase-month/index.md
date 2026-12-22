@@ -55,6 +55,7 @@ topic_id: db-127
 **[2] 일수/30 과 달력 월 차이가 갈리는 주문.** 18건 중 4건이 갈렸고 모두 일수 쪽이 한 달 적었다.
 
 ```text
+  sql> SELECT o.customer_id, f.first_date, o.order_date, julianday(o.order_date) - julianday(f.first_date) AS days, CAST((julianday(o.order_date) - julianday(f.first_date)) / 30 AS INTEGER) AS by_days, (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) AS by_month FROM customer_order AS o JOIN ( SELECT customer_id, MIN(order_date) AS first_date FROM customer_order GROUP BY customer_id ) AS f USING (customer_id) WHERE CAST((julianday(o.order_date) - julianday(f.first_date)) / 30 AS INTEGER) <> (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) ORDER BY o.customer_id, o.order_date
     ('customer_id', 'first_date', 'order_date', 'days', 'by_days', 'by_month')
     (1, '2026-01-05', '2026-02-03', 29.0, 0, 1)
     (2, '2026-01-31', '2026-02-01', 1.0, 0, 1)
@@ -67,6 +68,7 @@ topic_id: db-127
 **[3] 주문 줄과 고객 수.**
 
 ```text
+  sql> SELECT strftime('%Y-%m', f.first_date) AS cohort, (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) AS month_no, COUNT(*) AS order_rows, COUNT(DISTINCT o.customer_id) AS customers FROM customer_order AS o JOIN ( SELECT customer_id, MIN(order_date) AS first_date FROM customer_order GROUP BY customer_id ) AS f USING (customer_id) GROUP BY cohort, month_no ORDER BY cohort, month_no
     ('cohort', 'month_no', 'order_rows', 'customers')
     ('2026-01', 0, 5, 4)
     ('2026-02', 1, 2, 1)
@@ -77,10 +79,12 @@ topic_id: db-127
 **[4]·[5] 가로 표와 비율.**
 
 ```text
+  sql> SELECT strftime('%Y-%m', f.first_date) AS cohort, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 0 THEN o.customer_id END) AS m0, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 1 THEN o.customer_id END) AS m1, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 2 THEN o.customer_id END) AS m2, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 3 THEN o.customer_id END) AS m3 FROM customer_order AS o JOIN ( SELECT customer_id, MIN(order_date) AS first_date FROM customer_order GROUP BY customer_id ) AS f USING (customer_id) GROUP BY cohort ORDER BY cohort
     ('cohort', 'm0', 'm1', 'm2', 'm3')
     ('2026-01', 4, 2, 1, 1)
     ('2026-02', 3, 1, 1, 0)
     ('2026-03', 2, 1, 0, 0)
+  sql> SELECT cohort, m0, m1, m1 / m0 AS int_div, ROUND(100.0 * m1 / m0, 1) AS pct FROM ( SELECT strftime('%Y-%m', f.first_date) AS cohort, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 0 THEN o.customer_id END) AS m0, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 1 THEN o.customer_id END) AS m1, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 2 THEN o.customer_id END) AS m2, COUNT(DISTINCT CASE WHEN (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER)) - (CAST(strftime('%Y', f.first_date) AS INTEGER) * 12 + CAST(strftime('%m', f.first_date) AS INTEGER)) = 3 THEN o.customer_id END) AS m3 FROM customer_order AS o JOIN ( SELECT customer_id, MIN(order_date) AS first_date FROM customer_order GROUP BY customer_id ) AS f USING (customer_id) GROUP BY cohort ORDER BY cohort )
     ('cohort', 'm0', 'm1', 'int_div', 'pct')
     ('2026-01', 4, 2, 0, 50.0)
 ```
@@ -90,6 +94,8 @@ topic_id: db-127
 **[6] 첫 구매일을 창 함수로.** `MIN(order_date) OVER (PARTITION BY customer_id)` 는 묶지 않고 행마다 그 고객의 최솟값을 붙인다. 하위 질의를 다시 조인하지 않아도 된다.
 
 ```text
+  sql> SELECT customer_id, order_date, MIN(order_date) OVER (PARTITION BY customer_id) AS first_date FROM customer_order WHERE customer_id IN (1, 2) ORDER BY customer_id, order_date
+    QUERY PLAN
     QUERY PLAN
     |--CO-ROUTINE (subquery-2)
     |  |--SCAN customer_order

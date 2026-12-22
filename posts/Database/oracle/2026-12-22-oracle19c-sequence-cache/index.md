@@ -91,6 +91,9 @@ topic_id: or-001
 아무 옵션 없이 만들고 바로 조회했다.
 
 ```text
+SQL> SELECT sequence_name, min_value, max_value, increment_by,
+  2  	    cycle_flag, order_flag, cache_size, last_number
+  3    FROM user_sequences WHERE sequence_name = 'ORDER_SEQ';
 SEQUENCE_NAME	MIN_VALUE		      MAX_VALUE INCREMENT_BY C O CACHE_SIZE LAST_NUMBER
 -------------- ---------- ----------------------------- ------------ - - ---------- -----------
 ORDER_SEQ		1  9999999999999999999999999999 	   1 N N	 20	      1
@@ -113,6 +116,7 @@ ORDER_SEQ		1  9999999999999999999999999999 	   1 N N	 20	      1
 `MAXVALUE 3`에 `CYCLE`을 준 시퀀스는 네 번째 호출에서 `MINVALUE`로 돌아온다.
 
 ```text
+SQL> SELECT ring_seq.NEXTVAL FROM dual;
    NEXTVAL
 ----------
 	 1
@@ -124,6 +128,7 @@ ORDER_SEQ		1  9999999999999999999999999999 	   1 N N	 20	      1
 `NOCYCLE`은 돌아오지 않고 **에러로 멈춘다.** 값을 돌려주지 않는다는 점이 중요하다.
 
 ```text
+SQL> SELECT wall_seq.NEXTVAL FROM dual;
 ORA-08004: sequence WALL_SEQ.NEXTVAL exceeds MAXVALUE and cannot be instantiated
 ```
 
@@ -166,6 +171,7 @@ SQL> SELECT back_seq.NEXTVAL FROM dual;
 `CREATE` 단계에서는 `RESTART`를 쓸 수 없다.
 
 ```text
+SQL> CREATE SEQUENCE bad_restart_seq RESTART START WITH 5;
 ORA-64602: CREATE SEQUENCE cannot have a RESTART clause
 ```
 

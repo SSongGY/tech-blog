@@ -90,6 +90,8 @@
                 4 | 2026-12-01 09:30:00
                 5 | 2026-12-01 14:50:00
 
+>> EXPLAIN QUERY PLAN SELECT purchase_id, created_at FROM purchase WHERE date(created_at, ?) = ?
+>> -- 바인딩: ('+9 hours', '2026-12-01')
     QUERY PLAN
     `--SCAN purchase USING COVERING INDEX ix_purchase_created_at
 
@@ -103,6 +105,8 @@
                 4 | 2026-12-01 09:30:00
                 5 | 2026-12-01 14:50:00
 
+>> EXPLAIN QUERY PLAN SELECT purchase_id, created_at FROM purchase WHERE created_at >= datetime(?, ?) AND created_at < datetime(?, ?)
+>> -- 바인딩: ('2026-12-01', '-9 hours', '2026-12-02', '-9 hours')
     QUERY PLAN
     `--SEARCH purchase USING COVERING INDEX ix_purchase_created_at (created_at>? AND created_at<?)
 

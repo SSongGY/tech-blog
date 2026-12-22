@@ -205,6 +205,19 @@
 5. 쪼개 저장한 쪽과 실행계획 비교
 ================================================================
 >> ANALYZE
+>> EXPLAIN QUERY PLAN SELECT id FROM (
+>> WITH RECURSIVE split(id, tag, rest) AS (
+>>     SELECT id, '', tags || ','
+>>       FROM article
+>>     UNION ALL
+>>     SELECT id,
+>>            substr(rest, 1, instr(rest, ',') - 1),
+>>            substr(rest, instr(rest, ',') + 1)
+>>       FROM split
+>>      WHERE rest <> ''
+>> )
+>> SELECT id, tag FROM split WHERE tag <> '' ORDER BY id, tag
+>> ) WHERE tag = 'db'
 
 -- 펼쳐서 거르기 — article 전체를 읽는다
 QUERY PLAN
@@ -215,6 +228,7 @@ QUERY PLAN
 |     `--SCAN split
 |--SCAN split
 `--USE TEMP B-TREE FOR ORDER BY
+>> EXPLAIN QUERY PLAN SELECT article_id FROM article_tag WHERE tag = 'db'
 
 -- 쪼개 저장한 표 — tag 인덱스를 탄다
 QUERY PLAN

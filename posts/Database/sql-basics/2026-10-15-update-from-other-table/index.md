@@ -101,9 +101,15 @@ SQLite는 3.33.0(2020-08-14)부터 `UPDATE` 에 `FROM` 절을 붙일 수 있다.
 위의 상관 서브쿼리를 그대로 돌린 결과다.
 
 ```text
+UPDATE product
+   SET unit_price = (SELECT sp.unit_price
+                       FROM supplier_price sp
+                      WHERE sp.product_id = product.product_id
+                        AND sp.supplier_name = '가나상사');
   갱신된 행 수: 4
 
 -- 갱신 후 product
+>> SELECT * FROM product ORDER BY product_id
    (1, '키보드', 36500)
    (2, '마우스', 17800)
    (3, '모니터', 198000)
@@ -114,9 +120,23 @@ SQLite는 3.33.0(2020-08-14)부터 `UPDATE` 에 `FROM` 절을 붙일 수 있다.
 `unit_price` 에 `NOT NULL` 이 걸려 있었다면 결과가 달라진다.
 
 ```text
+>> INSERT INTO product (product_id, product_name, unit_price) VALUES
+>> (1, '키보드',   38000),
+>> (2, '마우스',   19000),
+>> (3, '모니터',  210000),
+>> (4, '웹캠',     55000);
+>> -- 3번 모니터는 공급사가 둘이다. 조인이 두 행에 걸린다.
+>> -- 4번 웹캠은 단가표에 없다. 조인이 한 행에도 안 걸린다.
+>> INSERT INTO supplier_price (supplier_name, product_id, unit_price) VALUES
+>>     ('가나상사', 1,  36500),
+>>     ('가나상사', 2,  17800),
+>>     ('가나상사', 3, 198000),
+>>     ('다라유통', 3, 203000);
+>> INSERT INTO product_strict SELECT * FROM product;
   sqlite3.IntegrityError: NOT NULL constraint failed: product_strict.unit_price
 
 -- 갱신 후 product_strict — 문장 전체가 되돌려졌다
+>> SELECT * FROM product_strict ORDER BY product_id
    (1, '키보드', 38000)
    (2, '마우스', 19000)
    (3, '모니터', 210000)
@@ -159,6 +179,12 @@ UPDATE product
 
 ```text
 -- ② 상관 서브쿼리 + WHERE EXISTS
+>> INSERT INTO supplier_price (supplier_name, product_id, unit_price) VALUES
+>>     ('가나상사', 1,  36500),
+>>     ('가나상사', 2,  17800),
+>>     ('가나상사', 3, 198000),
+>>     ('다라유통', 3, 203000);
+>> EXPLAIN QUERY PLAN UPDATE product SET unit_price = (SELECT sp.unit_price FROM supplier_price sp WHERE sp.product_id = product.product_id AND sp.supplier_name = '가나상사') WHERE EXISTS (SELECT 1 FROM supplier_price sp WHERE sp.product_id = product.product_id AND sp.supplier_name = '가나상사')
 QUERY PLAN
 |--SCAN product
 |--CORRELATED SCALAR SUBQUERY 2
@@ -169,6 +195,7 @@ QUERY PLAN
 
 ```text
 -- ③ UPDATE … FROM
+>> EXPLAIN QUERY PLAN UPDATE product SET unit_price = sp.unit_price FROM supplier_price sp WHERE sp.product_id = product.product_id AND sp.supplier_name = '가나상사'
 QUERY PLAN
 |--SCAN sp
 `--SEARCH product USING INTEGER PRIMARY KEY (rowid=?)
@@ -205,6 +232,11 @@ UPDATE product
 들어간 값은 뒤에 적재한 다라유통의 203000이었다. 같은 문장을 다섯 번 돌려 봤다.
 
 ```text
+>> INSERT INTO supplier_price (supplier_name, product_id, unit_price) VALUES
+>>     ('가나상사', 1,  36500),
+>>     ('가나상사', 2,  17800),
+>>     ('가나상사', 3, 198000),
+>>     ('다라유통', 3, 203000);
   1회차 — 3번 모니터에 들어간 값: 203000
   2회차 — 3번 모니터에 들어간 값: 203000
   3회차 — 3번 모니터에 들어간 값: 203000

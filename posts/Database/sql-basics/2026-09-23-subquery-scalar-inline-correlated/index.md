@@ -88,17 +88,20 @@ topic_id: bas-011
 
 ```text
 [1-A 회사 평균을 옆 칸에]
+  SELECT e.name, e.salary, (SELECT AVG(salary) FROM employee WHERE tick()) AS company_avg FROM employee AS e ORDER BY e.id
   ('한지우', 700, 575.0)
   ...
   ('문태오', 550, 575.0)
   -> 8행, tick() 호출 8회
 
 [1-C 결과가 0행이면 NULL]
+  SELECT d.name, (SELECT e.name FROM employee AS e WHERE e.dept_id = d.id AND e.salary > 750) AS over_750 FROM department AS d ORDER BY d.id
   ('개발', None)
   ('영업', '임채원')
   ('인사', None)
 
 [1-D 결과가 여러 행이면? (SQLite)]
+  SELECT d.name, (SELECT e.name FROM employee AS e WHERE e.dept_id = d.id) AS someone FROM department AS d ORDER BY d.id
   ('개발', '한지우')
   ('영업', '장하준')
   ('인사', '배수아')
@@ -126,12 +129,14 @@ WHERE e.salary > d.avg_salary
 
 ```text
 [2-A 부서 평균보다 많이 받는 직원]
+  SELECT e.name, e.dept_id, e.salary FROM employee AS e WHERE e.salary > (SELECT AVG(x.salary) FROM employee AS x WHERE tick() AND x.dept_id = e.dept_id) ORDER BY e.id
   ('한지우', 10, 700)
   ('임채원', 20, 800)
   ('문태오', 30, 550)
   -> 3행, tick() 호출 64회
 
 [3-B 같은 질문을 인라인 뷰로]
+  SELECT e.name, e.dept_id, e.salary, d.avg_salary FROM employee AS e INNER JOIN (SELECT dept_id, AVG(salary) AS avg_salary FROM employee WHERE tick() GROUP BY dept_id) AS d ON d.dept_id = e.dept_id WHERE e.salary > d.avg_salary ORDER BY e.id
   ('한지우', 10, 700, 600.0)
   ('임채원', 20, 800, 600.0)
   ('문태오', 30, 550, 500.0)
@@ -149,18 +154,38 @@ WHERE e.salary > d.avg_salary
 
 ```text
 [4-A 스칼라 (비상관)]
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name, e.salary,
+>>        (SELECT AVG(salary) FROM employee WHERE tick()) AS company_avg
+>> FROM employee AS e
+>> ORDER BY e.id
   QUERY PLAN
   |--SCAN e
   `--SCALAR SUBQUERY 1
      `--SCAN employee
 
 [4-B 상관]
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name, e.dept_id, e.salary
+>> FROM employee AS e
+>> WHERE e.salary > (SELECT AVG(x.salary) FROM employee AS x
+>>                   WHERE tick() AND x.dept_id = e.dept_id)
+>> ORDER BY e.id
   QUERY PLAN
   |--SCAN e
   `--CORRELATED SCALAR SUBQUERY 1
      `--SCAN x
 
 [4-C 인라인 뷰]
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name, e.dept_id, e.salary, d.avg_salary
+>> FROM employee AS e
+>> INNER JOIN (SELECT dept_id, AVG(salary) AS avg_salary
+>>             FROM employee WHERE tick()
+>>             GROUP BY dept_id) AS d
+>>         ON d.dept_id = e.dept_id
+>> WHERE e.salary > d.avg_salary
+>> ORDER BY e.id
   QUERY PLAN
   |--CO-ROUTINE d
   |  |--SCAN employee

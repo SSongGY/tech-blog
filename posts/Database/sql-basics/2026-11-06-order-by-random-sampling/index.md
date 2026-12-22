@@ -39,6 +39,7 @@ SQL 에는 "무작위로 골라라"라는 문법이 따로 없다. 그래서 두
 10행짜리 `product` 표에서 `ORDER BY RANDOM() LIMIT 3` 을 세 번 돌리면 매번 다른 3행이 나온다. 실행계획은 이렇다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT id, name FROM product ORDER BY RANDOM() LIMIT 3
 QUERY PLAN
 |--SCAN product
 `--USE TEMP B-TREE FOR ORDER BY
@@ -49,6 +50,8 @@ QUERY PLAN
 난수를 실제로 몇 번 만드는지 세어 봤다. `random()` 대신 호출할 때마다 횟수를 세는 함수를 등록해 같은 질의를 돌렸다.
 
 ```text
+>> INSERT INTO big(payload) VALUES ('row-1')
+>> SELECT id FROM big ORDER BY counted_random() LIMIT 3
   표의 행 수 | 뽑은 행 | 난수 생성 횟수
   -----------+---------+---------------
         1000 |       3 |           1000
@@ -78,6 +81,23 @@ QUERY PLAN
 그런데 이 방법에는 **빈 번호**라는 함정이 있다. id 1~100 인 표에서 11~60 을 지우고 1만 번 뽑아 봤다.
 
 ```text
+>> SELECT id FROM member WHERE id >= 82 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 15 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 4 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 95 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 36 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 32 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 29 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 18 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 14 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 87 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 70 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 12 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 76 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 55 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 5 ORDER BY id LIMIT 1
+>> SELECT id FROM member WHERE id >= 28 ORDER BY id LIMIT 1
+>> -- 위와 같은 문장을 값만 바꿔 9,980번 더
   id  | 뽑힌 횟수 | 비율
   ----+-----------+------
     1 |        86 |  0.9%
@@ -92,8 +112,11 @@ QUERY PLAN
 마지막으로 **같은 표본을 다시 뽑아야 할 때**다. SQLite 의 `random()` 은 SQL 에서 시드(난수 순서를 정하는 시작 값)를 줄 방법이 없어 같은 결과를 다시 낼 수 없다. 그래서 `(id * 1103515245 + 시드) % 2147483648` 처럼 시드를 섞은 식으로 정렬해 봤다.
 
 ```text
+>> SELECT id, name FROM product ORDER BY (id * 1103515245 + 7) % 2147483648 LIMIT 3
   seed=7: [(2, 'banana'), (4, 'grape'), (6, 'lemon')]
+>> SELECT id, name FROM product ORDER BY (id * 1103515245 + 8) % 2147483648 LIMIT 3
   seed=8: [(2, 'banana'), (4, 'grape'), (6, 'lemon')]
+>> SELECT id, name FROM product ORDER BY (id * 1103515245 + 1000000000) % 2147483648 LIMIT 3
   seed=1000000000: [(3, 'cherry'), (5, 'kiwi'), (7, 'mango')]
 ```
 

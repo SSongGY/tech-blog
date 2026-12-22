@@ -210,6 +210,8 @@ CREATE INDEX ix_book_cheap ON book(price) WHERE price < 20000
 ================================================================
 11. PRAGMA 인자에 플레이스홀더를 쓸 수 있나
 ================================================================
+>> PRAGMA table_info(?)
+>> -- 바인딩: ('book',)
   PRAGMA table_info(?) — OperationalError: near "?": syntax error
 
 >> SELECT cid, name, type FROM pragma_table_info('book')

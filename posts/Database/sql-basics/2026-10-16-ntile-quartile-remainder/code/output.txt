@@ -198,6 +198,7 @@ ORDER BY amount DESC, customer
   두 결과가 같은가: True
 
 ### 8. 실행계획
+>> EXPLAIN QUERY PLAN SELECT customer, NTILE(4) OVER (ORDER BY amount DESC) FROM sales
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN sales

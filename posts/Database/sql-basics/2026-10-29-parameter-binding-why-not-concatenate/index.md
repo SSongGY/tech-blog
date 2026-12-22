@@ -121,6 +121,7 @@ REAL, 그다음이 TEXT, 마지막이 BLOB이다. 즉 **텍스트는 어떤 숫�
 
   SQL   : SELECT login, nickname FROM member WHERE nickname = ?
   바인딩: ("O'Brien",)
+>> SELECT login, nickname FROM member WHERE nickname = 'O''Brien'
   결과  : 1행 [('obrien', "O'Brien")]
 ```
 
@@ -143,6 +144,7 @@ REAL, 그다음이 TEXT, 마지막이 BLOB이다. 즉 **텍스트는 어떤 숫�
 ```text
   SQL   : SELECT login, nickname FROM member WHERE nickname = ?
   바인딩: (None,)
+>> SELECT login, nickname FROM member WHERE nickname = NULL
   결과  : 0행 []
 ```
 
@@ -150,6 +152,7 @@ REAL, 그다음이 TEXT, 마지막이 BLOB이다. 즉 **텍스트는 어떤 숫�
 뜻이라 `NULL = NULL`도 참이 아니다. 비어 있는 행을 찾으려면 연산자를 바꿔야 한다.
 
 ```text
+>> SELECT login, nickname FROM member WHERE nickname = NULL
   SQL   : SELECT login, nickname FROM member WHERE nickname IS NULL
   결과  : 1행 [('lee', None)]
 ```
@@ -160,11 +163,16 @@ REAL, 그다음이 TEXT, 마지막이 BLOB이다. 즉 **텍스트는 어떤 숫�
 `metric.value`는 타입을 적지 않았다.
 
 ```text
+>> INSERT INTO member (member_id, login, nickname, score) VALUES (11, 'bind', '바인딩', 85)
   member.score — INTEGER 로 선언된 컬럼
+>> SELECT login, score, typeof(score) FROM member WHERE login IN ('concat', 'bind') ORDER BY login
     bind     85       typeof=integer
     concat   85       typeof=integer
 
+>> INSERT INTO metric (name, value) VALUES ('concat', '85')
+>> INSERT INTO metric (name, value) VALUES ('bind', 85)
   metric.value — 타입을 선언하지 않은 컬럼
+>> SELECT name, value, typeof(value) FROM metric ORDER BY name
     bind     85       typeof=integer
     concat   '85'     typeof=text
 ```
@@ -177,8 +185,11 @@ REAL, 그다음이 TEXT, 마지막이 BLOB이다. 즉 **텍스트는 어떤 숫�
 받쳐 주지 않으면 이렇게 된다.
 
 ```text
+>> SELECT name, value, typeof(value) FROM metric ORDER BY name
   그래서 같은 조건이 다른 답을 준다 (85 는 900 보다 작다):
+>> SELECT COUNT(*) FROM metric WHERE name = 'concat' AND value > 900
     concat   value > 900 에 걸리는가: True
+>> SELECT COUNT(*) FROM metric WHERE name = 'bind' AND value > 900
     bind     value > 900 에 걸리는가: False
 ```
 
@@ -217,6 +228,9 @@ conn.execute("SELECT login FROM member WHERE score >= :low AND score <= :high",
 같은 INSERT를 20,000번 돌려 봤다.
 
 ```text
+>> INSERT INTO bench (n) VALUES (1)
+>> DELETE FROM bench
+>> INSERT INTO bench (n) VALUES (0)
   문자열 조합   0.049초
   바인딩        0.015초
   executemany   0.009초

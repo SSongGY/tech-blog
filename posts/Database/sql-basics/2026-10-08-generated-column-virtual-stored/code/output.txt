@@ -215,21 +215,29 @@
 
 -- 10-A. STORED 컬럼 조건 — 인덱스를 탄다
    SELECT product FROM order_item WHERE order_month = '2026-09'
+>> EXPLAIN QUERY PLAN
+>> SELECT product FROM order_item WHERE order_month = '2026-09'
    QUERY PLAN
    `--SEARCH order_item USING INDEX ix_order_item_order_month (order_month=?)
 
 -- 10-B. VIRTUAL 컬럼 조건 — 식 인덱스를 탄다
    SELECT product FROM order_item WHERE line_total >= 50000
+>> EXPLAIN QUERY PLAN
+>> SELECT product FROM order_item WHERE line_total >= 50000
    QUERY PLAN
    `--SEARCH order_item USING INDEX ix_order_item_line_total (line_total>?)
 
 -- 10-C. 컬럼 이름 대신 같은 식을 직접 쓰면
    SELECT product FROM order_item WHERE unit_price * quantity >= 50000
+>> EXPLAIN QUERY PLAN
+>> SELECT product FROM order_item WHERE unit_price * quantity >= 50000
    QUERY PLAN
    `--SCAN order_item
 
 -- 10-D. 식의 순서를 바꾸면
    SELECT product FROM order_item WHERE quantity * unit_price >= 50000
+>> EXPLAIN QUERY PLAN
+>> SELECT product FROM order_item WHERE quantity * unit_price >= 50000
    QUERY PLAN
    `--SCAN order_item
 

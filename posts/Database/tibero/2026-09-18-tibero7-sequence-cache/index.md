@@ -77,6 +77,11 @@ SELECT order_id, product_id FROM order_item;
 ```
 
 ```text
+SQL> CREATE TABLE order_item (
+   2     order_id   NUMBER DEFAULT order_seq.NEXTVAL PRIMARY KEY,
+   3     product_id NUMBER NOT NULL,
+   4     created_at DATE DEFAULT SYSDATE
+   5 );
 Table 'ORDER_ITEM' created.
 1 row inserted.
   ORDER_ID PRODUCT_ID
@@ -280,6 +285,7 @@ SELECT invoice_seq.NEXTVAL FROM dual;   -- ?
    NEXTVAL
 ----------
       1000
+SQL> ALTER SEQUENCE invoice_seq INCREMENT BY 10;
 Sequence 'INVOICE_SEQ' altered.
    NEXTVAL
 ----------
@@ -303,6 +309,8 @@ SELECT invoice_seq.NEXTVAL FROM dual;   -- 5000
 `NEXTVAL`을 세 번만 호출한 시퀀스의 `LAST_NUMBER`가 21로 잡힌다.
 
 ```text
+SQL> SELECT sequence_name, cache_size, last_number
+   2   FROM user_sequences ORDER BY sequence_name;
 SEQUENCE_NAME            CACHE_SIZE LAST_NUMBER
 ------------------------ ---------- -----------
 ORDER_SEQ                        20          21

@@ -183,11 +183,15 @@ LIMIT 3
   CUME_DIST 값 종류:    [1.0]
 
 ### 9. 백분위 '값'을 돌려주는 함수가 있나
+>> SELECT median(score) FROM exam
   median(score) -> OperationalError: no such function: median
+>> SELECT percentile(score, 50) FROM exam
   percentile(score, 50) -> OperationalError: no such function: percentile
+>> SELECT percentile_cont(score, 0.5) FROM exam
   percentile_cont(score, 0.5) -> OperationalError: no such function: percentile_cont
 
 ### 10. 실행계획
+>> EXPLAIN QUERY PLAN SELECT student, CUME_DIST() OVER (ORDER BY score) FROM exam
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN exam

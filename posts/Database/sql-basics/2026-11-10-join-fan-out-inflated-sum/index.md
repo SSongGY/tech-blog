@@ -71,6 +71,7 @@ SQLite 공식 문서는 조인을 "두 표의 모든 행 조합(데카르트 곱
 **① 행 수부터 센다.** 고객마다 주문 수 m, 결제 수 n 과 조인 뒤 행 수를 나란히 놓았다.
 
 ```text
+  sql> SELECT c.name, (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.customer_id) AS m, (SELECT COUNT(*) FROM payment p WHERE p.customer_id = c.customer_id) AS n, COUNT(*) AS joined_rows FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id LEFT JOIN payment p ON p.customer_id = c.customer_id GROUP BY c.customer_id ORDER BY c.customer_id
   name | m | n | joined_rows
   kim | 3 | 2 | 6
   lee | 2 | 0 | 2
@@ -101,6 +102,7 @@ kim 의 주문 합계는 2배(n=2), 결제 합계는 3배(m=3)다. park 은 주�
 **③ DISTINCT 로 막으려 하면.** 중복을 지우면 될 것 같아 `COUNT(DISTINCT o.order_id)`, `SUM(DISTINCT o.amount)` 로 바꿨다.
 
 ```text
+  sql> SELECT c.name, COUNT(DISTINCT o.order_id) AS order_count, SUM(DISTINCT o.amount) AS order_total, SUM(DISTINCT p.paid) AS paid_total FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id LEFT JOIN payment p ON p.customer_id = c.customer_id GROUP BY c.customer_id ORDER BY c.customer_id
   name | order_count | order_total | paid_total
   kim | 3 | 15000 | 25000
   lee | 2 | 10000 | NULL
@@ -134,6 +136,7 @@ LEFT JOIN (SELECT customer_id, SUM(paid) AS paid_total
 **⑤ 두 방법의 실행계획.**
 
 ```text
+  sql> SELECT c.name, o.order_total, p.paid_total FROM customer c LEFT JOIN (SELECT customer_id, SUM(amount) AS order_total FROM orders GROUP BY customer_id) o ON o.customer_id = c.customer_id LEFT JOIN (SELECT customer_id, SUM(paid) AS paid_total FROM payment GROUP BY customer_id) p ON p.customer_id = c.customer_id ORDER BY c.customer_id
   QUERY PLAN
   |--MATERIALIZE o
   |  |--SCAN orders
@@ -149,6 +152,7 @@ LEFT JOIN (SELECT customer_id, SUM(paid) AS paid_total
 ```
 
 ```text
+  sql> SELECT c.name, (SELECT SUM(amount) FROM orders o WHERE o.customer_id = c.customer_id) AS order_total, (SELECT SUM(paid) FROM payment p WHERE p.customer_id = c.customer_id) AS paid_total FROM customer c ORDER BY c.customer_id
   QUERY PLAN
   |--SCAN c
   |--CORRELATED SCALAR SUBQUERY 1

@@ -52,6 +52,11 @@ topic_id: db-113
 날짜를 숫자로 빼려면 `julianday()` 로 바꾼다. 문서는 이 함수가 기원전 4714년 11월 24일 그리니치 정오부터 센 날 수를 소수까지 돌려준다고 적는다. 기준이 정오라서 자정인 `'2026-10-28'` 은 `.5` 로 끝나는 값이 된다. 아래 중간값의 `2461340.5` 가 그것이다.
 
 ```text
+>> SELECT user_id, attend_date,
+>>        ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS rn,
+>>        julianday(attend_date)
+>>          - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>> FROM attendance ORDER BY user_id, attend_date
     user_id | attend_date | rn | grp
     kim     | 2026-10-28  |  1 | 2461340.5
     kim     | 2026-10-29  |  2 | 2461340.5
@@ -83,11 +88,54 @@ SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
 **두 방식은 같은 결과를 냈다.**
 
 ```text
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
     user_id | first_day  | last_day   | days
     kim     | 2026-10-28 | 2026-10-30 |    3
     kim     | 2026-11-02 | 2026-11-03 |    2
     kim     | 2026-11-05 | 2026-11-05 |    1
     lee     | 2026-10-30 | 2026-11-02 |    4
+```
+
+```text
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
+>> WITH marked AS (
+>>     SELECT user_id, attend_date,
+>>            CASE WHEN julianday(attend_date)
+>>                      - julianday(LAG(attend_date) OVER w) = 1
+>>                 THEN 0 ELSE 1 END AS is_start
+>>     FROM attendance
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY attend_date)
+>> ), grouped AS (
+>>     SELECT user_id, attend_date,
+>>            SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
+>>                                ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM marked
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM grouped
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
   LAG 경계 방식과 결과가 같은가: True
 ```
 
@@ -97,6 +145,19 @@ lee 의 섬은 10월 30일부터 11월 2일까지 월을 넘어 4일로 묶였�
 
 ```text
   [행 번호 차이 방식 — kim]
+>> SAVEPOINT dup
+>> INSERT INTO attendance(user_id, attend_date) VALUES ('kim', '2026-10-29')
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     kim     | 2026-10-28 | 2026-10-29 |    2
     kim     | 2026-10-29 | 2026-10-30 |    2
 ```
@@ -107,8 +168,44 @@ lee 의 섬은 10월 30일부터 11월 2일까지 월을 넘어 4일로 묶였�
 
 ```text
   [LAG 차이 <= 1 로 고친 방식 — kim]
+>> WITH marked AS (
+>>     SELECT user_id, attend_date,
+>>            CASE WHEN julianday(attend_date)
+>>                      - julianday(LAG(attend_date) OVER w) <= 1
+>>                 THEN 0 ELSE 1 END AS is_start
+>>     FROM attendance
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY attend_date)
+>> ), grouped AS (
+>>     SELECT user_id, attend_date,
+>>            SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
+>>                                ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM marked
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM grouped
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     kim     | 2026-10-28 | 2026-10-30 |    4
   [LAG 차이 <= 1, COUNT(DISTINCT attend_date) 로 센 방식 — kim]
+>> WITH marked AS (
+>>     SELECT user_id, attend_date,
+>>            CASE WHEN julianday(attend_date)
+>>                      - julianday(LAG(attend_date) OVER w) <= 1
+>>                 THEN 0 ELSE 1 END AS is_start
+>>     FROM attendance
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY attend_date)
+>> ), grouped AS (
+>>     SELECT user_id, attend_date,
+>>            SUM(is_start) OVER (PARTITION BY user_id ORDER BY attend_date
+>>                                ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM marked
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(DISTINCT attend_date) AS days
+>> FROM grouped
+>> GROUP BY user_id, grp
+>> HAVING user_id = 'kim' ORDER BY first_day
     kim     | 2026-10-28 | 2026-10-30 |    3
 ```
 
@@ -118,9 +215,16 @@ lee 의 섬은 10월 30일부터 11월 2일까지 월을 넘어 4일로 묶였�
 
 ```text
   [TEXT 날짜에서 바로 행 번호를 빼면 — lee]
+>> SELECT attend_date, attend_date + 0 AS as_number,
+>>        attend_date - ROW_NUMBER() OVER (ORDER BY attend_date) AS grp
+>> FROM attendance WHERE user_id = 'lee' ORDER BY attend_date
     2026-10-30  |      2026 | 2025
     2026-10-31  |      2026 | 2024
   [일(日) 숫자만 꺼내 빼면 — lee]
+>> SELECT attend_date,
+>>        CAST(strftime('%d', attend_date) AS INTEGER)
+>>          - ROW_NUMBER() OVER (ORDER BY attend_date) AS grp
+>> FROM attendance WHERE user_id = 'lee' ORDER BY attend_date
     2026-10-31  |  29
     2026-11-01  |  -2
 ```
@@ -130,6 +234,18 @@ TEXT 를 산술에 쓰면 SQLite 는 숫자로 읽히는 앞부분만 쓰므로 
 **실행계획.** 인덱스가 없을 때 `ROW_NUMBER()` 를 계산하려고 정렬용 임시 B-Tree 를 만들었다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> WITH numbered AS (
+>>     SELECT user_id, attend_date,
+>>            julianday(attend_date)
+>>              - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY attend_date) AS grp
+>>     FROM attendance
+>> )
+>> SELECT user_id, MIN(attend_date) AS first_day, MAX(attend_date) AS last_day,
+>>        COUNT(*) AS days
+>> FROM numbered
+>> GROUP BY user_id, grp
+>> ORDER BY user_id, first_day
   QUERY PLAN
   |--CO-ROUTINE numbered
   |  |--CO-ROUTINE (subquery-3)

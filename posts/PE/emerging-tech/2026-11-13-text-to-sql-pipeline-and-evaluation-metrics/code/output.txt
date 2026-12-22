@@ -151,9 +151,11 @@
 [5] 결과는 같은데 R 이 1 보다 작은 이유 — 실행계획
 ========================================================================
 gold:
+>> EXPLAIN QUERY PLAN SELECT sum(amount) FROM sales WHERE sold_on >= '2026-01-01' AND sold_on < '2026-02-01'
 QUERY PLAN
 `--SEARCH sales USING INDEX ix_sales_sold_on (sold_on>? AND sold_on<?)
 pred:
+>> EXPLAIN QUERY PLAN SELECT sum(amount) FROM sales WHERE strftime('%Y-%m', sold_on) = '2026-01'
 QUERY PLAN
 `--SCAN sales
 

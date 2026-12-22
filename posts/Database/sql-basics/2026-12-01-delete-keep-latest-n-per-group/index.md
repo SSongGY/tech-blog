@@ -116,6 +116,15 @@ B로 정확히 N건을 남기려면 `OR (newer.ordered_at = o.ordered_at AND new
 
 ```text
 [1] 지우기 전 확인 — 순번이 3보다 큰 행 (최신이 1)
+>>     SELECT order_id, customer_id, ordered_at, rn
+>>     FROM (
+>>     SELECT order_id, customer_id, ordered_at,
+>>            ROW_NUMBER() OVER (PARTITION BY customer_id
+>>                               ORDER BY ordered_at DESC, order_id DESC) AS rn
+>>     FROM order_log
+>> )
+>>     WHERE rn > 3
+>>     ORDER BY customer_id, ordered_at
     ('order_id', 'customer_id', 'ordered_at', 'rn')
     (1, 1, '2026-11-01 09:00', 5)
     (2, 1, '2026-11-05 10:30', 4)
@@ -128,6 +137,9 @@ B로 정확히 N건을 남기려면 `OR (newer.ordered_at = o.ordered_at AND new
 
 ```text
 [2] 방법 A — ROW_NUMBER 부질의로 지운다
+>> SELECT customer_id, COUNT(*) AS kept, GROUP_CONCAT(order_id) AS kept_ids
+>> FROM (SELECT * FROM order_log ORDER BY customer_id, order_id)
+>> GROUP BY customer_id
     지운 행 4건
     (1, 3, '3,4,5')
     (2, 3, '8,9,10')
@@ -147,8 +159,13 @@ A는 미리 본 4건을 그대로 지웠다. B는 3건만 지웠고 고객 2에�
 
 ```text
 [4] 동점 순서를 정하지 않으면 — 넣는 순서와 인덱스만 바꿔 본다
+>> SELECT customer_id, COUNT(*) AS kept, GROUP_CONCAT(order_id) AS kept_ids
+>> FROM (SELECT * FROM order_log ORDER BY customer_id, order_id)
+>> GROUP BY customer_id
     오름차순으로 넣음 · 인덱스 없음                          고객 2 남은 주문: 7,9,10
+>> CREATE INDEX ix ON order_log (customer_id, ordered_at)
     오름차순으로 넣음 · (customer_id, ordered_at)       고객 2 남은 주문: 7,9,10
+>> CREATE INDEX ix ON order_log (customer_id, ordered_at DESC)
     오름차순으로 넣음 · (customer_id, ordered_at DESC)  고객 2 남은 주문: 7,9,10
     내림차순으로 넣음 · 인덱스 없음                          고객 2 남은 주문: 7,9,10
     내림차순으로 넣음 · (customer_id, ordered_at)       고객 2 남은 주문: 7,9,10
@@ -168,6 +185,7 @@ A는 미리 본 4건을 그대로 지웠다. B는 3건만 지웠고 고객 2에�
 ```text
 ENABLE_UPDATE_DELETE_LIMIT 컴파일 옵션: False
 [6-1] DELETE ... ORDER BY ... LIMIT
+>> DELETE FROM order_log ORDER BY ordered_at LIMIT 2
     OperationalError: near "ORDER": syntax error
 [6-2] 같은 일을 부질의로 — rowid IN (SELECT ... ORDER BY ... LIMIT)
     성공
@@ -206,6 +224,7 @@ B는 행마다 인덱스로 "같은 고객의 나보다 늦은 주문"을 찾아
 ```text
 [7-3] VDBE 명령 수 — 고객 50명, 최근 3건만 남긴다 (시드 고정)
         고객당 주문     전체 행     지운 행  A: ROW_NUMBER    B: COUNT(인덱스)     B: COUNT(인덱스 없음)
+>> CREATE INDEX order_log_customer_time ON order_log (customer_id, ordered_at)
             10      500      350         33,147           18,260               41,360  지운 건수 같음=True
             40    2,000    1,850        138,147          167,478              498,079  지운 건수 같음=True
            160    8,000    7,850        558,147        2,114,355          260,619,114  지운 건수 같음=True

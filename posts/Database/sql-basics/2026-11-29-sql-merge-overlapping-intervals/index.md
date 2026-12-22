@@ -115,6 +115,12 @@ A방은 긴 예약 1번 안에 2·3번이 들어 있고 4번이 1번 끝에 맞�
 
 ```text
 [0] 행마다 비교 대상 — 바로 앞 끝(LAG) vs 앞선 행들의 끝 최댓값
+>> SELECT room_id, booking_id, start_ts, end_ts,
+>>        LAG(end_ts) OVER w AS lag_end,
+>>        MAX(end_ts) OVER (w ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS max_end
+>> FROM booking
+>> WINDOW w AS (PARTITION BY room_id ORDER BY start_ts, booking_id)
+>> ORDER BY room_id, start_ts, booking_id
     ('room_id', 'booking_id', 'start_ts', 'end_ts', 'lag_end', 'max_end')
     ('A', 1, '09:00', '12:00', None, None)
     ('A', 2, '09:30', '10:00', '12:00', '12:00')
@@ -128,19 +134,70 @@ A방은 긴 예약 1번 안에 2·3번이 들어 있고 4번이 1번 끝에 맞�
 
 ```text
 [1] 흔한 시도 — LAG(end_ts) 와 비교해 끊는다
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            LAG(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     ('A', 1, '09:00', '12:00', '1,2')
     ('A', 2, '10:30', '11:00', '3')
     ('A', 3, '12:00', '12:30', '4')
     ('A', 4, '13:00', '14:00', '5')
     ('B', 1, '09:00', '10:20', '6,7')
+```
 
+```text
 [2] 고친 방법 — 앞선 행들의 MAX(end_ts) 와 비교해 끊는다 (맞닿으면 합친다)
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            MAX(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                               ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     ('A', 1, '09:00', '12:30', '1,2,3,4')
     ('A', 2, '13:00', '14:00', '5')
     ('B', 1, '09:00', '10:20', '6,7')
     ('B', 2, '11:00', '11:30', '8')
+```
 
+```text
 [3] 같은 방법, 맞닿은 구간은 따로 둔다 (start_ts >= prev_end 면 끊는다)
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            MAX(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                               ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts >= prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     ('A', 1, '09:00', '12:00', '1,2,3')
     ('A', 2, '12:00', '12:30', '4')
     ('A', 3, '13:00', '14:00', '5')
@@ -154,9 +211,30 @@ B방에는 긴 구간 안의 짧은 구간이 없기 때문이다.
 
 ```text
 [6-1] 예약 길이를 그냥 더한 분
+>> SELECT room_id, SUM(((CAST(substr(end_ts, 1, 2) AS INTEGER) * 60) + CAST(substr(end_ts, 4, 2) AS INTEGER)) - ((CAST(substr(start_ts, 1, 2) AS INTEGER) * 60) + CAST(substr(start_ts, 4, 2) AS INTEGER))) AS booked_min
+>> FROM booking GROUP BY room_id ORDER BY room_id
     ('A', 330)
     ('B', 120)
 [6-2] 합친 구간의 길이를 더한 분 (실제 점유 시간)
+>>         SELECT room_id, SUM(((CAST(substr(merged_end, 1, 2) AS INTEGER) * 60) + CAST(substr(merged_end, 4, 2) AS INTEGER)) - ((CAST(substr(merged_start, 1, 2) AS INTEGER) * 60) + CAST(substr(merged_start, 4, 2) AS INTEGER))) AS occupied_min
+>>         FROM (
+>>     WITH flagged AS (
+>>         SELECT room_id, booking_id, start_ts, end_ts,
+>>                MAX(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_end
+>>         FROM booking
+>>     ), grouped AS (
+>>         SELECT *,
+>>                SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                       ROWS UNBOUNDED PRECEDING) AS grp
+>>         FROM flagged
+>>     )
+>>     SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>            GROUP_CONCAT(booking_id) AS bookings
+>>     FROM grouped
+>>     GROUP BY room_id, grp
+>>     ORDER BY room_id, merged_start
+>> ) GROUP BY room_id ORDER BY room_id
     ('A', 270)
     ('B', 110)
 ```
@@ -170,6 +248,22 @@ A방은 2·3번 예약 60분이 1번과 겹쳐 두 번 세였고, B방은 6·7�
 
 ```text
 [4] 첫 행의 NULL 을 처리하지 않으면 — SUM(start_ts > prev_end)
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            MAX(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                               ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(start_ts > prev_end) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     ('A', None, '09:00', '12:00', '1')
     ('A', 0, '09:30', '12:30', '2,3,4')
     ('A', 1, '13:00', '14:00', '5')
@@ -184,6 +278,21 @@ room_id ORDER BY start_ts, booking_id)`처럼 프레임을 안 적으면 기본 
 
 ```text
 [5] 프레임에 자기 행을 넣으면 — MAX(end_ts) OVER (... ORDER BY ...) 기본 프레임
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            MAX(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     ('A', 0, '09:00', '14:00', '1,2,3,4,5')
     ('B', 0, '09:00', '11:30', '6,7,8')
 ```
@@ -196,6 +305,24 @@ room_id ORDER BY start_ts, booking_id)`처럼 프레임을 안 적으면 기본 
 
 ```text
 [7-2] 실행계획 — 상관 부질의
+>> EXPLAIN QUERY PLAN
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            (SELECT MAX(p.end_ts) FROM booking p
+>>                 WHERE p.room_id = booking.room_id
+>>                   AND (p.start_ts, p.booking_id) < (booking.start_ts, booking.booking_id)) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     QUERY PLAN
     |--CO-ROUTINE grouped
     |  |--CO-ROUTINE (subquery-5)
@@ -219,6 +346,40 @@ room_id ORDER BY start_ts, booking_id)`처럼 프레임을 안 적으면 기본 
 ```text
 [8] 방 10개 x 방당 예약 수 — VDBE 명령 수
         예약 수           창 함수           상관 부질의  결과 일치  합친 구간 수
+>> INSERT INTO booking (room_id, start_ts, end_ts) VALUES ('R000', '000005', '000007')
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            MAX(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                               ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            (SELECT MAX(p.end_ts) FROM booking p
+>>                 WHERE p.room_id = booking.room_id
+>>                   AND (p.start_ts, p.booking_id) < (booking.start_ts, booking.booking_id)) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
        2,000        263,126        6,901,005      True          36
        8,000      1,050,204      106,803,011      True          92
       32,000      4,199,767    1,694,406,460      True         349

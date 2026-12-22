@@ -103,6 +103,13 @@ SUM(amount) OVER (ORDER BY day_no
 
 ```text
 -- 2. 기본 프레임을 풀어 쓴 것과 ROWS 로 바꾼 것을 나란히
+   SELECT order_id, order_date, amount,
+          SUM(amount) OVER (ORDER BY order_date
+                            RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS range_total,
+          SUM(amount) OVER (ORDER BY order_date
+                            ROWS  BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS rows_total
+   FROM daily_order
+   ORDER BY order_date, order_id
    => order_id | order_date | amount | range_total | rows_total
       1 | 2026-10-01 | 100 | 100 | 100
       2 | 2026-10-02 | 200 | 300 | 300
@@ -122,6 +129,15 @@ SUM(amount) OVER (ORDER BY day_no
 
 ```text
 -- 5. 최근 3일 이동평균 — 행 3개(ROWS) / 날짜 3일(RANGE) / 날짜 묶음 3개(GROUPS)
+   SELECT order_id, day_no, amount,
+          SUM(amount) OVER (ORDER BY day_no, order_id
+                            ROWS   BETWEEN 2 PRECEDING AND CURRENT ROW) AS rows_3,
+          SUM(amount) OVER (ORDER BY day_no
+                            RANGE  BETWEEN 2 PRECEDING AND CURRENT ROW) AS range_3,
+          SUM(amount) OVER (ORDER BY day_no
+                            GROUPS BETWEEN 2 PRECEDING AND CURRENT ROW) AS groups_3
+   FROM daily_order
+   ORDER BY day_no, order_id
    => order_id | day_no | amount | rows_3 | range_3 | groups_3
       1 | 1 | 100 | 100 | 100 | 100
       2 | 2 | 200 | 300 | 300 | 300
@@ -148,6 +164,11 @@ SUM(amount) OVER (ORDER BY day_no
 
 ```text
 -- 9. RANGE n PRECEDING 에 문자열 날짜를 쓰면
+   SELECT order_id, order_date,
+          SUM(amount) OVER (ORDER BY order_date
+                            RANGE BETWEEN 2 PRECEDING AND CURRENT ROW) AS range_3
+   FROM daily_order
+   ORDER BY order_date, order_id
    => order_id | order_date | range_3
       1 | 2026-10-01 | 100
       2 | 2026-10-02 | 200

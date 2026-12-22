@@ -71,12 +71,14 @@ topic_id: db-066
 
 ```text
 1. 같은 사실을 담은 두 스키마의 크기
+>> SELECT COUNT(*) FROM attendance
   수강 20,000건 · 출석 160,000행 · 두 DB 의 행 수는 같다
   자연키 스키마 : 12,148,736 바이트
   대리키 스키마 :  5,451,776 바이트
   차이          :  6,696,960 바이트 (2.23배)
 
 2. 강좌 코드 하나가 바뀔 때 고쳐지는 행 수
+>> SELECT COUNT(*) FROM attendance WHERE course_code = 'CS-2026-0007'
   대상 강좌 CS-2026-0007 -> EE-2026-0007
   이 강좌의 출석 행 수 : 536
   자연키 스키마에서 바뀐 행 : 604
@@ -87,10 +89,14 @@ topic_id: db-066
 
 ```text
 -- 자연키 스키마
+>> EXPLAIN QUERY PLAN SELECT meeting_no, attended FROM attendance WHERE student_code = ? AND course_code = ? ORDER BY meeting_no
+>> -- 바인딩: ('S000000', 'CS-2026-0000')
   QUERY PLAN
   `-- SEARCH attendance USING INDEX sqlite_autoindex_attendance_1 (student_code=? AND course_code=?)
 
 -- 대리키 스키마
+>> EXPLAIN QUERY PLAN SELECT a.meeting_no, a.attended FROM attendance a JOIN enrollment e ON a.enrollment_id = e.enrollment_id JOIN student s ON e.student_id = s.student_id JOIN course c ON e.course_id = c.course_id WHERE s.student_code = ? AND c.course_code = ? ORDER BY a.meeting_no
+>> -- 바인딩: ('S000000', 'CS-2026-0000')
   QUERY PLAN
   |-- SEARCH s USING COVERING INDEX sqlite_autoindex_student_1 (student_code=?)
   |-- SEARCH c USING COVERING INDEX sqlite_autoindex_course_1 (course_code=?)
@@ -108,6 +114,9 @@ topic_id: db-066
 마지막으로 자주 오해하는 지점이다. 대리키를 뒀다고 해서 자연키의 유일성이 저절로 지켜지지 않는다.
 
 ```text
+>> INSERT INTO course_loose VALUES (1, 'CS-2026-0011', '예전 강좌');
+>> INSERT INTO course_loose VALUES (2, 'CS-2026-0011', '물려받은 강좌');
+>> SELECT course_id, title FROM course_loose WHERE course_code = 'CS-2026-0011'
   UNIQUE 를 뺀 표에 같은 코드를 두 번 넣으면: [(1, '예전 강좌'), (2, '물려받은 강좌')]
   코드로 강좌를 찾는 질의가 두 행을 돌려준다 — 대리키가 유일성을 대신하지 않는다
 ```

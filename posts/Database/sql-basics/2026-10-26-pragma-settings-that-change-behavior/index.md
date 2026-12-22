@@ -116,8 +116,12 @@ WAL 문서도 "한 번 설정하면 여러 연결에 걸쳐 유지되며 DB 를 
 ```text
 4. cache_size 의 부호 — 양수는 페이지 수, 음수는 KiB
   page_size                      -> 4096
+>> PRAGMA cache_size = -2000
+>> PRAGMA cache_size
   cache_size = -2000             ->  -2000  최대 2,048,000 바이트
+>> PRAGMA cache_size = 2000
   cache_size = 2000              ->   2000  최대 8,192,000 바이트
+>> PRAGMA cache_size = -8000
   cache_size = -8000             ->  -8000  최대 8,192,000 바이트
 ```
 
@@ -129,6 +133,7 @@ WAL 문서도 "한 번 설정하면 여러 연결에 걸쳐 유지되며 DB 를 
 ```text
 5. 트랜잭션 안에서는 안 먹는 PRAGMA 가 있다
   트랜잭션 안에서 journal_mode=WAL -> delete  (바뀌지 않는다)
+>> PRAGMA foreign_keys
   트랜잭션 안에서 foreign_keys=ON  -> 0  (조용히 무시된다)
   트랜잭션을 끝낸 뒤 다시 ON       -> 1
 ```

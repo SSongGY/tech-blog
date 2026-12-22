@@ -78,6 +78,7 @@
 ==============================================================
 1. 별칭 없이 같은 표를 두 번 부르면 어느 쪽인지 가릴 수 없다
 ==============================================================
+>> SELECT name FROM employee JOIN employee ON employee.manager_id = employee.emp_id
   에러 별칭 없음: ambiguous column name: name
 >> SELECT e.name FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
   OK   별칭 e, m: 6행
@@ -159,6 +160,7 @@
 ==============================================================
 6. 조건을 어느 별칭에 거느냐로 결과가 갈린다
 ==============================================================
+>> SELECT e.name FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id WHERE dept = '개발'
   에러 WHERE dept = '개발' (별칭 없음): ambiguous column name: dept
 >> SELECT COUNT(*) FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id WHERE e.dept = '개발'
   WHERE e.dept = '개발' → 4행 (개발부 직원)
@@ -168,15 +170,25 @@
 ==============================================================
 7. 질의 계획 — 두 번째 employee 는 기본키로 찾아간다
 ==============================================================
+>> EXPLAIN QUERY PLAN
+>> SELECT e.name AS employee, m.name AS manager
+>> FROM employee AS e JOIN employee AS m ON e.manager_id = m.emp_id
+>> ORDER BY e.emp_id
 QUERY PLAN
 |--SCAN e
 `--SEARCH m USING INTEGER PRIMARY KEY (rowid=?)
 -- 짝짓기 조인: 부서에 인덱스가 없을 때
+>> EXPLAIN QUERY PLAN
+>> SELECT a.name, b.name FROM employee AS a JOIN employee AS b
+>>   ON a.dept = b.dept AND a.emp_id < b.emp_id
 QUERY PLAN
 |--SCAN a
 `--SEARCH b USING AUTOMATIC COVERING INDEX (dept=?)
 >> CREATE INDEX ix_employee_dept ON employee(dept)
 -- 부서에 인덱스를 만든 뒤
+>> EXPLAIN QUERY PLAN
+>> SELECT a.name, b.name FROM employee AS a JOIN employee AS b
+>>   ON a.dept = b.dept AND a.emp_id < b.emp_id
 QUERY PLAN
 |--SCAN a
 `--SEARCH b USING INDEX ix_employee_dept (dept=? AND rowid>?)

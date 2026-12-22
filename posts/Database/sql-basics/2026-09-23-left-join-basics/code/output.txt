@@ -232,6 +232,9 @@
 
 [7-A LEFT JOIN, 조건을 ON 에]
   SELECT c.name, o.id FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료'
+>> EXPLAIN QUERY PLAN
+>> SELECT c.name, o.id FROM customer AS c
+>> LEFT JOIN sale_order AS o ON o.customer_id = c.id AND o.status = '완료'
   QUERY PLAN
   |--SCAN c
   |--BLOOM FILTER ON o (customer_id=? AND status=?)
@@ -239,6 +242,10 @@
 
 [7-B LEFT JOIN, 조건을 WHERE 에]
   SELECT c.name, o.id FROM customer AS c LEFT JOIN sale_order AS o ON o.customer_id = c.id WHERE o.status = '완료'
+>> EXPLAIN QUERY PLAN
+>> SELECT c.name, o.id FROM customer AS c
+>> LEFT JOIN sale_order AS o ON o.customer_id = c.id
+>> WHERE o.status = '완료'
   QUERY PLAN
   |--SCAN o
   `--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)

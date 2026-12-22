@@ -88,6 +88,7 @@ topic_id: db-027
 ### 같은 값, 다른 컬럼
 
 ```text
+  SELECT input, quote(t_col) || '|' || typeof(t_col) AS "TEXT", quote(n_col) || '|' || typeof(n_col) AS "NUMERIC", quote(i_col) || '|' || typeof(i_col) AS "INTEGER", quote(r_col) || '|' || typeof(r_col) AS "REAL", quote(b_col) || '|' || typeof(b_col) AS "BLOB" FROM probe_value
   ('input', 'TEXT', 'NUMERIC', 'INTEGER', 'REAL', 'BLOB')
   ("'007'", "'007'|text", '7|integer', '7|integer', '7.0|real', "'007'|text")
   ("'3.0e+5'", "'3.0e+5'|text", '300000|integer', '300000|integer', '300000.0|real', "'3.0e+5'|text")
@@ -106,14 +107,17 @@ topic_id: db-027
   ('id', 'phone')
 
 [3-D2 숫자로 적은 01012345678 은 이미 앞자리 0이 없다]
+  SELECT 01012345678 AS literal, typeof(01012345678), CAST(01012345678 AS TEXT)
   (1012345678, 'integer', '1012345678')
 
 [3-E 정수와 글자가 섞인 point 를 큰 값부터 정렬하면]
+  SELECT id, quote(point) AS point_shown, typeof(point) FROM customer ORDER BY point DESC
   (3, "'1,200'", 'text')
   (1, '1500', 'integer')
   (2, '800', 'integer')
 
 [3-F 합계에서 글자 '1,200'은 앞의 숫자 부분만 더해진다]
+  SELECT sum(point) AS total, typeof(sum(point)) AS total_type, CAST('1,200' AS INTEGER) AS cast_int FROM customer
   ('total', 'total_type', 'cast_int')
   (2301.0, 'real', 1)
 ```

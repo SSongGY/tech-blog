@@ -97,8 +97,10 @@ Delta Lake의 공개 프로토콜 문서는 표의 상태를 **번호가 이어�
 
 ```text
 == 1. 웨어하우스 — 적재할 때 검사 ==
+>> INSERT INTO orders VALUES (2, '15,000', '2026-10-01')
    적재 거부 order_id=2: cannot store TEXT value in INTEGER column orders.amount
    적재 거부 order_id=4: NOT NULL constraint failed: orders.amount
+>> SELECT COUNT(*), SUM(amount) FROM orders
    적재 4건 · SUM(amount) = 55000
 
 == 2. 레이크 — 그대로 쓰고, 읽는 쪽이 정한다 ==

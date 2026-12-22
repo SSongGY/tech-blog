@@ -103,6 +103,22 @@ ORDER BY event_at, delta;
 
 ```text
 [4] 시각마다 한 줄 — 순증감, 동시 수, 그 수가 이어진 끝 시각
+>> WITH event AS (
+>>     SELECT started_at AS event_at, 1 AS delta FROM session_log
+>>     UNION ALL
+>>     SELECT ended_at, -1 FROM session_log
+>> )
+>> , net AS (
+>>     SELECT event_at, sum(delta) AS net_delta
+>>     FROM event
+>>     GROUP BY event_at
+>> )
+>> SELECT event_at,
+>>        net_delta,
+>>        sum(net_delta) OVER (ORDER BY event_at) AS open_count,
+>>        lead(event_at) OVER (ORDER BY event_at) AS until_at
+>> FROM net
+>> ORDER BY event_at
       event_at | net_delta | open_count | until_at
       ---------+-----------+------------+---------
       09:20    |         1 |          3 | 09:30

@@ -199,6 +199,15 @@ $ python recursive_cte.py
   (4, '한사원')
 
 == 6. 실행계획 ==
+>> EXPLAIN QUERY PLAN
+>> WITH RECURSIVE subordinate(id, name, title, level) AS (
+>>     SELECT id, name, title, 1 FROM employee WHERE id = 2
+>>     UNION ALL
+>>     SELECT e.id, e.name, e.title, s.level + 1
+>>     FROM employee AS e
+>>     JOIN subordinate AS s ON e.manager_id = s.id
+>> )
+>> SELECT level, id, name, title FROM subordinate
   QUERY PLAN
   |--CO-ROUTINE subordinate
   |  |--SETUP
@@ -212,9 +221,21 @@ $ python recursive_cte.py
 == 7. 재귀 SELECT 에 쓸 수 없는 것 ==
 
 [7-A 집계 함수]
+>> WITH RECURSIVE t(id, n) AS (
+>>     SELECT id, 1 FROM employee WHERE id = 1
+>>     UNION ALL
+>>     SELECT e.id, COUNT(*) FROM employee AS e JOIN t ON e.manager_id = t.id
+>> )
+>> SELECT * FROM t
   -> OperationalError: recursive aggregate queries not supported
 
 [7-B 재귀 표를 두 번 참조]
+>> WITH RECURSIVE t(id) AS (
+>>     SELECT 1
+>>     UNION ALL
+>>     SELECT a.id + 1 FROM t AS a JOIN t AS b ON a.id = b.id WHERE a.id < 3
+>> )
+>> SELECT * FROM t
   -> OperationalError: multiple references to recursive table: t
 
 == 8. 종료 조건을 빠뜨리면 ==

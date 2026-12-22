@@ -69,6 +69,10 @@ min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty
 
 ```text
 [1] 오답 — 사용량이 속한 구간을 BETWEEN 으로 찾아 전체에 그 단가를 곱한다
+>> SELECT u.customer_id, u.used_qty, b.band_no, u.used_qty * b.unit_price AS amount
+>> FROM meter_usage u
+>> JOIN rate_band b ON u.used_qty BETWEEN b.lower_qty AND b.upper_qty
+>> ORDER BY u.customer_id, b.band_no
       customer_id | used_qty | band_no | amount
       ------------+----------+---------+-------
                 1 |        0 |       1 |      0
@@ -88,6 +92,15 @@ min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty
 
 ```text
 [2] 정답의 중간 결과 — 고객 5(350), 7(650)이 구간마다 몇씩 잘리는가
+>> SELECT u.customer_id, u.used_qty, b.band_no,
+>>        min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty AS band_qty,
+>>        b.unit_price,
+>>        (min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty)
+>>            * b.unit_price AS band_amount
+>> FROM meter_usage u
+>> JOIN rate_band b ON u.used_qty > b.lower_qty
+>> WHERE u.customer_id IN (5, 7)
+>> ORDER BY u.customer_id, b.band_no
       customer_id | used_qty | band_no | band_qty | unit_price | band_amount
       ------------+----------+---------+----------+------------+------------
                 5 |      350 |       1 |      200 |        100 |       20000
@@ -102,6 +115,10 @@ min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty
 
 ```text
 [5] 고객별 금액 — 오답, SQL 정답, 파이썬 반복문 계산
+>> SELECT u.customer_id, u.used_qty, b.band_no, u.used_qty * b.unit_price AS amount
+>> FROM meter_usage u
+>> JOIN rate_band b ON u.used_qty BETWEEN b.lower_qty AND b.upper_qty
+>> ORDER BY u.customer_id, b.band_no
       customer_id | used_qty | 오답(BETWEEN) | 정답(SQL) | 정답(파이썬) | 일치
       ------------+----------+---------------+-----------+--------------+-----
                 1 |        0 |             0 |         0 |            0 | True

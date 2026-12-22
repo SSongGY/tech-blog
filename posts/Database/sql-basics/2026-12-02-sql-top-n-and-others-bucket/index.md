@@ -91,6 +91,10 @@ ORDER BY MIN(rn);
 
 ```text
 [1] 강남점 품목별 합계 — 전체 8줄
+>> SELECT product_name, SUM(amount) AS total
+>> FROM sale WHERE store = '강남'
+>> GROUP BY product_name
+>> ORDER BY total DESC, product_name
     ('product_name', 'total')
     ('노트북', 500)
     ('모니터', 320)
@@ -118,6 +122,24 @@ ORDER BY MIN(rn);
 
 ```text
 [3] 같은 질의를 ORDER BY total DESC 로만 정렬하면
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY total DESC
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 36.0)
     ('기타', 420, 5, 30.2)
@@ -132,6 +154,13 @@ ORDER BY MIN(rn);
 
 ```text
 [4-4] 세 함수가 매긴 번호를 나란히
+>> SELECT product_name, total,
+>>        ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS row_number,
+>>        RANK() OVER (ORDER BY total DESC) AS rank,
+>>        DENSE_RANK() OVER (ORDER BY total DESC) AS dense_rank
+>> FROM (SELECT product_name, SUM(amount) AS total
+>>       FROM sale WHERE store = '강남' GROUP BY product_name)
+>> ORDER BY row_number
     ('product_name', 'total', 'row_number', 'rank', 'dense_rank')
     ('노트북', 500, 1, 1, 1)
     ('모니터', 320, 2, 2, 2)
@@ -148,6 +177,24 @@ ORDER BY MIN(rn);
 
 ```text
 [4-2] 동점 — RANK() 로 바꾸면
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            RANK() OVER (ORDER BY total DESC) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('label', 'total', 'product_count', 'share_pct')
     ('노트북', 500, 1, 36.0)
     ('모니터', 320, 1, 23.0)
@@ -165,10 +212,49 @@ ORDER BY MIN(rn);
 
 ```text
 [6-1] 품목 이름이 실제로 '기타'(악기)인 행을 넣으면 — GROUP BY label
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
     ('노트북', 500, 1, 27.9)
     ('기타', 970, 7, 54.2)
     ('모니터', 320, 1, 17.9)
+```
+
+```text
 [6-2] 묶음 여부를 GROUP BY 에 같이 넣으면 — GROUP BY rn > 3, label
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY rn > 3, label
+>> ORDER BY MIN(rn)
     ('노트북', 500, 1, 27.9)
     ('기타', 400, 1, 22.3)
     ('모니터', 320, 1, 17.9)
@@ -190,6 +276,28 @@ ORDER BY MIN(rn);
 
 ```text
 [7-3] 실행계획 — LIMIT + UNION ALL
+>> EXPLAIN QUERY PLAN
+>>     WITH product_total AS (
+>>         SELECT product_name, SUM(amount) AS total
+>>         FROM sale
+>>         WHERE store = :store
+>>         GROUP BY product_name
+>>     ),
+>>     top_product AS (
+>>         SELECT product_name, total
+>>         FROM product_total
+>>         ORDER BY total DESC, product_name
+>>         LIMIT :top_count
+>>     )
+>>     SELECT label, total FROM (
+>>         SELECT product_name AS label, total, 0 AS is_others FROM top_product
+>>         UNION ALL
+>>         SELECT :others, SUM(total), 1
+>>         FROM product_total
+>>         WHERE product_name NOT IN (SELECT product_name FROM top_product)
+>>     )
+>>     ORDER BY is_others, total DESC, label
+>> -- 바인딩: {'store': '강남', 'top_count': 3, 'others': '기타'}
     QUERY PLAN
     |--CO-ROUTINE (subquery-5)
     |  `--COMPOUND QUERY
@@ -208,9 +316,53 @@ ORDER BY MIN(rn);
     |           `--USE TEMP B-TREE FOR ORDER BY
     |--SCAN (subquery-5)
     `--USE TEMP B-TREE FOR ORDER BY
+```
 
+```text
 [7-4] VDBE 명령 수 — 품목당 판매 20건 (시드 고정)
         품목 수      판매 행  ROW_NUMBER+CASE  LIMIT+UNION ALL  결과 같음
+```
+
+```text
+>> INSERT INTO sale (store, product_name, amount) VALUES ('강남', '품목00018', 489)
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> ranked AS (
+>>     SELECT product_name, total,
+>>            ROW_NUMBER() OVER (ORDER BY total DESC, product_name) AS rn
+>>     FROM product_total
+>> )
+>> SELECT CASE WHEN rn <= 3 THEN product_name ELSE '기타' END AS label,
+>>        SUM(total) AS total,
+>>        COUNT(*)   AS product_count,
+>>        ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (), 1) AS share_pct
+>> FROM ranked
+>> GROUP BY label
+>> ORDER BY MIN(rn)
+>> WITH product_total AS (
+>>     SELECT product_name, SUM(amount) AS total
+>>     FROM sale
+>>     WHERE store = '강남'
+>>     GROUP BY product_name
+>> ),
+>> top_product AS (
+>>     SELECT product_name, total
+>>     FROM product_total
+>>     ORDER BY total DESC, product_name
+>>     LIMIT 3
+>> )
+>> SELECT label, total FROM (
+>>     SELECT product_name AS label, total, 0 AS is_others FROM top_product
+>>     UNION ALL
+>>     SELECT '기타', SUM(total), 1
+>>     FROM product_total
+>>     WHERE product_name NOT IN (SELECT product_name FROM top_product)
+>> )
+>> ORDER BY is_others, total DESC, label
          100     2,000           39,642           36,931  True
        1,000    20,000          393,342          367,252  True
       10,000   200,000        3,930,342        3,670,294  True

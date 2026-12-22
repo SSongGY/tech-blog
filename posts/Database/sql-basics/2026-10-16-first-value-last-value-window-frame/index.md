@@ -95,6 +95,13 @@ SQLite 문서는 이렇게 적는다.
 `LAST_VALUE(emp_name)`을 두 종류로 각각 뽑아 보면 이 행에서만 값이 갈린다.
 
 ```text
+SELECT emp_name, salary,
+       LAST_VALUE(emp_name) OVER (ORDER BY salary
+           RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS by_range,
+       LAST_VALUE(emp_name) OVER (ORDER BY salary
+           ROWS  BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS by_rows
+  FROM employee
+ WHERE dept_name = '개발'
   emp_name | salary | by_range | by_rows
   ---------+--------+----------+--------
   김하나   | 4200   | 김하나   | 김하나
@@ -118,6 +125,11 @@ ROWS와 RANGE](../2026-10-06-sum-over-frame-rows-range/index.md) 쪽이 자세�
 **① 프레임을 안 적으면** — `last_value`가 각 행의 자기 급여다.
 
 ```text
+SELECT emp_name, dept_name, salary,
+       FIRST_VALUE(salary) OVER w AS first_value,
+       LAST_VALUE(salary)  OVER w AS last_value
+  FROM employee
+WINDOW w AS (PARTITION BY dept_name ORDER BY salary)
   emp_name | dept_name | salary | first_value | last_value
   ---------+-----------+--------+-------------+-----------
   김하나   | 개발      | 4200   | 4200        | 4200
@@ -134,6 +146,12 @@ WINDOW w AS (PARTITION BY dept_name ORDER BY salary
 ```
 
 ```text
+SELECT emp_name, dept_name, salary,
+       FIRST_VALUE(salary) OVER w AS first_value,
+       LAST_VALUE(salary)  OVER w AS last_value
+  FROM employee
+WINDOW w AS (PARTITION BY dept_name ORDER BY salary
+             ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
   emp_name | dept_name | salary | first_value | last_value
   ---------+-----------+--------+-------------+-----------
   김하나   | 개발      | 4200   | 4200        | 6300
@@ -153,6 +171,11 @@ FIRST_VALUE(salary) OVER (PARTITION BY dept_name ORDER BY salary DESC) AS highes
 **④ 프레임을 좁히면** 두 함수가 함께 움직인다. 자기 포함 최근 3행으로 묶은 결과다.
 
 ```text
+SELECT emp_name, salary,
+       FIRST_VALUE(salary) OVER w AS window_first,
+       LAST_VALUE(salary)  OVER w AS window_last
+  FROM employee
+WINDOW w AS (ORDER BY salary ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
   emp_name | salary | window_first | window_last
   ---------+--------+--------------+------------
   정다윤   | 3800   | 3800         | 3800
@@ -171,6 +194,7 @@ FIRST_VALUE(salary) OVER (PARTITION BY dept_name ORDER BY salary DESC) AS highes
 훑는 구조다.
 
 ```text
+SELECT emp_name, LAST_VALUE(salary) OVER (PARTITION BY dept_name ORDER BY salary) FROM employee
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN employee
@@ -196,6 +220,7 @@ QUERY PLAN
 `LAST_VALUE(x IGNORE NULLS)`로 NULL을 건너뛸 수 있지만, SQLite 3.49.1은 받지 않는다.
 
 ```text
+>> SELECT LAST_VALUE(salary IGNORE NULLS) OVER (ORDER BY salary) FROM employee
   sqlite3.OperationalError: near "IGNORE": syntax error
 ```
 

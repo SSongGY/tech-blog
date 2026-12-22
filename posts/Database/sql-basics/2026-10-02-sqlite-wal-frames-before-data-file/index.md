@@ -87,9 +87,11 @@ def wal_checksum(data: bytes, s0: int, s1: int, endian: str) -> tuple[int, int]:
 
 ```text
 journal_mode = wal
+>> PRAGMA wal_autocheckpoint = 0
 synchronous  = 2
 
 [1 CREATE·INSERT 커밋 직후]
+>> INSERT INTO note VALUES (1, 'MARK-A')
   db  파일   4096 바이트   wal 파일  12392 바이트
   MARK-A  db에 없음   wal에 있음
 
@@ -109,6 +111,7 @@ WAL 크기 12,392바이트는 헤더 32 + 프레임 3 × 4,120과 정확히 맞�
 ### 2. 같은 페이지를 고치면 프레임이 하나 더 붙는다
 
 ```text
+>> UPDATE note SET body = 'MARK-B' WHERE id = 1
       2 |    2 |           2 | 같음 | 예    | MARK-A
       3 |    2 |           2 | 같음 | 예    | MARK-B
 ```
@@ -145,6 +148,7 @@ WAL은 덧붙이기만 한다. 6바이트짜리 값 하나를 바꿨는데 WAL�
 마지막 유효 커밋 프레임 = 0, 뒤집을 바이트 오프셋 = 132
 
 [5-A db 파일만 복사해 열면]
+>> SELECT id, body FROM note ORDER BY id
   [(1, 'MARK-B')]
 [5-B db + wal 을 복사해 열면]
   [(1, 'MARK-B'), (2, 'MARK-C')]

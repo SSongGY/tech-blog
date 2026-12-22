@@ -182,6 +182,13 @@
    (3행)
 
 -- 11. 7번 질의의 실행계획
+>> EXPLAIN QUERY PLAN
+>> SELECT dept_name, name, salary
+>> FROM (SELECT dept_name, name, salary,
+>>              ROW_NUMBER() OVER (PARTITION BY dept_name
+>>                                 ORDER BY salary DESC) AS rn
+>>       FROM employee)
+>> WHERE rn = 1
    QUERY PLAN
    |--CO-ROUTINE (subquery-1)
    |  |--CO-ROUTINE (subquery-3)

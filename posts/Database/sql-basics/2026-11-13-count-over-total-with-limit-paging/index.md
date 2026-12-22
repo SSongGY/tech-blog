@@ -76,6 +76,7 @@ LIMIT 3 OFFSET 0;
 ```
 
 ```text
+  sql> SELECT article_id, title, created_at, COUNT(*) OVER () AS total FROM article WHERE category = 'db' ORDER BY created_at DESC LIMIT 3 OFFSET 0
   article_id | title | created_at | total
   11 | 페이징 | 2026-11-11 | 7
   9 | NULL 비교 | 2026-11-09 | 7
@@ -100,6 +101,8 @@ LIMIT 3 OFFSET 0;
 **[5] 일량.** 20만 행 표(`db` 5만 행)에 `(category, created_at)` 인덱스를 두고 1쪽 3행을 받았다. 질의가 끝날 때까지 실행한 VDBE(SQLite 가상 머신) 명령 수를 셌다.
 
 ```text
+>> CREATE INDEX ix_article_category_created_at ON article (category, created_at);
+>> INSERT INTO article VALUES (2, 'linux', '글 2', '2026-01-01 00:00:02')
     질의                       | VDBE 명령 수 | 반환 행
     ---------------------------+--------------+--------
     쪽 질의만                  |           40 |       3
@@ -110,6 +113,7 @@ LIMIT 3 OFFSET 0;
 두 질의를 더하면 약 15만인데, 합친 질의는 180만이었다. **예상과 달랐던 점이다.** 같은 조건을 한 번만 읽으니 더 쌀 것으로 예상했지만 12배 비쌌다. 실행계획에서 이유가 보인다.
 
 ```text
+  sql> SELECT article_id, title, created_at, COUNT(*) OVER () AS total FROM article WHERE category = 'db' ORDER BY created_at DESC LIMIT 3 OFFSET 0
   QUERY PLAN
   |--CO-ROUTINE (subquery-2)
      `--SEARCH article USING INDEX ix_article_category_created_at (category=?)

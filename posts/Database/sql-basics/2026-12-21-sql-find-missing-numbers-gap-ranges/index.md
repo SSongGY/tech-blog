@@ -85,12 +85,37 @@ WHERE next_no - invoice_no > 1
 
 ```text
   [NOT EXISTS(n+1) 방식]
+>> SELECT i.invoice_no + 1 AS gap_start,
+>>        (SELECT MIN(n.invoice_no) FROM invoice n
+>>          WHERE n.invoice_no > i.invoice_no) - 1 AS gap_end
+>> FROM invoice i
+>> WHERE NOT EXISTS (SELECT 1 FROM invoice x WHERE x.invoice_no = i.invoice_no + 1)
+>>   AND i.invoice_no < (SELECT MAX(invoice_no) FROM invoice)
+>> ORDER BY gap_start
     gap_start | gap_end
             6 |       8
            13 |      13
+>> SELECT invoice_no + 1 AS gap_start, next_no - 1 AS gap_end
+>> FROM (SELECT invoice_no,
+>>              LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no
+>>       FROM invoice)
+>> WHERE next_no - invoice_no > 1
+>> ORDER BY gap_start
   두 결과가 같은가: True
+>> SELECT MIN(invoice_no), MAX(invoice_no) FROM invoice
   표에 있는 가장 작은 번호, 가장 큰 번호: (3, 17)
   [LEAD + 경계 행(0, 21)]
+>> WITH bounded AS (
+>>     SELECT 1 - 1 AS invoice_no
+>>     UNION ALL SELECT invoice_no FROM invoice
+>>     UNION ALL SELECT 20 + 1
+>> )
+>> SELECT invoice_no + 1 AS gap_start, next_no - 1 AS gap_end
+>> FROM (SELECT invoice_no,
+>>              LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no
+>>       FROM bounded)
+>> WHERE next_no - invoice_no > 1
+>> ORDER BY gap_start
     gap_start | gap_end
             1 |       2
             6 |       8
@@ -103,13 +128,59 @@ WHERE next_no - invoice_no > 1
 **전체 수열 방식은 처음부터 양 끝을 찾았다.**
 
 ```text
+>> WITH RECURSIVE seq(n) AS (
+>>     SELECT 1
+>>     UNION ALL SELECT n + 1 FROM seq WHERE n < 20
+>> )
+>> SELECT n AS missing_no FROM seq
+>> EXCEPT
+>> SELECT invoice_no FROM invoice
+>> ORDER BY missing_no
   빠진 번호: [1, 2, 6, 7, 8, 13, 18, 19, 20] → 9 개
   [번호 - 행 번호 로 묶어 범위로]
+>> WITH RECURSIVE seq(n) AS (
+>>     SELECT 1
+>>     UNION ALL SELECT n + 1 FROM seq WHERE n < 20
+>> ), missing AS (
+>>     SELECT n FROM seq
+>>     EXCEPT
+>>     SELECT invoice_no FROM invoice
+>> )
+>> SELECT MIN(n) AS gap_start, MAX(n) AS gap_end, COUNT(*) AS missing_count
+>> FROM (SELECT n, n - ROW_NUMBER() OVER (ORDER BY n) AS grp FROM missing)
+>> GROUP BY grp
+>> ORDER BY gap_start
     gap_start | gap_end | missing_count
             1 |       2 |             2
             6 |       8 |             3
            13 |      13 |             1
            18 |      20 |             3
+```
+
+```text
+>> WITH RECURSIVE seq(n) AS (
+>>     SELECT 1
+>>     UNION ALL SELECT n + 1 FROM seq WHERE n < 20
+>> ), missing AS (
+>>     SELECT n FROM seq
+>>     EXCEPT
+>>     SELECT invoice_no FROM invoice
+>> )
+>> SELECT MIN(n) AS gap_start, MAX(n) AS gap_end, COUNT(*) AS missing_count
+>> FROM (SELECT n, n - ROW_NUMBER() OVER (ORDER BY n) AS grp FROM missing)
+>> GROUP BY grp
+>> ORDER BY gap_start
+>> WITH bounded AS (
+>>     SELECT 1 - 1 AS invoice_no
+>>     UNION ALL SELECT invoice_no FROM invoice
+>>     UNION ALL SELECT 20 + 1
+>> )
+>> SELECT invoice_no + 1 AS gap_start, next_no - 1 AS gap_end
+>> FROM (SELECT invoice_no,
+>>              LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no
+>>       FROM bounded)
+>> WHERE next_no - invoice_no > 1
+>> ORDER BY gap_start
   LEAD + 경계 행 결과와 같은 범위인가: True
 ```
 
@@ -118,9 +189,15 @@ WHERE next_no - invoice_no > 1
 **번호가 TEXT 이면 틈이 0개로 나왔다.** 번호가 `'INV-0009'` 처럼 접두사가 붙은 문자열인 경우가 흔하다. 같은 데이터를 이 형식으로 바꿔 LEAD 를 그대로 돌렸다.
 
 ```text
+>> SELECT invoice_code, invoice_code + 0 AS as_number FROM invoice_text ORDER BY invoice_code LIMIT 3
     invoice_code | as_number
     INV-0003     |         0
     INV-0004     |         0
+>> SELECT COUNT(*) FROM (
+>>     SELECT invoice_code,
+>>            LEAD(invoice_code) OVER (ORDER BY invoice_code) AS next_code
+>>     FROM invoice_text)
+>> WHERE next_code - invoice_code > 1
   찾은 틈: 0 개  (에러 없음)
 ```
 
@@ -129,6 +206,30 @@ SQLite 문서는 TEXT 를 숫자로 바꿀 때 앞부분에서 숫자로 읽히�
 **번호가 듬성듬성하면 전체 수열 방식의 일이 크게 늘었다.** 이 글에서 예상보다 차이가 컸던 부분이다. 1부터 100만 사이에 1,000 간격으로 1,000건이 있는 표에서, SQLite 가상 머신(VDBE)이 실행한 명령 수를 `set_progress_handler` 로 셌다. 시간과 달리 매번 같은 값이 나온다.
 
 ```text
+>> INSERT INTO invoice VALUES (2000)
+>> WITH bounded AS (
+>>     SELECT 1 - 1 AS invoice_no
+>>     UNION ALL SELECT invoice_no FROM invoice
+>>     UNION ALL SELECT 1000000 + 1
+>> )
+>> SELECT invoice_no + 1 AS gap_start, next_no - 1 AS gap_end
+>> FROM (SELECT invoice_no,
+>>              LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no
+>>       FROM bounded)
+>> WHERE next_no - invoice_no > 1
+>> ORDER BY gap_start
+>> WITH RECURSIVE seq(n) AS (
+>>     SELECT 1
+>>     UNION ALL SELECT n + 1 FROM seq WHERE n < 1000000
+>> ), missing AS (
+>>     SELECT n FROM seq
+>>     EXCEPT
+>>     SELECT invoice_no FROM invoice
+>> )
+>> SELECT MIN(n) AS gap_start, MAX(n) AS gap_end, COUNT(*) AS missing_count
+>> FROM (SELECT n, n - ROW_NUMBER() OVER (ORDER BY n) AS grp FROM missing)
+>> GROUP BY grp
+>> ORDER BY gap_start
     method             | gap_rows | vdbe_steps
     LEAD + 경계 행     |     1000 |      57134
     재귀 CTE 범위 묶기 |     1000 |   70973064
@@ -139,6 +240,14 @@ SQLite 문서는 TEXT 를 숫자로 바꿀 때 앞부분에서 숫자로 읽히�
 **실행계획.** `UNIQUE` 가 만든 인덱스를 세 방식 모두 썼다. NOT EXISTS 방식은 행마다 인덱스를 두 번(`invoice_no=?`, `invoice_no>?`) 찾는다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT i.invoice_no + 1 AS gap_start,
+>>        (SELECT MIN(n.invoice_no) FROM invoice n
+>>          WHERE n.invoice_no > i.invoice_no) - 1 AS gap_end
+>> FROM invoice i
+>> WHERE NOT EXISTS (SELECT 1 FROM invoice x WHERE x.invoice_no = i.invoice_no + 1)
+>>   AND i.invoice_no < (SELECT MAX(invoice_no) FROM invoice)
+>> ORDER BY gap_start
   QUERY PLAN
   |--SEARCH i USING COVERING INDEX sqlite_autoindex_invoice_1 (invoice_no<?)
   |--SCALAR SUBQUERY 3

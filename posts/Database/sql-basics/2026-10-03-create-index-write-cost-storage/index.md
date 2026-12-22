@@ -65,11 +65,16 @@ DROP INDEX ix_orders_customer_id;                               -- 지우기
 
 ```text
 -- 1. 인덱스가 없을 때 — 고객 777의 주문
+>> EXPLAIN QUERY PLAN SELECT order_id, amount FROM orders WHERE customer_id = ?
+>> -- 바인딩: (777,)
    QUERY PLAN
    `--SCAN orders
+>> SELECT order_id, amount FROM orders WHERE customer_id = 777
    결과 10행 · VM 명령 60,038개
 
 -- 2. CREATE INDEX 로 만든 뒤
+   CREATE INDEX ix_orders_customer_id ON orders (customer_id)
+   성공
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
    결과 10행 · VM 명령 71개
@@ -92,8 +97,10 @@ DROP INDEX ix_orders_customer_id;                               -- 지우기
 ### 값이 3가지뿐인 컬럼
 
 ```text
+>> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'paid'
    SEARCH orders USING INDEX ix_orders_status (status=?)
    인덱스 사용 · 결과 (6586, 165356700) · VM 명령 39,530개 · 0.67 ms
+>> SELECT COUNT(*), SUM(amount) FROM orders NOT INDEXED WHERE status = 'paid'
    NOT INDEXED · 결과 (6586, 165356700) · VM 명령 79,771개 · 0.72 ms
 ```
 
@@ -107,14 +114,18 @@ VM 명령은 절반이 됐지만 시간은 거의 같았다. `NOT INDEXED`는 �
    표만: 160 페이지
    + ix_orders_customer_id        210 페이지 (+50)
    + ix_orders_status             283 페이지 (+73)
+>> CREATE INDEX ix_orders_ordered_on ON orders (ordered_on)
    + ix_orders_ordered_on         372 페이지 (+89)
+>> CREATE INDEX ix_orders_customer_ordered ON orders (customer_id, ordered_on)
    + ix_orders_customer_ordered   476 페이지 (+104)
 
 -- 9. 쓰기 비용 — 같은 20,000행을 인덱스 수만 바꿔 INSERT
+>> INSERT INTO orders VALUES (2, 564, 'paid', '2026-09-08', 7200)
    인덱스 0개: VM 명령   400,013개 ·  160 페이지 ·   10.8 ms
    인덱스 1개: VM 명령   520,013개 ·  214 페이지 ·   18.5 ms
    인덱스 3개: VM 명령   720,013개 ·  399 페이지 ·   35.8 ms
    0개로 넣고 3개를 나중에: VM 명령   940,175개 ·  372 페이지 ·   22.8 ms
+>> EXPLAIN INSERT INTO orders VALUES (1, 1, 'paid', '2026-09-01', 100)
      인덱스 3개: Insert 1개 · IdxInsert 3개
 ```
 

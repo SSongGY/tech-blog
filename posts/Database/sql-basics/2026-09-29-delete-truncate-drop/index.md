@@ -86,13 +86,16 @@ SQLite가 행을 지우면 그 행이 있던 페이지는 파일에서 잘려 �
 
 ```text
 -- 5. 지워도 파일은 줄지 않는다 — 빈 페이지로 남고 VACUUM 이 돌려준다
+>> INSERT INTO access_log (body) VALUES ('000001xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
    파일  4232 KB · 전체 페이지 1058 · 빈 페이지    0  ← 20000행 넣은 뒤
+>> DELETE FROM access_log
    파일  4232 KB · 전체 페이지 1058 · 빈 페이지 1056  ← DELETE (WHERE 없음) 뒤
    파일  4232 KB · 전체 페이지 1058 · 빈 페이지 1057  ← DROP TABLE 뒤
    BEGIN 안에서 VACUUM  → 에러: cannot VACUUM from within a transaction
    파일     4 KB · 전체 페이지    1 · 빈 페이지    0  ← VACUUM 뒤
 
 -- 6. auto_vacuum = FULL 이면 커밋 시점에 파일이 줄어든다
+>> PRAGMA auto_vacuum = FULL
    파일  4240 KB · 전체 페이지 1060 · 빈 페이지    0  ← 20000행 넣은 뒤
    파일    12 KB · 전체 페이지    3 · 빈 페이지    0  ← DELETE (WHERE 없음) 뒤
 ```

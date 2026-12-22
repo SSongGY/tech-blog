@@ -62,10 +62,13 @@ SQLite 문서는 `USING` 과 `NATURAL` 을 같은 규칙으로 설명한다. `NA
 
 ```text
 -- ON
+   SELECT * FROM emp JOIN dept ON emp.dept_id = dept.dept_id
    컬럼 5개: emp_id, emp_name, dept_id, dept_id, dept_name   (3행)
 -- USING
+   SELECT * FROM emp JOIN dept USING (dept_id)
    컬럼 4개: emp_id, emp_name, dept_id, dept_name            (3행)
 -- NATURAL JOIN
+   SELECT * FROM emp NATURAL JOIN dept
    컬럼 4개: emp_id, emp_name, dept_id, dept_name            (3행)
 ```
 
@@ -75,9 +78,11 @@ SQLite 문서는 `USING` 과 `NATURAL` 을 같은 규칙으로 설명한다. `NA
 
 ```text
 -- NATURAL JOIN (note 추가 후)
+   SELECT * FROM emp NATURAL JOIN dept
    컬럼 5개: emp_id, emp_name, dept_id, note, dept_name
    (0행)
 -- USING (dept_id)  (note 추가 후)
+   SELECT emp_name, dept_name FROM emp JOIN dept USING (dept_id)
    ('김하늘', '개발') ('이서준', '개발') ('박지우', '영업')   (3행)
 ```
 
@@ -88,6 +93,7 @@ SQLite 문서는 `USING` 과 `NATURAL` 을 같은 규칙으로 설명한다. `NA
 실행계획은 `ON` 과 `USING` 이 같다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT * FROM emp JOIN dept USING (dept_id)
 SCAN emp
 SEARCH dept USING INTEGER PRIMARY KEY (rowid=?)
 ```

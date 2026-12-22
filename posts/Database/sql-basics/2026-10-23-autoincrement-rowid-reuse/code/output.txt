@@ -210,4 +210,5 @@
 >> SELECT id, typeof(id), rowid, title FROM loose
     (None, 'null', 1, 'a')
     (None, 'null', 2, 'b')
+>> CREATE TABLE u (id INT PRIMARY KEY AUTOINCREMENT, title TEXT)
   INT PRIMARY KEY AUTOINCREMENT — OperationalError: AUTOINCREMENT is only allowed on an INTEGER PRIMARY KEY

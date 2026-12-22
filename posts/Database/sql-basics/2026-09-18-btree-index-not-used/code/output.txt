@@ -70,28 +70,47 @@
   ix_app_user_status_created_at | app_user | CREATE INDEX ix_app_user_status_created_at ON app_user(status, created_at)
 
 [A] SELECT user_id — 인덱스만 읽어도 답이 나오는 커버링 상황
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE email = ?
+>> -- 바인딩: ('user123456@example.com',)
 >> SELECT user_id FROM app_user WHERE email = 'user123456@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE lower(email) = ?
+>> -- 바인딩: ('user123456@example.com',)
 >> SELECT user_id FROM app_user WHERE lower(email) = 'user123456@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE created_at + 0 > ?
+>> -- 바인딩: (1725920000,)
 >> SELECT user_id FROM app_user WHERE created_at + 0 > 1725920000
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE email LIKE 'user12345%'
 >> SELECT user_id FROM app_user WHERE email LIKE 'user12345%'
 >> -- 위 문장을 5번 수행
 >> PRAGMA case_sensitive_like = ON
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE email LIKE 'user12345%'
 >> SELECT user_id FROM app_user WHERE email LIKE 'user12345%'
 >> -- 위 문장을 5번 수행
 >> PRAGMA case_sensitive_like = OFF
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE email LIKE '%12345@example.com'
 >> SELECT user_id FROM app_user WHERE email LIKE '%12345@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE status = ? AND created_at >= ?
+>> -- 바인딩: ('locked', 1725920000)
 >> SELECT user_id FROM app_user WHERE status = 'locked' AND created_at >= 1725920000
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE created_at >= ?
+>> -- 바인딩: (1725920000,)
 >> SELECT user_id FROM app_user WHERE created_at >= 1725920000
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE status = ?
+>> -- 바인딩: ('active',)
 >> SELECT user_id FROM app_user WHERE status = 'active'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE email <> ?
+>> -- 바인딩: ('user123456@example.com',)
 >> SELECT user_id FROM app_user WHERE email <> 'user123456@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE email = ? OR region_code = ?
+>> -- 바인딩: ('user123456@example.com', 'SG')
 >> SELECT user_id FROM app_user WHERE email = 'user123456@example.com' OR region_code = 'SG'
 >> -- 위 문장을 5번 수행
 케이스                                  인덱스          결과행     시간(ms)  실행계획
@@ -109,28 +128,47 @@
 ⑪ OR 로 묶인 서로 다른 인덱스                  사용        39,580      10.53  MULTI-INDEX OR / INDEX 1 / SEARCH app_user USING INDEX ix_app_user_email (email=?) / INDEX 2 / SEARCH app_user USING INDEX ix_app_user_region_code (region_code=?)
 
 [B] SELECT login_name — 인덱스에 없는 컬럼이라 테이블을 다시 읽어야 하는 상황
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE email = ?
+>> -- 바인딩: ('user123456@example.com',)
 >> SELECT login_name FROM app_user WHERE email = 'user123456@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE lower(email) = ?
+>> -- 바인딩: ('user123456@example.com',)
 >> SELECT login_name FROM app_user WHERE lower(email) = 'user123456@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE created_at + 0 > ?
+>> -- 바인딩: (1725920000,)
 >> SELECT login_name FROM app_user WHERE created_at + 0 > 1725920000
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE email LIKE 'user12345%'
 >> SELECT login_name FROM app_user WHERE email LIKE 'user12345%'
 >> -- 위 문장을 5번 수행
 >> PRAGMA case_sensitive_like = ON
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE email LIKE 'user12345%'
 >> SELECT login_name FROM app_user WHERE email LIKE 'user12345%'
 >> -- 위 문장을 5번 수행
 >> PRAGMA case_sensitive_like = OFF
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE email LIKE '%12345@example.com'
 >> SELECT login_name FROM app_user WHERE email LIKE '%12345@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE status = ? AND created_at >= ?
+>> -- 바인딩: ('locked', 1725920000)
 >> SELECT login_name FROM app_user WHERE status = 'locked' AND created_at >= 1725920000
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE created_at >= ?
+>> -- 바인딩: (1725920000,)
 >> SELECT login_name FROM app_user WHERE created_at >= 1725920000
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE status = ?
+>> -- 바인딩: ('active',)
 >> SELECT login_name FROM app_user WHERE status = 'active'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE email <> ?
+>> -- 바인딩: ('user123456@example.com',)
 >> SELECT login_name FROM app_user WHERE email <> 'user123456@example.com'
 >> -- 위 문장을 5번 수행
+>> EXPLAIN QUERY PLAN SELECT login_name FROM app_user WHERE email = ? OR region_code = ?
+>> -- 바인딩: ('user123456@example.com', 'SG')
 >> SELECT login_name FROM app_user WHERE email = 'user123456@example.com' OR region_code = 'SG'
 >> -- 위 문장을 5번 수행
 케이스                                  인덱스          결과행     시간(ms)  실행계획
@@ -150,6 +188,8 @@
 [추가] lower(email)에 표현식 인덱스를 만들면 ②는 어떻게 되는가
 >> CREATE INDEX ix_app_user_email_lower ON app_user(lower(email))
 >> ANALYZE
+>> EXPLAIN QUERY PLAN SELECT user_id FROM app_user WHERE lower(email) = ?
+>> -- 바인딩: ('user123456@example.com',)
 >> SELECT user_id FROM app_user WHERE lower(email) = 'user123456@example.com'
 >> -- 위 문장을 5번 수행
 케이스                                  인덱스          결과행     시간(ms)  실행계획

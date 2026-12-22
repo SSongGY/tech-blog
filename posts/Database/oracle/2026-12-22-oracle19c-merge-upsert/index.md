@@ -77,6 +77,7 @@ WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_n
 
 ```text
 3 rows merged.
+>> SELECT * FROM stock_item ORDER BY item_id;
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
          1 볼트               10 정상
@@ -111,7 +112,12 @@ WHEN MATCHED THEN UPDATE SET t.qty = s.qty DELETE WHERE t.qty = 0
 ```
 
 ```text
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty DELETE WHERE t.qty = 0
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
 3 rows merged.
+>> SELECT * FROM stock_item ORDER BY item_id;
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
          1 볼트               10 정상
@@ -164,6 +170,7 @@ WHEN MATCHED THEN UPDATE SET t.qty = s.qty WHERE s.qty > t.qty DELETE WHERE t.qt
 1번은 들어오는 자료에 없다. `state`를 전부 `확인됨`으로 바꿔 봐도 1번만 `정상`으로 남는다.
 
 ```text
+>> SELECT * FROM stock_item ORDER BY item_id;
    ITEM_ID ITEM_NM	     QTY STATE
 ---------- ---------- ---------- --------
          1 볼트               10 정상
@@ -178,6 +185,9 @@ WHEN MATCHED THEN UPDATE SET t.qty = s.qty WHERE s.qty > t.qty DELETE WHERE t.qt
 **같은 대상 행을 두 번 맞히면** 어느 값을 쓸지 정할 수 없어 막힌다. 자료에 `item_id = 2`가 두 행 있는 경우다.
 
 ```text
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty;
 ORA-30926: unable to get a stable set of rows in the source tables
 ```
 
@@ -186,12 +196,21 @@ ORA-30926: unable to get a stable set of rows in the source tables
 **`ON` 절에 쓴 컬럼은 갱신할 수 없다.** 어느 행이 맞았는지 판정한 기준을 그 자리에서 바꾸는 셈이기 때문이다.
 
 ```text
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.item_id = s.item_id + 100;
 ORA-38104: Columns referenced in the ON Clause cannot be updated: "T"."ITEM_ID"
 ```
 
 ### 실행계획
 
 ```text
+>> EXPLAIN PLAN FOR
+>> MERGE INTO stock_item t
+>> USING stock_feed s ON (t.item_id = s.item_id)
+>> WHEN MATCHED THEN UPDATE SET t.qty = s.qty
+>> WHEN NOT MATCHED THEN INSERT (item_id, item_nm, qty) VALUES (s.item_id, s.item_nm, s.qty);
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
 --------------------------------------------------------
 | Id  | Operation		       | Name	       |
 --------------------------------------------------------

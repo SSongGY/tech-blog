@@ -56,8 +56,13 @@ MAX(score) OVER (PARTITION BY player ORDER BY play_id
 **[4] 동점.** `>=` 로 바꾸면 mina 의 4번 판(150)이 끼어 8행이 된다. "타이 기록"도 배지를 줄지는 업무 규칙이므로 질의가 대신 정하지 않는다.
 
 **[5] 같은 날 두 판.** 이 글에서 가장 눈여겨볼 결과다.
+아래는 [5-1]의 질의이고, [5-2]는 `ROWS`를 `GROUPS`로 바꿨다.
 
 ```text
+>> SELECT play_id, player, played_on, score,
+>>        MAX(score) OVER (PARTITION BY player ORDER BY played_on
+>>            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_rows
+>> FROM play_log ORDER BY player, played_on, play_id
 [5-1] ROWS, ORDER BY played_on      [5-2] GROUPS, ORDER BY played_on
     (10, 'jun', '2026-11-03', 310, 300)      (10, 'jun', '2026-11-03', 310, 300)
     (11, 'jun', '2026-11-03', 305, 310)      (11, 'jun', '2026-11-03', 305, 300)
@@ -67,9 +72,23 @@ MAX(score) OVER (PARTITION BY player ORDER BY play_id
 
 **[6] 상관 부질의(바깥 행 값을 받아 행마다 다시 도는 부질의).** [6-1] 의 `> (SELECT MAX ...)` 는 [2] 와 똑같이 첫 판을 잃는다. [6-2] 의 `NOT EXISTS` 는 "앞선 판 중 점수가 같거나 높은 판이 없다"로 물으므로, 앞선 판이 하나도 없으면 참이 되어 첫 판이 저절로 들어온다.
 
-**[7] 비용.** 실행계획은 이렇다.
+**[7] 비용.** 실행계획은 이렇다. 첫 문장이 [7-1], 두 번째 문장이 [7-2]다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT play_id, player, score FROM (
+>>     SELECT play_id, player, score, MAX(score) OVER (PARTITION BY player ORDER BY play_id
+>>                  ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_best
+>>     FROM play_log)
+>> WHERE prev_best IS NULL OR score > prev_best
+
+>> EXPLAIN QUERY PLAN
+>> SELECT p.play_id, p.player, p.score
+>> FROM play_log AS p
+>> WHERE NOT EXISTS (SELECT 1 FROM play_log AS e
+>>                   WHERE e.player = p.player AND e.play_id < p.play_id
+>>                     AND e.score >= p.score)
+
 [7-1] 창 함수                            [7-2] NOT EXISTS
 QUERY PLAN                               QUERY PLAN
 |--CO-ROUTINE (subquery-1)               |--SCAN p

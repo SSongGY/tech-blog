@@ -56,6 +56,13 @@ topic_id: db-134
 시작일 순으로 정렬돼 있다. 부질의는 그 순서를 거꾸로 읽어 첫 줄에서 멈춘다. 실행계획에 정렬 단계가 없다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty,
+>>        (SELECT p.price FROM price_history p
+>>         WHERE p.product_id = o.product_id
+>>           AND p.valid_from <= o.order_date
+>>         ORDER BY p.valid_from DESC LIMIT 1) AS price
+>> FROM orders o ORDER BY o.order_id
 QUERY PLAN
 |--SCAN o
 `--CORRELATED SCALAR SUBQUERY 1
@@ -101,6 +108,7 @@ FROM orders o ORDER BY o.order_id;
 주문 2와 6이 두 줄씩 나왔다. 이 상태로 합계를 내면 그 주문의 매출이 두 가격으로 겹쳐 더해진다.
 
 ```text
+  sql> WITH price_range AS ( SELECT product_id, valid_from, price, LEAD(valid_from) OVER (PARTITION BY product_id ORDER BY valid_from) AS valid_to FROM price_history) SELECT o.o ...
 (2, '2026-03-01', '2026-01-01', '2026-03-01', 1000)
 (2, '2026-03-01', '2026-03-01', '2026-06-01', 1200)
 ```

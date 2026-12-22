@@ -74,36 +74,45 @@
 [통계 없음 — 방금 만든 상태]
 >> SELECT COUNT(*) FROM employee WHERE dept = '영업' AND salary > 8000
   지정 없음  (결과 816행, 25909 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee WHERE dept = '영업' AND salary > 8000
     SEARCH employee USING INDEX idx_emp_dept (dept=?)
 >> SELECT COUNT(*) FROM employee NOT INDEXED WHERE dept = '영업' AND salary > 8000
   NOT INDEXED  (결과 816행, 70862 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee NOT INDEXED WHERE dept = '영업' AND salary > 8000
     SCAN employee
 >> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_dept WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_dept  (결과 816행, 25912 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee INDEXED BY idx_emp_dept WHERE dept = '영업' AND salary > 8000
     SEARCH employee USING INDEX idx_emp_dept (dept=?)
 >> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_salary  (결과 816행, 13740 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업' AND salary > 8000
     SEARCH employee USING INDEX idx_emp_salary (salary>?)
 >> ANALYZE
 
 [ANALYZE 로 통계를 만든 뒤]
 >> SELECT COUNT(*) FROM employee WHERE dept = '영업' AND salary > 8000
   지정 없음  (결과 816행, 13741 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee WHERE dept = '영업' AND salary > 8000
     SEARCH employee USING INDEX idx_emp_salary (salary>?)
 >> SELECT COUNT(*) FROM employee NOT INDEXED WHERE dept = '영업' AND salary > 8000
   NOT INDEXED  (결과 816행, 70862 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee NOT INDEXED WHERE dept = '영업' AND salary > 8000
     SCAN employee
 >> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_dept WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_dept  (결과 816행, 25912 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee INDEXED BY idx_emp_dept WHERE dept = '영업' AND salary > 8000
     SEARCH employee USING INDEX idx_emp_dept (dept=?)
 >> SELECT COUNT(*) FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업' AND salary > 8000
   INDEXED BY idx_emp_salary  (결과 816행, 13740 스텝)
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업' AND salary > 8000
     SEARCH employee USING INDEX idx_emp_salary (salary>?)
 
 [지정한 인덱스를 쓸 수 없을 때]
 
   조건과 무관한 인덱스를 지정
     SELECT emp_id FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업'
+>> EXPLAIN QUERY PLAN SELECT emp_id FROM employee INDEXED BY idx_emp_salary WHERE dept = '영업'
     SCAN employee USING INDEX idx_emp_salary
 
   이름이 없는 인덱스를 지정
@@ -114,6 +123,7 @@
 
   기본키 조건
     SELECT dept FROM employee NOT INDEXED WHERE emp_id = 7
+>> EXPLAIN QUERY PLAN SELECT dept FROM employee NOT INDEXED WHERE emp_id = 7
     SEARCH employee USING INTEGER PRIMARY KEY (rowid=?)
 
 [부분 인덱스는 조건이 겹쳐도 못 쓸 수 있다]
@@ -121,10 +131,12 @@
 
   인덱스 조건과 글자까지 같은 범위
     SELECT emp_id FROM employee WHERE salary > 7000
+>> EXPLAIN QUERY PLAN SELECT emp_id FROM employee WHERE salary > 7000
     SEARCH employee USING COVERING INDEX idx_emp_high (salary>?)
 
   더 좁은 범위인데 글자가 다름
     SELECT emp_id FROM employee WHERE salary > 8000
+>> EXPLAIN QUERY PLAN SELECT emp_id FROM employee WHERE salary > 8000
     SEARCH employee USING COVERING INDEX idx_emp_salary (salary>?)
 
   더 좁은 범위를 지정까지 해 봄
@@ -136,6 +148,7 @@
 
   지정 없음 — 조용히 전체 훑기로 내려앉는다
     SELECT COUNT(*) FROM employee WHERE dept = '영업'
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM employee WHERE dept = '영업'
     SCAN employee
 
   지정 있음 — 준비 단계에서 끊긴다

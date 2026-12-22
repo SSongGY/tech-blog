@@ -125,10 +125,14 @@ UTF-8로 내보내려 하면 인코딩에서 오류가 난다. 오류가 사라�
 
 ```text
 [7] SQLite — CAST(X'...' AS TEXT) 로 넣은 값
+>> INSERT INTO note (body) VALUES (CAST(X'61C0AF62' AS TEXT))
+>> INSERT INTO note (body) VALUES (CAST(X'61EDA08062' AS TEXT))
+>> SELECT note_id, typeof(body), hex(body), length(body), hex(substr(body, 2, 1)), hex(upper(body)) FROM note
     (note_id, typeof, hex, length, hex(substr(body,2,1)), hex(upper))
     (1, 'text', '61E282AC62', 3, 'E282AC', '41E282AC42')
     (2, 'text', '61C0AF62', 3, 'C0AF', '41C0AF42')
     (3, 'text', '61EDA08062', 3, 'EDA080', '41EDA08042')
+>> SELECT body FROM note WHERE note_id = 2
     파이썬으로 2번 행 읽기: OperationalError: Could not decode to UTF-8 column 'body' with text 'a��b'
     text_factory=bytes 로 읽기: b'a\xc0\xafb'
 ```

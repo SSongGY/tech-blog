@@ -76,6 +76,7 @@ SQLite 문서는 IS 나 IS NOT 식은 **NULL 이 될 수 없다**고 적는다. 
 **[1] 진리표부터 본다.**
 
 ```text
+  sql> SELECT a, b, a = b AS eq, a <> b AS ne, NOT (a = b) AS not_eq, a IS b AS is_, a IS NOT b AS is_not, a IS DISTINCT FROM b AS distinct_from, a IS NOT DISTINCT FROM b AS not_distinct_from FROM (SELECT 1 AS a, 1 AS b UNION ALL SELECT 1, 2 UNION ALL SELECT 1, NULL UNION ALL SELECT NULL, NULL)
   a | b | eq | ne | not_eq | is_ | is_not | distinct_from | not_distinct_from
   1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 1
   1 | 2 | 0 | 1 | 1 | 0 | 1 | 1 | 0
@@ -99,6 +100,7 @@ SQLite 문서는 IS 나 IS NOT 식은 **NULL 이 될 수 없다**고 적는다. 
 
 ```text
   sql> ... WHERE COALESCE(y.phone, '') <> COALESCE(t.phone, '')
+  sql> SELECT y.customer_id, y.phone AS before, t.phone AS after FROM customer_yesterday AS y JOIN customer_today AS t USING (customer_id) WHERE COALESCE(y.phone, '') <> COALESCE(t.phone, '')
   customer_id | before | after
   3 | NULL | '010-3000'
   4 | '010-4000' | NULL

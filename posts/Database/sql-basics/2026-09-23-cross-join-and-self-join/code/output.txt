@@ -223,12 +223,19 @@
 
 [6-A store INNER JOIN sale]
   SELECT s.id, t.name FROM store AS t INNER JOIN sale AS s ON s.store_id = t.id
+>> EXPLAIN QUERY PLAN
+>> SELECT s.id, t.name FROM store AS t
+>> INNER JOIN sale AS s ON s.store_id = t.id
   QUERY PLAN
   |--SCAN s
   `--SEARCH t USING INTEGER PRIMARY KEY (rowid=?)
 
 [6-B store CROSS JOIN sale]
   SELECT s.id, t.name FROM store AS t CROSS JOIN sale AS s WHERE s.store_id = t.id
+>> EXPLAIN QUERY PLAN
+>> SELECT s.id, t.name FROM store AS t
+>> CROSS JOIN sale AS s
+>> WHERE s.store_id = t.id
   QUERY PLAN
   |--SCAN t
   |--BLOOM FILTER ON s (store_id=?)

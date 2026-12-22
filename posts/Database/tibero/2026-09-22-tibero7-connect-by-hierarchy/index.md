@@ -143,6 +143,10 @@ TBR-10064: Loop detected during CONNECT BY operation.
 `NOCYCLE` 없이 `CONNECT_BY_ISCYCLE`만 쓰면 `TBR-8099`로 막힌다.
 
 ```text
+SQL> SELECT LEVEL, emp_id, emp_name, CONNECT_BY_ISCYCLE AS is_cycle
+   2   FROM ring_org
+   3  START WITH emp_id = 10
+   4  CONNECT BY NOCYCLE PRIOR emp_id = mgr_id;
      LEVEL     EMP_ID EMP_NAME     IS_CYCLE
 ---------- ---------- ---------- ----------
          1         10 문가영              0

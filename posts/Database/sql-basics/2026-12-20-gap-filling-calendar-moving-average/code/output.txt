@@ -255,6 +255,17 @@
 >> DELETE FROM sale WHERE sale_date = '2026-12-3'
 
 == 실행계획: 달력 + LEFT JOIN (sale 인덱스 없음) ==
+>> EXPLAIN QUERY PLAN
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT :start_day
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < :end_day
+>> )
+>> SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>> FROM calendar AS c
+>> LEFT JOIN sale AS s ON s.sale_date = c.day
+>> GROUP BY c.day
+>> -- 바인딩: {'start_day': '2026-12-01', 'end_day': '2026-12-14'}
 QUERY PLAN
 |--CO-ROUTINE calendar
 |  |--SETUP
@@ -267,6 +278,17 @@ QUERY PLAN
 >> CREATE INDEX idx_sale_date ON sale (sale_date)
 
 == 실행계획: sale_date 인덱스 ==
+>> EXPLAIN QUERY PLAN
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT :start_day
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < :end_day
+>> )
+>> SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>> FROM calendar AS c
+>> LEFT JOIN sale AS s ON s.sale_date = c.day
+>> GROUP BY c.day
+>> -- 바인딩: {'start_day': '2026-12-01', 'end_day': '2026-12-14'}
 QUERY PLAN
 |--CO-ROUTINE calendar
 |  |--SETUP

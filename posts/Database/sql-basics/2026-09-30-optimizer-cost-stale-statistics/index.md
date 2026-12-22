@@ -83,8 +83,11 @@ SQLite는 비용을 찍지 않으므로 **실제 든 일**을 따로 잰다. `se
 
 ```text
 -- 2-a 낡은 통계로 고른 계획  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    QUERY PLAN
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
+>> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
    결과 (건수, 합계) = (1000, 249718)
    VDBE 명령 수 = 498,016
    시간 중앙값 = 4.25 ms

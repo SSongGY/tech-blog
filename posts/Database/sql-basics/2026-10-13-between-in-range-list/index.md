@@ -105,6 +105,8 @@ refund_request)`로 2행이 나왔다(12번).
 호출 횟수를 세는 함수 `bump()`를 만들어 확인하면 그대로다.
 
 ```text
+>> SELECT bump() BETWEEN 1 AND 5
+>> SELECT bump() >= 1 AND bump() <= 5
 -- 17. bump() BETWEEN 1 AND 5        → bump() 호출 1회
 -- 18. bump() >= 1 AND bump() <= 5   → bump() 호출 2회
 ```

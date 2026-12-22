@@ -250,6 +250,20 @@
     (0, 1800, 'integer')
 
 [6] 실행계획 — 인덱스 없을 때
+>> EXPLAIN QUERY PLAN
+>>     SELECT *,
+>>            SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE (subquery-1)
@@ -263,6 +277,20 @@
 >> CREATE INDEX ix_click_log_user_id_clicked_at ON click_log (user_id, clicked_at, click_id)
 
 [6] 실행계획 — (user_id, clicked_at, click_id) 인덱스를 만든 뒤
+>> EXPLAIN QUERY PLAN
+>>     SELECT *,
+>>            SUM(is_new) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id ROWS UNBOUNDED PRECEDING) AS session_no
+>>     FROM (
+>>     SELECT *,
+>>            CASE WHEN gap_sec IS NULL OR gap_sec > 1800
+>>                 THEN 1 ELSE 0 END AS is_new
+>>     FROM (
+>>     SELECT click_id, user_id, clicked_at,
+>>            unixepoch(clicked_at)
+>>              - unixepoch(LAG(clicked_at) OVER (PARTITION BY user_id ORDER BY clicked_at, click_id)) AS gap_sec
+>>     FROM click_log
+>> )
+>> )
     QUERY PLAN
     |--CO-ROUTINE (subquery-4)
     |  |--CO-ROUTINE (subquery-1)

@@ -159,6 +159,11 @@
        SELECT seller, region, amount FROM sales
    )
    SELECT SUM(amount) FROM all_sales WHERE region = '서울'
+>> EXPLAIN QUERY PLAN
+>> WITH all_sales AS (
+>>     SELECT seller, region, amount FROM sales
+>> )
+>> SELECT SUM(amount) FROM all_sales WHERE region = '서울'
    QUERY PLAN
    `--SEARCH sales USING INDEX idx_sales_region (region=?)
    결과 [(700,)] / VDBE 명령 27개
@@ -168,6 +173,11 @@
        SELECT seller, region, amount FROM sales
    )
    SELECT SUM(amount) FROM all_sales WHERE region = '서울'
+>> EXPLAIN QUERY PLAN
+>> WITH all_sales AS MATERIALIZED (
+>>     SELECT seller, region, amount FROM sales
+>> )
+>> SELECT SUM(amount) FROM all_sales WHERE region = '서울'
    QUERY PLAN
    |--MATERIALIZE all_sales
    |  `--SCAN sales
@@ -180,6 +190,12 @@
    )
    SELECT COUNT(*) FROM region_total
    WHERE total > (SELECT AVG(total) FROM region_total)
+>> EXPLAIN QUERY PLAN
+>> WITH region_total AS (
+>>     SELECT region, SUM(amount) AS total FROM sales GROUP BY region
+>> )
+>> SELECT COUNT(*) FROM region_total
+>> WHERE total > (SELECT AVG(total) FROM region_total)
    QUERY PLAN
    |--MATERIALIZE region_total
    |  `--SCAN sales USING INDEX idx_sales_region
@@ -191,6 +207,9 @@
 -- 13. 중첩 서브쿼리 — 2번과 같은 질의의 계획
    SELECT COUNT(*) FROM (SELECT region, SUM(amount) AS total FROM sales GROUP BY region)
    WHERE total > (SELECT AVG(total) FROM (SELECT region, SUM(amount) AS total FROM sales GROUP BY region))
+>> EXPLAIN QUERY PLAN
+>> SELECT COUNT(*) FROM (SELECT region, SUM(amount) AS total FROM sales GROUP BY region)
+>> WHERE total > (SELECT AVG(total) FROM (SELECT region, SUM(amount) AS total FROM sales GROUP BY region))
    QUERY PLAN
    |--CO-ROUTINE (subquery-1)
    |  |--SCAN sales USING INDEX idx_sales_region

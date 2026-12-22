@@ -185,6 +185,14 @@
                 7 |      650 |       행 없음 |    135000 |       135000 | True
 
 [6] 실행계획 — 정답 질의 (LEFT JOIN)
+>> EXPLAIN QUERY PLAN
+>> SELECT u.customer_id, u.used_qty,
+>>        coalesce(sum((min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty)
+>>                     * b.unit_price), 0) AS amount
+>> FROM meter_usage u
+>> LEFT JOIN rate_band b ON u.used_qty > b.lower_qty
+>> GROUP BY u.customer_id
+>> ORDER BY u.customer_id
     QUERY PLAN
     |--SCAN u
     `--SCAN b LEFT-JOIN

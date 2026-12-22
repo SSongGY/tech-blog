@@ -55,6 +55,7 @@
 ================================================================
 >> SELECT name FROM pragma_module_list ORDER BY name
   등록된 가상 테이블 모듈: fts3, fts3tokenize, fts4, fts4aux, fts5, fts5vocab, json_each, json_tree, pragma_module_list, rtree, rtree_i32
+>> SELECT value FROM generate_series(1, 5)
   generate_series(1, 5) -> OperationalError: no such table: generate_series
 
 ================================================================
@@ -123,6 +124,20 @@
   2026-03-09 |      1 | 22000
   2026-03-10 |      1 |  6000
   (10행)
+>> EXPLAIN QUERY PLAN
+>>         WITH RECURSIVE calendar(day) AS (
+>>             SELECT ?
+>>             UNION ALL
+>>             SELECT date(day, '+1 day') FROM calendar WHERE day < ?
+>>         )
+>>         SELECT c.day,
+>>                COUNT(o.order_id)          AS orders,
+>>                COALESCE(SUM(o.amount), 0) AS total
+>>           FROM calendar c
+>>           LEFT JOIN order_log o ON o.ordered_on = c.day
+>>          GROUP BY c.day
+>>          ORDER BY c.day
+>> -- 바인딩: ('2026-03-01', '2026-03-10')
 
 -- 달력 LEFT JOIN 의 실행계획
   QUERY PLAN
@@ -193,6 +208,18 @@
   2026-03-09
   2026-03-10
   (10행)
+>> EXPLAIN QUERY PLAN
+>>         WITH digit(d) AS (
+>>             VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9)
+>>         ),
+>>         seq(n) AS (
+>>             SELECT tens.d * 10 + ones.d FROM digit tens, digit ones
+>>         )
+>>         SELECT date(?, '+' || n || ' day') AS day
+>>           FROM seq
+>>          WHERE n <= CAST(julianday(?) - julianday(?) AS INTEGER)
+>>          ORDER BY day
+>> -- 바인딩: ('2026-03-01', '2026-03-10', '2026-03-01')
 
 -- 보조 표 방식의 실행계획
   QUERY PLAN

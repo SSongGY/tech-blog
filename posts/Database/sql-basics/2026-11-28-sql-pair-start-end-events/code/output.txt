@@ -183,11 +183,33 @@
 
 [5] 실행계획
   [A 상관 부질의]
+>> EXPLAIN QUERY PLAN
+>> SELECT i.user_id, i.ts AS login_ts,
+>>        (SELECT MIN(o.ts) FROM login_event o
+>>          WHERE o.user_id = i.user_id
+>>            AND o.kind = 'out'
+>>            AND o.ts > i.ts) AS logout_ts
+>> FROM login_event i
+>> WHERE i.kind = 'in'
+>> ORDER BY i.user_id, i.ts
     QUERY PLAN
     |--SCAN i USING INDEX idx_login_event_user_ts
     `--CORRELATED SCALAR SUBQUERY 1
        `--SEARCH o USING INDEX idx_login_event_user_ts (user_id=? AND ts>?)
   [B LEAD]
+>> EXPLAIN QUERY PLAN
+>> WITH ordered AS (
+>>     SELECT user_id, ts, kind,
+>>            LEAD(kind) OVER w AS next_kind,
+>>            LEAD(ts)   OVER w AS next_ts
+>>     FROM login_event
+>>     WINDOW w AS (PARTITION BY user_id ORDER BY ts, event_id)
+>> )
+>> SELECT user_id, ts AS login_ts,
+>>        CASE WHEN next_kind = 'out' THEN next_ts END AS logout_ts
+>> FROM ordered
+>> WHERE kind = 'in'
+>> ORDER BY user_id, ts
     QUERY PLAN
     |--CO-ROUTINE ordered
     |  |--CO-ROUTINE (subquery-3)
@@ -324,6 +346,15 @@
 >> ORDER BY user_id, ts
      8,000  A 상관 부질의  129,474,015   B LEAD    592,843
   [A 상관 부질의, 인덱스 없음]
+>> EXPLAIN QUERY PLAN
+>> SELECT i.user_id, i.ts AS login_ts,
+>>        (SELECT MIN(o.ts) FROM login_event o
+>>          WHERE o.user_id = i.user_id
+>>            AND o.kind = 'out'
+>>            AND o.ts > i.ts) AS logout_ts
+>> FROM login_event i
+>> WHERE i.kind = 'in'
+>> ORDER BY i.user_id, i.ts
     QUERY PLAN
     |--SCAN i
     |--CORRELATED SCALAR SUBQUERY 1

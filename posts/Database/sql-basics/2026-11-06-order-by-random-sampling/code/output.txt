@@ -61,6 +61,7 @@
   2회: [(4, 'grape'), (1, 'apple'), (10, 'plum')]
 >> SELECT id, name FROM product ORDER BY RANDOM() LIMIT 3
   3회: [(1, 'apple'), (9, 'peach'), (6, 'lemon')]
+>> EXPLAIN QUERY PLAN SELECT id, name FROM product ORDER BY RANDOM() LIMIT 3
   QUERY PLAN
   |--SCAN product
   `--USE TEMP B-TREE FOR ORDER BY
@@ -97,6 +98,8 @@
 >> DELETE FROM member WHERE id BETWEEN 11 AND 60
 >> SELECT COUNT(*), MIN(id), MAX(id) FROM member
   남은 행 50개, id 범위 1~100 (11~60 삭제)
+>> EXPLAIN QUERY PLAN SELECT id FROM member WHERE id >= ? ORDER BY id LIMIT 1
+>> -- 바인딩: (1,)
   QUERY PLAN
   `--SEARCH member USING INTEGER PRIMARY KEY (rowid>?)
 >> SELECT id FROM member WHERE id >= 82 ORDER BY id LIMIT 1
@@ -134,6 +137,8 @@
 >> CREATE TABLE big (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)
 >> BEGIN
 >> -- 위와 같은 문장을 값만 바꿔 200,000번 더
+>> EXPLAIN QUERY PLAN SELECT id, payload FROM big WHERE id >= ? ORDER BY id LIMIT 1
+>> -- 바인딩: (1,)
   QUERY PLAN
   `--SEARCH big USING INTEGER PRIMARY KEY (rowid>?)
 >> SELECT id, payload FROM big ORDER BY RANDOM() LIMIT 1

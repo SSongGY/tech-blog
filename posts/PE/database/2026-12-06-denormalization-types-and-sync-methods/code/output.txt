@@ -73,10 +73,12 @@
 
 == 1. 조회: 조인 vs 중복 컬럼 ==
 -- 정규화 상태: 고객 이름을 얻으려면 조인한다
+>> EXPLAIN QUERY PLAN SELECT o.order_id, c.name, o.amount FROM orders o JOIN customer c ON c.customer_id = o.customer_id WHERE o.amount >= 900
 QUERY PLAN
 |--SCAN o
 `--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
 -- 반정규화 상태: 주문 테이블만 읽는다
+>> EXPLAIN QUERY PLAN SELECT order_id, customer_name, amount FROM orders WHERE amount >= 900
 QUERY PLAN
 `--SCAN orders
 

@@ -65,22 +65,27 @@
 ================================================================
 >> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id IS NULL)
   SELECT id FROM employee WHERE manager_id IS NULL
+>> EXPLAIN QUERY PLAN SELECT id FROM employee WHERE manager_id IS NULL
     계획 : SEARCH employee USING COVERING INDEX idx_mgr (manager_id=?)
     건수 : 80
 >> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id = NULL)
   SELECT id FROM employee WHERE manager_id = NULL
+>> EXPLAIN QUERY PLAN SELECT id FROM employee WHERE manager_id = NULL
     계획 : SEARCH employee USING COVERING INDEX idx_mgr (manager_id=?)
     건수 : 0
 >> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id IS NOT NULL)
   SELECT id FROM employee WHERE manager_id IS NOT NULL
+>> EXPLAIN QUERY PLAN SELECT id FROM employee WHERE manager_id IS NOT NULL
     계획 : SEARCH employee USING COVERING INDEX idx_mgr (manager_id>?)
     건수 : 20
 >> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id <> 3)
   SELECT id FROM employee WHERE manager_id <> 3
+>> EXPLAIN QUERY PLAN SELECT id FROM employee WHERE manager_id <> 3
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     건수 : 19
 >> SELECT count(*) FROM (SELECT id FROM employee WHERE manager_id IS NOT 3)
   SELECT id FROM employee WHERE manager_id IS NOT 3
+>> EXPLAIN QUERY PLAN SELECT id FROM employee WHERE manager_id IS NOT 3
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     건수 : 99
 
@@ -88,15 +93,19 @@
 2. 정렬에서 NULL 이 놓이는 자리
 ================================================================
   SELECT manager_id FROM employee ORDER BY manager_id LIMIT 6
+>> EXPLAIN QUERY PLAN SELECT manager_id FROM employee ORDER BY manager_id LIMIT 6
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     결과 : [None, None, None, None, None, None]
   SELECT manager_id FROM employee ORDER BY manager_id NULLS LAST LIMIT 6
+>> EXPLAIN QUERY PLAN SELECT manager_id FROM employee ORDER BY manager_id NULLS LAST LIMIT 6
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     결과 : [1, 2, 3, 4, 5, 6]
   SELECT manager_id FROM employee ORDER BY manager_id DESC LIMIT 6
+>> EXPLAIN QUERY PLAN SELECT manager_id FROM employee ORDER BY manager_id DESC LIMIT 6
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     결과 : [20, 19, 18, 17, 16, 15]
   SELECT manager_id FROM employee ORDER BY manager_id DESC NULLS FIRST LIMIT 6
+>> EXPLAIN QUERY PLAN SELECT manager_id FROM employee ORDER BY manager_id DESC NULLS FIRST LIMIT 6
     계획 : SCAN employee USING COVERING INDEX idx_mgr
     결과 : [None, None, None, None, None, None]
 

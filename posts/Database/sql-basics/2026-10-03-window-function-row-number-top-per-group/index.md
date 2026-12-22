@@ -105,6 +105,9 @@ ROW_NUMBER() OVER (PARTITION BY dept_name ORDER BY salary DESC)
 
 ```text
 -- 1. GROUP BY — 부서별 최고 연봉
+   SELECT dept_name, MAX(salary) AS top_salary
+   FROM employee
+   GROUP BY dept_name
    => dept_name | top_salary
       개발 | 7200
       영업 | 6100
@@ -112,6 +115,12 @@ ROW_NUMBER() OVER (PARTITION BY dept_name ORDER BY salary DESC)
    (3행)
 
 -- 3. GROUP BY 결과를 원래 표에 다시 붙이기
+   SELECT e.dept_name, e.name, e.salary
+   FROM employee AS e
+   JOIN (SELECT dept_name, MAX(salary) AS top_salary
+         FROM employee GROUP BY dept_name) AS m
+     ON m.dept_name = e.dept_name AND m.top_salary = e.salary
+   ORDER BY e.dept_name
    => dept_name | name | salary
       개발 | 김하늘 | 7200
       영업 | 최유나 | 6100
@@ -140,6 +149,9 @@ SQLite에서는 2번처럼 `GROUP BY` 질의에 `name`을 그냥 적어도 에�
 
 ```text
 -- 4. ROW_NUMBER — 행은 그대로, 옆에 순번이 붙는다
+   SELECT dept_name, name, salary,
+          ROW_NUMBER() OVER (PARTITION BY dept_name ORDER BY salary DESC) AS rn
+   FROM employee
    => dept_name | name | salary | rn
       개발 | 김하늘 | 7200 | 1
       개발 | 이도윤 | 6800 | 2
@@ -155,11 +167,24 @@ SQLite에서는 2번처럼 `GROUP BY` 질의에 `name`을 그냥 적어도 에�
 
 ```text
 -- 5. WHERE 에서 바로 거르면
+   SELECT dept_name, name, salary
+   FROM employee
+   WHERE ROW_NUMBER() OVER (PARTITION BY dept_name ORDER BY salary DESC) = 1
    에러: misuse of window function ROW_NUMBER()
 -- 6. 별칭 rn 을 WHERE 에서 쓰면
+   SELECT dept_name, name, salary,
+          ROW_NUMBER() OVER (PARTITION BY dept_name ORDER BY salary DESC) AS rn
+   FROM employee
+   WHERE rn = 1
    에러: misuse of aliased window function rn
 
 -- 7. 서브쿼리로 한 번 감싼 뒤 rn = 1
+   SELECT dept_name, name, salary
+   FROM (SELECT dept_name, name, salary,
+                ROW_NUMBER() OVER (PARTITION BY dept_name
+                                   ORDER BY salary DESC) AS rn
+         FROM employee)
+   WHERE rn = 1
    => dept_name | name | salary
       개발 | 김하늘 | 7200
       영업 | 최유나 | 6100

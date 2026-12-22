@@ -146,6 +146,9 @@ B가 막히는 것까지는 예상대로다. 그런데 **A의 `COMMIT` 도 막�
 
 ```text
 [2] WAL 모드 · 두 연결 모두 BEGIN (= DEFERRED)
+>> INSERT INTO account (id, owner, balance) VALUES
+>> (1, '가나',  1000),
+>> (2, '다라',   500);
   A             UPDATE account SET balance = balance - 100 WHERE id = 1  OK                      0.00s
   A             COMMIT                                                   OK                      0.00s
   B             UPDATE account SET balance = balance + 100 WHERE id = 2  SQLITE_BUSY_SNAPSHOT    0.00s
@@ -159,6 +162,9 @@ WAL에서는 A가 막히지 않고 바로 커밋된다. 대신 B가 받는 코�
 
 ```text
 [3] WAL 모드 · 두 연결 모두 BEGIN IMMEDIATE
+>> INSERT INTO account (id, owner, balance) VALUES
+>> (1, '가나',  1000),
+>> (2, '다라',   500);
   A             BEGIN IMMEDIATE                                          OK                      0.00s
   B             BEGIN IMMEDIATE                                          SQLITE_BUSY             0.00s
   A             SELECT balance FROM account WHERE id = 1                 OK                      0.00s

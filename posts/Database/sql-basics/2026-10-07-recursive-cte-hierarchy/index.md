@@ -93,6 +93,14 @@ SQLite는 3.8.3(2014-02-03)에서 CTE와 `WITH` 절을 넣었다.
 
 ```text
 [2-A 개발본부장(2) 아래 전원, level 은 2 를 1 로 둔 깊이]
+>> WITH RECURSIVE subordinate(id, name, title, level) AS (
+>>     SELECT id, name, title, 1 FROM employee WHERE id = 2
+>>     UNION ALL
+>>     SELECT e.id, e.name, e.title, s.level + 1
+>>     FROM employee AS e
+>>     JOIN subordinate AS s ON e.manager_id = s.id
+>> )
+>> SELECT level, id, name, title FROM subordinate
   ('level', 'id', 'name', 'title')
   (1, 2, '이본부', '개발본부장')
   (2, 5, '정팀장', '데이터팀장')
@@ -111,7 +119,19 @@ SQLite는 3.8.3(2014-02-03)에서 CTE와 `WITH` 절을 넣었다.
 
 ### 꺼내는 순서
 
+아래는 5-B의 질의다. 5-C는 재귀 `SELECT` 끝을 `ORDER BY 3 DESC`로 바꾼 것이고, 나머지는 같다.
+3은 세 번째 결과 컬럼인 `o.level + 1`을 가리킨다.
+
 ```text
+>> WITH RECURSIVE org(id, name, level) AS (
+>>     SELECT id, name, 1 FROM employee WHERE manager_id IS NULL
+>>     UNION ALL
+>>     SELECT e.id, e.name, o.level + 1
+>>     FROM employee AS e
+>>     JOIN org AS o ON e.manager_id = o.id
+>>     ORDER BY 3
+>> )
+>> SELECT level, name FROM org
 [5-B ORDER BY o.level + 1 — 너비 우선]      [5-C ORDER BY o.level + 1 DESC — 깊이 우선]
   (1, '김대표')                               (1, '김대표')
   (2, '박본부')                               (2, '박본부')
@@ -135,9 +155,21 @@ SQLite는 3.8.3(2014-02-03)에서 CTE와 `WITH` 절을 넣었다.
 
 ```text
 [8-A WHERE 없는 숫자 생성 — 끝나지 않아서 끊었다]
+>> WITH RECURSIVE cnt(x) AS (
+>>     SELECT 1
+>>     UNION ALL
+>>     SELECT x + 1 FROM cnt
+>> )
+>> SELECT x FROM cnt
   -> OperationalError: interrupted  (VDBE 명령 200,000개에서 끊음)
 
 [8-B 같은 질의에 LIMIT 10 — 재귀가 멈춘다]
+>> WITH RECURSIVE cnt(x) AS (
+>>     SELECT 1
+>>     UNION ALL
+>>     SELECT x + 1 FROM cnt LIMIT 10
+>> )
+>> SELECT x FROM cnt
   행 10개, VDBE 명령 179개 만에 끝남
 ```
 
@@ -151,9 +183,27 @@ SQLite는 3.8.3(2014-02-03)에서 CTE와 `WITH` 절을 넣었다.
 
 ```text
 [9-B UNION — 똑같은 행은 큐에 다시 넣지 않아 스스로 멈춘다]
+>> WITH RECURSIVE chain(id, name, manager_id) AS (
+>>     SELECT id, name, manager_id FROM employee WHERE id = 6
+>>     UNION
+>>     SELECT e.id, e.name, e.manager_id
+>>     FROM employee AS e
+>>     JOIN chain AS c ON e.id = c.manager_id
+>>     LIMIT 12
+>> )
+>> SELECT * FROM chain
   (6, '한사원', 4) (4, '최팀장', 2) (2, '이본부', 1) (1, '김대표', 6)      -- 4행에서 끝
 
 [9-C UNION 인데 hop 컬럼이 있으면 — 행이 매번 달라 멈추지 않는다]
+>> WITH RECURSIVE chain(id, name, manager_id, hop) AS (
+>>     SELECT id, name, manager_id, 0 FROM employee WHERE id = 6
+>>     UNION
+>>     SELECT e.id, e.name, e.manager_id, c.hop + 1
+>>     FROM employee AS e
+>>     JOIN chain AS c ON e.id = c.manager_id
+>>     LIMIT 12
+>> )
+>> SELECT * FROM chain
   (6, '한사원', 4, 0) (4, '최팀장', 2, 1) (2, '이본부', 1, 2) (1, '김대표', 6, 3)
   (6, '한사원', 4, 4) (4, '최팀장', 2, 5) ...                              -- LIMIT 12 에 걸려 멈춤
 ```

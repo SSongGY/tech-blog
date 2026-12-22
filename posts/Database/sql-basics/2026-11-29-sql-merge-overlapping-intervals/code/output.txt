@@ -224,6 +224,23 @@
     ('B', 110)
 
 [7-1] 실행계획 — 창 함수
+>> EXPLAIN QUERY PLAN
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            MAX(end_ts) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                               ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     QUERY PLAN
     |--CO-ROUTINE grouped
     |  |--CO-ROUTINE (subquery-4)
@@ -238,6 +255,24 @@
     |--USE TEMP B-TREE FOR GROUP BY
     `--USE TEMP B-TREE FOR ORDER BY
 [7-2] 실행계획 — 상관 부질의
+>> EXPLAIN QUERY PLAN
+>> WITH flagged AS (
+>>     SELECT room_id, booking_id, start_ts, end_ts,
+>>            (SELECT MAX(p.end_ts) FROM booking p
+>>                 WHERE p.room_id = booking.room_id
+>>                   AND (p.start_ts, p.booking_id) < (booking.start_ts, booking.booking_id)) AS prev_end
+>>     FROM booking
+>> ), grouped AS (
+>>     SELECT *,
+>>            SUM(CASE WHEN prev_end IS NULL OR start_ts > prev_end THEN 1 ELSE 0 END) OVER (PARTITION BY room_id ORDER BY start_ts, booking_id
+>>                                   ROWS UNBOUNDED PRECEDING) AS grp
+>>     FROM flagged
+>> )
+>> SELECT room_id, grp, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end,
+>>        GROUP_CONCAT(booking_id) AS bookings
+>> FROM grouped
+>> GROUP BY room_id, grp
+>> ORDER BY room_id, merged_start
     QUERY PLAN
     |--CO-ROUTINE grouped
     |  |--CO-ROUTINE (subquery-5)

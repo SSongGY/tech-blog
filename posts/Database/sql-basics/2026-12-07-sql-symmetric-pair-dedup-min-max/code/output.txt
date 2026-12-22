@@ -175,21 +175,28 @@
     (1, 2)
     (2, 4)
 
+>> EXPLAIN QUERY PLAN SELECT DISTINCT min(user_a, user_b), max(user_a, user_b) FROM friend
 [7-1] 실행계획 — 정규화 DISTINCT (friend, 인덱스 없음)
     QUERY PLAN
     |--SCAN friend
     `--USE TEMP B-TREE FOR DISTINCT
 
+>> EXPLAIN QUERY PLAN SELECT f.user_a, f.user_b FROM friend AS f
+>> JOIN friend AS r ON r.user_a = f.user_b AND r.user_b = f.user_a
 [7-2] 실행계획 — 자기 조인 (friend, 인덱스 없음)
     QUERY PLAN
     |--SCAN f
     |--BLOOM FILTER ON r (user_a=? AND user_b=?)
     `--SEARCH r USING AUTOMATIC COVERING INDEX (user_a=? AND user_b=?)
 
+>> EXPLAIN QUERY PLAN SELECT * FROM friend_loose
+>> WHERE min(user_a, user_b) = 1 AND max(user_a, user_b) = 2
 [7-3] 실행계획 — 식 인덱스가 있는 friend_loose 에서 같은 식으로 찾기
     QUERY PLAN
     `--SEARCH friend_loose USING INDEX friend_loose_pair (<expr>=? AND <expr>=?)
 
+>> EXPLAIN QUERY PLAN SELECT * FROM friend_loose
+>> WHERE min(user_b, user_a) = 1 AND max(user_b, user_a) = 2
 [7-4] 실행계획 — 인자 순서만 바꿔 min(user_b, user_a) 로 쓰면
     QUERY PLAN
     `--SCAN friend_loose

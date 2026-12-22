@@ -44,6 +44,7 @@
         5 |        5 | Outro
 
 [1] 2번 자리를 비우려고 position >= 2 를 +1
+>> EXPLAIN QUERY PLAN UPDATE playlist_item SET position = position + 1 WHERE position >= 2
   plan> SEARCH playlist_item USING INDEX sqlite_autoindex_playlist_item_1 (position>?)
 >> SELECT position FROM playlist_item WHERE position >= 2
   읽는 순서(position): 2, 3, 4, 5
@@ -60,6 +61,7 @@
   5 | 5 | Outro
 
 [3-A] 인덱스를 쓰지 않게 하면 (rowid 순서로 읽는다)
+>> EXPLAIN QUERY PLAN UPDATE playlist_item NOT INDEXED SET position = position + 1 WHERE position >= 2
   plan> SCAN playlist_item
   sql> UPDATE playlist_item NOT INDEXED SET position = position + 1 WHERE position >= 2
   IntegrityError: UNIQUE constraint failed: playlist_item.position

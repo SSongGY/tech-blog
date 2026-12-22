@@ -106,10 +106,12 @@ Oracle 문서는 트리거가 **새로 들어오는 데이터에만** 작동한�
 
 ```text
 -- 정규화 상태: 고객 이름을 얻으려면 조인한다
+>> EXPLAIN QUERY PLAN SELECT o.order_id, c.name, o.amount FROM orders o JOIN customer c ON c.customer_id = o.customer_id WHERE o.amount >= 900
 QUERY PLAN
 |--SCAN o
 `--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
 -- 반정규화 상태: 주문 테이블만 읽는다
+>> EXPLAIN QUERY PLAN SELECT order_id, customer_name, amount FROM orders WHERE amount >= 900
 QUERY PLAN
 `--SCAN orders
 ```
@@ -119,12 +121,19 @@ QUERY PLAN
 
 ```text
 == 2. 갱신 비용: 고객 1의 이름을 바꿀 때 고치는 행 수 ==
+>> UPDATE orders SET customer_name = '가나상사(주)' WHERE customer_id = 1
 반정규화 + 응용 로직: 1001행 변경
+>> SELECT COUNT(*) FROM orders o JOIN customer c ON c.customer_id = o.customer_id
+>> WHERE o.customer_name <> c.name
 불일치 건수: 0
 == 3. 동기화 방안 A — 응용 로직 ==
 관리 도구가 고객 2 이름 변경: 1행 변경
 불일치 건수: 3  <- 사본을 고치는 경로가 하나 빠졌다
 == 4. 동기화 방안 B — 트리거 ==
+>> CREATE TRIGGER trg_customer_name_sync AFTER UPDATE OF name ON customer
+>> BEGIN
+>>     UPDATE orders SET customer_name = NEW.name WHERE customer_id = NEW.customer_id;
+>> END
 트리거 생성 직후 불일치 건수: 3  <- 이미 어긋난 행은 고치지 않는다
 관리 도구가 고객 3 이름 변경: 3행 변경
 불일치 건수: 3  <- 고객 3은 트리거가 맞췄고, 고객 2는 그대로다

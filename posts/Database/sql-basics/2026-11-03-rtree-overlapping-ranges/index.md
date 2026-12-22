@@ -53,10 +53,15 @@ INSERT INTO booking_span SELECT booking_id, start_day, end_day FROM booking;
 
 ```text
 [booking_span]  rtree 가상 테이블. 내용은 booking 과 같다 (앞 5행)
+>> SELECT * FROM booking_span LIMIT 5
   (9600, 0.0, 1.0)
   (130405, 0.0, 2.0)
   ...
   실제 저장은 아래 그림자 표가 맡는다:
+>> SELECT name FROM sqlite_master WHERE name LIKE 'booking_span_%' ORDER BY name
+>> SELECT COUNT(*) FROM booking_span_node
+>> SELECT COUNT(*) FROM booking_span_parent
+>> SELECT COUNT(*) FROM booking_span_rowid
     booking_span_node      5,844행
     booking_span_parent    5,843행
     booking_span_rowid   200,000행
@@ -82,8 +87,11 @@ SQLite 최적화 문서가 적듯 **범위 조건이 걸린 컬럼 뒤의 컬럼
 거른다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT booking_id FROM booking WHERE start_day <= ? AND end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 `--SEARCH booking USING COVERING INDEX ix_booking_start_end (start_day<?)
+>> SELECT COUNT(*) FROM booking WHERE start_day <= 18010
   start_day <= 18010 인 행: 98,775 / 200,000
 ```
 
@@ -97,6 +105,8 @@ rtree 는 노드마다 **자식 전체를 품는 경계 구간**을 갖는다. �
 모두 넘겨받았다는 표시다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT booking_id FROM booking_span WHERE start_day <= ? AND end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 `--SCAN booking_span VIRTUAL TABLE INDEX 2:B0D1
 ```
@@ -104,7 +114,13 @@ QUERY PLAN
 같은 129건을 돌려주고 시간은 이렇게 갈린다.
 
 ```text
+>> SELECT booking_id FROM booking WHERE start_day <= 18010 AND end_day >= 18000
+>> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 30번 더
   B-tree  겹치는 예약 129건  평균    2.479 ms
+>> SELECT booking_id FROM booking_span WHERE start_day <= 18010 AND end_day >= 18000
+>> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 30번 더
   rtree   겹치는 예약 129건  평균    0.039 ms
 ```
 
@@ -130,6 +146,10 @@ WHERE s.start_day <= 18010 AND s.end_day >= 18000;
 
 ```text
 -- ANALYZE 전: JOIN
+>> EXPLAIN QUERY PLAN
+>>         SELECT b.* FROM booking_span s JOIN booking b ON b.booking_id = s.booking_id
+>>         WHERE s.start_day <= ? AND s.end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 |--SCAN s VIRTUAL TABLE INDEX 2:B0D1
 `--SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
@@ -153,9 +173,17 @@ rtree 의 범위 제약은 쓰이지도 않는다(`INDEX 1:`). 0.078 ms 가 227 
 
 ```text
 -- ANALYZE 후: CROSS JOIN 으로 순서를 고정
+>> EXPLAIN QUERY PLAN
+>>         SELECT b.* FROM booking_span s CROSS JOIN booking b ON b.booking_id = s.booking_id
+>>         WHERE s.start_day <= ? AND s.end_day >= ?
+>> -- 바인딩: (18010, 18000)
 QUERY PLAN
 |--SCAN s VIRTUAL TABLE INDEX 2:B0D1
 `--SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
+>> SELECT b.* FROM booking_span s CROSS JOIN booking b ON b.booking_id = s.booking_id
+>> WHERE s.start_day <= 18010 AND s.end_day >= 18000
+>> -- 위 문장을 20번 수행
+>> -- 위와 같은 문장을 값만 바꿔 30번 더
    129건  평균    0.162 ms
 ```
 
@@ -170,7 +198,12 @@ QUERY PLAN
 그대로 담기지 않는다. 유닉스 시각(초) 같은 10자리 정수를 넣으면 이렇게 된다.
 
 ```text
+>> INSERT INTO span_f32 VALUES (2, 1700000001, 1700000002)
+>> INSERT INTO span_i32 VALUES (1, 16777217, 16777219)
+>> INSERT INTO span_i32 VALUES (2, 1700000001, 1700000002)
   넣은 값              rtree 가 돌려준 값                rtree_i32
+>> SELECT lo, hi FROM span_f32 ORDER BY id
+>> SELECT lo, hi FROM span_i32 ORDER BY id
   16777217~16777219  16777216~16777220  16777217~16777219
   1700000001~1700000002  1700000000~1700000256  1700000001~1700000002
 ```

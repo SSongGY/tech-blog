@@ -52,6 +52,7 @@ DETACH DATABASE archive;
 붙였더니 이렇게 나왔다.
 
 ```text
+>> PRAGMA database_list
   seq=0  schema=main
   seq=2  schema=archive
 ```
@@ -76,7 +77,13 @@ sql> SELECT COUNT(*) FROM archive.orders  →  (2,)
 각각 INSERT 하고 `ROLLBACK` 하면 양쪽이 같이 되돌아간다.
 
 ```text
+>> BEGIN
+>> INSERT INTO main.orders VALUES (104, 2, 1, '2026-10-26')
+>> INSERT INTO archive.orders VALUES (9, 3, 1, '2024-01-01')
+sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.orders)
   BEGIN 뒤 INSERT 2건 (파일 하나씩)  →  (4, 3)
+>> ROLLBACK
+sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.orders)
   ROLLBACK 수행                      →  (3, 2)
 ```
 
@@ -94,6 +101,7 @@ sql> SELECT COUNT(*) FROM archive.orders  →  (2,)
 
 ```text
   10개까지 붙은 뒤 OperationalError: too many attached databases - max 10
+>> PRAGMA database_list
   database_list 행 수 = 11
   이 상태에서 VACUUM INTO → OperationalError: too many attached databases - max 10
   mem* 를 전부 DETACH 한 뒤 행 수 = 2
@@ -123,6 +131,7 @@ sql> SELECT COUNT(*) FROM archive.orders  →  (2,)
 
 ```text
   BEGIN 안에서 DETACH 수행 — 에러 없음
+>> PRAGMA database_list
   ROLLBACK 뒤 database_list = ['main']
 ```
 

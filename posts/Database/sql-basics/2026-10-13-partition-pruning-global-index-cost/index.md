@@ -73,6 +73,7 @@ SQLite에는 네이티브 파티션이 없다. 대신 파티션 테이블의 원
 2026년만 묻는 질의라면 2024·2025 조각은 열 필요가 없다. 그런데 실행계획에는 셋이 다 나온다(실습 1번).
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT COUNT(*) FROM order_y WHERE ordered_on >= '2026-01-01' AND ordered_on < '2027-01-01'
 CO-ROUTINE order_y
 COMPOUND QUERY
 LEFT-MOST SUBQUERY

@@ -54,6 +54,17 @@ WITH RECURSIVE calendar(day) AS (
 이 달력 행마다 `sale`에서 같은 날짜의 행을 찾아 붙인다. 실행계획을 보면 SQLite는 `sale`에 인덱스가 없어도 조인 순간에 임시 인덱스를 스스로 만들어 쓴다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT :start_day
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < :end_day
+>> )
+>> SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>> FROM calendar AS c
+>> LEFT JOIN sale AS s ON s.sale_date = c.day
+>> GROUP BY c.day
+>> -- 바인딩: {'start_day': '2026-12-01', 'end_day': '2026-12-14'}
 QUERY PLAN
 |--CO-ROUTINE calendar
 |  |--SETUP
@@ -91,11 +102,25 @@ QUERY PLAN
 
 ```text
 == [1] 일별 합계 — GROUP BY 만 ==  (8행)
+>> SELECT sale_date AS day, SUM(amount) AS total
+>> FROM sale
+>> GROUP BY sale_date
+>>  ORDER BY day
     2026-12-01 |   120
     2026-12-02 |    80
     2026-12-05 |   100
     ...
 == [2] 달력 CTE + LEFT JOIN ==  (14행)
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT '2026-12-01'
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-12-14'
+>> )
+>> SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>> FROM calendar AS c
+>> LEFT JOIN sale AS s ON s.sale_date = c.day
+>> GROUP BY c.day
+>>  ORDER BY c.day
     2026-12-01 |   120
     2026-12-02 |    80
     2026-12-03 |     0
@@ -108,12 +133,41 @@ QUERY PLAN
 
 ```text
 == [3] 빈 날이 빠진 채 ROWS 6 PRECEDING ==  (8행)
+>>         SELECT day, total,
+>>                MIN(day) OVER w AS frame_start,
+>>                COUNT(*) OVER w AS rows_in_frame,
+>>                ROUND(AVG(total) OVER w, 1) AS avg_7
+>>         FROM (
+>> SELECT sale_date AS day, SUM(amount) AS total
+>> FROM sale
+>> GROUP BY sale_date
+>> )
+>>         WINDOW w AS (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+>>         ORDER BY day
     day        | total | frame_start | rows_in_frame | avg_7
     2026-12-11 |    70 | 2026-12-01  |             6 |  81.7
     2026-12-13 |    50 | 2026-12-01  |             7 |  77.1
     2026-12-14 |   110 | 2026-12-02  |             7 |  75.7
 
 == [5] 달력으로 채운 뒤 ROWS 6 PRECEDING ==  (14행)
+>> WITH RECURSIVE calendar(day) AS (
+>>     SELECT '2026-12-01'
+>>     UNION ALL
+>>     SELECT date(day, '+1 day') FROM calendar WHERE day < '2026-12-14'
+>> )
+>>         , daily AS (
+>>             SELECT c.day, COALESCE(SUM(s.amount), 0) AS total
+>>             FROM calendar AS c
+>>             LEFT JOIN sale AS s ON s.sale_date = c.day
+>>             GROUP BY c.day
+>>         )
+>>         SELECT day, total,
+>>                MIN(day) OVER w AS frame_start,
+>>                COUNT(*) OVER w AS rows_in_frame,
+>>                ROUND(AVG(total) OVER w, 1) AS avg_7
+>>         FROM daily
+>>         WINDOW w AS (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+>>         ORDER BY day
     2026-12-11 |    70 | 2026-12-05  |             7 |  41.4
     2026-12-13 |    50 | 2026-12-07  |             7 |  21.4
     2026-12-14 |   110 | 2026-12-08  |             7 |  32.9
@@ -125,6 +179,18 @@ QUERY PLAN
 
 ```text
 == [4] 빈 날이 빠진 채 RANGE 6 PRECEDING (julianday) ==  (8행)
+>>         SELECT day, total,
+>>                MIN(day) OVER w AS frame_start,
+>>                COUNT(*) OVER w AS rows_in_frame,
+>>                ROUND(AVG(total) OVER w, 1) AS avg_7,
+>>                ROUND(SUM(total) OVER w / 7.0, 1) AS sum_div_7
+>>         FROM (
+>> SELECT sale_date AS day, SUM(amount) AS total
+>> FROM sale
+>> GROUP BY sale_date
+>> )
+>>         WINDOW w AS (ORDER BY julianday(day) RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)
+>>         ORDER BY day
     day        | total | frame_start | rows_in_frame | avg_7 | sum_div_7
     2026-12-01 |   120 | 2026-12-01  |             1 | 120.0 |      17.1
     2026-12-11 |    70 | 2026-12-05  |             4 |  72.5 |      41.4

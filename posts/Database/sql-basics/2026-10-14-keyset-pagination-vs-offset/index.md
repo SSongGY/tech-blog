@@ -68,7 +68,16 @@ SELECT id, posted_at, title
 잡으면 둘 중 어느 쪽에서 끊겼는지 알 수 없다.
 
 ```text
+>> SELECT id, posted_at FROM article
+>>  WHERE posted_at < '2026-10-01 09:00'
+>>  ORDER BY posted_at DESC
+>>  LIMIT 5
 posted_at <  '2026-10-01 09:00' → []
+
+>> SELECT id, posted_at FROM article
+>>  WHERE posted_at <= '2026-10-01 09:00'
+>>  ORDER BY posted_at DESC
+>>  LIMIT 5
 posted_at <= '2026-10-01 09:00' → [(2, '2026-10-01 09:00'), (1, '2026-10-01 09:00')]
 ```
 
@@ -77,6 +86,11 @@ posted_at <= '2026-10-01 09:00' → [(2, '2026-10-01 09:00'), (1, '2026-10-01 09
 자리가 한 군데로 정해지므로 둘 다 생기지 않는다.
 
 ```text
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE (posted_at, id) < ('2026-10-01 09:00', 2)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 5
 (posted_at, id) < ('2026-10-01 09:00', 2) → [(1, '2026-10-01 09:00')]
 ```
 
@@ -92,11 +106,100 @@ posted_at <= '2026-10-01 09:00' → [(2, '2026-10-01 09:00'), (1, '2026-10-01 09
 ```text
   건너뛴 행 |    OFFSET | 키셋(행 값) |  키셋(OR) | 세 결과가 같은가
   ----------+-----------+-------------+-----------+-----------------
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20 OFFSET 0
+>> -- 위 문장을 7번 수행
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE (posted_at, id) < ('9999-99-99', 4611686018427387904)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20
+>> -- 위 문장을 7번 수행
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE posted_at < '9999-99-99'
+>>    OR (posted_at = '9999-99-99' AND id < 4611686018427387904)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20
+>> -- 위 문장을 7번 수행
           0 |    0.02ms |      0.02ms |   0.02ms | True
+```
+
+```text
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20 OFFSET 1000
+>> -- 위 문장을 7번 수행
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 1 OFFSET 999
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE (posted_at, id) < ('2020-01-01 23:51', 172280)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20
+>> -- 위 문장을 7번 수행
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE posted_at < '2020-01-01 23:51'
+>>    OR (posted_at = '2020-01-01 23:51' AND id < 172280)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20
+>> -- 위 문장을 7번 수행
       1,000 |    0.03ms |      0.02ms |   0.07ms | True
+```
+
+```text
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20 OFFSET 10000
+>> -- 위 문장을 6번 수행
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 1 OFFSET 9999
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE (posted_at, id) < ('2020-01-01 22:36', 167780)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20
+>> -- 위 문장을 6번 수행
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE posted_at < '2020-01-01 22:36'
+>>    OR (posted_at = '2020-01-01 22:36' AND id < 167780)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 20
+>> -- 위 문장을 6번 수행
+>> -- 위와 같은 문장을 값만 바꿔 1번 더
      10,000 |    0.16ms |      0.02ms |   0.46ms | True
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 1 OFFSET 49999
+>> -- 위와 같은 문장을 값만 바꿔 14번 더
      50,000 |    0.75ms |      0.02ms |   2.26ms | True
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 1 OFFSET 99999
+>> -- 위와 같은 문장을 값만 바꿔 14번 더
     100,000 |    1.39ms |      0.02ms |   4.37ms | True
+```
+
+```text
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 1 OFFSET 199979
+>> -- 위와 같은 문장을 값만 바꿔 14번 더
     199,980 |    2.88ms |      0.03ms |   9.28ms | True
 ```
 
@@ -115,14 +218,35 @@ posted_at <= '2026-10-01 09:00' → [(2, '2026-10-01 09:00'), (1, '2026-10-01 09
 
 ```text
 OFFSET 방식
+>> EXPLAIN QUERY PLAN
+>> SELECT id, posted_at, title
+>>   FROM article
+>>  ORDER BY posted_at DESC, id DESC
+>>  LIMIT ? OFFSET ?
+>> -- 바인딩: (20, 100000)
 QUERY PLAN
 `--SCAN article USING INDEX idx_article_posted
 
 키셋 방식 (행 값 비교)
+>> EXPLAIN QUERY PLAN
+>> SELECT id, posted_at, title
+>>   FROM article
+>>  WHERE (posted_at, id) < (?, ?)
+>>  ORDER BY posted_at DESC, id DESC
+>>  LIMIT ?
+>> -- 바인딩: ('2020-01-01 12:00', 100000, 20)
 QUERY PLAN
 `--SEARCH article USING INDEX idx_article_posted (posted_at<?)
 
 키셋 방식 (OR 로 풀어 쓴 것)
+>> EXPLAIN QUERY PLAN
+>> SELECT id, posted_at, title
+>>   FROM article
+>>  WHERE posted_at < ?
+>>     OR (posted_at = ? AND id < ?)
+>>  ORDER BY posted_at DESC, id DESC
+>>  LIMIT ?
+>> -- 바인딩: ('2020-01-01 12:00', '2020-01-01 12:00', 100000, 20)
 QUERY PLAN
 `--SCAN article USING INDEX idx_article_posted
 ```
@@ -142,9 +266,22 @@ SQLite는 `OR`로 묶인 조건을 쪼개 인덱스를 따로 쓰는 최적화�
 목록 맨 앞에 올라오면, `OFFSET`은 모든 행을 한 칸씩 밀어 버린다.
 
 ```text
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 4 OFFSET 0
 1페이지를 읽은 직후 — 독자가 본 id: [12, 11, 10, 9]
 그 사이 id=99 가 목록 맨 앞에 들어왔다.
 
+>> SELECT id, posted_at, title
+>>  FROM article
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 4 OFFSET 4
+>> SELECT id, posted_at, title
+>>  FROM article
+>> WHERE (posted_at, id) < ('2026-10-08 07:45', 9)
+>> ORDER BY posted_at DESC, id DESC
+>> LIMIT 4
 2페이지 — OFFSET 4: [9, 8, 7, 6]
            1페이지와 겹치는 id: [9]
 2페이지 — 키셋          : [8, 7, 6, 5]

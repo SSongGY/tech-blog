@@ -93,8 +93,13 @@ CREATE TABLE strict_seq (
 ### 맨 끝 행을 지우고 다시 넣으면
 
 ```text
+>> DELETE FROM strict_seq WHERE id = 4
+>> SELECT id FROM plain ORDER BY id
+>> SELECT id FROM strict_seq ORDER BY id
   삭제 후  plain=[1, 2, 3]  strict_seq=[1, 2, 3]
+>> SELECT name, seq FROM sqlite_sequence ORDER BY name
   sqlite_sequence: name='strict_seq'  seq=4
+>> INSERT INTO strict_seq (title) VALUES ('다섯째 글')
   재삽입   plain 이 받은 번호=4  strict_seq 가 받은 번호=5
   현재     plain=[1, 2, 3, 4]  strict_seq=[1, 2, 3, 5]
 ```
@@ -105,7 +110,11 @@ CREATE TABLE strict_seq (
 ### 중간 행을 지우면
 
 ```text
+>> DELETE FROM strict_seq WHERE id = 2
+>> SELECT id FROM plain ORDER BY id
+>> SELECT id FROM strict_seq ORDER BY id
   삭제 후  plain=[1, 3, 4]  strict_seq=[1, 3, 5]
+>> INSERT INTO strict_seq (title) VALUES ('여섯째 글')
   재삽입   plain 이 받은 번호=5  strict_seq 가 받은 번호=6
 ```
 
@@ -116,8 +125,13 @@ CREATE TABLE strict_seq (
 ### 표를 통째로 비우면
 
 ```text
+>> DELETE FROM strict_seq
+>> SELECT id FROM plain ORDER BY id
+>> SELECT id FROM strict_seq ORDER BY id
   비운 뒤  plain=[]  strict_seq=[]
+>> SELECT name, seq FROM sqlite_sequence ORDER BY name
   sqlite_sequence: name='strict_seq'  seq=6
+>> INSERT INTO strict_seq (title) VALUES ('비운 뒤 첫 글')
   재삽입   plain 이 받은 번호=1  strict_seq 가 받은 번호=7
 ```
 
@@ -129,7 +143,9 @@ CREATE TABLE strict_seq (
 최댓값을 직접 넣어 둔 표에 한 행을 더 넣어 봤다.
 
 ```text
+>> INSERT INTO strict_seq (id, title) VALUES (9223372036854775807, '상한')
   plain       성공 — 받은 번호=1787792953505057767
+>> INSERT INTO strict_seq (title) VALUES ('한 칸 더')
   strict_seq  실패 — OperationalError: database or disk is full
 ```
 
@@ -141,7 +157,12 @@ CREATE TABLE strict_seq (
 ### 번호 재사용이 어긋나게 하는 것
 
 ```text
+>> INSERT INTO plain (title) VALUES ('운영 매뉴얼');
+>> INSERT INTO plain (title) VALUES ('장애 보고서');
+>> SELECT id FROM plain WHERE title = '장애 보고서'
   바깥 시스템이 적어 둔 번호: 2  ('장애 보고서')
+>> INSERT INTO plain (title) VALUES ('점심 메뉴')
+>> SELECT title FROM plain WHERE id = 2
   같은 번호로 다시 찾으면: '점심 메뉴'
 ```
 
@@ -154,9 +175,13 @@ CREATE TABLE strict_seq (
 생각했는데, 돌려 보니 그렇지 않았다.
 
 ```text
+>> INSERT INTO strict_seq (title) VALUES ('첫 글')
+>> SELECT seq FROM sqlite_sequence
   롤백 전 seq=2
   롤백 후 seq=1
+>> INSERT INTO strict_seq (title) VALUES ('다음 글')
   다음 삽입이 받은 번호=2
+>> SELECT id, title FROM strict_seq
   남은 행=[(1, '첫 글'), (2, '다음 글')]
 ```
 
@@ -181,7 +206,9 @@ CPU·메모리·디스크·입출력 부담이 더해지므로 꼭 필요하지 
 **기본키 타입을 `INT` 로 적으면 rowid 가 아니다.** 한 글자 차이로 동작이 갈린다.
 
 ```text
+>> INSERT INTO loose (title) VALUES ('b')
   id, typeof(id), rowid, title
+>> SELECT id, typeof(id), rowid, title FROM loose
     (None, 'null', 1, 'a')
     (None, 'null', 2, 'b')
   INT PRIMARY KEY AUTOINCREMENT — OperationalError: AUTOINCREMENT is only allowed on an INTEGER PRIMARY KEY

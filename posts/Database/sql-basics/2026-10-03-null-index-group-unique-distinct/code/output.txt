@@ -166,16 +166,19 @@
 
 [5-A 일반 인덱스 · IS NULL]
   SELECT id FROM orders WHERE coupon_code IS NULL
+>> EXPLAIN QUERY PLAN SELECT id FROM orders WHERE coupon_code IS NULL
   QUERY PLAN
   `--SEARCH orders USING COVERING INDEX ix_coupon (coupon_code=?)
 
 [5-B 일반 인덱스 · = 값]
   SELECT id FROM orders WHERE coupon_code = 'C0042'
+>> EXPLAIN QUERY PLAN SELECT id FROM orders WHERE coupon_code = 'C0042'
   QUERY PLAN
   `--SEARCH orders USING COVERING INDEX ix_coupon (coupon_code=?)
 
 [5-C 일반 인덱스 · MIN]
   SELECT MIN(coupon_code) FROM orders
+>> EXPLAIN QUERY PLAN SELECT MIN(coupon_code) FROM orders
   QUERY PLAN
   `--SEARCH orders USING COVERING INDEX ix_coupon
 >> CREATE TABLE orders (id INTEGER PRIMARY KEY, coupon_code TEXT)
@@ -189,11 +192,13 @@
 
 [5-D 부분 인덱스 · = 값]
   SELECT id FROM orders WHERE coupon_code = 'C0042'
+>> EXPLAIN QUERY PLAN SELECT id FROM orders WHERE coupon_code = 'C0042'
   QUERY PLAN
   `--SEARCH orders USING COVERING INDEX ix_coupon (coupon_code=?)
 
 [5-E 부분 인덱스 · IS NULL]
   SELECT id FROM orders WHERE coupon_code IS NULL
+>> EXPLAIN QUERY PLAN SELECT id FROM orders WHERE coupon_code IS NULL
   QUERY PLAN
   `--SCAN orders
 

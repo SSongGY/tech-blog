@@ -69,9 +69,11 @@ topic_id: bas-013
 
 ```text
 [1-A UNION ALL (이메일만)]
+  SELECT email FROM online_member UNION ALL SELECT email FROM store_member
   -> 9행
 
 [1-B UNION (이메일만)]
+  SELECT email FROM online_member UNION SELECT email FROM store_member
   (None,)
   ('jung@example.com',)
   ('kim@example.com',)
@@ -88,6 +90,7 @@ topic_id: bas-013
 
 ```text
 [1-C UNION (이메일, 이름)]
+  SELECT email, name FROM online_member UNION SELECT email, name FROM store_member
   (None, '최유나')
   ('jung@example.com', '정민호')
   ('kim@example.com', '김도윤')
@@ -104,9 +107,11 @@ topic_id: bas-013
 
 ```text
 [2-B 컬럼 이름은 첫 SELECT 를 따른다]
+  SELECT email AS contact FROM online_member WHERE id = 1 UNION ALL SELECT name FROM store_member WHERE id = 902
   컬럼 이름: ['contact']
 
 [2-C 컬럼 수가 다르면]
+  SELECT email, name FROM online_member UNION SELECT email FROM store_member
   에러: OperationalError: SELECTs to the left and right of UNION do not have the same number of result columns
 ```
 
@@ -118,6 +123,10 @@ topic_id: bas-013
 
 ```text
 [3-A UNION ALL]
+>> EXPLAIN QUERY PLAN
+>> SELECT email FROM online_member
+>> UNION ALL
+>> SELECT email FROM store_member
   QUERY PLAN
   `--COMPOUND QUERY
      |--LEFT-MOST SUBQUERY
@@ -126,6 +135,10 @@ topic_id: bas-013
         `--SCAN store_member
 
 [3-B UNION]
+>> EXPLAIN QUERY PLAN
+>> SELECT email FROM online_member
+>> UNION
+>> SELECT email FROM store_member
   QUERY PLAN
   `--COMPOUND QUERY
      |--LEFT-MOST SUBQUERY
@@ -138,6 +151,9 @@ topic_id: bas-013
 같은 이메일) 다섯 번씩 돌린 최솟값은 다음과 같았다.
 
 ```text
+>> INSERT INTO online_member VALUES (1, 'user1@example.com', '회원1')
+>> INSERT INTO store_member VALUES (0, 'store0@example.com', '매장0')
+>> INSERT INTO store_member VALUES (1, 'user72097@example.com', '매장1')
   UNION ALL  400,000행    127.1 ms
   UNION      300,085행    482.7 ms
 ```

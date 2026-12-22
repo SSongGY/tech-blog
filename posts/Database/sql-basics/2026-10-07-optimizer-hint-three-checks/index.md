@@ -92,12 +92,15 @@ SQLite 문서는 `INDEXED BY`를 **성능 조정 수단이 아니라** 스키마
 
 ```text
 -- 1-a 낡은 통계로 고른 계획  (status = 'DONE')
+>> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
    VDBE 명령 수 = 498,020
 -- 1-b 힌트로 customer_id 인덱스를 강제
+>> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_customer_id WHERE status = 'DONE' AND customer_id = 42
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
    VDBE 명령 수 = 8,017
 -- 1-c ANALYZE 뒤 힌트 없이
+>> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
    VDBE 명령 수 = 8,018
 ```
@@ -113,10 +116,16 @@ SQLite 문서는 `INDEXED BY`를 **성능 조정 수단이 아니라** 스키마
 
 ```text
 -- 2-c 힌트 없는 질의 — 새 통계로 계획을 바꿨다  (status = 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    `--SEARCH orders USING INDEX ix_orders_customer_id (customer_id=?)
+>> SELECT COUNT(*), SUM(amount) FROM orders WHERE status = 'DONE' AND customer_id = 42
    VDBE 명령 수 = 8,018
 -- 2-d 못 박아 둔 힌트 — 그대로 status 인덱스
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = :status AND customer_id = 42
+>> -- 바인딩: {'status': 'DONE'}
    `--SEARCH orders USING INDEX ix_orders_status (status=?)
+>> SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = 'DONE' AND customer_id = 42
    VDBE 명령 수 = 498,019
 ```
 
@@ -130,13 +139,17 @@ SQLite 문서는 `INDEXED BY`를 **성능 조정 수단이 아니라** 스키마
 
 ```text
 -- 3-b 조건이 못 쓰는 인덱스를 힌트로 지정 (WHERE customer_id = 42 만 있음)
+>> SELECT COUNT(*) FROM orders INDEXED BY ix_orders_status WHERE customer_id = 42
    `--SCAN orders USING INDEX ix_orders_status
    VDBE 명령 수 = 401,013           (힌트 없는 3-a 는 3,013)
 -- 3-d 부분 인덱스(WHERE status = 'DONE') 힌트, 조건 값 'S041' 을 글자로 적음
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_done_customer WHERE status = 'S041' AND customer_id = 42
    -> OperationalError: no query solution
 -- 3-d' 같은 힌트, 조건 값을 바인딩 변수로 넘김 (값은 'DONE')
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_done_customer WHERE status = :status AND customer_id = 42
    -> OperationalError: no query solution
 -- 3-f 인덱스를 새 이름으로 다시 만든 뒤, 옛 이름을 적은 힌트
+>> EXPLAIN QUERY PLAN SELECT COUNT(*), SUM(amount) FROM orders INDEXED BY ix_orders_status WHERE status = :status AND customer_id = 42
    -> OperationalError: no such index: ix_orders_status
 ```
 
@@ -157,9 +170,13 @@ SQLite 문서는 `INDEXED BY`를 **성능 조정 수단이 아니라** 스키마
 
 ```text
 -- 4-a code = 5 (TEXT 컬럼에 숫자 리터럴)
+   SELECT sku, code FROM product WHERE code = 5
+   QUERY PLAN
    `--SEARCH product USING COVERING INDEX ix_product_code (code=?)
    결과 1행: [(1, '5')]
 -- 4-b +code = 5
+   SELECT sku, code FROM product WHERE +code = 5
+   QUERY PLAN
    `--SCAN product USING COVERING INDEX ix_product_code
    결과 0행: []
 ```

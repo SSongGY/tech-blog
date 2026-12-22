@@ -54,6 +54,7 @@ K개 컬럼짜리 인덱스면 정수가 K+1개 들어가고, 유일한 인덱�
 예제를 돌리면 이렇게 들어간다.
 
 ```text
+>> SELECT idx, stat FROM sqlite_stat1 ORDER BY idx
 idx_emp_emp_no   2000 1
 idx_emp_status   2000 1000
 ```
@@ -88,6 +89,7 @@ QUERY = "SELECT name FROM employee WHERE status = '재직' AND emp_no = ?"
 각 조건이 실제로 몇 행을 남기는지 먼저 세어 봤다.
 
 ```text
+>> SELECT count(*) FROM employee WHERE emp_no = 'E01234'
     status = '재직'          -> 1980행으로 좁혀진다
     emp_no = 'E01234'      ->    1행으로 좁혀진다
 ```
@@ -97,6 +99,8 @@ QUERY = "SELECT name FROM employee WHERE status = '재직' AND emp_no = ?"
 ```text
   [A판] 인덱스 만든 순서: emp_no -> status
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE status = '재직' AND emp_no = ?
+>> -- 바인딩: ('E01234',)
   `--SEARCH employee USING INDEX idx_emp_status (status=?)
 
   [B판] 인덱스 만든 순서: status -> emp_no
@@ -114,6 +118,8 @@ QUERY = "SELECT name FROM employee WHERE status = '재직' AND emp_no = ?"
 ```text
   [A판] 인덱스 만든 순서: emp_no -> status
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE status = '재직' AND emp_no = ?
+>> -- 바인딩: ('E01234',)
   `--SEARCH employee USING INDEX idx_emp_emp_no (emp_no=?)
 
   [B판] 인덱스 만든 순서: status -> emp_no

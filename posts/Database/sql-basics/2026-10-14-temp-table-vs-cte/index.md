@@ -105,6 +105,11 @@ SELECT a.region, a.total, b.total
 `MATERIALIZE b` 로 서로 다르게 계획했다.
 
 ```text
+>> EXPLAIN QUERY PLAN
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) a
+>>   JOIN (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) b ON b.region = '서울'
+>>  ORDER BY a.region
 QUERY PLAN
 |--CO-ROUTINE a
 |--SCAN sale

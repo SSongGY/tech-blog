@@ -133,9 +133,11 @@ ORDER BY region
 --- 12-A. WHERE region = '서울'
 SELECT region, COUNT(*) FROM sale WHERE region = '서울' GROUP BY region
 QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT region, COUNT(*) FROM sale WHERE region = '서울' GROUP BY region
 `--SEARCH sale USING COVERING INDEX ix_sale_region (region=?)
 
 --- 12-B. HAVING region = '서울'
 SELECT region, COUNT(*) FROM sale GROUP BY region HAVING region = '서울'
 QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT region, COUNT(*) FROM sale GROUP BY region HAVING region = '서울'
 `--SEARCH sale USING COVERING INDEX ix_sale_region (region=?)

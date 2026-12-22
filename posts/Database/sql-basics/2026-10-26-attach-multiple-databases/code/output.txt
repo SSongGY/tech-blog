@@ -88,7 +88,7 @@
 ================================================================
 1. ATTACH — 붙이고 나면 database_list 에 한 줄이 는다
 ================================================================
->> ATTACH DATABASE '~\AppData\Local\Temp\tmpmyk0lxis\archive.db' AS archive
+>> ATTACH DATABASE '~\AppData\Local\Temp\tmp4efkhvdj\archive.db' AS archive
 >> PRAGMA database_list
   seq=0  schema=main
   seq=2  schema=archive
@@ -142,7 +142,7 @@ sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.or
 >> ROLLBACK
 >> PRAGMA database_list
   ROLLBACK 뒤 database_list = ['main']
->> ATTACH DATABASE '~\AppData\Local\Temp\tmpmyk0lxis\archive.db' AS archive
+>> ATTACH DATABASE '~\AppData\Local\Temp\tmp4efkhvdj\archive.db' AS archive
 >> PRAGMA database_list
   다시 ATTACH 한 뒤      = ['main', 'archive']
 
@@ -173,7 +173,7 @@ sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.or
   10개까지 붙은 뒤 OperationalError: too many attached databases - max 10
 >> PRAGMA database_list
   database_list 행 수 = 11
->> VACUUM main INTO '~\AppData\Local\Temp\tmpmyk0lxis\full.db'
+>> VACUUM main INTO '~\AppData\Local\Temp\tmp4efkhvdj\full.db'
   이 상태에서 VACUUM INTO → OperationalError: too many attached databases - max 10
 >> DETACH DATABASE mem0
 >> DETACH DATABASE mem1
@@ -190,6 +190,6 @@ sql> SELECT (SELECT COUNT(*) FROM main.orders), (SELECT COUNT(*) FROM archive.or
 ================================================================
 8. VACUUM INTO — 붙이지 않고 파일 하나를 통째로 복제한다
 ================================================================
->> VACUUM main INTO '~\AppData\Local\Temp\tmpmyk0lxis\backup.db'
+>> VACUUM main INTO '~\AppData\Local\Temp\tmp4efkhvdj\backup.db'
   backup.db 생성, 8192 바이트
   복제본 orders 행 수 = 3

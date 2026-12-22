@@ -60,15 +60,23 @@
 -- 1. 실행 계획
 >> SELECT created_at, id FROM post ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 99999
    OFFSET
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?
+>> -- 바인딩: (10, 100000)
    QUERY PLAN
    `--SCAN post USING INDEX ix_post_created_at_id
    키셋 — 행 값 비교
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700025000, 100000, 10)
    QUERY PLAN
    `--SEARCH post USING INDEX ix_post_created_at_id (created_at<?)
    키셋 — OR 로 풀어 쓴 조건
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post WHERE created_at < ? OR (created_at = ? AND id < ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700025000, 1700025000, 100000, 10)
    QUERY PLAN
    `--SCAN post USING INDEX ix_post_created_at_id
    키셋 — created_at 만 비교
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post WHERE created_at < ? ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700025000, 10)
    QUERY PLAN
    `--SEARCH post USING INDEX ix_post_created_at_id (created_at<?)
 
@@ -225,6 +233,8 @@
 >> SELECT id, created_at, title FROM post WHERE (created_at, id) < (1700000002, 176790) ORDER BY created_at DESC, id DESC LIMIT 10
 >> -- 위와 같은 문장을 값만 바꿔 5번 더
    건너뛴 행 199,990 | OFFSET 2,000,062 793.290 | 키셋 1,600,110   5.999 =
+>> EXPLAIN QUERY PLAN SELECT id, created_at, title FROM post WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700000002, 176790, 10)
    QUERY PLAN
    |--SCAN post
    `--USE TEMP B-TREE FOR ORDER BY
@@ -254,6 +264,8 @@
 
    OFFSET 질의의 바이트코드 (EXPLAIN) — 임시 B-트리 크기를 정하는 줄만
    addr  opcode         p1    p2    p3    p4
+>> EXPLAIN SELECT id, created_at, title FROM post ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?
+>> -- 바인딩: (10, 100000)
    1     OpenEphemeral  1     6     0     k(2,-B,-B)
    2     Integer        10    1     0     
    5     OffsetLimit    1     3     2     
@@ -264,6 +276,8 @@
    17    IdxInsert      1     10    4     4
    키셋 A 질의의 바이트코드 (EXPLAIN) — 임시 B-트리 크기를 정하는 줄만
    addr  opcode         p1    p2    p3    p4
+>> EXPLAIN SELECT id, created_at, title FROM post WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?
+>> -- 바인딩: (1700000002, 176790, 10)
    1     OpenEphemeral  1     6     0     k(2,-B,-B)
    2     Integer        10    1     0     
    5     Integer        1     2     0     

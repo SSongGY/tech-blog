@@ -96,7 +96,12 @@ Azure 아키텍처 센터는 같은 개념을 MSA 맥락으로 옮겨 정의한�
 
 ```text
 == A-2. 재고 0개 — T3 가 CHECK 에 걸린다 ==
+>> INSERT INTO account VALUES ('A1', 100000)
+>> INSERT INTO stock VALUES ('X', 0)
+>> SELECT balance FROM account
   순서: T1 → T2 → T3✗(CHECK constraint failed: qty >= 0) → C2 → C1
+>> SELECT status FROM orders WHERE order_id = 1
+>> SELECT qty FROM stock
   끝  : 주문=CANCELLED 잔액=100000 재고=0
 
 == B. T2 직후 다른 조회가 끼어든다 (격리 없음) ==
@@ -111,8 +116,14 @@ B에서는 **곧 취소될 결제를 다른 조회가 이미 봤다.** 논문도
 ```text
 == C. T2 직후 5000원 입금이 커밋된 뒤 사가가 실패한다 ==
   [C-1 보상 = 금액만큼 더한다]
+>> SELECT balance FROM account
+>> SELECT status FROM orders WHERE order_id = 1
+>> SELECT qty FROM stock
     끝  : 주문=CANCELLED 잔액=105000 재고=0 (기대 잔액 105000)
   [C-2 보상 = 이전 잔액으로 덮어쓴다]
+>> UPDATE account SET balance = balance + 5000 WHERE account_id = 'A1'
+>> UPDATE account SET balance = 100000 WHERE account_id = 'A1'
+>> -- 위와 같은 문장을 값만 바꿔 4번 더
     끝  : 주문=CANCELLED 잔액=100000 재고=0 (기대 잔액 105000)
 ```
 

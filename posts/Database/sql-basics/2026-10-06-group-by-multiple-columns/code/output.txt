@@ -191,6 +191,7 @@
 
 -- 10. 인덱스 없을 때 계획
    SQL : SELECT region, product, COUNT(*) FROM sale GROUP BY region, product
+>> EXPLAIN QUERY PLAN SELECT region, product, COUNT(*) FROM sale GROUP BY region, product
    QUERY PLAN
    |--SCAN sale
    `--USE TEMP B-TREE FOR GROUP BY
@@ -198,16 +199,19 @@
 
 -- 11. 인덱스 (region, product) 를 만든 뒤 — 같은 순서
    SQL : SELECT region, product, COUNT(*) FROM sale GROUP BY region, product
+>> EXPLAIN QUERY PLAN SELECT region, product, COUNT(*) FROM sale GROUP BY region, product
    QUERY PLAN
    `--SCAN sale USING COVERING INDEX ix_sale_region_product
 
 -- 12. 인덱스 (region, product) 를 만든 뒤 — 순서를 바꿔서
    SQL : SELECT product, region, COUNT(*) FROM sale GROUP BY product, region
+>> EXPLAIN QUERY PLAN SELECT product, region, COUNT(*) FROM sale GROUP BY product, region
    QUERY PLAN
    `--SCAN sale USING COVERING INDEX ix_sale_region_product
 
 -- 13. 인덱스 (region, product) 를 만든 뒤 — product 하나로
    SQL : SELECT product, COUNT(*) FROM sale GROUP BY product
+>> EXPLAIN QUERY PLAN SELECT product, COUNT(*) FROM sale GROUP BY product
    QUERY PLAN
    |--SCAN sale USING COVERING INDEX ix_sale_region_product
    `--USE TEMP B-TREE FOR GROUP BY

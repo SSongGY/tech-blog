@@ -134,6 +134,8 @@
   결과  : [('lee', 610), ('obrien', 745)]
 
   SQL   : SELECT login FROM member WHERE score > ?
+>> SELECT login FROM member WHERE score > ?
+>> -- 바인딩: (600, 800)
   결과  : ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 2 supplied.
   (개수가 어긋나면 실행 전에 막힌다 — 조합에는 이 검사가 없다)
 

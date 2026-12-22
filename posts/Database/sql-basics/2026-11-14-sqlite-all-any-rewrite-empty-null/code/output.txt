@@ -84,9 +84,11 @@
   (1행)
 
   sql> SELECT 1 AS all
+>> SELECT 1 AS all
   OperationalError: near "all": syntax error
 
   sql> SELECT any(1)
+>> SELECT any(1)
   OperationalError: no such function: any
 
 [2] 분류별 경쟁사 가격 — MIN 은 NULL 을 건너뛰고, 행이 없으면 NULL

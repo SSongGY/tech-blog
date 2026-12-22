@@ -104,8 +104,19 @@ QUERY PLAN
 
 인덱스                           소요      늘어난 페이지  실행계획
 --------------------------------------------------------------------------------------------------------
+>> SELECT COUNT(*), MIN(signup_at), MAX(signup_at)
+>>  FROM member
+>> WHERE email BETWEEN 'user_020000@example.com' AND 'user_060000@example.com'
+>> -- 위 문장을 7번 수행
+>> EXPLAIN QUERY PLAN
+>> SELECT COUNT(*), MIN(signup_at), MAX(signup_at)
+>>   FROM member
+>>  WHERE email BETWEEN ? AND ?
+>> -- 바인딩: ('user_020000@example.com', 'user_060000@example.com')
 (없음)                      50.39ms          0쪽  SCAN member
+>> CREATE INDEX idx_e ON member(email)
 member(email)               28.02ms        782쪽  SEARCH member USING INDEX idx_e (email>? AND email<?)
+>> CREATE INDEX idx_es ON member(email, signup_at)
 member(email, signup_at)     3.15ms      1,048쪽  SEARCH member USING COVERING INDEX idx_es (email>? AND email<?)
 
 세 경우의 결과 행이 모두 같은가: True

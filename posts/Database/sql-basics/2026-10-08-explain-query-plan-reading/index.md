@@ -88,7 +88,9 @@ VDBE는 SQLite가 SQL을 번역해 돌리는 가상 기계이고, 명령 수는 
 ### 날것의 출력은 네 컬럼짜리 표다
 
 ```text
+   SELECT name FROM employee WHERE dept_id = 3 ORDER BY salary
    (id, parent, notused, detail)
+>> EXPLAIN QUERY PLAN SELECT name FROM employee WHERE dept_id = 3 ORDER BY salary
    (3, 0, 216, 'SCAN employee')
    (12, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
    같은 행을 parent 로 이어 그리면:
@@ -143,10 +145,13 @@ VDBE는 SQLite가 SQL을 번역해 돌리는 가상 기계이고, 명령 수는 
 
 ```text
 -- 4-B. 조건은 인덱스, 정렬은 다른 컬럼
+   SELECT name, salary FROM employee WHERE dept_id = 3 ORDER BY salary
+   QUERY PLAN
    |--SEARCH employee USING INDEX ix_employee_dept (dept_id=?)
    `--USE TEMP B-TREE FOR ORDER BY
    => 결과 500행, VDBE 명령 6,012개
 -- 4-C. (dept_id, salary) 복합 인덱스를 만든 뒤
+>> CREATE INDEX ix_employee_dept_salary ON employee (dept_id, salary)
    `--SEARCH employee USING INDEX ix_employee_dept_salary (dept_id=?)
    => 결과 500행, VDBE 명령 3,011개
 ```
@@ -167,9 +172,15 @@ VDBE는 SQLite가 SQL을 번역해 돌리는 가상 기계이고, 명령 수는 
 
 ```text
 -- 5-B. FROM employee e JOIN evaluation v ... WHERE e.dept_id = 3
+   SELECT e.name, v.grade FROM employee e JOIN evaluation v ON v.employee_id = e.employee_id WHERE e.dept_id = 3
+   QUERY PLAN
    |--SCAN v
    `--SEARCH e USING INTEGER PRIMARY KEY (rowid=?)
 -- 5-C. 양쪽 다 조인 컬럼에 인덱스가 없다
+>> INSERT INTO bonus VALUES (1, 10)
+>> INSERT INTO bonus VALUES (4, 40)
+   SELECT v.grade, b.amount FROM evaluation v JOIN bonus b ON b.employee_id = v.employee_id
+   QUERY PLAN
    |--SCAN v
    |--BLOOM FILTER ON b (employee_id=?)
    `--SEARCH b USING AUTOMATIC COVERING INDEX (employee_id=?)
@@ -184,10 +195,14 @@ VDBE는 SQLite가 SQL을 번역해 돌리는 가상 기계이고, 명령 수는 
 
 ```text
 -- 6-A. 바깥 행마다 다시 도는 서브쿼리
+   SELECT name, (SELECT dept_name FROM department d WHERE d.dept_id = e.dept_id) FROM employee e WHERE e.dept_id = 3
+   QUERY PLAN
    |--SEARCH e USING INDEX ix_employee_dept_salary (dept_id=?)
    `--CORRELATED SCALAR SUBQUERY 1
       `--SEARCH d USING INTEGER PRIMARY KEY (rowid=?)
 -- 6-B. 한 번만 도는 서브쿼리
+   SELECT name FROM employee WHERE salary > (SELECT AVG(salary) FROM employee)
+   QUERY PLAN
    |--SCAN employee
    `--SCALAR SUBQUERY 1
 ```

@@ -224,9 +224,27 @@
 ================================================================
 
 -- CASE WHEN
+>> EXPLAIN QUERY PLAN
+>> SELECT channel,
+>>        COUNT(*)                                                    AS 전체,
+>>        COUNT(CASE WHEN status = 'open' THEN 1 END)                 AS 미처리,
+>>        COUNT(CASE WHEN status = 'closed' THEN 1 END)               AS 처리완료,
+>>        AVG(CASE WHEN priority = 'high' THEN response_minutes END)  AS 긴급평균
+>>   FROM support_ticket
+>>  GROUP BY channel
+>>  ORDER BY channel
   SCAN support_ticket
   USE TEMP B-TREE FOR GROUP BY
 
 -- FILTER
+>> EXPLAIN QUERY PLAN
+>> SELECT channel,
+>>        COUNT(*)                                             AS 전체,
+>>        COUNT(*) FILTER (WHERE status = 'open')              AS 미처리,
+>>        COUNT(*) FILTER (WHERE status = 'closed')            AS 처리완료,
+>>        AVG(response_minutes) FILTER (WHERE priority = 'high') AS 긴급평균
+>>   FROM support_ticket
+>>  GROUP BY channel
+>>  ORDER BY channel
   SCAN support_ticket
   USE TEMP B-TREE FOR GROUP BY

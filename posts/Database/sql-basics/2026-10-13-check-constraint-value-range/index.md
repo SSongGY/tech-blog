@@ -102,11 +102,15 @@ attempt(conn, "two_sided 에 'abc'", "INSERT INTO two_sided VALUES (?)", "abc")
   [통과] one_sided 에 'abc'
   [거부] two_sided 에 'abc'
          IntegrityError: CHECK constraint failed: v BETWEEN 0 AND 100
+>> SELECT v, typeof(v) FROM one_sided
   one_sided 에 저장된 것: [('abc', 'text')]
 
   왜 통과하나 — 비교 결과를 직접 본다
+>> SELECT 'abc' >= 0
     'abc' >= 0               -> 1
+>> SELECT 'abc' <= 100
     'abc' <= 100             -> 0
+>> SELECT 'abc' BETWEEN 0 AND 100
     'abc' BETWEEN 0 AND 100  -> 0
 ```
 
@@ -132,12 +136,17 @@ CREATE TABLE strict_table (v INTEGER CHECK (v BETWEEN 0 AND 100)) STRICT;
   typeof() 를 넣은 CHECK
   [통과]   50
   [거부]   'abc'
+>> INSERT INTO typed_check VALUES ('abc')
          IntegrityError: CHECK constraint failed: typeof(v) = 'integer' AND v BETWEEN 0 AND 100
   [거부]   NULL
+>> INSERT INTO typed_check VALUES (NULL)
   STRICT 표
+>> INSERT INTO strict_table VALUES (50)
   [통과]   50
   [거부]   'abc'
+>> INSERT INTO strict_table VALUES ('abc')
          IntegrityError: cannot store TEXT value in INTEGER column strict_table.v
+>> INSERT INTO strict_table VALUES (NULL)
   [통과]   NULL
 ```
 
@@ -153,8 +162,10 @@ CREATE TABLE strict_table (v INTEGER CHECK (v BETWEEN 0 AND 100)) STRICT;
 ```text
   [거부] 3행 중 2번째가 위반 (그냥 INSERT)
          IntegrityError: CHECK constraint failed: v > 0
+>> SELECT v FROM batch
   batch 내용: []
   [통과] 같은 3행을 INSERT OR IGNORE 로
+>> INSERT OR IGNORE INTO batch VALUES (1), (-1), (3)
   batch 내용: [(1,), (3,)]
 ```
 
@@ -180,6 +191,7 @@ CHECK는 **쓸 때만** 검사하고 읽을 때는 검사하지 않는다. 그�
 ```text
   [통과] CREATE (표 수준 + ON CONFLICT IGNORE)
   [거부] legacy 에 -1 삽입
+>> INSERT INTO legacy VALUES (-1)
          IntegrityError: CHECK constraint failed: v > 0
   [거부] CREATE (컬럼 수준 + ON CONFLICT IGNORE)
          OperationalError: near "ON": syntax error
@@ -194,8 +206,13 @@ CONSTRAINT`가 없어서 표를 새로 만들어 옮겨야 하는데, 한 행만
 전체가 멈춘다.
 
 ```text
+>> INSERT INTO score VALUES
+>>     (1, '김', 80), (2, '이', 150), (3, '박', -3), (4, '최', NULL);
+>> ALTER TABLE score ADD CONSTRAINT c CHECK (v BETWEEN 0 AND 100)
   붙이기 전에 어긴 행부터 센다
+>> SELECT id FROM score WHERE NOT (v BETWEEN 0 AND 100)
     NOT (v BETWEEN 0 AND 100) 만: [(2,), (3,)]
+>> SELECT id FROM score WHERE v IS NULL OR NOT (v BETWEEN 0 AND 100)
     IS NULL 을 더하면: [(2,), (3,), (4,)]
 ```
 

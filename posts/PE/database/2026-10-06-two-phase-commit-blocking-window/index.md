@@ -99,9 +99,11 @@ BHG는 YES를 보낸 때부터 결정을 알 만한 정보를 받을 때까지�
 
 ```text
 == S4 조정자가 YES 를 다 받고 결정을 기록하기 전에 멈춤 ==
+>> SELECT balance FROM account WHERE id = 1
     P1 출금 은행   DT 로그=['yes']           상태=불확실      커밋된 balance=500000
   [막힌 동안 P1 출금 은행 의 DB]
     다른 세션 읽기  : balance=500000 (준비 전 값)
+>> UPDATE account SET balance = balance + 1 WHERE id = 1
     다른 세션 쓰기  : 실패 -> database is locked
     조정자 복구: DT 로그 ['start-2PC'] -> ABORT
 == S5 조정자가 commit 을 기록한 직후 보내기 전에 멈춤 ==

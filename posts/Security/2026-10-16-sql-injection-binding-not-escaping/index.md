@@ -103,8 +103,10 @@ SQLite의 준비된 문장(prepared statement) 생애주기는 다섯 단계다.
   바인딩: ("' OR '1'='1",)
   결과  : 0행 []
 
+>> SELECT login, role FROM member WHERE login = 'x''; DROP TABLE member; --'
   SQL   : SELECT login, role FROM member WHERE member_id = ?
   바인딩: ('0 OR 1=1',)
+>> SELECT login, role FROM member WHERE member_id = '0 OR 1=1'
   결과  : 0행 []
 ```
 

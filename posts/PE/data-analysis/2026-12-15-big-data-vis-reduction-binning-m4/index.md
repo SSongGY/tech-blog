@@ -79,6 +79,30 @@ M4 논문은 BI 도구가 결과 행 수를 따지지 않고 질의를 보낸다
 
 ```text
 [3] w = 200, h = 100 — 원본 화소 1,255개, 비지 않은 화소 열 195개
+>> SELECT min(t), avg(v) FROM series
+>> GROUP BY round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>> ORDER BY 1
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(t) AS t_min
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND t = t_min
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k, min(v) AS v_min, max(v) AS v_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AND (v = v_min OR v = v_max)
+>> ORDER BY t
+>> SELECT t, v FROM series JOIN (
+>>     SELECT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773)) AS k,
+>>            min(v) AS v_min, max(v) AS v_max, min(t) AS t_min, max(t) AS t_max
+>>     FROM series GROUP BY k
+>> ) AS qa
+>> ON k = round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))
+>>    AND (v = v_min OR v = v_max OR t = t_min OR t = t_max)
+>> ORDER BY t
+>> SELECT count(DISTINCT round(200 * (t - 0.440660208378773) / (104139.106864584 - 0.440660208378773))) FROM series
     방법          행 수   축소율    빠진 화소  더해진 화소  튀는 값 3개 중 보인 수
     PAA(avg)       195   512.8배        837            4    0
     첫 행 표본     195   512.8배        851           56    0

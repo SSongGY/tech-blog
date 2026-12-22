@@ -77,6 +77,17 @@ parent.department_id`로 잇는다. 표가 둘이 아니라 하나뿐이라는 �
 
 ```text
 2. 끝까지 내려가기 — 재귀 CTE 가 같은 표를 반복해서 다시 읽는다
+>> WITH RECURSIVE subtree(department_id, department_name, depth, path) AS (
+>>     SELECT department_id, department_name, 0, department_name
+>>       FROM department
+>>      WHERE parent_id IS NULL
+>>     UNION ALL
+>>     SELECT d.department_id, d.department_name, s.depth + 1,
+>>            s.path || ' > ' || d.department_name
+>>       FROM department AS d
+>>       JOIN subtree AS s ON d.parent_id = s.department_id
+>> )
+>> SELECT depth, path FROM subtree ORDER BY path
   depth=0  본사
   depth=1  본사 > 경영지원본부
   depth=2  본사 > 경영지원본부 > 인사팀
@@ -105,9 +116,26 @@ parent.department_id`로 잇는다. 표가 둘이 아니라 하나뿐이라는 �
 
 ```text
 5. 외래키는 순환을 막지 못한다
+>> SELECT department_id, parent_id FROM department WHERE department_id IN (2, 5) ORDER BY department_id
   (department_id, parent_id) = [(2, 5), (5, 2)]  <- 2 -> 5 -> 2 로 닫힌다
   외래키 제약은 통과한다. 가리키는 행이 실제로 있기 때문이다.
+>> WITH RECURSIVE walk(department_id, depth) AS (
+>>     SELECT department_id, 0 FROM department WHERE department_id = 2
+>>     UNION ALL
+>>     SELECT d.department_id, w.depth + 1
+>>       FROM department AS d JOIN walk AS w ON d.parent_id = w.department_id
+>> )
+>> SELECT department_id, depth FROM walk LIMIT 8
   같은 재귀 CTE 를 돌리면: [(2, 0), (5, 1), (10, 1), (2, 2), (11, 2), (5, 3), (10, 3), (2, 4)] ... (LIMIT 8 로 잘랐다)
+>> WITH RECURSIVE walk(department_id, depth, seen) AS (
+>>     SELECT department_id, 0, ',' || department_id || ','
+>>       FROM department WHERE department_id = 2
+>>     UNION ALL
+>>     SELECT d.department_id, w.depth + 1, w.seen || d.department_id || ','
+>>       FROM department AS d JOIN walk AS w ON d.parent_id = w.department_id
+>>      WHERE w.seen NOT LIKE '%,' || d.department_id || ',%'
+>> )
+>> SELECT department_id, depth FROM walk
   지나온 id 를 들고 다니며 거르면: [(2, 0), (5, 1), (10, 1), (11, 2)]
 ```
 

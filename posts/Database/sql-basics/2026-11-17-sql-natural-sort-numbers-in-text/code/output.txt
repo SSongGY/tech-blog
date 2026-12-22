@@ -138,17 +138,21 @@
 [8] 정렬 식과 인덱스
 >> CREATE INDEX idx_scan_file_name ON scan_file (file_name)
   plan> SELECT file_name FROM scan_file ORDER BY file_name
+>> EXPLAIN QUERY PLAN SELECT file_name FROM scan_file ORDER BY file_name
     QUERY PLAN
     `--SCAN scan_file USING COVERING INDEX idx_scan_file_name
   plan> SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
+>> EXPLAIN QUERY PLAN SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
     QUERY PLAN
     |--SCAN scan_file
     `--USE TEMP B-TREE FOR ORDER BY
 >> CREATE INDEX idx_scan_file_natural ON scan_file (rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER))
   plan> SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
+>> EXPLAIN QUERY PLAN SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '0123456789'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
     QUERY PLAN
     `--SCAN scan_file USING INDEX idx_scan_file_natural
   plan> SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '9876543210'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
+>> EXPLAIN QUERY PLAN SELECT file_name FROM scan_file ORDER BY rtrim(file_name, '9876543210'), CAST(substr(file_name, length(rtrim(file_name, '0123456789')) + 1) AS INTEGER)
     QUERY PLAN
     |--SCAN scan_file
     `--USE TEMP B-TREE FOR ORDER BY

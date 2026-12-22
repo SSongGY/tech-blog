@@ -148,6 +148,16 @@
 
 == 6) 실행계획 ==
   sql> SELECT c.name, o.order_total, p.paid_total FROM customer c LEFT JOIN (SELECT customer_id, SUM(amount) AS order_total FROM orders GROUP BY customer_id) o ON o.customer_id = c.customer_id LEFT JOIN (SELECT customer_id, SUM(paid) AS paid_total FROM payment GROUP BY customer_id) p ON p.customer_id = c.customer_id ORDER BY c.customer_id
+>> EXPLAIN QUERY PLAN
+>> SELECT c.name, o.order_total, p.paid_total
+>> FROM customer c
+>> LEFT JOIN (SELECT customer_id, SUM(amount) AS order_total
+>>            FROM orders GROUP BY customer_id) o
+>>        ON o.customer_id = c.customer_id
+>> LEFT JOIN (SELECT customer_id, SUM(paid) AS paid_total
+>>            FROM payment GROUP BY customer_id) p
+>>        ON p.customer_id = c.customer_id
+>> ORDER BY c.customer_id
   QUERY PLAN
   |--MATERIALIZE o
   |  |--SCAN orders
@@ -162,6 +172,14 @@
   `--SEARCH p USING AUTOMATIC COVERING INDEX (customer_id=?) LEFT-JOIN
 
   sql> SELECT c.name, (SELECT SUM(amount) FROM orders o WHERE o.customer_id = c.customer_id) AS order_total, (SELECT SUM(paid) FROM payment p WHERE p.customer_id = c.customer_id) AS paid_total FROM customer c ORDER BY c.customer_id
+>> EXPLAIN QUERY PLAN
+>> SELECT c.name,
+>>        (SELECT SUM(amount) FROM orders  o WHERE o.customer_id = c.customer_id)
+>>            AS order_total,
+>>        (SELECT SUM(paid)   FROM payment p WHERE p.customer_id = c.customer_id)
+>>            AS paid_total
+>> FROM customer c
+>> ORDER BY c.customer_id
   QUERY PLAN
   |--SCAN c
   |--CORRELATED SCALAR SUBQUERY 1

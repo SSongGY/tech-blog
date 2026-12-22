@@ -134,6 +134,7 @@
 [7-1 인덱스 없음]
   SQL  : SELECT team, COUNT(*) FROM employee GROUP BY team
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT team, COUNT(*) FROM employee GROUP BY team
   |--SCAN employee
   `--USE TEMP B-TREE FOR GROUP BY
 
@@ -141,9 +142,11 @@
 [7-2 ix_employee_team 생성 후]
   SQL  : SELECT team, COUNT(*) FROM employee GROUP BY team
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT team, COUNT(*) FROM employee GROUP BY team
   `--SCAN employee USING COVERING INDEX ix_employee_team
 
 [7-3 인덱스에 없는 컬럼을 집계하면]
   SQL  : SELECT team, COUNT(bonus) FROM employee GROUP BY team
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT team, COUNT(bonus) FROM employee GROUP BY team
   `--SCAN employee USING INDEX ix_employee_team

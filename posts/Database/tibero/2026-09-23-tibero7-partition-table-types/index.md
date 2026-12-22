@@ -179,6 +179,10 @@ Predicate Information
 넣은 뒤의 파티션 목록이다.
 
 ```text
+SQL> SELECT partition_no, partition_name, bound
+   2   FROM user_tab_partitions
+   3  WHERE table_name = 'SALE_INTERVAL'
+   4  ORDER BY partition_no;
 PARTITION_NO PARTITION_NAME   BOUND
 ------------ ---------------- ----------------------------------------
            1 P202609          TO_DATE('2026/10/01 00:00:00', 'SYYYY/MM
@@ -200,6 +204,12 @@ PARTITION_NO PARTITION_NAME   BOUND
 `DEFAULT` 파티션을 더한 뒤의 배치다.
 
 ```text
+SQL> SELECT 'P_CAPITAL' AS part, store_id, region FROM store_list PARTITION (p_capital)
+   2 UNION ALL
+   3 SELECT 'P_SOUTH', store_id, region FROM store_list PARTITION (p_south)
+   4 UNION ALL
+   5 SELECT 'P_ETC', store_id, region FROM store_list PARTITION (p_etc)
+   6 ORDER BY 2;
 PART        STORE_ID REGION
 --------- ---------- ----------
 P_CAPITAL          1 SEOUL
@@ -211,6 +221,14 @@ P_ETC              4
 NULL도 `DEFAULT`로 갔다. 키 컬럼을 두 개 주자 바로 거부됐다.
 
 ```text
+SQL> CREATE TABLE store_list2 (
+   2   store_id NUMBER NOT NULL,
+   3   region   VARCHAR(10),
+   4   channel  VARCHAR(10)
+   5 )
+   6 PARTITION BY LIST (region, channel) (
+   7   PARTITION p1 VALUES (('SEOUL', 'WEB'))
+   8 );
 TBR-7230: List partitioning allows only a single partitioning key column.
 ```
 

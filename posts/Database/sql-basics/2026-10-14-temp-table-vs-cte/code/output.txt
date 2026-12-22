@@ -62,6 +62,9 @@
 [CTE 를 한 번만 참조]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> WITH region_total AS (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT region, total FROM region_total ORDER BY region
   |--CO-ROUTINE region_total
   |--SCAN sale
   |--USE TEMP B-TREE FOR GROUP BY
@@ -75,6 +78,11 @@
 [CTE 를 두 번 참조 (힌트 없음)]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> WITH region_total AS (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM region_total a JOIN region_total b ON b.region = '서울'
+>>  ORDER BY a.region
   |--MATERIALIZE region_total
   |--SCAN sale
   |--USE TEMP B-TREE FOR GROUP BY
@@ -89,6 +97,11 @@
 [CTE 를 두 번 참조 (NOT MATERIALIZED)]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> WITH region_total AS NOT MATERIALIZED (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM region_total a JOIN region_total b ON b.region = '서울'
+>>  ORDER BY a.region
   |--MATERIALIZE region_total
   |--SCAN sale
   |--USE TEMP B-TREE FOR GROUP BY
@@ -103,6 +116,11 @@
 [CTE 를 두 번 참조 (MATERIALIZED)]
   tally() 호출 240회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> WITH region_total AS MATERIALIZED (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region)
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM region_total a JOIN region_total b ON b.region = '서울'
+>>  ORDER BY a.region
   |--MATERIALIZE region_total
   |--SCAN sale
   |--USE TEMP B-TREE FOR GROUP BY
@@ -117,6 +135,11 @@
 [같은 서브쿼리를 두 번 적음]
   tally() 호출 300회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) a
+>>   JOIN (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) b ON b.region = '서울'
+>>  ORDER BY a.region
   |--CO-ROUTINE a
   |--SCAN sale
   |--USE TEMP B-TREE FOR GROUP BY
@@ -133,6 +156,11 @@
 [같은 서브쿼리를 두 번 적음 (상수 조건 없음)]
   tally() 호출 480회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) a
+>>   JOIN (SELECT region, SUM(tally(amount)) AS total FROM sale GROUP BY region) b ON b.region = a.region
+>>  ORDER BY a.region
   |--CO-ROUTINE a
   |--SCAN sale
   |--USE TEMP B-TREE FOR GROUP BY
@@ -149,6 +177,10 @@
 [집계 없는 CTE 를 두 번 참조 (힌트 없음)]
   tally() 호출 131회 · 결과 1행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> WITH big AS (SELECT sale_id, region, tally(amount) AS amount FROM sale WHERE amount > 1400)
+>> SELECT (SELECT COUNT(*) FROM big) AS 건수,
+>>        (SELECT MAX(amount) FROM big) AS 최대액
   |--SCAN CONSTANT ROW
   |--SCALAR SUBQUERY 2
   |--SCAN sale
@@ -161,6 +193,10 @@
 [집계 없는 CTE 를 두 번 참조 (NOT MATERIALIZED)]
   tally() 호출 131회 · 결과 1행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> WITH big AS NOT MATERIALIZED (SELECT sale_id, region, tally(amount) AS amount FROM sale WHERE amount > 1400)
+>> SELECT (SELECT COUNT(*) FROM big) AS 건수,
+>>        (SELECT MAX(amount) FROM big) AS 최대액
   |--SCAN CONSTANT ROW
   |--SCALAR SUBQUERY 2
   |--SCAN sale
@@ -176,6 +212,10 @@
 [TEMP TABLE 을 두 번 참조]
   tally() 호출 0회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN
+>> SELECT a.region, a.total AS 지역합, b.total AS 서울합
+>>   FROM region_total a JOIN region_total b ON b.region = '서울'
+>>  ORDER BY a.region
   |--SCAN a
   |--SEARCH b USING AUTOMATIC PARTIAL COVERING INDEX (region=?)
   |--USE TEMP B-TREE FOR ORDER BY
@@ -184,6 +224,7 @@
 [TEMP TABLE 을 다음 질의에서 또 참조]
   tally() 호출 0회 · 결과 4행
   QUERY PLAN
+>> EXPLAIN QUERY PLAN SELECT region, total FROM region_total ORDER BY total DESC
   |--SCAN region_total
   |--USE TEMP B-TREE FOR ORDER BY
 >> DROP TABLE region_total

@@ -80,6 +80,7 @@ INSERT는 행을 넣기 전에 PRIMARY KEY와 UNIQUE 제약을 검사한다. 겹
         -> 바뀐 행 0
   성공  INSERT INTO stock (sku, name, qty, updated_at) VALUES ('A-100', '볼펜', 3, '2026-10-05') ON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty, updated_at = excluded.updated_at
         -> 바뀐 행 1
+  SELECT rowid, sku, qty, memo, updated_at FROM stock ORDER BY sku
   (1, 'A-100', 13, '창고 2층', '2026-10-05')
 ```
 
@@ -95,6 +96,7 @@ INSERT는 행을 넣기 전에 PRIMARY KEY와 UNIQUE 제약을 검사한다. 겹
 ```text
   성공  INSERT OR REPLACE INTO stock (sku, name, qty, updated_at) VALUES ('A-100', '볼펜', 20, '2026-10-07')
         -> 바뀐 행 1
+  SELECT rowid, sku, qty, memo, updated_at FROM stock ORDER BY sku
   (4, 'A-100', 20, None, '2026-10-07')
 ```
 
@@ -120,6 +122,7 @@ id 충돌은 0행으로 넘어갔다. 대상을 생략한 `ON CONFLICT DO UPDATE
 ### INSERT ... SELECT에는 WHERE true
 
 ```text
+>> INSERT INTO incoming VALUES ('B-200', '공책', 4), ('E-500', '풀', 2)
   에러  INSERT INTO stock (sku, name, qty, updated_at) SELECT sku, name, qty, '2026-10-07' FROM incoming ON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty
         -> OperationalError: near "DO": syntax error
   성공  INSERT INTO stock (sku, name, qty, updated_at) SELECT sku, name, qty, '2026-10-07' FROM incoming WHERE true ON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty

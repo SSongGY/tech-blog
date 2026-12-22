@@ -183,6 +183,15 @@ SELECT w.region,
     서울 |       3 |     90
     서울 |       4 |    200
 
+>> EXPLAIN QUERY PLAN
+>> SELECT region, 1 AS quarter, q1 AS amount FROM sale_wide WHERE q1 IS NOT NULL
+>> UNION ALL
+>> SELECT region, 2, q2 FROM sale_wide WHERE q2 IS NOT NULL
+>> UNION ALL
+>> SELECT region, 3, q3 FROM sale_wide WHERE q3 IS NOT NULL
+>> UNION ALL
+>> SELECT region, 4, q4 FROM sale_wide WHERE q4 IS NOT NULL
+>> ORDER BY region, quarter
 ----------------------------------------------------------------
 7-1. UNION ALL 언피벗의 실행계획
 ----------------------------------------------------------------
@@ -217,6 +226,17 @@ QUERY PLAN
             |--SCAN sale_wide
             `--USE TEMP B-TREE FOR ORDER BY
 
+>> EXPLAIN QUERY PLAN
+>> WITH quarter_no(quarter) AS (VALUES (1), (2), (3), (4))
+>> SELECT w.region,
+>>        q.quarter,
+>>        CASE q.quarter WHEN 1 THEN w.q1 WHEN 2 THEN w.q2
+>>                       WHEN 3 THEN w.q3 ELSE w.q4 END AS amount
+>>   FROM sale_wide AS w
+>>   CROSS JOIN quarter_no AS q
+>>  WHERE CASE q.quarter WHEN 1 THEN w.q1 WHEN 2 THEN w.q2
+>>                       WHEN 3 THEN w.q3 ELSE w.q4 END IS NOT NULL
+>>  ORDER BY w.region, q.quarter
 ----------------------------------------------------------------
 7-2. 교차 조인 언피벗의 실행계획
 ----------------------------------------------------------------

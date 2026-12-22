@@ -88,14 +88,23 @@ sqllogictest(여러 DB의 SQL 실행 결과를 견주는 시험 도구) 문서�
 
 ```text
 -- 1. 신청도 하고 출석도 한 사람 — INTERSECT
+   SELECT employee_id, name FROM signup
+   INTERSECT
+   SELECT employee_id, name FROM attendance
    => employee_id | name
       101 | 김하늘
       103 | 박서준
 -- 2. 신청만 하고 안 온 사람 — EXCEPT
+   SELECT employee_id, name FROM signup
+   EXCEPT
+   SELECT employee_id, name FROM attendance
    => employee_id | name
       102 | 이도윤
       104 | 최지아
 -- 3. 신청 없이 온 사람 — 순서를 뒤집은 EXCEPT
+   SELECT employee_id, name FROM attendance
+   EXCEPT
+   SELECT employee_id, name FROM signup
    => employee_id | name
       105 | 정민재
 ```
@@ -108,11 +117,20 @@ SQLite 3.49.1은 중복을 살리는 `INTERSECT ALL`을 받지 않는다(5번, `
 
 ```text
 -- 6. NULL 이 든 행 — INTERSECT 는 NULL 끼리 같다고 본다
+   SELECT employee_id, name, email FROM signup
+   INTERSECT
+   SELECT employee_id, name, email FROM attendance
    => employee_id | name | email
       101 | 김하늘 | sky@example.com
       103 | 박서준 | None
    (2행)
 -- 7. 같은 일을 JOIN 으로 — email 까지 = 로 비교하면
+   SELECT DISTINCT s.employee_id, s.name, s.email
+   FROM signup AS s
+   JOIN attendance AS a
+     ON a.employee_id = s.employee_id
+    AND a.name = s.name
+    AND a.email = s.email
    => employee_id | name | email
       101 | 김하늘 | sky@example.com
    (1행)
@@ -126,13 +144,23 @@ doyun과 jia 두 주소가 나온다(9번). `NOT IN`이 NULL 때문에 비는 �
 
 ```text
 -- 12. 타입이 다른 컬럼 — INTEGER 101 과 TEXT '101'
+   SELECT employee_id, name FROM signup
+   INTERSECT
+   SELECT employee_id, name FROM attendance_sheet
    => employee_id | name
    (0행)
 -- 13. 같은 비교를 JOIN = 로 하면
+   SELECT DISTINCT s.employee_id, s.name
+   FROM signup AS s
+   JOIN attendance_sheet AS t
+     ON t.employee_id = s.employee_id AND t.name = s.name
    => employee_id | name
       101 | 김하늘
    (1행)
 -- 14. CAST 로 타입을 맞춘 INTERSECT
+   SELECT employee_id, name FROM signup
+   INTERSECT
+   SELECT CAST(employee_id AS INTEGER), name FROM attendance_sheet
    => employee_id | name
       101 | 김하늘
    (1행)
@@ -146,11 +174,23 @@ doyun과 jia 두 주소가 나온다(9번). `NOT IN`이 NULL 때문에 비는 �
 
 ```text
 -- 15. 섞어 쓰면 — signup EXCEPT attendance INTERSECT attendance_sheet
+   SELECT employee_id FROM signup
+   EXCEPT
+   SELECT employee_id FROM attendance
+   INTERSECT
+   SELECT CAST(employee_id AS INTEGER) FROM attendance_sheet
    => employee_id
    (0행)
 -- 16. 괄호로 오른쪽을 먼저 묶으려 하면
+   SELECT employee_id FROM signup
    에러: near "(": syntax error
 -- 17. 하위 질의로 오른쪽을 먼저 계산한다
+   SELECT employee_id FROM signup
+   EXCEPT
+   SELECT employee_id FROM (
+       SELECT employee_id FROM attendance
+       INTERSECT
+       SELECT CAST(employee_id AS INTEGER) FROM attendance_sheet)
    => employee_id
       102
       103

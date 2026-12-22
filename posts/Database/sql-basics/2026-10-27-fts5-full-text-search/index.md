@@ -101,10 +101,17 @@ FTS5 모듈 내부에서 어떻게 찾는지를 SQLite가 알지 못하므로 �
 [`code/output.txt`](code/output.txt) 다. 5만 행에서 잰 결과는 이렇다.
 
 ```text
+>> INSERT INTO doc VALUES (2, '복구 작업 1 번 기록 완료')
+>> INSERT INTO doc_fts(doc_fts) VALUES ('rebuild')
+>> SELECT COUNT(*) FROM doc WHERE body LIKE '%트랜잭션%'
+>> -- 위 문장을 5번 수행
   LIKE '%트랜잭션%'       6250건    3.06 ms
+>> SELECT COUNT(*) FROM doc_fts WHERE doc_fts MATCH '트랜잭션'
+>> -- 위 문장을 5번 수행
   MATCH '트랜잭션'        6250건    0.14 ms
 
   색인 구축(rebuild)  61 ms
+>> SELECT COUNT(*) FROM doc_fts_data
   색인이 차지한 행 수  doc_fts_data 267행
   LIKE / MATCH 비율    22배
 ```
@@ -121,11 +128,27 @@ FTS5 모듈 내부에서 어떻게 찾는지를 SQLite가 알지 못하므로 �
 같은 다섯 행을 세 가지로 찾아본 결과다.
 
 ```text
+>> SELECT term FROM note_vocab ORDER BY term
     질의       MATCH 낱말     MATCH 낱말*    LIKE %낱말%
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '백업' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '백업' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '백업' || '%' ORDER BY id
     백업       [5]          [1, 5]       [1, 5]
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '로그' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '로그' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '로그' || '%' ORDER BY id
     로그       []           [2]          [2]
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '작업' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '작업' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '작업' || '%' ORDER BY id
     작업       []           [5]          [5]
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '지연' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '지연' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '지연' || '%' ORDER BY id
     지연       []           [3]          [3]
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '디스크' ORDER BY rowid
+>> SELECT rowid FROM note_fts WHERE note_fts MATCH 'body : ' || '디스크' || '*' ORDER BY rowid
+>> SELECT id FROM note WHERE body LIKE '%' || '디스크' || '%' ORDER BY id
     디스크      [1, 2]       [1, 2]       [1, 2]
 ```
 
@@ -141,12 +164,15 @@ FTS5 모듈 내부에서 어떻게 찾는지를 SQLite가 알지 못하므로 �
 
 ```text
   highlight(note_fts, 1, '[', ']')
+>> SELECT highlight(note_fts, 1, '[', ']') FROM note_fts WHERE note_fts MATCH '디스크'
     야간 백업이 [디스크] 공간 부족으로 중단되었다
 
   snippet(note_fts, 1, '<', '>', '…', 4)
+>> SELECT snippet(note_fts, 1, '<', '>', '…', 4) FROM note_fts WHERE note_fts MATCH '디스크'
     야간 백업이 <디스크> 공간…
 
   bm25 로 매긴 순서 (값이 작을수록 위)
+>> SELECT rowid, bm25(note_fts), title FROM note_fts WHERE note_fts MATCH '백업*' ORDER BY bm25(note_fts)
     rowid=1  bm25=-0.4486  백업 실패
 ```
 

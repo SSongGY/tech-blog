@@ -73,7 +73,13 @@ HTTP 표준은 PUT·DELETE와 안전한 메서드(GET 등)를 멱등 메서드�
 
 ```text
   naive           첫 요청 (201, {'charge_id': 'ch_1'})  재시도 (201, {'charge_id': 'ch_2'})  → 승인 2건
+>> SELECT response FROM idempotency_key WHERE idem_key = 'key-A'
+>> INSERT OR REPLACE INTO idempotency_key VALUES ('key-A', NULL, 'done', 0, '{"charge_id": "ch_1"}')
   check_then_act  첫 요청 (201, {'charge_id': 'ch_1'})  재시도 (201, {'charge_id': 'ch_1'})  → 승인 1건
+>> INSERT INTO idempotency_key VALUES ('key-A', 'c9ede300a2d00123', 'processing', 0, NULL)
+>> UPDATE idempotency_key SET status = 'done', response = '{"charge_id": "ch_1"}' WHERE idem_key = 'key-A'
+>> INSERT INTO idempotency_key VALUES ('key-A', 'c9ede300a2d00123', 'processing', 5, NULL)
+>> SELECT fingerprint, status, started_at, response FROM idempotency_key WHERE idem_key = 'key-A'
   claim_first     첫 요청 (201, {'charge_id': 'ch_1'})  재시도 (201, {'charge_id': 'ch_1'})  → 승인 1건
 ```
 
@@ -92,7 +98,11 @@ HTTP 표준은 PUT·DELETE와 안전한 메서드(GET 등)를 멱등 메서드�
 ### C. 첫 요청이 결제사 응답을 기다리는 동안 같은 키 요청이 또 온다
 
 ```text
+>> SELECT response FROM idempotency_key WHERE idem_key = 'key-C'
+>> -- 위 문장을 2번 수행
   check_then_act  첫 요청 (201, {'charge_id': 'ch_2'})  두 번째 요청 (201, {'charge_id': 'ch_1'})  → 승인 2건
+>> SELECT fingerprint, status, started_at, response FROM idempotency_key WHERE idem_key = 'key-C'
+>> UPDATE idempotency_key SET status = 'done', response = '{"charge_id": "ch_1"}' WHERE idem_key = 'key-C'
   claim_first     첫 요청 (201, {'charge_id': 'ch_1'})  두 번째 요청 (409, {'error': '같은 키의 요청이 아직 처리 중이다'})  → 승인 1건
 ```
 

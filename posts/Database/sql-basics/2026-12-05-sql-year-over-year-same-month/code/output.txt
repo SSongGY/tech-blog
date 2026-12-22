@@ -187,11 +187,19 @@
     범위 합계          : 올해 75, 전년 63
 
 [6-1] 실행계획 — 전년 쪽 키를 그대로 두고 올해 쪽에 date()
+>> EXPLAIN QUERY PLAN
+>> SELECT c.sale_month, p.amount
+>> FROM month_total AS c
+>> LEFT JOIN month_total AS p ON p.sale_month = date(c.sale_month, '-1 year')
     QUERY PLAN
     |--SCAN c USING COVERING INDEX sqlite_autoindex_month_total_1
     `--SEARCH p USING INDEX sqlite_autoindex_month_total_1 (sale_month=?) LEFT-JOIN
 
 [6-2] 실행계획 — 전년 쪽 컬럼에 date() 를 씌우면
+>> EXPLAIN QUERY PLAN
+>> SELECT c.sale_month, p.amount
+>> FROM month_total AS c
+>> LEFT JOIN month_total AS p ON date(p.sale_month, '+1 year') = c.sale_month
     QUERY PLAN
     |--SCAN c USING COVERING INDEX sqlite_autoindex_month_total_1
     `--SCAN p LEFT-JOIN

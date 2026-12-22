@@ -110,12 +110,14 @@ topic_id: bas-012
 
 ```text
 [2-A IN]
+  SELECT c.id, c.name FROM customer AS c WHERE c.id IN (SELECT p.customer_id FROM purchase AS p) ORDER BY c.id
   (1, '한지우')
   (2, '오민재')
   (3, '윤서아')
   -> 3행
 
 [2-C INNER JOIN]
+  SELECT c.id, c.name FROM customer AS c INNER JOIN purchase AS p ON p.customer_id = c.id ORDER BY c.id
   (1, '한지우')
   (1, '한지우')
   (2, '오민재')
@@ -133,9 +135,11 @@ SQL 줄은 뺐다. 2-B `EXISTS`는 2-A와 같은 3행이었다.
 
 ```text
 [3-A NOT IN]
+  SELECT c.id, c.name FROM customer AS c WHERE c.id NOT IN (SELECT p.customer_id FROM purchase AS p) ORDER BY c.id
   -> 0행
 
 [3-B NOT EXISTS]
+  SELECT c.id, c.name FROM customer AS c WHERE NOT EXISTS (SELECT 1 FROM purchase AS p WHERE p.customer_id = c.id) ORDER BY c.id
   (4, '장하준')
   (5, '임채원')
   -> 2행

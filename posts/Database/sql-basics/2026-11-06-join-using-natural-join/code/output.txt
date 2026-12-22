@@ -148,9 +148,11 @@
 ### 4. 실행계획 (EXPLAIN QUERY PLAN 의 detail 원문)
 
 -- ON
+>> EXPLAIN QUERY PLAN SELECT * FROM emp JOIN dept ON emp.dept_id = dept.dept_id
     SCAN emp
     SEARCH dept USING INTEGER PRIMARY KEY (rowid=?)
 
 -- USING
+>> EXPLAIN QUERY PLAN SELECT * FROM emp JOIN dept USING (dept_id)
     SCAN emp
     SEARCH dept USING INTEGER PRIMARY KEY (rowid=?)

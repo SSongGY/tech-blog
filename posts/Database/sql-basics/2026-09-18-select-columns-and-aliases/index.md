@@ -88,9 +88,14 @@ SELECT 목록을 계산한다. `WHERE` 를 볼 시점에는 별칭이 아직 존
 ```text
 ### 2. 별칭을 쓸 수 있는 자리
   ORDER BY에서 별칭 사용:
+>> SELECT title AS book_title, price / 1000 AS price_in_thousand FROM book WHERE genre = 'poetry' ORDER BY price_in_thousand DESC LIMIT 3
     ('book-000460', 89)
   WHERE에서 별칭 사용:
+>> SELECT COUNT(*) FROM (SELECT price / 1000 AS kw FROM book WHERE kw > 80)
+>> SELECT COUNT(*) FROM book WHERE price / 1000 > 80
     에러 없이 실행됐다. 별칭 21,189행 / 식 직접 21,189행 → 같은가: True
+>> SELECT COUNT(*) FROM (SELECT price / 1000 AS price FROM book WHERE price > 80)
+>> SELECT COUNT(*) FROM book WHERE price > 80
   별칭이 컬럼명을 가릴 때 (AS price, WHERE price > 80):
     별칭을 가진 질의 200,000행 / 원본 컬럼 기준 200,000행
 ```
@@ -106,7 +111,10 @@ SELECT 목록을 계산한다. `WHERE` 를 볼 시점에는 별칭이 아직 존
 `SELECT *` 의 또 다른 문제는 스키마(schema, 테이블에 어떤 컬럼이 있는지 정해 둔 구조)가 바뀔 때다.
 
 ```text
+>> SELECT * FROM book WHERE book_id = 1
 추가 전: 6컬럼 [... 'summary', 'price']   마지막 값 = 85982
+>> ALTER TABLE book ADD COLUMN stock_count INTEGER DEFAULT 0
+>> SELECT * FROM book WHERE book_id = 1
 추가 후: 7컬럼 [... 'price', 'stock_count'] 마지막 값 = 0
 ```
 

@@ -150,21 +150,25 @@
 >> ANALYZE
 [4] LIKE — 기본 설정, path 의 UNIQUE 색인(BINARY)만 있을 때
     SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
+>> EXPLAIN QUERY PLAN SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
     QUERY PLAN
     `--SCAN big_category USING COVERING INDEX sqlite_autoindex_big_category_1
 
 [4-1] GLOB — 같은 BINARY 색인
     SELECT category_id FROM big_category WHERE path GLOB '/1/2/*'
+>> EXPLAIN QUERY PLAN SELECT category_id FROM big_category WHERE path GLOB '/1/2/*'
     QUERY PLAN
     `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
 
 [4-2] 범위 조건 — '/' 다음 글자 '0' 을 상한으로
     SELECT category_id FROM big_category WHERE path >= '/1/2/' AND path < '/1/20'
+>> EXPLAIN QUERY PLAN SELECT category_id FROM big_category WHERE path >= '/1/2/' AND path < '/1/20'
     QUERY PLAN
     `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
 
 [4-3] PRAGMA case_sensitive_like = ON 뒤의 LIKE
     SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
+>> EXPLAIN QUERY PLAN SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
     QUERY PLAN
     `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
 
@@ -172,16 +176,20 @@
 >> CREATE INDEX idx_big_path_nocase ON big_category(path COLLATE NOCASE)
 [4-4] path COLLATE NOCASE 색인을 더 만든 뒤의 LIKE
     SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
+>> EXPLAIN QUERY PLAN SELECT category_id FROM big_category WHERE path LIKE '/1/2/%'
     QUERY PLAN
     `--SEARCH big_category USING COVERING INDEX idx_big_path_nocase (path>? AND path<?)
 
 [4-5] 같은 상태에서 LIKE + 바인딩 변수
     SELECT category_id FROM big_category WHERE path LIKE ?
+>> EXPLAIN QUERY PLAN SELECT category_id FROM big_category WHERE path LIKE ?
+>> -- 바인딩: ('/1/2/%',)
     QUERY PLAN
     `--SEARCH big_category USING COVERING INDEX idx_big_path_nocase (path>? AND path<?)
 
 [4-6] 같은 상태에서 GLOB
     SELECT category_id FROM big_category WHERE path GLOB '/1/2/*'
+>> EXPLAIN QUERY PLAN SELECT category_id FROM big_category WHERE path GLOB '/1/2/*'
     QUERY PLAN
     `--SEARCH big_category USING COVERING INDEX sqlite_autoindex_big_category_1 (path>? AND path<?)
 
@@ -193,6 +201,14 @@
             JOIN sub s ON b.parent_id = s.category_id
         )
         SELECT category_id FROM sub
+>> EXPLAIN QUERY PLAN
+>> WITH RECURSIVE sub(category_id) AS (
+>>     SELECT 2
+>>     UNION ALL
+>>     SELECT b.category_id FROM big_category b
+>>     JOIN sub s ON b.parent_id = s.category_id
+>> )
+>> SELECT category_id FROM sub
     QUERY PLAN
     |--CO-ROUTINE sub
     |  |--SETUP

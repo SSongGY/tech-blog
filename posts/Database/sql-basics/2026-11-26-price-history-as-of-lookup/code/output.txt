@@ -233,11 +233,31 @@
 
 [7] 실행계획
   -- A 상관 부질의
+>> EXPLAIN QUERY PLAN
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty,
+>>        (SELECT p.price FROM price_history p
+>>         WHERE p.product_id = o.product_id
+>>           AND p.valid_from <= o.order_date
+>>         ORDER BY p.valid_from DESC LIMIT 1) AS price
+>> FROM orders o ORDER BY o.order_id
     QUERY PLAN
     |--SCAN o
     `--CORRELATED SCALAR SUBQUERY 1
        `--SEARCH p USING PRIMARY KEY (product_id=? AND valid_from<?)
   -- B 구간 조인
+>> EXPLAIN QUERY PLAN
+>> WITH price_range AS (
+>>     SELECT product_id, valid_from, price,
+>>            LEAD(valid_from) OVER (PARTITION BY product_id
+>>                                   ORDER BY valid_from) AS valid_to
+>>     FROM price_history)
+>> SELECT o.order_id, o.product_id, o.order_date, o.qty, r.price
+>> FROM orders o
+>> JOIN price_range r
+>>   ON r.product_id = o.product_id
+>>  AND o.order_date >= r.valid_from
+>>  AND (r.valid_to IS NULL OR o.order_date < r.valid_to)
+>> ORDER BY o.order_id
     QUERY PLAN
     |--CO-ROUTINE price_range
     |  |--CO-ROUTINE (subquery-3)
@@ -246,6 +266,16 @@
     |--SCAN o
     `--SEARCH r USING AUTOMATIC COVERING INDEX (product_id=?)
   -- C ROW_NUMBER
+>> EXPLAIN QUERY PLAN
+>> SELECT order_id, product_id, order_date, qty, price
+>> FROM (SELECT o.order_id, o.product_id, o.order_date, o.qty, p.price,
+>>              ROW_NUMBER() OVER (PARTITION BY o.order_id
+>>                                 ORDER BY p.valid_from DESC) AS rn
+>>       FROM orders o
+>>       JOIN price_history p
+>>         ON p.product_id = o.product_id
+>>        AND p.valid_from <= o.order_date)
+>> WHERE rn = 1 ORDER BY order_id
     QUERY PLAN
     |--CO-ROUTINE (subquery-1)
     |  |--CO-ROUTINE (subquery-3)

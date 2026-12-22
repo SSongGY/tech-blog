@@ -70,12 +70,23 @@ X의 평균을 돌려준다고 적는다. 즉 분모는 행 수가 아니라 **N
 
 ```text
 [1] 지점별 평균과 건수
+>> SELECT store, COUNT(*) AS rows_all, COUNT(amount) AS paid,
+>>        SUM(amount) AS total, AVG(amount) AS avg_amount
+>> FROM shop_order GROUP BY store ORDER BY store
     ('store', 'rows_all', 'paid', 'total', 'avg_amount')
     ('강남점', 2, 2, 120000, 60000.0)
     ('마포점', 8, 7, 70000, 10000.0)
     ('수원점', 4, 4, 80000, 20000.0)
 
 [2] 전체 평균 세 가지
+>> WITH per_store AS (
+>>     SELECT store, AVG(amount) AS avg_amount, COUNT(amount) AS paid
+>>     FROM shop_order GROUP BY store
+>> )
+>> SELECT (SELECT AVG(amount) FROM shop_order) AS avg_of_rows,
+>>        AVG(avg_amount)                      AS avg_of_avgs,
+>>        SUM(avg_amount * paid) / SUM(paid)   AS weighted_avg
+>> FROM per_store
     ('avg_of_rows', 'avg_of_avgs', 'weighted_avg')
     (20769.23076923077, 30000.0, 20769.23076923077)
 ```
@@ -87,6 +98,14 @@ X의 평균을 돌려준다고 적는다. 즉 분모는 행 수가 아니라 **N
 
 ```text
 [2-1] 가중치를 COUNT(*) 로 잡으면 — 취소 주문이 무게에 들어간다
+>> WITH per_store AS (
+>>     SELECT store, AVG(amount) AS avg_amount,
+>>            COUNT(*) AS rows_all, COUNT(amount) AS paid
+>>     FROM shop_order GROUP BY store
+>> )
+>> SELECT SUM(avg_amount * rows_all) / SUM(rows_all) AS weight_rows_all,
+>>        SUM(avg_amount * paid) / SUM(paid)         AS weight_paid
+>> FROM per_store
     ('weight_rows_all', 'weight_paid')
     (20000.0, 20769.23076923077)
 ```
@@ -96,10 +115,20 @@ X의 평균을 돌려준다고 적는다. 즉 분모는 행 수가 아니라 **N
 
 ```text
 [3] NULL 을 어떻게 보느냐에 따라 갈리는 평균
+>> SELECT AVG(amount)              AS avg_skip_null,
+>>        SUM(amount) * 1.0 / COUNT(*) AS sum_over_all_rows,
+>>        AVG(COALESCE(amount, 0)) AS avg_null_as_zero
+>> FROM shop_order
     ('avg_skip_null', 'sum_over_all_rows', 'avg_null_as_zero')
     (20769.23076923077, 19285.714285714286, 19285.714285714286)
 
 [4] 정수 나눗셈과 AVG 의 반환 타입
+>> SELECT SUM(amount) / COUNT(amount)         AS int_div,
+>>        typeof(SUM(amount) / COUNT(amount)) AS int_div_type,
+>>        AVG(amount)                         AS avg_amount,
+>>        typeof(AVG(amount))                 AS avg_type,
+>>        AVG(amount) FILTER (WHERE store = '없는점') AS avg_empty
+>> FROM shop_order
     ('int_div', 'int_div_type', 'avg_amount', 'avg_type', 'avg_empty')
     (20769, 'integer', 20769.23076923077, 'real', None)
 ```
@@ -112,10 +141,14 @@ X의 평균을 돌려준다고 적는다. 즉 분모는 행 수가 아니라 **N
 
 ```text
 [5-1] 평균만 남긴 요약표에서 다시 묶기
+>> SELECT AVG(avg_amount) AS rebuilt FROM store_summary_avg_only
     ('rebuilt',)
     (30000.0,)
 
 [5-2] 합계와 건수를 남긴 요약표에서 다시 묶기
+>> SELECT SUM(total) AS total, SUM(paid) AS paid,
+>>        SUM(total) * 1.0 / SUM(paid) AS rebuilt
+>> FROM store_summary
     ('total', 'paid', 'rebuilt')
     (270000, 13, 20769.23076923077)
 ```

@@ -89,12 +89,18 @@ SQLite 문서가 한 줄로 못 박는 부분이 여기다.
 실제로 행 수와 묶음 수를 바꿔 가며 세어 보면 식 그대로 나온다.
 
 ```text
+>> INSERT INTO g VALUES (1)
+>> SELECT b, COUNT(*) FROM (  SELECT NTILE(4) OVER (ORDER BY n) AS b FROM g) GROUP BY b ORDER BY b
   13행 / NTILE(4)  q=3 r=1  ->  [(1, 4), (2, 3), (3, 3), (4, 3)]
   12행 / NTILE(4)  q=3 r=0  ->  [(1, 3), (2, 3), (3, 3), (4, 3)]
   10행 / NTILE(4)  q=2 r=2  ->  [(1, 3), (2, 3), (3, 2), (4, 2)]
+>> SELECT b, COUNT(*) FROM (  SELECT NTILE(3) OVER (ORDER BY n) AS b FROM g) GROUP BY b ORDER BY b
    7행 / NTILE(3)  q=2 r=1  ->  [(1, 3), (2, 2), (3, 2)]
+>> SELECT b, COUNT(*) FROM (  SELECT NTILE(2) OVER (ORDER BY n) AS b FROM g) GROUP BY b ORDER BY b
    9행 / NTILE(2)  q=4 r=1  ->  [(1, 5), (2, 4)]
+>> SELECT b, COUNT(*) FROM (  SELECT NTILE(5) OVER (ORDER BY n) AS b FROM g) GROUP BY b ORDER BY b
    3행 / NTILE(5)  q=0 r=3  ->  [(1, 1), (2, 1), (3, 1)]
+>> SELECT b, COUNT(*) FROM (  SELECT NTILE(1) OVER (ORDER BY n) AS b FROM g) GROUP BY b ORDER BY b
    5행 / NTILE(1)  q=5 r=0  ->  [(1, 5)]
 ```
 
@@ -156,6 +162,11 @@ ORDER BY amount DESC
 세어 보면 경계가 어디서 갈렸는지도 같이 보인다.
 
 ```text
+SELECT quartile, COUNT(*) AS rows_in_bucket,
+       MAX(amount) AS top, MIN(amount) AS bottom
+FROM (SELECT amount, NTILE(4) OVER (ORDER BY amount DESC) AS quartile FROM sales)
+GROUP BY quartile
+ORDER BY quartile
   quartile | rows_in_bucket | top | bottom
   ---------+----------------+-----+-------
          1 |              4 | 980 |    760
@@ -174,6 +185,10 @@ FROM sales
 ```
 
 ```text
+SELECT region, customer, amount,
+       NTILE(3) OVER (PARTITION BY region ORDER BY amount DESC) AS tier
+FROM sales
+ORDER BY region, amount DESC
   region | customer | amount | tier
   -------+----------+--------+-----
   수도권 | 가온     |    980 |    1
@@ -198,6 +213,12 @@ FROM sales
 전부 500으로 같은 여섯 명을 섞어 보면 `rnk`는 전부 6인데 `half`는 1과 2로 갈린다.
 
 ```text
+SELECT customer, amount,
+       RANK()   OVER (ORDER BY amount DESC) AS rnk,
+       NTILE(2) OVER (ORDER BY amount DESC) AS half
+FROM (SELECT customer, 500 AS amount FROM sales WHERE region = '영남'
+      UNION ALL SELECT customer, amount FROM sales WHERE region = '수도권')
+ORDER BY amount DESC, customer
   customer | amount | rnk | half
   ---------+--------+-----+-----
   마루     |    520 |   5 |    1
@@ -223,6 +244,8 @@ customer`처럼. 그래야 같은 데이터에서 같은 결과가 나온다.
 직접 돌려 비교하면 두 결과가 완전히 같다.
 
 ```text
+>> SELECT NTILE(2) OVER (ORDER BY amount) FROM sales
+>> SELECT NTILE(2) OVER (ORDER BY amount ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM sales
   프레임 없음: [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2]
   프레임 지정: [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2]
   두 결과가 같은가: True
@@ -239,7 +262,9 @@ SQLite 문서는 프레임을 보는 함수를 셋만 든다.
 SQLite는 실행 중에 에러를 낸다.
 
 ```text
+>> SELECT NTILE(0) OVER (ORDER BY amount) FROM sales
   NTILE(0) -> OperationalError: argument of ntile must be a positive integer
+>> SELECT NTILE(-1) OVER (ORDER BY amount) FROM sales
   NTILE(-1) -> OperationalError: argument of ntile must be a positive integer
 ```
 
@@ -247,6 +272,7 @@ SQLite는 실행 중에 에러를 낸다.
 정렬 컬럼에 인덱스가 없으면 파티션 전체를 정렬한다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT customer, NTILE(4) OVER (ORDER BY amount DESC) FROM sales
 QUERY PLAN
 |--CO-ROUTINE (subquery-2)
 |  |--SCAN sales

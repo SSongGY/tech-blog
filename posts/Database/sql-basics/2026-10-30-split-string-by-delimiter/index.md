@@ -87,6 +87,19 @@ SELECT id, tag FROM split WHERE tag <> '';
 재귀 CTE가 어떻게 도는지는 실행계획에 그대로 나온다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT id FROM (
+>> WITH RECURSIVE split(id, tag, rest) AS (
+>>     SELECT id, '', tags || ','
+>>       FROM article
+>>     UNION ALL
+>>     SELECT id,
+>>            substr(rest, 1, instr(rest, ',') - 1),
+>>            substr(rest, instr(rest, ',') + 1)
+>>       FROM split
+>>      WHERE rest <> ''
+>> )
+>> SELECT id, tag FROM split WHERE tag <> '' ORDER BY id, tag
+>> ) WHERE tag = 'db'
 QUERY PLAN
 |--CO-ROUTINE split
 |  |--SETUP
@@ -107,6 +120,7 @@ QUERY PLAN
 표로 쪼개 저장해 두고 `tag` 에 인덱스를 걸면 계획이 이렇게 바뀐다.
 
 ```text
+>> EXPLAIN QUERY PLAN SELECT article_id FROM article_tag WHERE tag = 'db'
 QUERY PLAN
 `--SEARCH article_tag USING INDEX idx_article_tag_tag (tag=?)
 ```
@@ -122,6 +136,7 @@ QUERY PLAN
 
 ```text
 -- tags LIKE '%in%' — 부분 문자열이 그대로 걸린다
+>> SELECT id, tags FROM article WHERE tags LIKE '%in%'
    (1, 'db,index,sql')
    (2, 'linux,container')
 ```
@@ -133,6 +148,17 @@ QUERY PLAN
 
 ```text
 -- article 한 행이 태그 수만큼 행이 된다
+>> WITH RECURSIVE split(id, tag, rest) AS (
+>>     SELECT id, '', tags || ','
+>>       FROM article
+>>     UNION ALL
+>>     SELECT id,
+>>            substr(rest, 1, instr(rest, ',') - 1),
+>>            substr(rest, instr(rest, ',') + 1)
+>>       FROM split
+>>      WHERE rest <> ''
+>> )
+>> SELECT id, tag FROM split WHERE tag <> '' ORDER BY id, tag
    (1, 'db')
    (1, 'index')
    (1, 'sql')

@@ -33,6 +33,7 @@ SQLite 기준으로 다룬다.
 이렇게 거부한다.
 
 ```text
+>> SELECT region, SUM(amount) FROM sale GROUP BY ROLLUP(region)
 GROUP BY ROLLUP(region) → no such function: ROLLUP
 ```
 
@@ -63,6 +64,10 @@ GROUP BY ROLLUP(region) → no such function: ROLLUP
 
 ```text
 -- ORDER BY region 만 두었을 때
+>> SELECT region, SUM(amount) AS total FROM sale GROUP BY region
+>> UNION ALL
+>> SELECT '합계', SUM(amount) FROM sale
+>> ORDER BY region
   부산        350
   서울        650
   합계       1150
@@ -93,6 +98,13 @@ SELECT, `UNION ALL` 등으로 여러 SELECT 를 이은 질의)에서는 안 된�
 컬럼 중 하나여야 한다. 그래서 식이 아니라 **플래그 컬럼**(flag, 0·1 로 행의 종류를 표시하는 컬럼)을 쓴다.
 
 ```text
+>> SELECT region, product, SUM(amount) AS total, 0 AS lvl
+>> FROM sale GROUP BY region, product
+>> UNION ALL
+>> SELECT region, NULL, SUM(amount), 1 FROM sale GROUP BY region
+>> UNION ALL
+>> SELECT NULL, NULL, SUM(amount), 2 FROM sale
+>> ORDER BY region IS NULL, region, lvl, product
 ORDER BY region IS NULL, ... → 1st ORDER BY term does not match any column in the result set
 ```
 
@@ -213,6 +225,12 @@ FROM sale GROUP BY region ORDER BY region;
 섞었기 때문이다.
 
 ```text
+>> SELECT 0 AS ord, region, AVG(amount) AS avg_amount FROM sale GROUP BY region
+>> UNION ALL
+>> SELECT 1, '평균의 평균', AVG(a) FROM (SELECT AVG(amount) AS a FROM sale GROUP BY region)
+>> UNION ALL
+>> SELECT 2, '전체 평균', AVG(amount) FROM sale
+>> ORDER BY ord, region
       0  부산      175.0
       0  서울      216.66666666666666
       0  화성      75.0

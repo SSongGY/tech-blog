@@ -61,9 +61,11 @@ topic_id: db-131
 
 ```text
 [2-1] 맨 컬럼 — MAX(sold) 와 함께 menu 를 그냥 고른다
+  sql> SELECT store, menu, MAX(sold) AS sold FROM ( SELECT store, menu, COUNT(*) AS sold FROM sale GROUP BY store, menu) GROUP BY store ORDER BY store ...
     ('hongdae', 'americano', 2)
     ('jamsil', 'americano', 1)
 [2-2] 상관 부질의 + LIMIT 1
+  sql> SELECT s.store, (SELECT menu FROM sale AS x WHERE x.store = s.store GROUP BY menu ORDER BY COUNT(*) DESC LIMIT 1) AS menu FROM (SELECT DISTINCT store  ...
     ('hongdae', 'latte')
     ('jamsil', 'mocha')
 ```
@@ -90,9 +92,11 @@ topic_id: db-131
 
 ```text
 [7-1] 동점을 한 줄로 — group_concat 으로 묶고 몇 개인지 함께
+  sql> SELECT store, MAX(sold) AS sold, COUNT(*) AS tied, group_concat(menu, ',' ORDER BY menu) AS modes FROM ( SELECT store, menu, COUNT(*) AS sold, RANK()  ...
     ('hongdae', 2, 2, 'americano,latte')
     ('jamsil', 1, 3, 'americano,latte,mocha')
 [7-2] 규칙을 정해 하나만 — 동점이면 메뉴 이름순 첫 번째
+  sql> SELECT store, menu, sold FROM ( SELECT store, menu, COUNT(*) AS sold, ROW_NUMBER() OVER (PARTITION BY store ORDER BY COUNT(*) DESC, menu) AS rn FROM s ...
     ('hongdae', 'americano', 2)
     ('jamsil', 'americano', 1)
 ```

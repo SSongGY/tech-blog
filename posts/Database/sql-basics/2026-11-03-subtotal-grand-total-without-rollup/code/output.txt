@@ -62,6 +62,7 @@
 ==============================================================
 2. ROLLUP 은 SQLite 3.49.1 에 없다
 ==============================================================
+>> SELECT region, SUM(amount) FROM sale GROUP BY ROLLUP(region)
   GROUP BY ROLLUP(region) → no such function: ROLLUP
 
 ==============================================================
@@ -92,6 +93,13 @@
 ==============================================================
 5. 두 단계 — 지역×제품, 지역 소계, 총계를 한 결과에
 ==============================================================
+>> SELECT region, product, SUM(amount) AS total, 0 AS lvl
+>> FROM sale GROUP BY region, product
+>> UNION ALL
+>> SELECT region, NULL, SUM(amount), 1 FROM sale GROUP BY region
+>> UNION ALL
+>> SELECT NULL, NULL, SUM(amount), 2 FROM sale
+>> ORDER BY region IS NULL, region, lvl, product
   ORDER BY region IS NULL, ... → 1st ORDER BY term does not match any column in the result set
   → UNION 으로 묶인 질의의 ORDER BY 에는 식을 못 쓴다. 결과 컬럼만 가리킨다
 >> SELECT region, product, SUM(amount) AS total, 0 AS lvl, 0 AS is_total
@@ -116,6 +124,11 @@
 ==============================================================
 6. 질의 계획 — UNION ALL 은 표를 읽는 횟수만큼 SCAN 이 찍힌다
 ==============================================================
+>> EXPLAIN QUERY PLAN
+>> SELECT 0 AS ord, region, SUM(amount) AS total FROM sale GROUP BY region
+>> UNION ALL
+>> SELECT 1, '합계', SUM(amount) FROM sale
+>> ORDER BY ord, region
 QUERY PLAN
 `--MERGE (UNION ALL)
    |--LEFT
@@ -139,6 +152,14 @@ QUERY PLAN
       0  서울        650
       0  화성        150
       1  합계       1150
+>> EXPLAIN QUERY PLAN
+>> WITH by_region AS (
+>>     SELECT region, SUM(amount) AS total FROM sale GROUP BY region
+>> )
+>> SELECT 0 AS ord, region, total FROM by_region
+>> UNION ALL
+>> SELECT 1, '합계', SUM(total) FROM by_region
+>> ORDER BY ord, region
 QUERY PLAN
 `--MERGE (UNION ALL)
    |--LEFT
@@ -151,6 +172,14 @@ QUERY PLAN
       `--SCAN by_region
   → 힌트를 안 붙여도 두 번 참조되는 CTE 는 MATERIALIZE 로 한 번만 읽었다
 -- NOT MATERIALIZED 를 붙이면
+>> EXPLAIN QUERY PLAN
+>> WITH by_region AS NOT MATERIALIZED (
+>>     SELECT region, SUM(amount) AS total FROM sale GROUP BY region
+>> )
+>> SELECT 0 AS ord, region, total FROM by_region
+>> UNION ALL
+>> SELECT 1, '합계', SUM(total) FROM by_region
+>> ORDER BY ord, region
 QUERY PLAN
 `--MERGE (UNION ALL)
    |--LEFT
