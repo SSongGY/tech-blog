@@ -64,7 +64,7 @@ topic_id: arch-004
 > **출처**: 수치는 이 글의 실행 기록 [`code/output.txt`](code/output.txt) 2~4절. 논리적 결합을 이력에서 찾는 접근은 [Gall, Hajek, Jazayeri — Detection of Logical Coupling Based on Product Release History, ICSM 1998](https://doi.org/10.1109/ICSM.1998.738508)
 
 왼쪽은 동시 변경 **횟수**로 이은 결과다. 설정 파일 하나가 모든 모듈과 함께
-바뀌면서 전부를 이어 버렸다. 오른쪽은 같은 이력을 **자카드 계수**로 이은 결과다.
+바뀌면서 전부를 이어 버렸다. 오른쪽은 같은 이력을 **자카드 계수**(Jaccard, 교집합 크기를 합집합 크기로 나눈 값)로 이은 결과다.
 자주 바뀌는 파일은 분모가 커져 점수가 내려가므로 설정 파일이 떨어져 나가고,
 세 덩어리가 드러난다.
 
