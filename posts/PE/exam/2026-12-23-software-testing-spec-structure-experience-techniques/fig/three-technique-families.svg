@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <text x="120" y="36" font-size="15" font-weight="bold" fill="#374151" text-anchor="middle">케이스를 뽑는 근거</text>
+  <text x="415" y="36" font-size="15" font-weight="bold" fill="#374151" text-anchor="middle">테스트 기법</text>
+  <text x="730" y="36" font-size="15" font-weight="bold" fill="#374151" text-anchor="middle">놓치기 쉬운 결함</text>
+
+  <!-- 명세 기반 -->
+  <rect x="30" y="60" width="180" height="76" rx="6" fill="#eef2ff" stroke="#4b5563"/>
+  <text x="120" y="93" font-size="15" fill="#111827" text-anchor="middle">명세된 동작</text>
+  <text x="120" y="117" font-size="13" fill="#4b5563" text-anchor="middle">블랙박스</text>
+  <rect x="270" y="60" width="290" height="76" rx="6" fill="#eef2ff" stroke="#4b5563"/>
+  <text x="415" y="88" font-size="15" font-weight="bold" fill="#111827" text-anchor="middle">명세 기반</text>
+  <text x="415" y="110" font-size="13" fill="#111827" text-anchor="middle">동등 분할 · 경계값 분석</text>
+  <text x="415" y="128" font-size="13" fill="#111827" text-anchor="middle">결정 테이블 · 상태 전이</text>
+  <line x1="210" y1="98" x2="266" y2="98" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="730" y="103" font-size="14" fill="#9d0208" text-anchor="middle">명세에 없는 구현 갈래</text>
+
+  <!-- 구조 기반 -->
+  <rect x="30" y="160" width="180" height="76" rx="6" fill="#ecfdf5" stroke="#4b5563"/>
+  <text x="120" y="193" font-size="15" fill="#111827" text-anchor="middle">코드 · 내부 구조</text>
+  <text x="120" y="217" font-size="13" fill="#4b5563" text-anchor="middle">화이트박스</text>
+  <rect x="270" y="160" width="290" height="76" rx="6" fill="#ecfdf5" stroke="#4b5563"/>
+  <text x="415" y="193" font-size="15" font-weight="bold" fill="#111827" text-anchor="middle">구조 기반</text>
+  <text x="415" y="217" font-size="13" fill="#111827" text-anchor="middle">문장 테스트 · 분기 테스트</text>
+  <line x1="210" y1="198" x2="266" y2="198" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="730" y="203" font-size="14" fill="#9d0208" text-anchor="middle">구현되지 않은 요구사항</text>
+
+  <!-- 경험 기반 -->
+  <rect x="30" y="260" width="180" height="76" rx="6" fill="#fff7ed" stroke="#4b5563"/>
+  <text x="120" y="303" font-size="15" fill="#111827" text-anchor="middle">테스터의 지식 · 경험</text>
+  <rect x="270" y="260" width="290" height="76" rx="6" fill="#fff7ed" stroke="#4b5563"/>
+  <text x="415" y="288" font-size="15" font-weight="bold" fill="#111827" text-anchor="middle">경험 기반</text>
+  <text x="415" y="310" font-size="13" fill="#111827" text-anchor="middle">오류 추정 · 탐색적 테스트</text>
+  <text x="415" y="328" font-size="13" fill="#111827" text-anchor="middle">체크리스트 기반 테스트</text>
+  <line x1="210" y1="298" x2="266" y2="298" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="730" y="303" font-size="14" fill="#9d0208" text-anchor="middle">테스터가 겪어 보지 못한 결함</text>
+
+  <text x="440" y="376" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">놓치는 결함이 서로 다르므로 세 갈래를 함께 적용한다</text>
+</svg>

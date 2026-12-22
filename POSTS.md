@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1072편** · 갱신 2026-12-22
+총 **1073편** · 갱신 2026-12-23
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -682,10 +682,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sql-basics/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 201편
+## 기출문제 (exam) — 202편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-23 | [기출문제 — 소프트웨어 테스트 원리와 명세 기반·구조 기반·경험 기반 기법이 잡는 결함의 차이](posts/PE/exam/2026-12-23-software-testing-spec-structure-experience-techniques/index.md) | 중급 | ISTQB CTFL Syllabus v4.0.1 (2024-09-15), ISO/IEC/IEEE 29119-4:2021 (2판), Python 3.13.5, coverage.py 7.6.10 | 실행 검증 |
 | 2026-12-22 | [기출문제 — 트랜잭션 격리 수준 4가지를 업무 사례로 설명하기](posts/PE/exam/2026-12-22-transaction-isolation-levels-case-studies/index.md) | 중급 | Berenson et al., A Critique of ANSI SQL Isolation Levels, SIGMOD 1995, PostgreSQL 16 문서 13.2 Transaction Isolation (2026-12-22 확인), MySQL 8.4 Reference Manual 17.7.2.1 (2026-12-22 확인) | 문서 근거 |
 | 2026-12-22 | [기출문제 — 운영 중인 애플리케이션의 배포 전략과 테스트 전략](posts/PE/exam/2026-12-22-running-application-deployment-and-testing-strategies/index.md) | 중급 | Kubernetes Deployment 문서 (2026-11-28 수정), Google SRE Workbook (2018), Azure Well-Architected OE:11 (2026-12-18 갱신), Microsoft Engineering Fundamentals Playbook, Shadow Testing (2024-09-17), Istio 1.32 문서, Hodgson, Feature Toggles (2017-10-09) | 문서 근거 |
 | 2026-12-21 | [기출문제 — ESG 경영의 목표와 주요 지표, 이를 지원하는 정보기술](posts/PE/exam/2026-12-21-esg-management-indicators-it/index.md) | 중급 | IFRS S1·S2 (ISSB, 2023-06 발행, 2024-01-01 시행), IFRS S2 GHG 배출 공시 개정 (2025-12, 2027-01-01 시행), GHG Protocol Corporate Standard (2004 개정판), Scope 3 Standard (2011), K-ESG 가이드라인 v1.0 (산업통상자원부, 2021-12-01), IFRS Sustainability Disclosure Taxonomy 2024 (2024-04-30), GSF SCI Specification 1.1.0 · ISO/IEC 21031:2024, ISO/IEC 30134-2:2026 | 문서 근거 |
