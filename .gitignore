@@ -1,6 +1,9 @@
 # 플랫폼 발행용 변환본 — 언제든 scripts/blog.py tistory 로 다시 생성된다
 dist/
 
+# 이 PC 에만 두는 실행 파일 (sqlite3 명령줄 도구 등). 받는 곳은 CLAUDE.md §3
+tools/
+
 # Python
 __pycache__/
 *.py[cod]

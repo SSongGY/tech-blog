@@ -162,7 +162,7 @@
   `(28,)` 같은 숫자가 왜 그 값인지 알 수 없고, 알려면 독자가 소스를 열어야 한다.
   앞에 깔아 두면 그 아래 출력이 전부 따라 읽힌다.
 
-  SQLite 예제는 `references/dbshow.py`를 쓴다. 표마다 컬럼·타입·제약과 실제 행을
+  파이썬으로 쓰는 SQLite 예제는 `references/dbshow.py`를 쓴다. 표마다 컬럼·타입·제약과 실제 행을
   정렬해 찍고, 행이 많으면 앞부분만 보이고 몇 행이 더 있는지 적는다.
 
   ```python
@@ -182,6 +182,61 @@
 
   원본을 고쳤으면 인자 없이 돌려 뿌려 둔 사본을 전부 갱신한다.
   다른 엔진(Tibero 등)은 `DESC`와 전체 조회를 예제 앞부분에 넣어 같은 모양을 만든다.
+- **SQL만으로 되는 SQLite 예제는 `sqlite3` 명령줄 도구에서 돌린다.** 예제를 `.sql`
+  파일로 쓰고, 돌린 화면을 그대로 싣는다. 독자가 같은 명령을 쳤을 때 보는 화면과
+  글이 같아진다. 파이썬으로 감싸면 독자가 따라 하려고 파이썬 코드부터 읽어야 한다.
+
+  `code/README.md`의 `## 실행`:
+
+  ```bash
+  sqlite3 -echo -table -nullvalue NULL < string_functions.sql 2>&1
+  ```
+
+  `run-example`이 남기는 기록은 이렇게 생긴다. 첫 줄이 실제로 친 명령이다.
+
+  ```text
+  $ sqlite3 -echo -table -nullvalue NULL < string_functions.sql 2>&1
+  -- 1-A NOT NULL 을 어기면
+  INSERT INTO t VALUES (2, NULL);
+  Error near line 8: NOT NULL constraint failed: t.name
+
+  -- 1-B 그 뒤에도 표는 그대로다
+  SELECT COUNT(*) AS row_count FROM t;
+  +-----------+
+  | row_count |
+  +-----------+
+  |         1 |
+  +-----------+
+  ```
+
+  | 옵션 | 왜 |
+  |---|---|
+  | `-echo` | 문장을 결과 앞에 찍는다. 없으면 어느 결과가 어느 문장 것인지 알 수 없다 |
+  | `-table` | 결과를 컬럼 이름이 붙은 표로 찍는다 |
+  | `-nullvalue NULL` | 기본은 NULL을 빈칸으로 찍어 빈 문자열과 구분되지 않는다 |
+  | `2>&1` | 오류를 제자리에 찍는다. 빼면 오류가 전부 맨 끝에 모인다 |
+
+  - **`.sql` 안의 주석과 빈 줄이 그대로 찍힌다.** `-- 1-A …` 주석을 구간 제목으로 쓰고
+    구간 사이를 한 줄 띄운다. 기록을 읽기 좋게 만드는 방법은 이것뿐이다
+  - **표 정의와 데이터를 먼저 보인다.** `CREATE`·`INSERT` 뒤에 `.schema <표>`와
+    `SELECT * FROM <표>;`를 둔다. 행이 많으면 `LIMIT`을 걸고 `COUNT(*)`를 같이 찍는다
+  - **앞뒤 공백이 요점이면 그 구간만 `.mode qbox`.** 문자열이 따옴표로 감싸여 찍힌다.
+    끝나면 `.mode table`로 되돌린다
+  - **`sqlite>` 프롬프트를 손으로 붙이지 않는다.** 이 도구는 파일을 읽을 때 프롬프트를
+    찍지 않는다. 붙이면 돌린 기록이 아니라 흉내가 된다
+  - **버전이 파이썬 내장과 다르다.** 명령줄 도구는 3.55.0, 파이썬 `sqlite3` 모듈은
+    3.49.1이다. `environment`에는 **실제로 돌린 쪽**을 적는다. 기록 머리말에 찍힌다
+
+  파이썬으로 쓰는 경우는 SQL만으로 안 될 때다 — 연결 둘이 서로를 기다리는 잠금·격리
+  실험, 수만 번 반복해 시간을 재는 측정, 바인딩처럼 호스트 언어가 주제인 글.
+  이때는 아래 `dbshow.py` 규칙을 따른다.
+
+  도구는 `tools/sqlite3/sqlite3.exe`에 있다(gitignore). [sqlite.org 내려받기
+  페이지](https://www.sqlite.org/download.html)의 `sqlite-tools-win-x64` 묶음에서
+  꺼냈고, 받은 뒤 그 페이지에 적힌 SHA3-256과 대조했다. `blog.py`가 `tools/` 아래를
+  PATH에 얹으므로 **`run-example`로 돌릴 때만 보인다.** 셸에서 `sqlite3`를 직접
+  부르면 없다고 나온다. `blog.py env`에 `sqlite3  없음`이면 이 PC에 도구가 없는
+  것이니 파이썬으로 쓴다.
 - **질의 결과는 컬럼 이름이 붙은 표로 찍는다.** `print(row)`로 튜플을 그대로 찍지 않는다.
   `('KOR-1001', '1001', '10')`은 어느 값이 어느 컬럼인지 독자가 SQL로 되돌아가
   세어 봐야 알 수 있다.
