@@ -112,6 +112,20 @@
   line-height: 1.6 !important;
 }
 
+/* 코드 블록은 줄을 접지 않는다. 스킨은 긴 줄을 다음 줄로 넘기는데(pre-wrap), 그러면
+   도구가 한 줄로 찍은 실행계획이 두 줄로 보이고, 좁은 화면에서는 결과 표의 칸이
+   전부 어긋난다. 넘치는 줄은 블록 안에서 가로로 민다 */
+#article-view .contents_style pre,
+#article-view .contents_style pre code {
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+#article-view .contents_style pre code {
+  overflow-x: auto;
+}
+
 /* 문장 안의 코드 */
 #article-view .contents_style p code,
 #article-view .contents_style li code,
