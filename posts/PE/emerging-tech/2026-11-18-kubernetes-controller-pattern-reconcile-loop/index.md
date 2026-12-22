@@ -1,5 +1,5 @@
 ---
-title: "쿠버네티스 컨트롤러 패턴 — 선언적 상태와 조정 루프"
+title: "쿠버네티스 컨트롤러 패턴 — 원하는 상태를 적어 두면 맞춰지는 원리"
 date: 2026-11-18
 categories: [PE]
 subcategory: emerging-tech
@@ -18,10 +18,12 @@ topic_id: pe-280
 
 ## 들어가며
 
-쿠버네티스 문제는 컴포넌트 이름을 나열하는 것으로 끝나기 쉽다. 그런데 컴포넌트를 묶는 원리는
-하나뿐이다. **원하는 상태를 적어 두면 독립된 컨트롤러들이 현재 상태를 그쪽으로 옮긴다.**
-HPA·ReplicaSet·오퍼레이터를 묻는 문항도 결국 이 원리를 한 사례에 적용한 것이므로, 컨트롤러
-패턴을 구조로 설명할 수 있으면 나머지는 사례로 붙일 수 있다.
+이번 글에서는 쿠버네티스가 사용자가 적어 둔 상태에 클러스터를 맞춰 가는 방식인 컨트롤러 패턴을 다룬다.
+
+다음 상황을 가정해 보자. 쿠버네티스를 처음 맡은 운영자가 오류를 내는 파드 하나를 지웠는데 곧 새 파드가 생긴다.
+다시 지워도 또 생긴다. 파드 수를 줄이려고 하나씩 지우는 일을 되풀이하지만, ReplicaSet에 적힌 개수가
+그대로인 한 컨트롤러가 모자란 만큼 다시 만든다. 고쳐야 할 것은 파드가 아니라 **원하는 상태를 적은 값**이다.
+시험에서는 HPA·ReplicaSet·오퍼레이터를 묻는 문항에서 컴포넌트 이름과 함께 이 동작 원리를 묻는다.
 
 ## 정의
 
@@ -48,7 +50,8 @@ API 규약은 이것을 "**레벨 기반이지 에지 기반이 아니다**"라�
 
 ## 구성요소 — 조정 루프의 5단계
 
-컨트롤러 작성 지침(Writing Controllers)이 제시하는 구조는 다음 5단계로 정리된다.
+컨트롤러 작성 지침(Writing Controllers)이 제시하는 구조는 다음 5단계로 정리된다. 표의 인포머(informer)는
+API 서버의 변경을 구독해 메모리 사본을 유지하는 클라이언트 쪽 모듈이다.
 
 | 단계 | 하는 일 | 근거 |
 |---|---|---|
@@ -69,7 +72,7 @@ API 규약은 이것을 "**레벨 기반이지 에지 기반이 아니다**"라�
 > **출처**: [Kubernetes v1.37 — Controllers §Controller pattern·§Control via API server](https://kubernetes.io/docs/concepts/architecture/controller/) · [kubernetes/community — Writing Controllers §Guidelines·§Rough Structure](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-api-machinery/controllers.md) · [Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
 
 아래 줄이 컨트롤러 패턴의 두 번째 특징이다. **컨트롤러는 다른 컨트롤러를 호출하지 않는다.**
-HPA는 지표를 읽어 `desiredReplicas = ceil(currentReplicas × 현재값 / 목표값)`을 계산하고, 대상
+HPA(Horizontal Pod Autoscaler, 부하에 따라 파드 수를 늘리고 줄이는 컨트롤러)는 지표를 읽어 `desiredReplicas = ceil(currentReplicas × 현재값 / 목표값)`을 계산하고, 대상
 Deployment의 `scale` 하위 자원만 고친다(기본 15초 주기, 허용 오차 0.1). Deployment 컨트롤러는
 바뀐 `replicas`를 보고 ReplicaSet을 조정하고, ReplicaSet 컨트롤러는 파드가 모자라면
 `.spec.template`으로 만들고 남으면 지운다. 스케줄러와 kubelet은 다시 그 파드 객체를 관찰한다.
@@ -103,7 +106,7 @@ Deployment의 `scale` 하위 자원만 고친다(기본 15초 주기, 허용 오
 
 ## 적용 시 고려사항
 
-**첫째, 조정 함수는 멱등이어야 한다.** 작성 지침은 인포머가 주기적으로 재동기화해 모든 객체를 다시
+**첫째, 조정 함수는 멱등(idempotent, 여러 번 수행해도 결과가 한 번과 같음)이어야 한다.** 작성 지침은 인포머가 주기적으로 재동기화해 모든 객체를 다시
 큐에 넣을 수 있다고 적는다. 같은 키로 몇 번 불려도 결과가 같아야 하므로, "파드 하나 추가"가 아니라
 "파드를 `replicas`개로 맞춘다"로 써야 한다.
 
