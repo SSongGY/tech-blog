@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="880" height="430" fill="#fbfbf8"/>
+
+  <text x="24" y="32" font-size="16" font-weight="bold" fill="#1b1b1b">같은 조건 '오세훈 제외', 둔 자리에 따라</text>
+  <text x="24" y="54" font-size="13" fill="#555">CONNECT BY 는 내려갈지를 정하고, WHERE 는 다 내려간 뒤 무엇을 보여줄지 정한다</text>
+
+  <!-- 왼쪽: CONNECT BY -->
+  <rect x="24" y="74" width="402" height="326" rx="6" fill="#ffffff" stroke="#c9c9c0"/>
+  <text x="40" y="98" font-size="14" font-weight="bold" fill="#2d6a4f">CONNECT BY 에 둔다 — 3행</text>
+  <text x="40" y="118" font-size="13" fill="#444">그 가지로 아예 내려가지 않는다</text>
+
+  <rect x="150" y="134" width="130" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="178" y="156" font-size="13" fill="#2d6a4f">한지원 · LEVEL 1</text>
+
+  <path d="M 215 168 L 215 186 L 100 186 L 100 204" stroke="#9d0208" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+  <path d="M 215 168 L 215 186 L 330 186 L 330 204" stroke="#2d6a4f" stroke-width="1.5" fill="none"/>
+
+  <rect x="40" y="204" width="120" height="34" rx="4" fill="#f7eaea" stroke="#9d0208" stroke-dasharray="5 4"/>
+  <text x="60" y="226" font-size="13" fill="#9d0208">오세훈 · 막힘</text>
+
+  <rect x="270" y="204" width="130" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="294" y="226" font-size="13" fill="#2d6a4f">배수진 · LEVEL 2</text>
+
+  <text x="46" y="266" font-size="13" fill="#9d0208">아래 가지는 보지도 않는다</text>
+  <rect x="40" y="276" width="120" height="30" rx="4" fill="#f4f4f0" stroke="#bbb" stroke-dasharray="4 4"/>
+  <text x="62" y="296" font-size="13" fill="#999">노태경 · 임하윤</text>
+  <rect x="40" y="314" width="120" height="30" rx="4" fill="#f4f4f0" stroke="#bbb" stroke-dasharray="4 4"/>
+  <text x="74" y="334" font-size="13" fill="#999">구민재</text>
+
+  <path d="M 335 238 L 335 268" stroke="#2d6a4f" stroke-width="1.5"/>
+  <rect x="270" y="268" width="130" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="294" y="290" font-size="13" fill="#2d6a4f">서아린 · LEVEL 3</text>
+
+  <text x="270" y="334" font-size="13" fill="#2d6a4f">깊이가 1·2·3 으로 이어진다</text>
+
+  <!-- 오른쪽: WHERE -->
+  <rect x="454" y="74" width="402" height="326" rx="6" fill="#ffffff" stroke="#c9c9c0"/>
+  <text x="470" y="98" font-size="14" font-weight="bold" fill="#b45309">WHERE 에 둔다 — 6행</text>
+  <text x="470" y="118" font-size="13" fill="#444">다 내려간 뒤 그 행만 뺀다</text>
+
+  <rect x="580" y="134" width="130" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="608" y="156" font-size="13" fill="#2d6a4f">한지원 · LEVEL 1</text>
+
+  <path d="M 645 168 L 645 186 L 530 186 L 530 204" stroke="#2d6a4f" stroke-width="1.5" fill="none"/>
+  <path d="M 645 168 L 645 186 L 760 186 L 760 204" stroke="#2d6a4f" stroke-width="1.5" fill="none"/>
+
+  <rect x="470" y="204" width="120" height="34" rx="4" fill="#f7eaea" stroke="#9d0208"/>
+  <text x="486" y="226" font-size="13" fill="#9d0208">오세훈 · 빠짐</text>
+
+  <rect x="700" y="204" width="130" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="724" y="226" font-size="13" fill="#2d6a4f">배수진 · LEVEL 2</text>
+
+  <path d="M 530 238 L 530 268" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="470" y="268" width="120" height="34" rx="4" fill="#fdf3e3" stroke="#b45309"/>
+  <text x="482" y="290" font-size="13" fill="#b45309">노태경 · LEVEL 3</text>
+
+  <path d="M 530 302 L 530 320" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="470" y="320" width="120" height="34" rx="4" fill="#fdf3e3" stroke="#b45309"/>
+  <text x="482" y="342" font-size="13" fill="#b45309">구민재 · LEVEL 4</text>
+
+  <path d="M 765 238 L 765 268" stroke="#2d6a4f" stroke-width="1.5"/>
+  <rect x="700" y="268" width="130" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="724" y="290" font-size="13" fill="#2d6a4f">서아린 · LEVEL 3</text>
+
+  <text x="470" y="378" font-size="13" fill="#b45309">부모가 빠져도 LEVEL 은 3·4 그대로다 — 다시 계산되지 않는다</text>
+</svg>
