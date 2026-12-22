@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 동적 메모리 할당의 필요성, 메모리 누수의 문제, 언어별 해결 방안"
+title: "기출문제 — 동적 메모리 할당의 필요성과 언어별 메모리 누수 해결 방안"
 date: 2026-11-28
 categories: [PE]
 subcategory: exam
@@ -90,7 +90,8 @@ MITRE CWE-401(Missing Release of Memory after Effective Lifetime)은 메모리 �
 Oracle 문제 해결 가이드는 Java에서 `OutOfMemoryError: Java heap space`가 난다고 바로 누수는
 아니며 힙을 작게 잡은 탓일 수도 있다고 먼저 짚는다. 그러나 **오래 도는 애플리케이션이라면 객체를
 의도치 않게 붙잡고 있는 것이 원인일 수 있고, 이것이 Java에서의 누수**라고 적는다. 애플리케이션이
-부르는 API가 참조를 쥐고 있는 경우도 든다. 즉 GC가 있는 언어에서도 ①은 남는다.
+부르는 API가 참조를 쥐고 있는 경우도 든다. 즉 GC(가비지 컬렉션, 쓰지 않는 객체를 런타임이 자동으로
+회수하는 기능)가 있는 언어에서도 ①은 남는다.
 
 ### 다. 누수가 일으키는 문제 — 4가지
 
@@ -210,7 +211,7 @@ Java·Python 밖의 대안도 답안에 한 줄 넣으면 비교가 선다.
 
 > 관련 기출 답안: [기출문제 — 프로그램 실행 시 메모리 4영역: 코드·데이터·힙·스택](../2026-10-30-process-memory-layout-code-data-heap-stack/index.md)
 >
-> 관련 개념 정리: [동적 메모리 할당기의 구조 — brk·mmap과 아레나](../../system/2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md)
+> 관련 개념 정리: [동적 메모리 할당기의 구조 — free해도 메모리가 줄지 않는 이유](../../system/2026-11-04-dynamic-memory-allocator-brk-mmap-arena/index.md)
 
 > 개념 정리: [가비지 컬렉션 알고리즘 — 참조 계수·마크 앤 스윕·복사·세대별 수집](../../system/2026-11-29-garbage-collection-four-algorithms/index.md)
 

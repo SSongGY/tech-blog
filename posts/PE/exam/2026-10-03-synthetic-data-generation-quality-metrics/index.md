@@ -36,7 +36,7 @@ verified: true
 - ② **양적 제약**: 공개 데이터가 생기는 속도에는 한계가 있고, 희귀 질환·사고 장면처럼 원래
   드문 사례는 모을 수 있는 양 자체가 적다
 
-기존 대응은 원본을 그대로 두고 식별자를 지우거나 준식별자를 바꾸는 **비식별 처리**였다.
+기존 대응은 원본을 그대로 두고 식별자를 지우거나 준식별자(나이·지역처럼 조합하면 개인을 가려낼 수 있는 항목)를 바꾸는 **비식별 처리**였다.
 이 방식은 원본 레코드와 처리된 레코드가 1:1로 남으므로, 준식별자를 더 많이 가릴수록 분석
 가치가 떨어지고 덜 가리면 재식별 위험이 남는다.
 
@@ -256,7 +256,7 @@ pMSE는 Snoke 등(2018)이 합성데이터의 **일반 유용성** 지표로 정
 
 > 개념 정리: [합성데이터 — 유용성과 안전성의 상충, 구별·연결·추론 위험도](../../data-analysis/2026-10-03-synthetic-data-utility-privacy-tradeoff/index.md)
 >
-> 개념 정리: [차분 프라이버시(Differential Privacy) — 프라이버시 손실 매개변수 ε과 누적 손실](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
+> 개념 정리: [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md)
 
 > 개념 정리: [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](../../data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md)
 

@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 이미지 데이터 어노테이션 유형과 기법"
+title: "기출문제 — 이미지 데이터 어노테이션(정답 라벨 붙이기)의 유형과 기법"
 date: 2026-12-17
 categories: [PE]
 subcategory: exam
@@ -66,7 +66,7 @@ COCO 논문은 대상을 하나하나 영역으로 따서 표시한 인스턴스
 3. **형식을 표준 형식으로 내보낸다.** COCO 같은 널리 쓰는 형식은 학습·평가 도구가 이미 읽는다
 4. **개인정보와 저작권을 점검한다.** 얼굴·번호판이 찍힌 이미지는 수집 근거와 비식별 조치를 확인한다
 
-> 개념 정리: [COCO 어노테이션 형식 — 상자·RLE·키포인트 구조](../../ai/2026-12-18-coco-annotation-format-bbox-rle-keypoints/index.md)
+> 개념 정리: [COCO 어노테이션 형식 — 이미지 정답의 상자·마스크·키포인트를 저장하는 구조](../../ai/2026-12-18-coco-annotation-format-bbox-rle-keypoints/index.md)
 
 끝
 

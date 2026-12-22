@@ -140,7 +140,7 @@ NIST 5장은 성적 합성물 대응 기법을 6가지로 든다. 이를 파이�
 | 게시 | ⑤ | 해시 공유 | 확인된 합성물의 해시를 공유 DB에 넣어 여러 플랫폼이 재유포를 잡는다 | 암호 해시는 1비트 변형에도 빗나가고, 지각 해시는 오탐·우회·원본 복원 위험이 있다 |
 | 소비 | ⑥ | 탐지 + 표시 | 탐지 3분류로 판별하고 결과를 이용자 라벨로 고지 | Ⅲ-나의 탐지 한계, 불확실성 전달의 어려움 |
 
-생성 단계에는 이에 더해 **레드팀·시험**(5.6절)을 두어 필터가 실제로 막는지 배포 전에
+생성 단계에는 이에 더해 **레드팀(공격자 입장에서 허점을 찾는 점검)·시험**(5.6절)을 두어 필터가 실제로 막는지 배포 전에
 확인한다.
 
 ### 나. 탐지 방식 3가지 비교 (비교표)
@@ -195,7 +195,7 @@ NIST는 합성 콘텐츠 탐지를 서로 배타적이지 않은 3가지로 나�
 이것이다. 조직의 정보시스템이 가장 먼저 할 일은 **얼굴과 목소리를 더 이상 단독 인증 수단으로
 믿지 않는 것**이다.
 
-> 개념 정리: [AI 생성물 표시와 콘텐츠 출처·이력(C2PA)](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [디지털 포렌식 절차와 증거 무결성](../../security/2026-09-28-digital-forensics-process-evidence-integrity/index.md) · [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](../../data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md)
+> 개념 정리: [AI 생성물 표시 방법 — 워터마크·메타데이터·C2PA가 각각 끊기는 지점](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [디지털 포렌식 절차와 증거 무결성 — 수집한 증거가 바뀌지 않았음을 증명하는 방법](../../security/2026-09-28-digital-forensics-process-evidence-integrity/index.md) · [확산 모델(DDPM) — 순방향 잡음 추가와 역방향 잡음 제거](../../data-analysis/2026-12-15-ddpm-forward-noising-reverse-denoising/index.md)
 
 끝
 

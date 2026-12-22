@@ -1,4 +1,4 @@
-# LIMIT과 OFFSET — 결과를 잘라내는 문법
+# LIMIT과 OFFSET — 뒤쪽 페이지로 갈수록 느려지는 이유
 
 `limit_offset.py` 하나로 문법 다섯 가지와, OFFSET이 커질 때 무엇이 늘어나는지를 한 번에 본다.
 

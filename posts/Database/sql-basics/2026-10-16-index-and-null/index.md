@@ -1,5 +1,5 @@
 ---
-title: "인덱스와 NULL — 실행계획이 같은데 결과가 0건인 자리"
+title: "인덱스와 NULL — IS NULL은 찾고 = NULL은 0건이 나오는 이유"
 date: 2026-10-16
 categories: [Database]
 subcategory: sql-basics
@@ -16,17 +16,13 @@ topic_id: db-060
 
 ## 들어가며
 
-사원 표에 `manager_id` 컬럼을 둔다. 상급자가 있으면 그 사원의 `id`를 넣고, 대표나
-배치 전 신입처럼 아직 정해지지 않았으면 비워 둔다. 비워 둔 칸은 `NULL`이다.
+이번 글에서는 SQLite 인덱스가 NULL을 어떻게 담고, NULL 조건이 그 인덱스를 어떻게 쓰는지 다룬다.
 
-얼마 지나 "상급자가 없는 사원" 화면이 필요해진다. 그런데 결과가 0건이다. 몇 번을 다시
-봐도 `WHERE manager_id = NULL`에 오타가 없다. 눈으로는 표에 NULL이 가득한데 질의는
-아무것도 못 찾는다.
-
-여기서 대부분은 `IS NULL`로 고치고 넘어간다. 고치면 나오니까 그걸로 끝낸다. 그래서
-같은 일이 조금 다른 모양으로 — 조건을 코드가 조립하는 자리에서, `NOT IN` 서브쿼리
-안에서 — 다시 나오면 또 처음부터 더듬는다. 이 글은 고치는 법 대신 **인덱스가 NULL을
-어떻게 담고 있길래 그렇게 되는지**를 본다.
+다음 상황을 가정해 보자. 사원 표의 `manager_id`에는 상급자의 `id`를 넣고, 대표나 배치 전
+신입처럼 상급자가 없으면 `NULL`로 비워 둔다. "상급자가 없는 사원" 화면을 만들려고
+`WHERE manager_id = NULL`로 찾았는데, 표에 NULL이 가득한데도 결과가 0건이다. 여기서 대부분은
+`IS NULL`로 고치고 넘어간다. 그러면 조건을 코드가 조립하는 자리나 `NOT IN` 서브쿼리 안에서
+같은 일이 다시 나왔을 때 원인을 처음부터 다시 찾게 된다.
 
 > NULL이 비교·집계·`GROUP BY`·`DISTINCT`에서 각각 어떻게 세어지는지는
 > [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](../../2026-10-03-null-index-group-unique-distinct/index.md)에
@@ -49,13 +45,13 @@ topic_id: db-060
 
 > **출처**: [SQLite Datatypes §4.1 Sort Order](https://www.sqlite.org/datatype3.html#sort_order) · [SQLite Database File Format §2.5 Representation Of SQL Indices](https://www.sqlite.org/fileformat2.html#representation_of_sql_indices)
 
-정렬 순서를 정한 항목(§4.1)은 **저장 클래스가 NULL인 값은 다른 어떤 값보다도 작다**고
+정렬 순서를 정한 항목(§4.1)은 **저장 클래스**(값이 실제로 저장된 타입)**가 NULL인 값은 다른 어떤 값보다도 작다**고
 적는다. 다른 NULL보다도 작다고 쓰여 있다. `WHERE`에서는 비교가 성립하지 않는 NULL이
 정렬에서는 자리를 갖는다 — 두 규칙이 별개라는 것이 이 글의 출발점이다. 그래서 인덱스
 b-tree에서 NULL 항목은 전부 맨 왼쪽에 몰려 한 덩어리가 되고, 여기서 세 가지가
 한꺼번에 따라 나온다.
 
-- `IS NULL`은 **그 덩어리의 시작 지점을 바로 찾아가는** 등치 탐색이 된다.
+- `IS NULL`은 **그 덩어리의 시작 지점을 바로 찾아가는** 등치 탐색(한 값과 같은 자리를 찾는 탐색)이 된다.
 - `IS NOT NULL`은 **그 덩어리 바로 다음부터 끝까지** 읽는 범위 탐색이 된다.
 - 인덱스를 순서대로 읽으면 NULL이 먼저 나온다.
 
@@ -129,7 +125,8 @@ PK 가 TEXT · NOT NULL 명시 : NOT NULL constraint failed: t4.code
 구별되는 것으로 보며, 거기에는 다른 NULL도 포함된다.** 같지 않으니 중복이 아니고,
 그래서 몇 개든 들어간다. 바로 아랫줄에서 같은 문자열이 막히는 것과 대조된다.
 
-눈여겨볼 것은 아래 네 줄이다. 기본 키 항목(§3.5)은 표준대로면 `PRIMARY KEY`가
+눈여겨볼 것은 아래 네 줄이다. rowid는 SQLite가 행마다 붙이는 번호이고, `WITHOUT ROWID`는 그 번호를 없앤 표,
+`STRICT`는 선언한 타입을 엄격하게 지키는 표다. 기본 키 항목(§3.5)은 표준대로면 `PRIMARY KEY`가
 `NOT NULL`을 함의해야 하지만 **초기 판의 결함 때문에 그렇지 않다**고 밝히고, 고치면
 기존 응용이 깨지므로 문서로 남기는 쪽을 택했다고 적는다. 같은 문단이 예외 네 가지를
 드는데 위 출력의 아래 세 줄이 그중 셋이고, `INTEGER PRIMARY KEY`가 나머지 하나다.

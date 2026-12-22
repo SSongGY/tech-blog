@@ -35,7 +35,7 @@ verified: true
 
 ## Ⅱ. 가. 소프트웨어 테스트의 7대 원리 — 7가지
 
-ISTQB CTFL Syllabus v4.0.1의 테스트 원리 항목(§1.3)이 드는 원리는 다음 **7가지**다.
+ISTQB(국제 소프트웨어 테스팅 자격위원회) CTFL Syllabus v4.0.1의 테스트 원리 항목(§1.3)이 드는 원리는 다음 **7가지**다.
 
 | # | 원리 | 내용 | 설계에 주는 제약 |
 |---|---|---|---|
@@ -83,8 +83,8 @@ ISTQB CTFL Syllabus v4.0.1의 테스트 원리 항목(§1.3)이 드는 원리는
 | 주 적용 레벨 | 시스템·인수 테스트 | 컴포넌트·통합 테스트 |
 
 ISO/IEC/IEEE 29119-4:2021은 기법을 **명세 기반 12가지**(동등 분할, 분류 트리, 경계값 분석, 구문 테스팅,
-조합 기법, 결정 테이블, 원인-결과 그래프, 상태 전이, 시나리오, 랜덤, 메타모픽, 요구사항 기반),
-**구조 기반 7가지**(문장, 분기, 결정, 분기 조건, 분기 조건 조합, MC/DC, 데이터 흐름),
+조합 기법, 결정 테이블, 원인-결과 그래프, 상태 전이, 시나리오, 랜덤, 입력을 바꿨을 때 출력이 지켜야 할 관계로 판정하는 메타모픽, 요구사항 기반),
+**구조 기반 7가지**(문장, 분기, 결정, 분기 조건, 분기 조건 조합, 조건마다 결과에 독립적으로 영향을 주는지 보이는 MC/DC, 데이터 흐름),
 **경험 기반**으로 나눠 규정한다. 구조 기반 기법 사이에는 포함 관계가 있어서,
 **분기 커버리지 100%는 문장 커버리지 100%를 보장하지만 그 역은 성립하지 않는다.**
 답안에서 기법을 나열할 때는 이 포함 관계를 한 줄 덧붙여야 단순 암기와 구분된다.
@@ -117,7 +117,7 @@ ISO/IEC/IEEE 29119-4:2021은 기법을 **명세 기반 12가지**(동등 분할,
 | TC-E6 | 유효 A | 90 ~ 100 | 95 | A |
 | TC-E7 | 무효(상한 밖) | 101 ~ | 150 | ERROR |
 
-커버리지 아이템은 파티션이고, 무효 파티션을 포함해 모든 파티션을 한 번 이상 실행하면 100%다.
+커버리지 아이템(실행했는지를 세는 단위)은 파티션이고, 무효 파티션을 포함해 모든 파티션을 한 번 이상 실행하면 100%다.
 여기서는 7건으로 100% 동등 분할 커버리지에 도달한다.
 
 ![학점 처리 모듈의 동등 분할 파티션 7개와 경계값 12개](fig/equivalence-partitions.svg)
@@ -126,7 +126,7 @@ ISO/IEC/IEEE 29119-4:2021은 기법을 **명세 기반 12가지**(동등 분할,
 
 ### 다) 경계값 분석 — 2-value 12건, 3-value 24건
 
-경계값 분석은 파티션의 **최솟값과 최댓값**을 찌르는 기법이다. 순서가 있는 파티션에만 쓸 수 있고,
+경계값 분석(BVA, Boundary Value Analysis)은 파티션의 **최솟값과 최댓값**을 찌르는 기법이다. 순서가 있는 파티션에만 쓸 수 있고,
 개발자가 비교 연산자를 잘못 쓰거나 경계를 한 칸 밀어 놓는 실수가 여기에서 드러난다.
 ISTQB는 두 가지 방식을 구분한다. **2-value**는 경계값마다 그 값과 인접 파티션 쪽 최근접 이웃을,
 **3-value**는 경계값과 양쪽 이웃을 모두 커버리지 아이템으로 요구한다.
@@ -198,11 +198,11 @@ ISTQB는 두 가지 방식을 구분한다. **2-value**는 경계값마다 그 �
 실제로 돌려 보면 두 기법이 서로 다른 결함을 잡는 것이 확인되므로, 기법 선택은 취향이 아니라
 **어떤 결함을 받아들일 수 없는가**의 문제로 다뤄야 한다.
 
-> 개념 정리: [테스트 레벨과 테스트 기법 분류](../../software-engineering/2026-09-21-test-levels-and-techniques/index.md)
+> 개념 정리: [테스트 레벨 5개와 테스트 기법 3분류 — 무엇을 대상으로, 무엇을 근거로 시험하는가](../../software-engineering/2026-09-21-test-levels-and-techniques/index.md)
 >
 > 개념 정리: [결정 테이블 테스팅 — 조건 조합을 빠짐없이 케이스로 바꾸는 절차](../../software-engineering/2026-10-23-decision-table-testing/index.md)
 >
-> 개념 정리: [MC/DC — 조건마다 독립 영향을 보이는 커버리지와 안전필수 소프트웨어](../../software-engineering/2026-10-23-mcdc-modified-condition-decision-coverage/index.md)
+> 개념 정리: [MC/DC — 조건 하나하나가 결과를 바꾸는지 확인하는 커버리지와 필요한 케이스 수](../../software-engineering/2026-10-23-mcdc-modified-condition-decision-coverage/index.md)
 
 끝
 
@@ -226,6 +226,6 @@ ISTQB는 두 가지 방식을 구분한다. **2-value**는 경계값마다 그 �
 
 - [ISTQB Certified Tester Foundation Level Syllabus v4.0.1 (2024-09-15)](https://astqb.org/assets/documents/ISTQB_CTFL_Syllabus_v4.0.1.pdf) — §1.3 테스트 원리, §4.1 기법 분류, §4.2.1 Equivalence Partitioning, §4.2.2 Boundary Value Analysis, §4.3 White-Box Test Techniques
 - [ISO/IEC/IEEE 29119-4:2021 Software and systems engineering — Software testing — Part 4: Test techniques](https://www.iso.org/standard/79430.html) — 5.2 명세 기반 기법, 5.3 구조 기반 기법, 5.4 경험 기반 기법 (목차는 발행처 공개 미리보기로 확인, 본문은 유료)
-- [테스트 레벨과 테스트 기법 분류](../../software-engineering/2026-09-21-test-levels-and-techniques/index.md) — 같은 표준을 근거로 한 개념 정리
+- [테스트 레벨 5개와 테스트 기법 3분류 — 무엇을 대상으로, 무엇을 근거로 시험하는가](../../software-engineering/2026-09-21-test-levels-and-techniques/index.md) — 같은 표준을 근거로 한 개념 정리
 - [결정 테이블 테스팅 — 조건 조합을 빠짐없이 케이스로 바꾸는 절차](../../software-engineering/2026-10-23-decision-table-testing/index.md) — (나)의 명세 기반 기법 가운데 조건 조합을 다루는 기법의 개념 정리
-- [MC/DC — 조건마다 독립 영향을 보이는 커버리지와 안전필수 소프트웨어](../../software-engineering/2026-10-23-mcdc-modified-condition-decision-coverage/index.md) — (나)의 화이트박스 기법 가운데 가장 강한 커버리지 기준의 개념 정리
+- [MC/DC — 조건 하나하나가 결과를 바꾸는지 확인하는 커버리지와 필요한 케이스 수](../../software-engineering/2026-10-23-mcdc-modified-condition-decision-coverage/index.md) — (나)의 화이트박스 기법 가운데 가장 강한 커버리지 기준의 개념 정리

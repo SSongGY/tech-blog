@@ -1,5 +1,5 @@
 ---
-title: "INSTEAD OF 트리거 — 읽기 전용인 뷰에 쓰기를 달아 주기"
+title: "INSTEAD OF 트리거 — 조인한 뷰에 INSERT·UPDATE 를 할 수 있게 만드는 방법"
 date: 2026-11-05
 categories: [Database]
 subcategory: sql-basics
@@ -15,7 +15,10 @@ topic_id: db-107
 
 ## 들어가며
 
-회원 정보는 `member` 표에, 잔액은 `wallet` 표에 나눠 두었다. 화면에서는 둘을 합쳐
+이번 글에서는 원래 쓰기가 거절되는 조인 뷰에 `INSTEAD OF` 트리거(trigger, 정해 둔 문장이
+실행될 때 자동으로 도는 SQL 묶음)를 달아 쓰기를 처리하는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 회원 정보는 `member` 표에, 잔액은 `wallet` 표에 나눠 두었다. 화면에서는 둘을 합쳐
 한 줄로 보여 주려고 조인 뷰를 만들었고, 조회는 잘 된다. 그런데 신규 가입 화면이
 `INSERT INTO member_wallet ...` 한 줄로 저장하려 하면 에러가 난다. 보통은 애플리케이션
 코드에서 두 표에 INSERT 를 따로 날리도록 고치는데, 그러면 뷰를 쓰는 모든 호출처가
@@ -40,7 +43,7 @@ topic_id: db-107
 
 > **출처**: [SQLite CREATE TRIGGER — INSTEAD OF triggers](https://www.sqlite.org/lang_createtrigger.html#instead_of_trigger)
 
-도식의 ①·②는 원래 쓰려던 두 표이고 ③은 트리거에서 덧붙인 감사 기록이다. 트리거 본문은
+도식의 ①·②는 원래 쓰려던 두 표이고 ③은 트리거에서 덧붙인 감사 기록(누가 무엇을 바꿨는지 남기는 로그)이다. 트리거 본문은
 여러 문장을 담을 수 있으므로 감사 기록 같은 부수 작업도 같은 자리에 넣는다.
 
 ## 동작 원리

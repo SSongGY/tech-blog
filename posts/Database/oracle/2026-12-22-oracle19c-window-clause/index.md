@@ -19,14 +19,14 @@ topic_id: or-003
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../../sql-basics/2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [RANK와 DENSE_RANK — 동점을 어떻게 셀까](../../sql-basics/2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [누적합과 이동평균 — SUM OVER의 프레임](../../sql-basics/2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../../sql-basics/2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../../sql-basics/2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../../sql-basics/2026-10-12-lag-lead-previous-next-row/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../../sql-basics/2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [NTILE — 데이터를 n등분하는 법](../../sql-basics/2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../../sql-basics/2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음](../../sql-basics/2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](../../sql-basics/2026-11-06-percent-rank-cume-dist/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계](../../sql-basics/2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법](../../sql-basics/2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
@@ -185,7 +185,7 @@ ORA-30486: invalid window aggregation group in the window specification
 
 ## 다른 환경에서는
 
-같은 주제를 Tibero 7에서 다룬 글이 [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md)에 있다. 두 엔진 모두 같은 표준(SQL:2003 분석 함수)을 따르므로 문법과 기본값이 같다.
+같은 주제를 Tibero 7에서 다룬 글이 [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md)에 있다. 두 엔진 모두 같은 표준(SQL:2003 분석 함수)을 따르므로 문법과 기본값이 같다.
 
 | 확인한 것 | Oracle 19c |
 |---|---|

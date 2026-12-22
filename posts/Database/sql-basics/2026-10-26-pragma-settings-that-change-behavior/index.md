@@ -1,5 +1,5 @@
 ---
-title: "PRAGMA — 동작을 바꾸는 설정들"
+title: "PRAGMA — 연결을 끊으면 사라지는 설정과 파일에 남는 설정"
 date: 2026-10-26
 categories: [Database]
 subcategory: sql-basics
@@ -15,14 +15,13 @@ topic_id: db-071
 
 ## 들어가며
 
-SQLite 로 작은 프로그램을 만들다 보면 외래 키를 걸어 둔다. `REFERENCES author(author_id)`
-라고 적어 두었으니 없는 저자 번호를 넣으면 막힐 거라고 생각하고 넘어간다. 그런데 몇 주 뒤
-데이터를 들여다보면 가리키는 저자가 없는 책이 수십 행 쌓여 있다. 제약은 분명히 적혀 있는데
-한 번도 동작하지 않은 것이다.
+이번 글에서는 SQLite 의 설정을 바꾸는 `PRAGMA` 와, 바꾼 값이 어디에 남는지를 다룬다.
 
-이쯤에서 보통은 `REFERENCES` 문법을 다시 찾아보거나, 스키마를 고쳐 새로 만들거나,
-애플리케이션 쪽에 검사 코드를 덧붙인다. 전부 헛수고다. 스키마는 맞게 적혀 있었고
-빠진 것은 연결할 때마다 켜야 하는 `PRAGMA foreign_keys = ON` 한 줄이다.
+다음 상황을 가정해 보자. 도서 관리 프로그램의 책 표에 `REFERENCES author(author_id)` 를 적어
+두었으니 없는 저자 번호를 넣으면 막힐 거라고 생각했다. 그런데 몇 주 뒤 데이터를 들여다보니
+가리키는 저자가 없는 책이 수십 행 쌓여 있다. 이쯤에서 보통은 `REFERENCES` 문법을 다시
+찾아보거나, 스키마를 고쳐 새로 만들거나, 애플리케이션 쪽에 검사 코드를 덧붙인다. 하지만
+스키마는 맞게 적혀 있었고 빠진 것은 연결할 때마다 켜야 하는 `PRAGMA foreign_keys = ON` 한 줄이다.
 연결이 100개면 100번 켜야 한다.
 
 ## 개념
@@ -56,8 +55,8 @@ PRAGMA foreign_keys = ON;   -- 값을 바꾼다
 `foreign_keys` 도 같은 부류이고, 기본값은 버전 3.6.19 이후 줄곧 OFF 다
 ([§pragma_foreign_keys](https://www.sqlite.org/pragma.html#pragma_foreign_keys)).
 
-**파일에 남는 값**은 DB 파일의 머리 100바이트에 적힌다. `user_version` 은 오프셋 60에 있는
-4바이트 정수이고, `journal_mode` 의 WAL 여부는 오프셋 18·19의 파일 포맷 버전으로 구분된다
+**파일에 남는 값**은 DB 파일의 머리 100바이트에 적힌다. `user_version` 은 오프셋(파일 맨 앞에서부터 센 바이트 위치) 60에 있는
+4바이트 정수이고, `journal_mode` 의 WAL(Write-Ahead Logging, 바뀐 내용을 별도 로그 파일에 먼저 적는 방식) 여부는 오프셋 18·19의 파일 포맷 버전으로 구분된다
 ([파일 포맷 문서 §1.3](https://www.sqlite.org/fileformat2.html#the_database_header)).
 WAL 문서도 "한 번 설정하면 여러 연결에 걸쳐 유지되며 DB 를 닫았다 다시 열어도 남는다"고 적는다
 ([§pragma_journal_mode](https://www.sqlite.org/pragma.html#pragma_journal_mode)).
@@ -112,7 +111,7 @@ WAL 문서도 "한 번 설정하면 여러 연결에 걸쳐 유지되며 DB 를 
   user_version            7              7   파일에 남는다
 ```
 
-`cache_size` 는 **부호가 단위를 바꾼다.** 음수면 KiB, 양수면 페이지 수다.
+`cache_size` 는 **부호가 단위를 바꾼다.** 음수면 KiB(1,024바이트), 양수면 페이지(SQLite가 파일을 읽고 쓰는 단위) 수다.
 
 ```text
 4. cache_size 의 부호 — 양수는 페이지 수, 음수는 KiB
@@ -165,10 +164,10 @@ WAL 문서도 "한 번 설정하면 여러 연결에 걸쳐 유지되며 DB 를 
 
 ## 실무에서 주의할 점
 
-- **`foreign_keys = ON` 을 연결 직후 한 줄로 고정한다.** 커넥션 풀을 쓰면 새 연결마다
+- **`foreign_keys = ON` 을 연결 직후 한 줄로 고정한다.** 커넥션 풀(열어 둔 DB 연결을 여러 요청이 돌려 쓰는 장치)을 쓰면 새 연결마다
   다시 켜야 한다. 애플리케이션 코드 여기저기에 흩어 두면 빠뜨린 경로가 생긴다.
 - **트랜잭션이 열린 상태에서 켜지 않는다.** 조용히 무시된다. 파이썬 `sqlite3` 는 기본 설정에서
-  DML 을 만나면 몰래 트랜잭션을 여는데, 실패한 `INSERT` 뒤에도 그 트랜잭션이 남는다.
+  DML(`INSERT`·`UPDATE`·`DELETE` 처럼 데이터를 바꾸는 문장)을 만나면 몰래 트랜잭션을 여는데, 실패한 `INSERT` 뒤에도 그 트랜잭션이 남는다.
   위 예제도 `rollback()` 을 넣기 전에는 그 자리에서 `PRAGMA` 가 먹지 않았다.
 - **오타를 검사로 잡는다.** 바꾼 뒤 묻는 꼴로 다시 읽어 기대한 값이 나오는지 확인하는 것이
   유일한 방법이다. 엔진은 알려주지 않는다.

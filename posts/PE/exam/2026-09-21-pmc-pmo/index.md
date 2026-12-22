@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — PMC와 PMO 비교"
+title: "기출문제 — PMC와 PMO 비교, 사업관리를 외부에 맡기는 두 방식"
 date: 2026-09-21
 categories: [PE]
 subcategory: exam
@@ -36,7 +36,7 @@ verified: true
 난이도가 높아 특별한 관리가 필요한 사업이다. 세부 범위와 수탁자 자격요건은
 시행령과 행정안전부 고시 「전자정부사업관리 위탁에 관한 규정」이 정한다.
 
-일반론으로는 PMI가 통제 수준에 따라 지원형·통제형·지시형 **3가지**로 나눈다.
+일반론으로는 PMI(Project Management Institute, 미국 프로젝트관리협회)가 통제 수준에 따라 지원형·통제형·지시형 **3가지**로 나눈다.
 전자정부사업관리 위탁은 이 가운데 통제형에 가깝다. 방법과 산출물을 강제하고
 점검하지만, 사업을 대신 수행하지는 않는다.
 
@@ -75,7 +75,7 @@ verified: true
   자기가 통제한 결과를 자기가 검수하게 된다. 감리가 별도 제도로 남아 있는 이유와
   같은 문제다. PMO든 PMC든 후속 사업 참여 제한을 조건으로 건다.
 
-> 개념 정리: [정보시스템 감리 — 제3자 점검이 법으로 자리 잡은 구조](../../it-management/2026-09-21-information-system-audit/index.md)
+> 개념 정리: [정보시스템 감리 — 법이 정한 대상·절차·시점과 PMO와의 차이](../../it-management/2026-09-21-information-system-audit/index.md)
 >
 > 개념 정리: [전자정부사업관리 위탁(PMO) — 위탁 3단계와 대상 사업 4가지](../../it-management/2026-11-24-egov-project-management-entrustment-pmo/index.md)
 

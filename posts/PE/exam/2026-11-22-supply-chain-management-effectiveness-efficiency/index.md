@@ -31,7 +31,7 @@ verified: true
 
 공급망관리(SCM)는 이 문제를 **기업 경계를 넘는 계획·정보 공유**로 푸는 관리 방식이다.
 그래서 SCM은 처음부터 정보시스템의 문제였다. 판매 시점 정보(POS)를 상류에 넘기는
-EDI, 공급자가 고객 재고를 대신 보고 보충하는 VMI가 SCM의 대표 수단으로 등장한 이유다.
+EDI(기업 간 전자문서 교환), 공급자가 고객 재고를 대신 보고 보충하는 VMI가 SCM의 대표 수단으로 등장한 이유다.
 
 ---
 
@@ -52,7 +52,7 @@ EDI, 공급자가 고객 재고를 대신 보고 보충하는 VMI가 SCM의 대�
 | ② 채널 파트너와 협업 | 관리 범위가 자기 회사 밖까지 넓어진다 | 기업 간 데이터 교환 표준(EDI, GS1 EPCIS 등) |
 | ③ 공급과 수요의 통합 | 공급 계획이 실제 수요 신호에 맞춰 움직인다 | 하류의 판매·재고 정보가 상류 계획 시스템에 들어간다 |
 
-SCM의 범위는 ASCM이 관리하는 SCOR 모델의 최상위 프로세스 **6가지 — 계획(Plan),
+SCM의 범위는 ASCM(미국 공급망관리 단체)이 관리하는 SCOR 모델(공급망 프로세스와 성과 지표의 참조 모델)의 최상위 프로세스 **6가지 — 계획(Plan),
 조달(Source), 생산(Make), 배송(Deliver), 반품(Return), 지원(Enable)** — 로 나눠
 쓸 수 있다. 답안에서 범위를 물으면 이 6개를 쓰면 된다.
 
@@ -200,7 +200,7 @@ Fisher가 든 계산이 우선순위를 설명한다. 공헌이익률 40%·품�
 
 > 개념 정리: [채찍 효과(Bullwhip Effect) — 4가지 원인과 정보 공유 대응](../../it-management/2026-11-22-bullwhip-effect-four-causes-information-sharing/index.md)
 >
-> 개념 정리: [SCOR 모델 — 관리 프로세스 6가지와 성과 속성 5가지](../../it-management/2026-11-24-scor-model-six-processes-five-attributes/index.md)
+> 개념 정리: [SCOR 모델 — 공급망 관리 프로세스 6가지와 성과 속성 5가지](../../it-management/2026-11-24-scor-model-six-processes-five-attributes/index.md)
 
 끝
 

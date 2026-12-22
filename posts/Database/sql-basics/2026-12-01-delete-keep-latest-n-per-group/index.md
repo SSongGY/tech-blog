@@ -16,8 +16,10 @@ topic_id: db-139
 
 ## 들어가며
 
-알림 기록, 로그인 이력, 최근 본 상품처럼 "사람마다 최근 몇 건만 있으면 되는" 표가 있다. 처음에는 쌓아만
-두다가 표가 수백만 행이 되면 "사용자별 최근 3건만 남기고 지워 달라"는 요청이 온다. 이때 흔히 하는 일은
+이번 글에서는 사용자나 고객마다 최근 몇 건만 남기고 나머지를 한 문장으로 지우는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 앱의 알림 기록 표를 지우지 않고 쌓아만 두었더니 수백만 행이 됐다. 화면에는 최근 알림만
+보이므로 "사용자별 최근 3건만 남기고 지워 달라"는 요청이 온다. 이때 흔히 하는 일은
 사용자 목록을 애플리케이션으로 읽어 와 한 명씩 `SELECT ... ORDER BY ... LIMIT 3`로 남길 행을 찾고 나머지를
 지우는 반복문이다. 사용자가 10만 명이면 질의가 20만 번 오간다. 같은 일을 `DELETE` 한 문장으로 할 수 있다.
 다만 한 문장으로 바꾸는 방법이 둘 있고, **같은 시각에 들어온 행이 경계에 걸리면 둘이 다른 행을 지운다.**
@@ -238,4 +240,4 @@ B는 행마다 인덱스로 "같은 고객의 나보다 늦은 주문"을 찾아
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `row_number()`의 정의
 - [SQLite — DELETE: Optional LIMIT and ORDER BY clauses](https://www.sqlite.org/lang_delete.html#optional_limit_and_order_by_clauses) — `SQLITE_ENABLE_UPDATE_DELETE_LIMIT`로 컴파일했을 때만 쓸 수 있는 문법
 - [SQLite — Core Functions: changes()](https://www.sqlite.org/lang_corefunc.html#changes) — 마지막 `INSERT`·`UPDATE`·`DELETE`가 바꾼 행 수
-- 같은 저장소: [중복 행 찾기와 지우기](../2026-10-13-sql-find-delete-duplicate-rows/index.md)(묶음마다 한 행만 남기는 경우), [다른 표를 보고 지우기 — DELETE와 IN·EXISTS](../2026-11-11-delete-using-other-table/index.md), [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md)
+- 같은 저장소: [중복 행 찾기와 지우기](../2026-10-13-sql-find-delete-duplicate-rows/index.md)(묶음마다 한 행만 남기는 경우), [DELETE JOIN이 없는 SQLite에서 다른 표를 기준으로 행을 지우는 방법 — IN과 EXISTS](../2026-11-11-delete-using-other-table/index.md), [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md)

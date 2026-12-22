@@ -1,5 +1,5 @@
 ---
-title: "겹치는 예약 구간을 하나로 합치기 — LAG 대신 누적 MAX로 끊는 자리 찾기"
+title: "겹치는 예약 시간을 하나로 합치기 — 바로 앞 행의 끝과 비교하면 틀리는 이유"
 date: 2026-11-29
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-137
 
 ## 들어가며
 
-회의실 예약 표를 보고 "방마다 실제로 사용 중이던 시간대"를 뽑아 달라는 요청을 받는다.
+이번 글에서는 시작과 끝이 있는 예약 가운데 서로 겹치는 것을 한 구간으로 합치는 SQL을 다룬다.
+
+다음 상황을 가정해 보자. 회의실 예약 표를 보고 "방마다 실제로 사용 중이던 시간대"를 뽑아 달라는 요청을 받는다.
 예약은 서로 겹치기도 하고 한 예약이 끝나는 시각에 다음 예약이 시작하기도 한다. 흔히
 시작 시각 순으로 줄을 세운 뒤 **바로 앞 예약의 끝**과 비교해 겹치면 잇고, 안 겹치면 끊는
 질의를 쓴다. 테스트 데이터에서는 잘 맞는다. 그런데 오전 전체를 잡은 긴 예약 안에 짧은 예약이
@@ -80,7 +82,7 @@ GROUP BY room_id, grp;
 
 짚을 곳이 셋이다.
 
-- **프레임 끝이 `1 PRECEDING`이다.** 자기 행의 끝을 넣으면 `start_ts > prev_end`가 언제나 거짓이 된다
+- **프레임(frame, 계산에 넣을 행의 범위) 끝이 `1 PRECEDING`이다.** 자기 행의 끝을 넣으면 `start_ts > prev_end`가 언제나 거짓이 된다
   (시작은 자기 끝보다 앞이므로). 그러면 방 하나가 통째로 한 묶음이 된다(실습 [5])
 - **방마다 첫 행의 `prev_end`는 NULL이다.** 프레임에 행이 없으면 `MAX`는 NULL을 돌려준다.
   `start_ts > NULL`은 참도 거짓도 아닌 NULL이라 `IS NULL` 조건을 따로 둔다(실습 [4])
@@ -208,7 +210,7 @@ room_id ORDER BY start_ts, booking_id)`처럼 프레임을 안 적으면 기본 
     ...
 ```
 
-`flagged` CTE에는 부질의를 한 번만 적었지만, 계획에 `CO-ROUTINE flagged`가 없다. 창 함수
+`flagged` CTE(`WITH`로 이름을 붙인 중간 결과)에는 부질의를 한 번만 적었지만, 계획에 `CO-ROUTINE flagged`가 없다. 창 함수
 계획([7-1], 전체는 `output.txt`)에는 있던 단계다. `flagged`가 바깥 질의에 펼쳐지면서 `prev_end`를
 쓰는 자리(CASE의 두 곳과 `SELECT *`)마다 부질의가 들어간 것으로 보인다. 인덱스로 방은 바로 찾아가지만,
 앞선 예약 **전부**의 끝을 읽어야 최댓값이 나오므로 한 번에 드는 일도 행 수에 비례한다.
@@ -242,4 +244,4 @@ room_id ORDER BY start_ts, booking_id)`처럼 프레임을 안 적으면 기본 
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `lag(expr)`가 파티션의 앞 행 값을, 앞 행이 없으면 NULL을 돌려준다
 - [SQLite — Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html) — `max(X)`·`sum(X)`가 NULL 입력을 건너뛰고, 입력이 모두 NULL이면 NULL을 돌려주는 규칙
 - [SQLite — The Query Optimizer Overview: Query Flattening](https://www.sqlite.org/optoverview.html#flattening) — FROM 절 부질의를 바깥 질의에 펼치는 최적화
-- 같은 저장소: [시간 간격으로 세션 나누기 — LAG로 끊는 자리를 찾고 누적 SUM으로 번호 붙이기](../2026-11-19-sql-sessionize-by-time-gap/index.md)(끝 시각이 없는 이벤트를 간격으로 자르는 글), [로그인·로그아웃 행을 한 줄 구간으로](../2026-11-28-sql-pair-start-end-events/index.md)
+- 같은 저장소: [클릭 기록을 30분 간격으로 끊어 세션 번호를 붙이는 방법 — LAG와 누적 SUM](../2026-11-19-sql-sessionize-by-time-gap/index.md)(끝 시각이 없는 이벤트를 간격으로 자르는 글), [로그인·로그아웃 행을 한 줄 구간으로](../2026-11-28-sql-pair-start-end-events/index.md)

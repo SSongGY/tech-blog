@@ -92,6 +92,9 @@ Microsoft의 AI 도입 지침은 계획(Plan) → 준비(Ready) → 통제·보�
 | ⑤ 기반 구축·확산 | 데이터 플랫폼, 기존 시스템(ERP·CRM 등)과의 연계, MLOps·LLMOps 파이프라인을 갖추고 다른 부서로 넓힌다 | **구매(SaaS)·플랫폼(PaaS)·직접 구축** 중 선택. Microsoft 지침은 직접 인프라 구축을 기본값으로 두지 말라고 한다. 사례마다 따로 만들지 않고 공통 기반을 재사용한다 |
 | ⑥ 운영·성과 관리 | 모델 성능 감시, 재학습, 사업 성과 지표 측정, 결과를 ①로 환류 | AI는 운영 중 입력 데이터가 바뀌면 성능이 변한다. 기술 지표(정확도)와 사업 지표(비용·매출)를 함께 본다 |
 
+표의 MLOps는 기계학습 모델의 학습·배포·감시를 자동화해 이어 가는 운영 방식이고, LLMOps는 이를 LLM에
+맞춘 것이다.
+
 여섯 단계 중 가장 자주 끊기는 자리는 ④에서 ⑤로 넘어가는 관문이다. PoC는 정제된 표본 데이터와
 의욕 있는 소수 사용자로 돌기 때문에 대개 성공하지만, 확산 단계에서는 실제 업무 시스템과의 연계,
 권한 관리, 장애 대응, 비용 통제가 한꺼번에 요구된다. 그래서 ③에서 정한 성공 기준을 관문 판정
@@ -146,15 +149,15 @@ AX는 DX가 만든 데이터와 시스템 위에서 업무의 판단과 생성�
 >
 > 개념 정리: [ISO/IEC 42001:2023 인공지능 경영시스템](../2026-10-25-iso-iec-42001-ai-management-system/index.md)
 >
-> 개념 정리: [MLOps 파이프라인과 모델 드리프트 대응](../../emerging-tech/2026-10-15-mlops-pipeline-model-drift/index.md)
+> 개념 정리: [MLOps 파이프라인과 모델 드리프트 — 입력 감시와 성능 감시를 함께 두는 이유](../../emerging-tech/2026-10-15-mlops-pipeline-model-drift/index.md)
 >
-> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 체계](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
+> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
 >
-> 개념 정리: [업무 프로세스 재설계(BPR) — 원안과 AI 도입 이후](../../it-management/2026-09-21-bpr-reengineering-and-ai/index.md)
+> 개념 정리: [업무 프로세스 재설계(BPR) — 재설계 7원칙과 AI가 해결하는 범위](../../it-management/2026-09-21-bpr-reengineering-and-ai/index.md)
 >
-> 관련 답안: [기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
+> 관련 답안: [기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
 >
-> 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능](../2026-10-05-high-impact-ai-basic-act/index.md)
+> 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능: 정의, 활용 영역, 사업자의 안전성·신뢰성 확보 활동](../2026-10-05-high-impact-ai-basic-act/index.md)
 
 끝
 

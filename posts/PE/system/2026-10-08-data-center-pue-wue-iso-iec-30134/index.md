@@ -1,5 +1,5 @@
 ---
-title: "데이터센터 효율 지표 — PUE·WUE와 ISO/IEC 30134 시리즈"
+title: "데이터센터 전력·용수 효율 지표 — PUE·WUE와 ISO/IEC 30134"
 date: 2026-10-08
 categories: [PE]
 subcategory: system
@@ -22,11 +22,14 @@ topic_id: pe-151
 
 ## 들어가며
 
-AI 데이터센터 기출에서 효율을 묻으면 답안에 PUE가 빠지지 않는다. 채점자가 보는 것은
-"1에 가까울수록 좋다" 다음이다. 분모의 IT 에너지를 어디서 쟀는지, 왜 IT 장비를 효율적인
-것으로 바꿨는데 PUE가 나빠지는지, 열을 이웃 건물에 팔면 PUE가 1 아래로 내려가는지다.
-실무에서는 액체 냉각을 도입하거나 증발식 냉각탑을 쓸지 정할 때 PUE와 WUE가 서로 반대로
-움직이므로, 두 지표의 경계와 한계를 알고 있어야 설계 판단을 숫자로 설명할 수 있다.
+이번 글에서는 데이터센터의 전력 효율 지표 PUE와 용수 효율 지표 WUE를 어떻게 재고, 어떤 경우에 값을 잘못
+읽게 되는지를 다룬다.
+
+다음 상황을 가정해 보자. 전산실 담당자가 낡은 서버를 고효율 제품으로 모두 바꾸고 월말 보고서를 만든다. 사이트
+전체 전력은 분명히 줄었는데 PUE는 교체 전보다 나빠져 있다. 이때 흔히 계측기 오류를 의심해 배전반부터 다시
+점검하거나, 냉각 설비를 손봐서 PUE 숫자만 되돌리려 한다. 그러나 분모인 IT 에너지가 줄면 PUE는 오르게 되어 있어
+점검으로는 원인이 나오지 않고, 증발식 냉각으로 PUE를 낮추면 이번에는 물 사용이 늘어난다. 시험에서는 두 지표의
+정의와 계산식에 더해, IT 에너지를 어디서 재는지와 지표의 한계를 묻는다.
 
 ## 정의
 
@@ -98,7 +101,7 @@ dPUE(설계 PUE)다. 연간 실측이 아닌 값은 파생 지표 이름으로 �
 ### WUE — 범위 2가지, 파생 지표 5가지
 
 WP#35는 현장 용수만 세는 **WUE**와, 발전소가 전기를 만드는 데 쓴 물까지 더하는
-**WUEsource**를 나눈다. 현장 용수에는 가습, 냉각탑 증발·블로다운·비산, 현장 발전 설비 냉각이
+**WUEsource**를 나눈다. 현장 용수에는 가습, 냉각탑 증발·블로다운(농축된 냉각수를 빼내는 배출)·비산(물방울로 날려 나가는 손실), 현장 발전 설비 냉각이
 들어간다. ISO 30134-9는 여기에 측정 범주(6.2.2절)와 파생 지표 5가지(중간·부분·설계·품질·
 최대 WUE), 물 재사용 비율(WRF)을 둔다.
 
@@ -109,7 +112,7 @@ WP#35는 현장 용수만 세는 **WUE**와, 발전소가 전기를 만드는 �
 > **출처**: [The Green Grid, WP#49 PUE: A Comprehensive Examination of the Metric §4.2 PUE Measurement Levels, Table 1 (2012)](https://datacenters.lbl.gov/sites/default/files/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf) · [The Green Grid, WP#35 Water Usage Effectiveness §III (2011-03)](https://www.thegreengrid.org/system/files/store/WUE_v1.pdf) · [ISO/IEC 30134-2:2026 미리보기, 6.2절 범주 이름 (VDE Verlag)](https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec30134-2{ed2.0}en.pdf) · ERF·ERE 식은 [P. P. Ray, The Green Grid Saga, IJCSE Vol.1 No.4 (2010)](https://arxiv.org/abs/1208.0593)가 옮긴 The Green Grid WP#29
 
 답안지에는 가로로 상자 넷(인입 → 배전·UPS → PDU → IT)과 그 아래 냉각 상자 하나를 그리고,
-화살표 위에 ①②③ 계측점을 찍으면 된다. **서버 팬과 PSU 손실이 IT 상자 안에 있다**는 표시가
+화살표 위에 ①②③ 계측점을 찍으면 된다. **서버 팬과 PSU(서버 전원 장치) 손실이 IT 상자 안에 있다**는 표시가
 아래 함정들을 설명하는 열쇠다.
 
 ## 동작 — 지표가 거꾸로 움직이는 4가지 경우
@@ -166,7 +169,7 @@ EWIF는 전력 1kWh 생산에 드는 물로, 백서가 든 미국 평균은 1.8L
 
 > 기출 답안: [기출문제 — AI 데이터센터, 기존 데이터센터와 무엇이 다른가](../../exam/2026-10-08-ai-data-center-vs-traditional/index.md)
 >
-> 함께 볼 개념: [데이터센터 액체 냉각 — 콜드플레이트·액침과 ASHRAE 시설수 온도 등급](../2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
+> 함께 볼 개념: [데이터센터 액체 냉각 방식과 ASHRAE 시설수 온도 등급](../2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
 
 ## 정리
 

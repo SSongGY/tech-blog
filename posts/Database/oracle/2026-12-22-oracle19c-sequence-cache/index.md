@@ -18,7 +18,7 @@ topic_id: or-001
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`sequence`)
-> - [Tibero 7 시퀀스 — 생성, 캐시, 그리고 값이 건너뛰는 순간](../../tibero/2026-09-18-tibero7-sequence-cache/index.md) — Tibero 7
+> - [Tibero 7 시퀀스 — 만드는 방법과 번호가 건너뛰는 이유](../../tibero/2026-09-18-tibero7-sequence-cache/index.md) — Tibero 7
 <!-- related:end -->
 
 > **실행 검증 완료.** 이 글의 출력은 **Oracle Database 19c Enterprise Edition

@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 멀티모달 LLM(Multimodal LLM)의 구성과 학습 단계"
+title: "기출문제 — 멀티모달 LLM의 구성요소와 학습 단계"
 date: 2026-12-02
 categories: [PE]
 subcategory: exam
@@ -26,7 +26,7 @@ verified: true
 ### 가. 정의
 
 **멀티모달 LLM은 대규모 언어 모델(LLM)을 두뇌로 삼아 텍스트 외의 이미지·음성·영상 정보를 입력받아
-추론하고, 그 결과를 텍스트나 다른 모달리티로 출력하는 모델이다.** Yin 외의 MLLM 조사 논문이
+추론하고, 그 결과를 텍스트나 다른 모달리티(modality, 이미지·음성 같은 정보의 형태)로 출력하는 모델이다.** Yin 외의 MLLM 조사 논문이
 LLM 기반으로 멀티모달 정보를 받고·추론하고·출력하는 모델로 정의한다.
 
 ### 나. 등장 배경 — 2가지
@@ -34,7 +34,7 @@ LLM 기반으로 멀티모달 정보를 받고·추론하고·출력하는 모�
 ① **LLM은 텍스트만 본다.** 추론·지시 수행 능력은 뛰어나지만 이미지를 직접 받을 수 없다.
 
 ② **비전 모델은 추론하지 못한다.** CLIP처럼 이미지와 텍스트를 같은 공간에 대응시키는 모델은
-이미지-캡션 4억 쌍으로 대조 학습해 인식 능력은 높지만, 여러 단계의 질의응답이나 지시 수행은 하지 못한다.
+이미지-캡션 4억 쌍으로 대조 학습(맞는 쌍은 가깝게, 틀린 쌍은 멀게 놓는 학습)을 해 인식 능력은 높지만, 여러 단계의 질의응답이나 지시 수행은 하지 못한다.
 MLLM은 **이미 학습된 두 모델을 가벼운 연결부로 이어** 양쪽 능력을 합친다.
 
 ## Ⅱ. 구성요소
@@ -88,11 +88,11 @@ Flamingo의 Perceiver Resampler가 가변 개수의 특징을 64개 토큰으로
 ③ **보안·개인정보**: 이미지 안의 글자로 지시를 숨기는 간접 프롬프트 주입, 사진 속 얼굴·문서의 개인정보 노출을
 입력 단계에서 걸러야 한다.
 
-> 함께 보기: [기출문제 — 트랜스포머와 MoE: 어텐션만으로 된 층과 FFN 자리를 나눠 맡는 전문가](../2026-11-08-transformer-and-mixture-of-experts/index.md)
+> 함께 보기: [기출문제 — 트랜스포머와 전문가 혼합(MoE)의 구성요소, 토큰당 연산량이 달라지는 이유](../2026-11-08-transformer-and-mixture-of-experts/index.md)
 
-> 함께 보기: [RLHF — 사람 피드백 강화학습의 SFT·보상 모델·PPO 3단계](../../emerging-tech/2026-10-13-rlhf-sft-reward-model-ppo/index.md)
+> 함께 보기: [RLHF(사람 피드백 강화학습) — 사람의 선호를 모델에 학습시키는 SFT·보상 모델·PPO 3단계](../../emerging-tech/2026-10-13-rlhf-sft-reward-model-ppo/index.md)
 
-> 개념 정리: [멀티모달 LLM 연결부 — 선형 투영·Q-Former·게이트 교차 어텐션](../../emerging-tech/2026-12-02-multimodal-llm-connector-projection-qformer-gated-xattn/index.md)
+> 개념 정리: [멀티모달 LLM에서 이미지 인코더와 LLM을 잇는 방법 — 선형 투영·Q-Former·게이트 교차 어텐션](../../emerging-tech/2026-12-02-multimodal-llm-connector-projection-qformer-gated-xattn/index.md)
 
 끝
 

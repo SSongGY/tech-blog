@@ -16,16 +16,15 @@ topic_id: db-002
 
 ## 들어가며
 
-목록 조회가 느려져 실행계획을 뽑아 보면 조건에 쓰는 컬럼이 두 개일 때가 많다.
-상태값 하나와 날짜 하나, 혹은 테넌트 하나와 유형 하나. 그래서 두 컬럼을 묶어
-복합 인덱스를 하나 만든다. 여기서 늘 막히는 질문이 나온다. 어느 컬럼을 앞에 둘까.
+이번 글에서는 두 컬럼을 묶은 복합 인덱스에서 어느 컬럼을 앞에 둘지 정하는 기준을 다룬다.
 
-대개는 "카디널리티가 높은 컬럼을 앞에"라는 규칙을 떠올려 그대로 적용하고 배포한다.
-그리고 절반 정도는 효과가 없다. 실행계획에는 여전히 `SEARCH`가 찍혀 있고 인덱스도
-타고 있는데 시간이 그대로다. 그러면 인덱스를 하나 더 만들어 붙이고, 인덱스 개수만
-늘어난다.
+다음 상황을 가정해 보자. 이벤트 목록에서 상태가 `locked`인 최근 기록만 뽑는 조회가 느려져, 상태와
+날짜 두 컬럼을 묶어 복합 인덱스를 만들기로 한다. 대개는 "카디널리티(cardinality, 컬럼에 든 서로 다른
+값의 개수)가 높은 컬럼을 앞에"라는 규칙을 떠올려 날짜를 앞에 두고 배포한다. 그런데 실행계획에는
+`SEARCH`가 찍혀 있고 인덱스도 타는데 시간이 기대만큼 줄지 않는다. 그러면 인덱스를 하나 더 만들어 붙이고,
+인덱스 개수만 늘어난다.
 
-이 글은 규칙을 하나 더 외우는 대신, 같은 두 컬럼으로 순서만 바꾼 인덱스 두 개를
+규칙을 하나 더 외우는 대신, 같은 두 컬럼으로 순서만 바꾼 인덱스 두 개를
 30만 행에 걸고 `INDEXED BY`로 사용할 인덱스를 고정해 직접 비교한다. 순서가 20배를
 바꾸는 경우, 500배를 바꾸는 경우, 그리고 **아무 영향도 주지 않는 경우**가 각각 나온다.
 
@@ -68,9 +67,9 @@ topic_id: db-002
 
 ```text
 ### 등치 + 범위 — WHERE status = 'locked' AND created_at >= cutoff
-  [ix_event_status_created]     0.59ms  결과 2,523행
+  [ix_event_status_created]     0.58ms  결과 2,523행
       SEARCH app_event USING COVERING INDEX ix_event_status_created (status=? AND created_at>?)
-  [ix_event_created_status]     1.94ms  결과 2,523행
+  [ix_event_created_status]     2.01ms  결과 2,523행
       SEARCH app_event USING COVERING INDEX ix_event_created_status (created_at>?)
   훑는 범위: (status, created_at) = 2,523행  /  (created_at, status) = 50,075행  → 19.8배
 ```
@@ -110,9 +109,9 @@ topic_id: db-002
 
 ```text
 ### 선행 컬럼을 생략했을 때 — ix_event_channel_status(channel, status)
-  [후행 컬럼만 (status)]     3.68ms  결과 14,950행
+  [후행 컬럼만 (status)]     3.66ms  결과 14,950행
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (ANY(channel) AND status=?)
-  [선행 컬럼만 (channel)]     6.38ms  결과 25,181행
+  [선행 컬럼만 (channel)]     6.16ms  결과 25,181행
       SEARCH app_event USING COVERING INDEX ix_event_channel_status (channel=?)
 ```
 
@@ -137,14 +136,14 @@ topic_id: db-002
 ### WHERE status = 'locked' ORDER BY created_at LIMIT 20 — 정렬이 남는가
   [ix_event_status_created]     0.01ms  결과 20행
       SEARCH app_event USING COVERING INDEX ix_event_status_created (status=?)
-  [ix_event_status_amount]     4.89ms  결과 20행
+  [ix_event_status_amount]     4.37ms  결과 20행
       SEARCH app_event USING INDEX ix_event_status_amount (status=?) / USE TEMP B-TREE FOR ORDER BY
 ```
 
 두 인덱스는 선행 컬럼이 같고 두 번째 컬럼만 다르다. `(status, created_at)` 은
 `status` 안에서 이미 `created_at` 순으로 정렬돼 있으므로 앞에서 20행만 읽고 끝난다.
 `(status, amount)` 는 14,950행을 모두 읽어 임시 B-Tree로 정렬한 뒤 20행을 잘라낸다.
-0.01ms 대 4.89ms다. 앞의 값은 타이머 분해능에 가까워 배수를 그대로 받아들일 것은
+0.01ms 대 4.37ms다. 앞의 값은 타이머 분해능에 가까워 배수를 그대로 받아들일 것은
 아니지만, **자릿수가 두 개 이상 다르다.** 이 글에서 측정한 차이 중 가장 크다.
 
 두 번째 컬럼을 정할 때 WHERE 절만 보면 이 이득을 놓친다. `ORDER BY ... LIMIT` 이
@@ -173,7 +172,7 @@ topic_id: db-002
 - 복합 인덱스의 컬럼 순서는 선택도가 아니라 **질의가 들어오는 조건의 형태**로 정한다.
 - 등치 + 범위에서 순서를 잘못 두면 읽는 구간이 19.8배로 늘었다. 결과 행 수는 같다.
 - 모든 조건이 등치면 순서도 WHERE 절 작성 순서도 계획을 바꾸지 않았다.
-- 가장 큰 차이는 정렬에서 났다. 두 번째 컬럼을 `ORDER BY` 컬럼으로 두자 4.89ms가 0.01ms가 됐다.
+- 가장 큰 차이는 정렬에서 났다. 두 번째 컬럼을 `ORDER BY` 컬럼으로 두자 4.37ms가 0.01ms가 됐다.
 - 확인은 실행계획 괄호 안의 조건 개수로 한다. 스크립트 하나면 30만 행 실험은 몇 초다.
 
 ## 참고 자료

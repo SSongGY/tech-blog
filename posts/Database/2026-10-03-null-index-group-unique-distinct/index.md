@@ -17,13 +17,15 @@ topic_id: db-009
 > **같은 기능을 다른 환경에서 다룬 글** (`null-semantics`)
 > - [COALESCE와 NULLIF — NULL을 다루는 두 함수](../sql-basics/2026-09-28-coalesce-nullif-null-handling/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [COUNT(*)와 COUNT(컬럼)이 다른 값을 내는 이유](../sql-basics/2026-10-02-count-star-vs-column-null/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [NULL 비교 — = NULL이 안 되는 이유](../sql-basics/2026-10-02-null-comparison-three-valued-logic/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [NULL 비교 — WHERE 컬럼 = NULL이 한 행도 찾지 못하는 이유](../sql-basics/2026-10-02-null-comparison-three-valued-logic/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며
 
-주문 표의 쿠폰 코드 컬럼을 다루다 보면 같은 NULL이 질의마다 다르게 굴어 헷갈린다. `GROUP BY coupon_code`를
-돌리면 쿠폰 없는 주문이 한 줄로 묶여 나오는데, 같은 컬럼으로 자기 조인을 하면 그 주문들끼리는 짝이 안 된다.
+이번 글에서는 같은 NULL이 비교, 묶기, UNIQUE, 집계, 인덱스에서 각각 다르게 다뤄지는 이유를 다룬다.
+
+다음 상황을 가정해 보자. 쿠폰 사용 현황을 뽑으려고 주문 표에 `GROUP BY coupon_code`를
+돌리니 쿠폰 없는 주문이 한 줄로 묶여 나오는데, 같은 컬럼으로 자기 조인을 하면 그 주문들끼리는 짝이 안 된다.
 UNIQUE를 걸어 두었는데 NULL은 세 줄이나 들어가 있다. 이럴 때 대개는 경우마다 결과를 외워서 대응한다.
 그러면 새 문법(UNION, NULLS LAST, 부분 인덱스)을 만날 때마다 또 돌려 봐야 한다. NULL이 쓰이는 자리를 네 종류로
 나누면 질의를 보기만 해도 결과를 짐작할 수 있다.
@@ -131,7 +133,7 @@ NULL 비율 90%, 20만 행 표에 쿠폰 코드 인덱스를 걸고 실행계획
 ```
 
 일반 인덱스에서는 `IS NULL`이 `(coupon_code=?)` 꼴로 인덱스를 탄다. NULL을 키 하나로 찾는다는 뜻이다.
-`WHERE coupon_code IS NOT NULL`로 만든 부분 인덱스에는 NULL이 없으므로 `IS NULL`은 표 전체를 훑는다. 강제로 쓰게 하면 에러가 난다.
+`WHERE coupon_code IS NOT NULL`로 만든 부분 인덱스(조건에 맞는 행만 담는 인덱스)에는 NULL이 없으므로 `IS NULL`은 표 전체를 훑는다. 강제로 쓰게 하면 에러가 난다.
 `= 'C0042'`는 부분 인덱스를 썼다(5-D). SQLite 문서는 `=`·`<`·`IN`·`LIKE` 같은 비교 조건이 `IS NOT NULL`을
 함축한다고 보고 부분 인덱스를 쓴다고 적는다.
 
@@ -172,7 +174,7 @@ Oracle 칸이 가장 크게 갈린다. 단일 컬럼 B-tree 인덱스에는 NULL
   반대로 `IS NULL`을 찾는 질의가 있으면 부분 인덱스로는 그 질의가 표를 훑게 된다(5-E).
 - **정렬 기본값에 기대지 않는다.** 오름차순에서 NULL이 SQLite는 앞, PostgreSQL은 뒤다. 페이지 경계가 이 위치로
   정해지는 목록이면 `NULLS FIRST`·`NULLS LAST`를 직접 적는다. SQLite는 3.30.0부터 이 문법을 받는다.
-  정렬 위치만 따로 다룬 글은 [ORDER BY — 다중 정렬과 NULL이 놓이는 자리](../sql-basics/2026-09-21-order-by-null-placement/index.md)다.
+  정렬 위치만 따로 다룬 글은 [ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리](../sql-basics/2026-09-21-order-by-null-placement/index.md)다.
 - **엔진을 옮길 때 `IS NULL` 질의의 실행계획을 다시 본다.** 같은 인덱스 정의라도 Oracle에서는 NULL 행이 인덱스에 없다.
 
 ## 정리

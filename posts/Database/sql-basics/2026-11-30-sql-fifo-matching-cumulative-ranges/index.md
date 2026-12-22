@@ -1,5 +1,5 @@
 ---
-title: "선입선출(FIFO) 매칭 — 입고 묶음과 출고를 누적 합 구간 겹침으로 짝짓기"
+title: "선입선출로 출고 원가 계산하기 — 입고와 출고를 반복문 없이 짝짓는 SQL"
 date: 2026-11-30
 categories: [Database]
 subcategory: sql-basics
@@ -16,9 +16,11 @@ topic_id: db-138
 
 ## 들어가며
 
-작은 쇼핑몰 재고 표를 맡으면 언젠가 "이번 달 판매분의 원가를 선입선출로 계산해 달라"는 요청을 받는다.
+이번 글에서는 먼저 들어온 재고부터 나간다고 보고, 출고마다 어느 입고에서 몇 개를 가져갔는지 구하는 SQL을 다룬다.
+
+다음 상황을 가정해 보자. 작은 쇼핑몰의 재고 표를 맡았는데 "이번 달 판매분의 원가를 선입선출로 계산해 달라"는 요청이 온다.
 입고는 묶음(lot)마다 단가가 다르고, 출고 한 건이 두 묶음에 걸치기도 한다. 이때 대부분은 표를 파이썬으로
-읽어 와 입고를 큐에 넣고, 출고마다 큐 앞에서 하나씩 덜어 내는 반복문을 짠다. 출고가 2만 건이면
+읽어 와 입고를 큐(queue, 넣은 순서대로 꺼내는 목록)에 넣고, 출고마다 큐 앞에서 하나씩 덜어 내는 반복문을 짠다. 출고가 2만 건이면
 데이터베이스와 애플리케이션 사이를 오가는 행이 수만 개이고, 그 결과를 다시 표에 넣으려면 또 한 번 왕복한다.
 같은 일을 SQL 한 문장으로 끝낼 수 있다. 수량을 **줄 위의 길이**로 바꾸면 된다.
 
@@ -86,7 +88,7 @@ FROM s JOIN r ON r.item = s.item
   각자의 시작이 상대의 끝보다 앞이어야 한다. 끝끼리 맞닿기만 한 구간은 이 조건에서 빠진다
 - **겹친 길이는 `MIN(두 끝) − MAX(두 시작)`이다.** SQLite의 `MIN(a, b)`·`MAX(a, b)`는 인자가 둘 이상이면
   집계 함수가 아니라 행 안에서 값을 고르는 스칼라 함수로 동작한다
-- **정렬 키에 `lot_id`를 붙이고 프레임을 `ROWS`로 적는다.** 같은 날 들어온 입고가 둘이면 날짜만으로는
+- **정렬 키에 `lot_id`를 붙이고 프레임(frame, 더할 행의 범위)을 `ROWS`로 적는다.** 같은 날 들어온 입고가 둘이면 날짜만으로는
   순서가 정해지지 않는다. 이걸 빼면 어떻게 되는지는 아래 주의할 점 ①에서 본다
 
 ## 실습 예제
@@ -153,7 +155,7 @@ FROM s JOIN r ON r.item = s.item
 (일부 행만 옮겼다. 전체는 `output.txt`의 [2-1]·[2-2]다.) 출고 2의 원가 960은 `6×100 + 3×120`이다.
 품목 B는 입고가 5개뿐인데 7개가 나가서, 출고 6의 2개가 짝을 못 찾고 `short_qty`로 남았다.
 
-이 결과가 반복문 FIFO와 같은지 시드를 고정한 무작위 데이터로 대조했다. 입고 큐에서 앞부터 덜어 내는
+이 결과가 반복문 FIFO와 같은지 시드(seed, 같은 난수를 다시 만들어 내는 시작값)를 고정한 무작위 데이터로 대조했다. 입고 큐에서 앞부터 덜어 내는
 파이썬 함수(`fifo_by_loop`)의 짝과 SQL의 짝을 정렬해 비교했고, 세 크기 모두 일치했다.
 
 ```text
@@ -242,4 +244,4 @@ SQLite가 질의 중에 임시 인덱스(`AUTOMATIC COVERING INDEX`)를 만들�
 - [SQLite — Window Functions: Frame Specifications](https://www.sqlite.org/windowfunctions.html#frame_specifications) — `ROWS`와 `RANGE` 프레임의 차이, 프레임을 생략했을 때의 기본값(`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`)과 동점 행 처리
 - [SQLite — Built-in Scalar SQL Functions](https://www.sqlite.org/lang_corefunc.html#max_scalar) — 인자가 둘 이상인 `max(X,Y,...)`·`min(X,Y,...)`가 스칼라 함수로 동작한다
 - [SQLite — The Query Optimizer Overview: Automatic Indexes](https://www.sqlite.org/optoverview.html#autoindex) — 질의 중에 임시 인덱스를 만드는 조건
-- 같은 저장소: [겹치는 예약 구간을 하나로 합치기 — LAG 대신 누적 MAX로 끊는 자리 찾기](../2026-11-29-sql-merge-overlapping-intervals/index.md)(구간 겹침을 다른 방향에서 다룬 글), [재고자산 평가 — 선입선출과 가중평균이 이익을 가르는 자리](../../../Finance/statements/2026-10-12-inventory-cost-formula-fifo-average/index.md)(회계에서 본 선입선출)
+- 같은 저장소: [겹치는 예약 시간을 하나로 합치기 — 바로 앞 행의 끝과 비교하면 틀리는 이유](../2026-11-29-sql-merge-overlapping-intervals/index.md)(구간 겹침을 다른 방향에서 다룬 글), [재고자산 평가 — 선입선출과 가중평균에서 이익이 달라지는 이유](../../../Finance/statements/2026-10-12-inventory-cost-formula-fifo-average/index.md)(회계에서 본 선입선출)

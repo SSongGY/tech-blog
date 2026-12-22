@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 데이터 관측가능성(Data Observability)"
+title: "기출문제 — 데이터 관측가능성(Data Observability)의 5가지 신호와 모니터링과의 차이"
 date: 2026-10-26
 categories: [PE]
 subcategory: exam
@@ -13,7 +13,7 @@ verification: manual-only
 verified: true
 ---
 
-기출문제에서 데이터 관측가능성을 묻는다. 데이터 파이프라인의 고장은 멈추지 않는다는
+기출문제에서 데이터 관측가능성을 묻는다. 데이터 파이프라인(원천에서 데이터를 받아 변환해 쌓는 처리 흐름)의 고장은 멈추지 않는다는
 점에서 애플리케이션 장애와 다르다. 스키마가 한 칼럼 바뀌어도 적재는 성공으로 끝나고,
 원천이 하루치를 빠뜨려도 보고서는 그대로 그려진다. **틀린 수치가 경보 없이 소비
 지점까지 내려가 의사결정에 쓰인 뒤에야 드러나는 것**이 이 영역의 문제이고, 거기에
@@ -115,9 +115,9 @@ verified: true
   원본 값을 그대로 저장할 유인이 생긴다. 집계치만 남기고 **원본은 관측 저장소에
   두지 않도록** 수집 설계 단계에서 끊는다.
 
-> 개념 정리: [ISO/IEC 25024 데이터 품질 측정 — 품질 측정원소와 측정함수](../../data-analysis/2026-10-25-iso-25024-data-quality-measurement-qme/index.md)
+> 개념 정리: [ISO/IEC 25024 데이터 품질 측정 — 품질특성을 지표 값으로 바꾸는 방법](../../data-analysis/2026-10-25-iso-25024-data-quality-measurement-qme/index.md)
 >
-> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
+> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그 — 데이터가 어디서 왔는지 자동으로 기록하는 방법](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
 
 끝
 

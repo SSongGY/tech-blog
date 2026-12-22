@@ -1,5 +1,5 @@
 ---
-title: "RANK와 DENSE_RANK — 동점을 어떻게 셀까"
+title: "RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이"
 date: 2026-10-06
 categories: [Database]
 subcategory: sql-basics
@@ -18,18 +18,20 @@ topic_id: db-038
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../oracle/2026-12-22-oracle19c-window-clause/index.md) — Oracle 19c
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [누적합과 이동평균 — SUM OVER의 프레임](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [NTILE — 데이터를 n등분하는 법](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](../2026-11-06-percent-rank-cume-dist/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-학원 성적표를 만드는 작은 프로그램을 맡았다고 하자. 점수 순으로 정렬한 뒤 파이썬에서 `enumerate`로 1, 2, 3…을
+이번 글에서는 점수가 같은 사람이 있을 때 `RANK`와 `DENSE_RANK`가 등수를 어떻게 다르게 매기는지를 다룬다.
+
+다음 상황을 가정해 보자. 학원 성적표를 만드는 작은 프로그램을 맡았다. 점수 순으로 정렬한 뒤 파이썬에서 `enumerate`로 1, 2, 3…을
 붙여 등수 칸을 채운다. 그런데 88점을 받은 학생 둘이 2등과 3등으로 갈려 찍히고, 학부모 문의가 들어온다.
 그래서 반복문 안에 "앞 사람과 점수가 같으면 같은 등수를 주고, 다르면 지금까지 센 인원 수 + 1을 준다"는
 분기를 넣는다. 반마다 따로 매겨야 하면 반이 바뀔 때 카운터를 되돌리는 분기가 또 붙고, 결시자를 어디에 둘지도
@@ -213,7 +215,7 @@ SQLite는 정렬할 때 NULL을 **다른 어떤 값보다 작게** 본다. 그�
 
 같은 `window-function` 키로 쓴 [Tibero 7 윈도우 절 글](../../tibero/2026-09-23-tibero7-window-clause/index.md)에서
 `RANK`·`DENSE_RANK`에 `ROWS BETWEEN …` 같은 윈도우 절을 붙이면 Tibero 7.2가 `TBR-8004: Syntax error.`를 낸다는 것을
-확인했다. 순위 함수는 프레임이 아니라 피어 묶음으로 값을 정하므로, 이 글의 질의에는 윈도우 절을 쓰지 않았다.
+확인했다. 순위 함수는 프레임(frame, 윈도우 절로 지정하는 계산 대상 행의 범위)이 아니라 피어 묶음으로 값을 정하므로, 이 글의 질의에는 윈도우 절을 쓰지 않았다.
 
 ## 정리
 

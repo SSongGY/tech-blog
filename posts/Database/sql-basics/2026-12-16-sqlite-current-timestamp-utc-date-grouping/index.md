@@ -1,5 +1,5 @@
 ---
-title: "CURRENT_TIMESTAMP 는 UTC 다 — 기본값으로 찍은 시각을 날짜별로 묶을 때 어긋나는 자리"
+title: "오전 9시 전 주문이 전날 매출로 잡히는 이유 — CURRENT_TIMESTAMP가 찍는 UTC 시각"
 date: 2026-12-16
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-153
 
 ## 들어가며
 
-주문 표를 만들면서 `created_at TEXT DEFAULT CURRENT_TIMESTAMP`를 붙여 두면 앱이 시각을 따로 넣지 않아도 된다. 몇 주 뒤 "12월 1일 매출"을 뽑아 달라는 요청이 와서 `GROUP BY date(created_at)`을 돌린다.
+이번 글에서는 DB가 자동으로 찍은 시각을 날짜별로 묶을 때 한국 날짜와 어긋나는 이유와 바로잡는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 주문 표를 만들면서 앱이 시각을 따로 넣지 않아도 되도록 `created_at TEXT DEFAULT CURRENT_TIMESTAMP`를 붙여 두었다. 몇 주 뒤 "12월 1일 매출"을 뽑아 달라는 요청이 와서 `GROUP BY date(created_at)`을 돌린다.
 숫자가 나오고 건수도 그럴듯하다. 그런데 결제 대행사 정산서와 맞춰 보면 금액이 안 맞는다. 보통은 여기서 주문을 한 건씩 정산서와 대조하기 시작하는데, 주문이 하루 수천 건이면 그 대조에 반나절이 간다.
 원인은 한 줄이다. `CURRENT_TIMESTAMP`는 한국 시각이 아니라 UTC(세계 협정시)를 찍는다. 이 글의 예제에서는 12월 1일 건수가 5건으로 같은데 합계는 56,000원과 60,000원으로 갈렸다.
 
@@ -135,4 +137,4 @@ SQLite 문서의 `DEFAULT` 절 설명은 이 값이 현재 **UTC** 날짜·시�
 - [SQLite — Date And Time Functions §3 Modifiers](https://www.sqlite.org/lang_datefunc.html#modifiers) — `NNN hours`, `localtime`(왼쪽 값을 UTC로 가정), `utc`
 - [SQLite — Date And Time Functions §5 Caveats And Bugs](https://www.sqlite.org/lang_datefunc.html#caveats_and_bugs) — 지역 시각 계산에 `localtime_r()`을 쓴다
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — `SCAN`과 `SEARCH`
-- 같은 저장소: [날짜와 시간 다루기 — 저장과 연산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — 함수를 씌운 컬럼도 인덱스를 타게](../2026-10-15-expression-index-function-on-column/index.md), [EXPLAIN QUERY PLAN 읽는 법](../2026-10-08-explain-query-plan-reading/index.md)
+- 같은 저장소: [날짜와 시간 다루기 — 저장과 연산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — lower(email)처럼 함수를 씌운 조건도 인덱스로 찾는 방법](../2026-10-15-expression-index-function-on-column/index.md), [EXPLAIN QUERY PLAN 읽는 법](../2026-10-08-explain-query-plan-reading/index.md)

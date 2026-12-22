@@ -68,8 +68,9 @@ ContentType 값으로 어느 하위 프로토콜의 데이터인지 구분한다
 | **Application Data** | 23 | 상위 응용(HTTP 등) 데이터 운반 | 유지. 암호화 레코드의 바깥 타입은 항상 23 |
 | **Record Protocol** | — | 단편화, (1.2) 압축, MAC·암호화 또는 AEAD 보호 | AEAD만 남고 압축 제거 |
 
-TLS 1.2 레코드 보호 방식은 **3가지**다 — 스트림 암호, CBC 블록 암호, AEAD(RFC 5246 §6.2.3).
-CBC는 평문에 MAC을 먼저 붙이고 암호화하는 **MAC-then-Encrypt** 순서를 쓴다. 이 순서가 Ⅲ의 패딩 오라클로 이어진다.
+TLS 1.2 레코드 보호 방식은 **3가지**다 — 스트림 암호, CBC 블록 암호, AEAD(암호화와 위변조 검증을 함께 하는 방식)(RFC 5246 §6.2.3).
+CBC는 평문에 MAC(위변조를 확인하는 인증값)을 먼저 붙이고 암호화하는 **MAC-then-Encrypt** 순서를 쓴다.
+이 순서가 Ⅲ의 패딩 오라클(패딩 검사 결과의 차이로 평문을 알아내는 공격)로 이어진다.
 
 ### 나. TLS 1.2 핸드셰이크 — 4단계
 
@@ -113,6 +114,7 @@ TLS 1.3 명세의 프로토콜 개요는 핸드셰이크를 **3단계**로 나�
 | PSK 단독 | 사전 공유 키 | 없음 | 재개, 외부에서 미리 나눈 키 |
 | PSK + (EC)DHE | 사전 공유 키 + 임시 DH | 있음 | 재개 시 권장 |
 
+전방 비밀성은 서버 개인키 같은 장기 키가 나중에 유출돼도 지난 통신이 복호화되지 않는 성질이다.
 재개용 PSK는 이전 연결에서 서버가 NewSessionTicket으로 건넨다. 이 PSK로 **0-RTT 조기 데이터**를
 첫 메시지와 함께 보낼 수 있지만, 조기 데이터는 PSK에서 나온 키로만 보호되어 **전방 비밀성이 없고
 연결 사이의 재전송(replay)을 막지 못한다**(RFC 8446 §2.3).
@@ -203,15 +205,15 @@ TLS 1.2의 취약점은 대부분 **명세가 남겨 둔 선택지** — 정적 
 0-RTT는 재전송 위험을 감당할 수 있는 요청에만 연다. 2026년 7월 RFC 9846이 같은 버전 번호로 1.3 명세를 개정해
 키 공유값 재사용 금지, TLS 1.0·1.1 협상 금지 등을 명세 본문에 넣었다.
 
-> 관련 실습: [TLS 핸드셰이크에서 실제로 오가는 것](../../../Infra/tls/2026-09-21-tls-handshake-openssl/index.md)
+> 관련 실습: [TLS 핸드셰이크에서 오가는 메시지를 openssl로 확인하는 방법](../../../Infra/tls/2026-09-21-tls-handshake-openssl/index.md)
 >
-> 관련 실습: [인증서 체인을 직접 만들어 보면 검증 실패가 읽힌다](../../../Security/tls/2026-11-01-x509-chain-build-and-verify-failures/index.md)
+> 관련 실습: [인증서 검증 오류 번호는 각각 무엇이 틀렸다는 뜻인가 — openssl로 인증서 체인을 만들어 확인하기](../../../Security/tls/2026-11-01-x509-chain-build-and-verify-failures/index.md)
 >
 > 개념 정리: [TCP 3-way 핸드셰이크와 흐름·혼잡 제어](../../network/2026-09-28-tcp-handshake-flow-congestion-control/index.md)
 >
-> 개념 정리: [전방 비밀성(Forward Secrecy) — 임시 키 교환과 키 유출 피해 범위](../../security/2026-11-26-forward-secrecy-ephemeral-key-exchange/index.md)
+> 개념 정리: [전방 비밀성(Forward Secrecy) — 서버 개인키가 유출돼도 지난 통신이 풀리지 않는 조건](../../security/2026-11-26-forward-secrecy-ephemeral-key-exchange/index.md)
 >
-> 개념 정리: [AEAD 인증 암호 — MAC-then-Encrypt의 패딩 오라클에서 GCM까지](../../security/2026-11-26-aead-generic-composition-padding-oracle-gcm/index.md)
+> 개념 정리: [AEAD 인증 암호 — 암호화와 변조 검사(MAC)를 따로 엮으면 생기는 문제와 GCM](../../security/2026-11-26-aead-generic-composition-padding-oracle-gcm/index.md)
 
 끝
 

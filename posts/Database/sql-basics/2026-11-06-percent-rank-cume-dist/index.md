@@ -18,23 +18,25 @@ topic_id: db-110
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../oracle/2026-12-22-oracle19c-window-clause/index.md) — Oracle 19c
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [RANK와 DENSE_RANK — 동점을 어떻게 셀까](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [누적합과 이동평균 — SUM OVER의 프레임](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [NTILE — 데이터를 n등분하는 법](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-시험 점수를 표로 받아 "각자 상위 몇 퍼센트인지 한 칸 붙여 달라"는 부탁을 받는다. 엑셀이라면 정렬해서 순위를 매기고
+이번 글에서는 각 행이 전체에서 몇 퍼센트 위치인지를 구하는 `PERCENT_RANK()`와 `CUME_DIST()`를 다룬다.
+
+다음 상황을 가정해 보자. 시험 점수를 표로 받아 "각자 상위 몇 퍼센트인지 한 칸 붙여 달라"는 부탁을 받는다. 엑셀이라면 정렬해서 순위를 매기고
 인원수로 나누겠지만, SQL로 하려면 먼저 전체 인원을 세는 질의를 돌리고, 그 숫자를 손으로 옮겨 순위 질의에 나눗셈을
 붙인다. 반별로 달라고 하면 반 수만큼 인원을 센다. 게다가 88점이 세 명이면 셋이 같은 퍼센트를 받아야 하는데,
 순위를 1, 2, 3으로 매긴 계산은 그 셋을 서로 다르게 만든다.
 
-`PERCENT_RANK()`와 `CUME_DIST()`는 이 계산을 질의 하나로 한다. 다만 **둘은 같은 88점에게 다른 값을 준다** —
+두 함수는 이 계산을 질의 하나로 한다. 다만 **둘은 같은 88점에게 다른 값을 준다** —
 0.556과 0.8이다. 어느 쪽이 "상위 몇 %"에 맞는지는 둘이 무엇을 세는지 알아야 고를 수 있다.
 
 ## 개념

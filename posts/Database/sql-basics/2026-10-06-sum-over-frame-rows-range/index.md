@@ -1,5 +1,5 @@
 ---
-title: "누적합과 이동평균 — SUM OVER의 프레임"
+title: "누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법"
 date: 2026-10-06
 categories: [Database]
 subcategory: sql-basics
@@ -18,18 +18,20 @@ topic_id: db-039
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../oracle/2026-12-22-oracle19c-window-clause/index.md) — Oracle 19c
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [RANK와 DENSE_RANK — 동점을 어떻게 셀까](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [NTILE — 데이터를 n등분하는 법](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](../2026-11-06-percent-rank-cume-dist/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-쇼핑몰 관리자 화면에 "일별 매출과 누적 매출" 표를 붙여 달라는 요청을 받았다고 하자. 흔히 하는 방법은 날짜순으로
+이번 글에서는 `SUM() OVER`로 누적합과 이동평균을 낼 때 어느 행까지 더할지 정하는 규칙을 다룬다.
+
+다음 상황을 가정해 보자. 쇼핑몰 관리자 화면에 "일별 매출과 누적 매출" 표를 붙여 달라는 요청을 받았다. 흔히 하는 방법은 날짜순으로
 주문을 읽어 와 파이썬에서 변수 하나에 금액을 더해 가며 칸을 채우는 것이다. 그러다 "최근 3일 이동평균"이 추가되면
 리스트를 슬라이스해 평균을 내는 코드가 붙고, 지점별로 따로 보여 달라고 하면 지점이 바뀔 때마다 합계를 0으로
 되돌리는 분기가 또 붙는다. 주문 1만 건이면 1만 건을 전부 애플리케이션으로 끌고 와야 하는 구조다.
@@ -73,7 +75,7 @@ SUM(amount) OVER (ORDER BY day_no
 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`로 정한다. `CURRENT ROW`가 `RANGE`에서는 "현재 행"이 아니라
 "현재 행과 피어인 마지막 행까지"를 뜻한다. 그래서 같은 날짜 두 행은 그날 주문이 모두 더해진 같은 누적합을 받는다.
 
-**`OVER ()`처럼 `ORDER BY`가 없으면** 모든 행이 서로 피어가 되어 프레임이 파티션 전체가 된다. 전체 합계를 각 행
+**`OVER ()`처럼 `ORDER BY`가 없으면** 모든 행이 서로 피어가 되어 프레임이 파티션(`PARTITION BY`로 나눈 행 묶음, 나누지 않으면 결과 전체) 전체가 된다. 전체 합계를 각 행
 옆에 붙여 비율을 낼 때 이 형태를 쓴다.
 
 **`RANGE n PRECEDING`은 값으로 거리를 잰다.** 현재 행의 `ORDER BY` 값에서 n을 뺀 값 이상인 행부터 프레임이

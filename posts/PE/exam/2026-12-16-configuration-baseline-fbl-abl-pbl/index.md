@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 형상관리의 개념과 기준선: 기능·할당·제품 기준선과 증분 기준선"
+title: "기출문제 — 형상관리의 개념과 기준선 3가지(기능·할당·제품)"
 date: 2026-12-16
 categories: [PE]
 subcategory: exam
@@ -84,7 +84,7 @@ MIL-HDBK-61B는 기준선마다 목적은 같게 두되, **누가 변경을 승�
 
 > 함께 보기: [기출문제 — 소프트웨어 형상관리의 절차, 기준선, 도구](../2026-10-06-software-configuration-management-baseline-tools/index.md)
 >
-> 개념 정리: [형상관리 — 4대 활동과 베이스라인](../../software-engineering/2026-09-22-configuration-management-baseline/index.md)
+> 개념 정리: [형상관리 — 4대 활동과 승인된 상태를 정하는 베이스라인](../../software-engineering/2026-09-22-configuration-management-baseline/index.md)
 
 끝
 

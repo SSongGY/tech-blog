@@ -129,7 +129,7 @@ CREATE TABLE orders (
 이 방식은 **설계자가 검사의 빈틈을 직접 막아야 한다.**
 
 - **동시성** — 두 트랜잭션이 각자 합계를 읽고 각자 한도 안이라고 판단하면 둘 다 들어간다.
-  고객 행을 잠그고 검사하거나 직렬화 격리 수준을 써야 한다
+  고객 행을 잠그고 검사하거나 직렬화 격리 수준(차례로 하나씩 실행한 것과 같은 결과를 보장하는 수준)을 써야 한다
 - **검사 시점** — PostgreSQL의 `CREATE CONSTRAINT TRIGGER`는 `AFTER ... FOR EACH ROW`로만
   만들 수 있고, 일반 제약처럼 `DEFERRABLE`로 선언해 커밋 때 실행하도록 미룰 수 있다
 - **CHECK로 흉내 내지 않는다** — 다른 표를 읽는 함수를 CHECK에 넣으면 간단한 시험은
@@ -171,9 +171,9 @@ DB 밖에서 검사한다. 화면 입력 검증처럼 **사용자에게 빨리 �
 "제약이 걸려 있는데 이상한 데이터가 있다"는 문제가 생겼을 때 어느 계층의 누락인지를
 바로 좁힐 수 있다.
 
-> 개념 정리: [무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의](../../database/2026-11-02-integrity-constraints-four-kinds/index.md)
+> 개념 정리: [무결성 제약의 네 종류 — 개체·참조·도메인·사용자 정의가 각각 막는 값](../../database/2026-11-02-integrity-constraints-four-kinds/index.md)
 >
-> 기출 답안: [기출문제 — 정보모델링의 참조 무결성](../2026-10-26-referential-integrity-information-modeling/index.md)
+> 기출 답안: [기출문제 — 정보모델링의 참조 무결성: 구성요소 5가지와 위반 시 참조 동작](../2026-10-26-referential-integrity-information-modeling/index.md)
 
 끝
 

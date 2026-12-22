@@ -16,13 +16,15 @@ topic_id: db-051
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`cte`)
-> - [CTE — WITH 절로 질의에 이름 붙이기](../2026-10-07-cte-with-clause/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [CTE — 두 번 쓰는 중간 결과에 WITH 절로 이름 붙이는 방법](../2026-10-07-cte-with-clause/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [Tibero 7 WITH 절 — 이름 붙인 부질의와 재귀 질의, SEARCH·CYCLE 절](../../tibero/2026-10-07-tibero7-with-clause-recursive-cte/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-월별 매출 보고서를 만든다. 지역별 합계를 구해 놓고, 그 옆 칸에 서울 합계를 같이
+이번 글에서는 한 번 구한 중간 결과를 다시 쓰는 두 방법, CTE와 임시 테이블의 차이를 다룬다.
+
+다음 상황을 가정해 보자. 월별 매출 보고서를 만든다. 지역별 합계를 구해 놓고, 그 옆 칸에 서울 합계를 같이
 보여 달라는 요구가 붙는다. 지역별 합계를 내는 질의는 이미 썼으니, 자연스럽게
 그것을 복사해 한 번 더 붙여 넣게 된다. 같은 `SELECT ... GROUP BY region` 이
 한 질의 안에 두 번 들어간다.
@@ -34,7 +36,7 @@ topic_id: db-051
 
 ## 개념
 
-**CTE**(Common Table Expression)는 `WITH 이름 AS (질의)` 로 부질의에 이름을 붙이는
+**CTE**(Common Table Expression, 공통 테이블 표현식)는 `WITH 이름 AS (질의)` 로 부질의에 이름을 붙이는
 문법이다. 이름은 **그 한 문장 안에서만** 산다. 세미콜론을 찍고 다음 질의로 넘어가면
 사라진다.
 
@@ -129,7 +131,7 @@ QUERY PLAN
 믿지 말고, 붙인 뒤에 `EXPLAIN QUERY PLAN` 을 찍어 확인한다.
 
 **임시 테이블은 지워 주기 전까지 남는다.** 연결이 닫힐 때 temp 데이터베이스가
-통째로 지워지지만, 커넥션 풀에서 빌려 쓴 연결이라면 그 연결은 한참 뒤에나 닫힌다.
+통째로 지워지지만, 커넥션 풀(connection pool, 열어 둔 DB 연결을 여러 요청이 돌려 쓰는 장치)에서 빌려 쓴 연결이라면 그 연결은 한참 뒤에나 닫힌다.
 같은 이름으로 다시 만들려다 `table region_total already exists` 를 맞는다.
 쓰고 나면 `DROP TABLE` 로 닫아 준다.
 

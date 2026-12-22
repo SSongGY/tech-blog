@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 실루엣 계수"
+title: "기출문제 — 실루엣 계수로 군집이 잘 나뉘었는지 재는 방법"
 date: 2026-12-03
 categories: [PE]
 subcategory: exam
@@ -112,11 +112,11 @@ DBSCAN이 찾는 밀도 기반 군집 같은 개념에는 그렇지 않다고 �
 같이 보고, Davies-Bouldin 지수·Calinski-Harabasz 지수 같은 다른 내부 지표나 업무상 해석 가능성과 맞춰 본다.
 거리 척도를 바꾸면 값이 달라지므로 군집화에 쓴 척도와 같은 것을 쓴다.
 
-> 함께 보기: [DBSCAN — 군집과 잡음을 같은 정의에서 뽑아내는 여섯 단계](../../data-analysis/2026-10-25-dbscan-density-based-clustering-definitions/index.md)
+> 함께 보기: [DBSCAN — 군집 개수를 정하지 않고 군집과 이상치를 함께 찾는 방법](../../data-analysis/2026-10-25-dbscan-density-based-clustering-definitions/index.md)
 
 > 함께 보기: [기출문제 — 빅데이터 분석기법: 클러스터링, 필터링, 이상치 탐지](../2026-10-21-bigdata-clustering-filtering-outlier-detection/index.md)
 
-> 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
+> 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz·엘보로 군집 수를 정하는 방법과 한계](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
 
 끝
 

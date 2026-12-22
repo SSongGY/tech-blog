@@ -1,5 +1,5 @@
 ---
-title: "윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계"
+title: "윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법"
 date: 2026-11-09
 categories: [Database]
 subcategory: sql-basics
@@ -18,24 +18,26 @@ topic_id: db-118
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../oracle/2026-12-22-oracle19c-window-clause/index.md) — Oracle 19c
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [RANK와 DENSE_RANK — 동점을 어떻게 셀까](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [누적합과 이동평균 — SUM OVER의 프레임](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [NTILE — 데이터를 n등분하는 법](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](../2026-11-06-percent-rank-cume-dist/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-직원 표를 받아 "각자 연봉을 **자기를 뺀** 부서 평균과 비교해 달라"는 부탁을 받는다. 부서 평균에는 본인 연봉이
+이번 글에서는 윈도우 함수가 계산에 쓰는 행 가운데 자기 자신이나 동점인 행을 빼는 `EXCLUDE` 절을 다룬다.
+
+다음 상황을 가정해 보자. 직원 표를 받아 "각자 연봉을 **자기를 뺀** 부서 평균과 비교해 달라"는 부탁을 받는다. 부서 평균에는 본인 연봉이
 섞여 있어서, 연봉이 높은 사람일수록 평균을 끌어올려 차이가 작게 보이기 때문이다. 보통은 부서별 합계와 인원을
 `SUM() OVER`·`COUNT(*) OVER`로 따로 구한 뒤 `(합계 − 내 연봉) / (인원 − 1)`을 손으로 쓴다. 식이 세 덩어리로
 늘어나고, 정수끼리 나누다 소수점이 잘리고, 한 명뿐인 부서는 0으로 나누게 된다.
 
-윈도우 프레임의 `EXCLUDE` 절은 이 일을 "프레임에서 현재 행을 빼라"는 한 줄로 한다. 다만 무엇을 "현재 행"으로,
-무엇을 "동점"으로 보는지가 프레임 종류에 따라 갈려서, 같은 `EXCLUDE CURRENT ROW`가 다른 값을 내는 자리가 있다.
+`EXCLUDE` 절은 이 일을 "현재 행을 빼라"는 한 줄로 한다. 다만 같은 `EXCLUDE CURRENT ROW`도 행 범위를 정하는
+방식에 따라 다른 값을 내는 자리가 있다.
 
 ## 개념
 
@@ -51,7 +53,7 @@ topic_id: db-118
 | `EXCLUDE GROUP` | 현재 행과 그 **동점** 전부 |
 | `EXCLUDE TIES` | 현재 행은 남기고 그 동점만 |
 
-**동점**(문서 표현으로 peer)은 `ORDER BY` 값이 같은 행이다. `ORDER BY`가 없으면 파티션의 모든 행이 서로 동점이다.
+**동점**(문서 표현으로 peer)은 `ORDER BY` 값이 같은 행이다. `ORDER BY`가 없으면 파티션(partition, `PARTITION BY`로 나눈 묶음)의 모든 행이 서로 동점이다.
 SQLite에는 3.28.0(2019-04-16)에서 들어왔다.
 
 ## 구조

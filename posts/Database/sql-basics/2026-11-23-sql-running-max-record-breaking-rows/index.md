@@ -16,7 +16,9 @@ topic_id: db-132
 
 ## 들어가며
 
-운동 기록 앱이나 게임 점수판을 만들다 보면 "개인 최고 기록을 세운 날에만 배지를 달아 달라"는 요청이 온다. 처음에는 기록을 전부 내려받아 코드에서 한 줄씩 훑으며 지금까지의 최고값을 들고 다니거나, 판마다 "이전 기록 중 최고값"을 묻는 질의를 따로 날린다. 기록이 800판이면 질의도 800번이다. SQL 한 번으로 고를 수 있고, 그 과정에서 첫 판·동점·같은 날 두 판이라는 세 군데 함정을 만난다.
+이번 글에서는 쌓인 기록 중 그 시점의 최고 기록을 새로 세운 행만 골라내는 SQL 을 다룬다.
+
+다음 상황을 가정해 보자. 게임 점수판을 만들고 있는데 "개인 최고 기록을 세운 판에만 배지를 달아 달라"는 요청이 온다. 처음에는 기록을 전부 내려받아 코드에서 한 줄씩 훑으며 지금까지의 최고값을 들고 다니거나, 판마다 "이전 기록 중 최고값"을 묻는 질의를 따로 날린다. 기록이 800판이면 질의도 800번이다. SQL 한 번으로 고를 수 있지만, 첫 판·동점·같은 날 두 판을 어떻게 다루느냐에 따라 결과가 달라진다.
 
 ## 개념
 
@@ -29,7 +31,7 @@ MAX(score) OVER (PARTITION BY player ORDER BY play_id
                  ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)
 ```
 
-`UNBOUNDED PRECEDING` 은 파티션의 첫 행, `1 PRECEDING` 은 현재 행 바로 앞 행이다.
+`UNBOUNDED PRECEDING` 은 파티션(partition, `PARTITION BY` 로 나눈 묶음)의 첫 행, `1 PRECEDING` 은 현재 행 바로 앞 행이다.
 
 ## 구조
 
@@ -104,7 +106,7 @@ QUERY PLAN                               QUERY PLAN
 - 동점은 `>` 와 `>=` 에서, 같은 날 두 판은 `ROWS` 와 `GROUPS` 에서 결과가 갈렸다
 - `NOT EXISTS` 는 섞인 데이터에서는 빨랐지만 매 판이 기록이면 판 수의 제곱으로 늘었다
 
-프레임 경계의 기본 규칙은 [SUM OVER 의 프레임 — ROWS 와 RANGE](../2026-10-06-sum-over-frame-rows-range/index.md), 프레임에서 현재 행을 빼는 다른 방법은 [윈도우 프레임 EXCLUDE 절](../2026-11-09-window-frame-exclude-clause/index.md), NULL 비교는 [NULL 비교와 3값 논리](../2026-10-02-null-comparison-three-valued-logic/index.md)에서 다뤘다.
+프레임 경계의 기본 규칙은 [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md), 프레임에서 현재 행을 빼는 다른 방법은 [윈도우 프레임 EXCLUDE 절](../2026-11-09-window-frame-exclude-clause/index.md), NULL 비교는 [NULL 비교와 3값 논리](../2026-10-02-null-comparison-three-valued-logic/index.md)에서 다뤘다.
 
 ## 참고 자료
 

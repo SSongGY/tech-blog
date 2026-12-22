@@ -1,5 +1,5 @@
 ---
-title: "NULL을 직전 값으로 채우기 — IGNORE NULLS 없이 COUNT 창으로 묶는 법"
+title: "빠진 값(NULL)을 바로 앞의 값으로 채우기 — LAG로 부족한 이유와 세 가지 방법"
 date: 2026-11-27
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-135
 
 ## 들어가며
 
-온도 센서 기록을 차트로 그리려는데 10분마다 찍혀야 할 값이 군데군데 비어 있다. 통신이
+이번 글에서는 중간중간 비어 있는 값을 바로 앞의 값으로 채우는 SQL 세 가지를 다룬다.
+
+다음 상황을 가정해 보자. 온도 센서 기록을 차트로 그리려는데 10분마다 찍혀야 할 값이 군데군데 비어 있다. 통신이
 끊긴 동안은 행만 있고 `temp`가 NULL이다. 차트 도구는 빈 칸에서 선을 끊어 버리니
 "값이 없으면 바로 앞의 값을 그대로 쓴다"로 채우고 싶다. 대부분 먼저 `LAG`를 떠올려
 `COALESCE(temp, LAG(temp))`를 쓰는데, 이 식은 앞 행 **하나만** 본다. 빈 칸이 두 개 이어지면
@@ -29,8 +31,10 @@ topic_id: db-135
 "정렬된 순서에서 지금 행보다 앞에 있는 행 가운데 값이 NULL이 아닌 마지막 행의 값"을 찾는 일이다.
 
 표준 SQL과 일부 상용 DB는 이것을 `LAST_VALUE(temp IGNORE NULLS) OVER (...)`로 한 번에 쓴다.
-SQLite 문서의 윈도우 함수 페이지에는 `IGNORE NULLS`가 나오지 않고, 3.49.1에서 실제로 돌리면
+SQLite 문서의 윈도우 함수(창 함수, 행을 줄이지 않고 주변 행을 보며 계산하는 함수) 페이지에는 `IGNORE NULLS`가 나오지 않고, 3.49.1에서 실제로 돌리면
 구문 오류가 난다. 그래서 SQLite에서는 다른 길로 돌아가야 하고, 이 글은 그 세 가지를 비교한다.
+아래 표의 상관 부질의는 바깥 행의 값을 받아 행마다 다시 도는 부질의이고, 재귀 CTE는 앞에서 만든 행으로
+다음 행을 이어 만드는 `WITH RECURSIVE` 문법이다.
 
 | 방법 | 생각의 순서 |
 |---|---|
@@ -170,7 +174,7 @@ FROM grouped ORDER BY sensor_id, ts;
 
 ## 실무에서 주의할 점
 
-**① 프레임을 적지 않으면 같은 시각의 행이 미래 값을 받는다.** 창 함수에 프레임을 적지 않으면
+**① 프레임을 적지 않으면 같은 시각의 행이 미래 값을 받는다.** 창 함수에 프레임(계산에 넣을 행의 범위)을 적지 않으면
 SQLite 기본값은 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`이고, `ORDER BY` 값이 같은
 행(동등 행)은 한꺼번에 프레임에 들어간다. 같은 `ts`에 행이 둘 있는 표에서 돌려 보았다.
 
@@ -212,4 +216,4 @@ SQLite 기본값은 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`이고, `
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `lag(expr, offset, default)`는 해당 행이 없을 때만 기본값을 돌려준다
 - [SQLite — Built-in Aggregate Functions: count(X)](https://www.sqlite.org/lang_aggfunc.html#count) — X가 NULL이 아닌 횟수를 센다
 - [SQLite — The SQLite Query Optimizer Overview](https://www.sqlite.org/optoverview.html) — 상관 부질의가 인덱스로 탐색 범위를 좁히는 방식
-- 같은 저장소: [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md), [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [시간 간격으로 세션 나누기 — 누적 SUM으로 번호 붙이기](../2026-11-19-sql-sessionize-by-time-gap/index.md)(같은 "누적 집계로 묶음 번호" 기법을 세션 나누기에 쓴 글)
+- 같은 저장소: [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md), [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [클릭 기록을 30분 간격으로 끊어 세션 번호를 붙이는 방법 — LAG와 누적 SUM](../2026-11-19-sql-sessionize-by-time-gap/index.md)(같은 "누적 집계로 묶음 번호" 기법을 세션 나누기에 쓴 글)

@@ -1,5 +1,5 @@
 ---
-title: "FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝"
+title: "FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유"
 date: 2026-10-16
 categories: [Database]
 subcategory: sql-basics
@@ -18,18 +18,20 @@ topic_id: db-062
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../oracle/2026-12-22-oracle19c-window-clause/index.md) — Oracle 19c
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [RANK와 DENSE_RANK — 동점을 어떻게 셀까](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [누적합과 이동평균 — SUM OVER의 프레임](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [NTILE — 데이터를 n등분하는 법](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](../2026-11-06-percent-rank-cume-dist/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-부서별로 급여가 가장 낮은 사람과 가장 높은 사람을 한 줄에 같이 보여 달라는 요청을
+이번 글에서는 구간의 첫 값과 마지막 값을 가져오는 `FIRST_VALUE`와 `LAST_VALUE`를 다룬다.
+
+다음 상황을 가정해 보자. 부서별로 급여가 가장 낮은 사람과 가장 높은 사람을 한 줄에 같이 보여 달라는 요청을
 받는다. 사원 목록은 이미 뽑아 뒀으니 집계 함수로 따로 뽑아 조인하는 대신, 윈도우
 함수로 한 번에 붙이기로 한다. 이름이 그대로라 고민할 것도 없어 보인다 —
 처음은 `FIRST_VALUE`, 끝은 `LAST_VALUE`.
@@ -42,8 +44,8 @@ LAST_VALUE(salary)  OVER (PARTITION BY dept_name ORDER BY salary)  -- 최고?
 돌려 보면 `FIRST_VALUE` 쪽은 맞는데 `LAST_VALUE` 쪽이 이상하다. 부서 최고 급여가
 나와야 할 자리에 **각 행의 자기 급여**가 그대로 들어 있다. 여기서 많은 사람이
 `LAST_VALUE`를 포기하고 `MAX(salary) OVER (PARTITION BY dept_name)`로 바꾼다.
-그러면 이 경우는 넘어가지만, 같은 함정이 `NTH_VALUE`에서, 이동 평균에서, 누적
-구간 질의에서 계속 돌아온다. 원인 하나를 알면 전부 같은 자리다.
+그러면 이 경우는 넘어가지만, 같은 문제를 `NTH_VALUE`(구간의 n번째 값을 가져오는 함수)나
+이동 평균, 누적 구간 질의에서 다시 만난다. 원인은 전부 같다.
 
 ## 개념
 
@@ -60,7 +62,7 @@ SQLite 문서는 이렇게 적는다.
 
 > The default frame-spec is: RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
 
-파티션 처음부터 **현재 행까지**다. 파티션 끝까지가 아니다. `FIRST_VALUE`가 맞았던
+파티션(`PARTITION BY`로 나눈 묶음) 처음부터 **현재 행까지**다. 파티션 끝까지가 아니다. `FIRST_VALUE`가 맞았던
 이유도 여기에 있다 — 구간의 시작은 어느 행에서 보든 파티션의 첫 행이라 기본값으로도
 의도와 맞는다. 구간의 끝은 행마다 움직이고, 그 끝이 곧 현재 행이다.
 
@@ -165,7 +167,7 @@ FIRST_VALUE(salary) OVER (PARTITION BY dept_name ORDER BY salary DESC) AS highes
 여기서 `window_first`가 `4200 → 4700`로 뛰는 자리가 `ROWS`를 썼다는 증거다.
 `RANGE`였다면 동등 행인 `이두리`와 `박세진`이 같은 프레임을 가졌을 것이다.
 
-**⑤ 실행계획**은 프레임을 바꿔도 모양이 같다. 정렬한 결과를 코루틴으로 한 번
+**⑤ 실행계획**은 프레임을 바꿔도 모양이 같다. 정렬한 결과를 코루틴(co-routine, 안쪽 질의가 행을 하나씩 만들어 바깥 질의에 넘기는 방식)으로 한 번
 훑는 구조다.
 
 ```text

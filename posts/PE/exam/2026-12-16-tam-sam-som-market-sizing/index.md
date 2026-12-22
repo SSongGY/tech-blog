@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 시장 규모 추정 프레임워크 TAM-SAM-SOM"
+title: "기출문제 — TAM-SAM-SOM으로 시장 규모를 추정하는 방법"
 date: 2026-12-16
 categories: [PE]
 subcategory: exam

@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 팬텀 충돌(Phantom Conflict)"
+title: "기출문제 — 팬텀 충돌(Phantom Conflict)이 생기는 이유와 해결 기법"
 date: 2026-12-04
 categories: [PE]
 subcategory: exam
@@ -56,7 +56,8 @@ Silberschatz 외는 이 상황을 **팬텀 현상(phantom phenomenon)** 이라 �
 
 ③이 핵심이다. 2단계 잠금(2PL)은 **잠근 데이터 항목끼리의** 충돌만 직렬화한다. 조건 읽기는
 "조건을 만족하는 행이 이것뿐이다"라는 **없음에 대한 사실**까지 읽은 것인데, 행 잠금은
-이 사실을 보호하지 못한다. 그래서 행 단위 2PL만으로는 직렬 가능성이 보장되지 않는다.
+이 사실을 보호하지 못한다. 그래서 행 단위 2PL만으로는 직렬 가능성(동시에 실행해도 하나씩
+실행한 것과 결과가 같은 성질)이 보장되지 않는다.
 
 ### 나. 해결 기법 — 4가지
 
@@ -99,7 +100,7 @@ Silberschatz 외는 이 상황을 **팬텀 현상(phantom phenomenon)** 이라 �
 ④ **제품 간 이식 시 동작을 다시 확인한다.** 같은 REPEATABLE READ라도 InnoDB는 잠금으로,
 PostgreSQL은 스냅숏으로 팬텀을 다룬다. 잠금 읽기와 일반 읽기의 결과도 다를 수 있다.
 
-> 개념 정리: [술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계](../../database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md) · [충돌 직렬 가능성과 선행 그래프 — 동시 실행 스케줄이 직렬 실행과 같은지 판정하기](../../database/2026-11-08-conflict-serializability-precedence-graph/index.md) · [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md) · [기출문제 — 데이터베이스 트랜잭션 격리 수준 4가지와 수준별 이상 현상](../2026-11-14-transaction-isolation-levels-and-anomalies/index.md)
+> 개념 정리: [술어 잠금과 다음 키 잠금 — 아직 없는 행이 끼어드는 팬텀을 막으려면 무엇을 잠가야 하는가](../../database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md) · [충돌 직렬 가능성과 선행 그래프 — 동시 실행 스케줄이 직렬 실행과 같은지 판정하기](../../database/2026-11-08-conflict-serializability-precedence-graph/index.md) · [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md) · [기출문제 — 데이터베이스 트랜잭션 격리 수준 4가지와 수준별 이상 현상](../2026-11-14-transaction-isolation-levels-and-anomalies/index.md)
 
 끝
 

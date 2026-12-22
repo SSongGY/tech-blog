@@ -16,7 +16,9 @@ topic_id: db-006
 
 ## 들어가며
 
-어제까지 0.2ms에 끝나던 주문 조회가 배치 작업 한 번 뒤로 수 ms로 늘었다. 쿼리도 인덱스도 바뀌지 않았고, 실행계획을
+이번 글에서는 실행계획에 나오는 비용(cost)이 무엇을 계산한 숫자이고 언제 실제와 어긋나는지를 다룬다.
+
+다음 상황을 가정해 보자. 어제까지 0.2ms에 끝나던 주문 조회가 배치 작업 한 번 뒤로 수 ms로 늘었다. 쿼리도 인덱스도 바뀌지 않았고, 실행계획을
 찍어 보면 여전히 인덱스를 탄다. 이때 흔히 하는 일은 계획의 비용 숫자를 보며 "비용이 낮으니 계획은 괜찮다"고 판단한 뒤
 하드웨어나 잠금 쪽을 뒤지는 것이다. 그런데 그 비용은 옵티마이저가 **통계를 보고 계산한 추정치**라서, 통계가 옛 데이터를
 가리키고 있으면 비용이 낮게 나오는 계획이 실제로는 수십 배 일을 할 수 있다. 계획이 "인덱스를 탄다"는 사실만으로는
@@ -114,7 +116,7 @@ ANALYZE 문서는 통계 표를 손으로 고칠 수는 있지만 `ANALYZE` 말�
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`explain-plan`)
-> - [EXPLAIN QUERY PLAN 읽는 법 — SCAN, SEARCH, USE TEMP B-TREE](../sql-basics/2026-10-08-explain-query-plan-reading/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [EXPLAIN QUERY PLAN 읽는 법 — 표를 전부 읽는지 일부만 읽는지 구분하기](../sql-basics/2026-10-08-explain-query-plan-reading/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [Tibero 7 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN](../tibero/2026-09-30-tibero7-explain-plan-dbms-xplan/index.md) — Tibero 7
 <!-- related:end -->
 

@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 대규모 AI 서비스용 데이터센터의 저지연·확장 기술과 DCI"
+title: "기출문제 — AI 데이터센터의 저지연·확장 기술과 데이터센터 간 연결(DCI)"
 date: 2026-12-21
 categories: [PE]
 subcategory: exam
@@ -33,10 +33,10 @@ verified: true
 ### 가. 왜 AI 데이터센터에서 네트워크가 문제인가
 
 대규모 모델 학습은 수천~수만 개 가속기가 한 작업을 나눠 하고, 단계마다 기울기와 중간값을 **동기식으로**
-주고받는다. 가장 늦게 도착한 메시지가 그 단계 전체의 완료 시각을 정하므로, 평균 지연보다 **꼬리 지연과
+주고받는다. 가장 늦게 도착한 메시지가 그 단계 전체의 완료 시각을 정하므로, 평균 지연보다 **꼬리 지연(가장 늦은 일부 메시지의 지연)과
 지터(도착 시각의 흔들림)** 가 처리량을 좌우한다. Meta는 생성형 AI 학습 작업 하나가 수만 개 GPU를 몇 주에
 걸쳐 함께 쓰며, 트래픽이 흐름 수가 적고(엔트로피가 낮고) 밀리초 단위로 몰리며 흐름 하나가 NIC 회선 속도에
-이른다고 보고했다(Meta, 2024). 일반 데이터센터의 TCP/IP·ECMP 설계는 이 패턴을 가정하지 않았다.
+이른다고 보고했다(Meta, 2024). 일반 데이터센터의 TCP/IP·ECMP(비용이 같은 여러 경로로 흐름을 나누는 방식) 설계는 이 패턴을 가정하지 않았다.
 
 ### 나. 세 단 구성
 
@@ -76,7 +76,7 @@ verified: true
 ③·④는 같은 문제의 두 면이다. Meta는 기본 ECMP가 흐름 수가 적은 학습 트래픽에서 성능이 나빴고, 경로를
 고정하는 방식은 랙을 일부만 할당하거나 장애가 나면 학습이 30% 넘게 느려졌다고 보고했다. 최종 해법은
 **집합 통신 라이브러리가 흐름을 여러 QP(큐 쌍)로 쪼개고 스위치가 그 QP 값으로 해시하는 것**이었다.
-혼잡 제어도 400G에서 DCQCN을 쓰지 않고, 수신 측이 CTS 패킷을 보내야 송신이 시작되는 방식을 NCCL과 함께
+혼잡 제어도 400G에서 DCQCN을 쓰지 않고, 수신 측이 CTS 패킷을 보내야 송신이 시작되는 방식을 NCCL(NVIDIA의 집합 통신 라이브러리)과 함께
 설계했다. 네트워크 단독이 아니라 **라이브러리와 네트워크를 함께 설계**해야 지연이 잡힌다는 결론이다.
 
 UEC 1.0(2025-06-11)은 이 문제를 규격으로 옮긴 것이다. 송신마다 ECMP 엔트로피 값(UDP 출발 포트)을 바꿔
@@ -101,7 +101,7 @@ UEC 1.0(2025-06-11)은 이 문제를 규격으로 옮긴 것이다. 송신마다
 
 ### 가. 정의
 
-**DCI**는 지리적으로 떨어진 데이터센터의 네트워크를 광 전송과 오버레이 제어로 이어, 두 곳 이상의
+**DCI**는 지리적으로 떨어진 데이터센터의 네트워크를 광 전송과 오버레이(물리망 위에 얹은 가상망) 제어로 이어, 두 곳 이상의
 자원을 하나의 서비스·학습 작업이 쓰게 하는 연결 기술이다. 전통적 DCI의 목적은 재해 복구용 복제와
 작업 이전이었고, AI에서는 **여러 데이터센터를 한 학습 클러스터로 묶는 것**이 목적에 더해졌다.
 
@@ -144,19 +144,19 @@ UEC 1.0(2025-06-11)은 이 문제를 규격으로 옮긴 것이다. 송신마다
 
 정보시스템 관점에서 이 설계가 작동하려면 두 가지가 필요하다. 첫째, **작업 스케줄러가 네트워크 위상을
 알아야** 한다. 텐서 병렬을 스케일업 영역에, 데이터센터 사이에는 데이터 병렬만 두는 배치는 스케줄러가
-한다. 둘째, **패브릭 전 구간의 텔레메트리를 한곳에 모아야** 한다. 꼬리 지연의 원인이 랙 안인지 스파인인지
+한다. 둘째, **패브릭 전 구간의 텔레메트리(장비가 계속 보내는 상태 측정값)를 한곳에 모아야** 한다. 꼬리 지연의 원인이 랙 안인지 스파인인지
 DCI 구간인지 가려내지 못하면 수만 개 가속기가 가장 느린 링크 하나를 기다린다. 개방 규격(UEC·UALink)이
 정착하면 벤더 종속을 줄일 수 있으나, 2025년 규격이라 장비 상호운용성은 도입 시점에 확인해야 한다.
 
-> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink·InfiniBand·RoCE](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
+> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink와 InfiniBand·RoCE가 나눠 맡는 연결 구간](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
 >
-> 개념 정리: [네트워크 가상화 — VLAN, VXLAN, 오버레이](../../network/2026-10-28-network-virtualization-vlan-vxlan/index.md)
+> 개념 정리: [네트워크 가상화 — VLAN의 한계 3가지와 VXLAN 오버레이가 이를 푸는 방식](../../network/2026-10-28-network-virtualization-vlan-vxlan/index.md)
 >
-> 개념 정리: [Ultra Ethernet Transport(UET) — 패킷 단위 다중 경로와 손실 허용 RDMA](../../network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md)
+> 개념 정리: [Ultra Ethernet Transport(UET) — AI 학습망에서 패킷 손실을 허용하고 여러 경로로 나눠 보내는 이유](../../network/2026-12-21-ultra-ethernet-transport-packet-spraying/index.md)
 >
-> 개념 정리: [DCI(Data Center Interconnect) — 코히어런트 광 400ZR과 EVPN 게이트웨이](../../network/2026-12-21-data-center-interconnect-400zr-evpn-gateway/index.md)
+> 개념 정리: [DCI(Data Center Interconnect) — 떨어진 데이터센터를 400ZR 광 전송과 EVPN 게이트웨이로 잇는 방법](../../network/2026-12-21-data-center-interconnect-400zr-evpn-gateway/index.md)
 >
-> 관련 답안: [기출문제 — AI 데이터센터, 기존 데이터센터와 무엇이 다른가](../2026-10-08-ai-data-center-vs-traditional/index.md) · [기출문제 — AI 슈퍼컴퓨팅 플랫폼](../2026-09-30-ai-supercomputing-platform/index.md)
+> 관련 답안: [기출문제 — AI 데이터센터, 기존 데이터센터와 무엇이 다른가](../2026-10-08-ai-data-center-vs-traditional/index.md) · [기출문제 — AI 슈퍼컴퓨팅 플랫폼의 구성요소와 전통적 슈퍼컴퓨터·클라우드와의 차이](../2026-09-30-ai-supercomputing-platform/index.md)
 
 끝
 

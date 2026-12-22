@@ -1,5 +1,5 @@
 ---
-title: "커서 기반 페이지네이션이 OFFSET을 이기는 지점 — SQLite 3.49.1로 잰 깊이별 비용"
+title: "커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용"
 date: 2026-09-29
 categories: [Database]
 subcategory: sqlite
@@ -16,18 +16,20 @@ topic_id: db-008
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`row-limiting`)
-> - [LIMIT과 OFFSET — 결과를 잘라내는 문법](../../sql-basics/2026-09-22-limit-offset-pagination/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [LIMIT과 OFFSET — 뒤쪽 페이지로 갈수록 느려지는 이유](../../sql-basics/2026-09-22-limit-offset-pagination/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [Tibero 7 페이징 — ROWNUM이 정렬보다 먼저 붙는 이유와 OFFSET·FETCH](../../tibero/2026-10-08-tibero7-rownum-paging/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-피드 화면의 "더 보기"를 OFFSET으로 만들었다가 느리다는 말을 듣고 커서 방식으로 바꾸는 일은 흔하다.
-정렬 키가 `created_at` 하나면 `WHERE created_at < ?`로 끝나지만, 같은 초에 글이 여러 개 들어오면
+이번 글에서는 목록을 페이지로 나눠 읽을 때 OFFSET과 커서(직전 페이지의 마지막 값을 조건으로 쓰는 방식) 중
+어느 쪽이 어느 깊이부터 빠른지를 다룬다.
+
+다음 상황을 가정해 보자. 피드 화면의 "더 보기"를 OFFSET으로 만들었다가 뒤로 갈수록 느리다는 말을 듣고
+커서 방식으로 바꾼다. 정렬 키가 `created_at` 하나면 `WHERE created_at < ?`로 끝나지만, 같은 초에 글이 여러 개 들어오면
 글이 빠진다. 그래서 동점을 가르는 `id`를 붙여 `created_at < ? OR (created_at = ? AND id < ?)`로
 고친다. 뜻은 맞다. 그런데 이 조건으로 10만 행 뒤의 페이지를 읽으면 OFFSET보다 명령을 두 배 더 쓴다.
-커서로 바꿨다는 사실만으로는 빨라지지 않는다. 이 글은 20만 행에서 페이지 깊이를 바꿔 가며
-OFFSET과 커서 세 가지를 재고, 인덱스가 있을 때와 없을 때 순위가 어디서 바뀌는지 찾는다.
+커서로 바꿨다는 사실만으로는 빨라지지 않는다.
 
 ## 개념
 

@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — AGI 측면에서 본 ANI(특화 인공지능)의 필요성"
+title: "기출문제 — 범용 인공지능(AGI) 측면에서 본 특화 인공지능(ANI)의 필요성"
 date: 2026-12-04
 categories: [PE]
 subcategory: exam
@@ -77,8 +77,8 @@ Morris 외(ICML 2024)는 AGI를 두 축으로 나눈다. **성능**은 과업 �
 기준을 세우고 검증하기 쉬워, 범용 시스템을 평가할 과업 목록과 기준선을 제공한다.
 
 ⑤ **통제 범위를 좁힐 수 있다.** Morris 외의 자율성 단계(표 2)에서 "도구로서의 AI"·"자문가로서의
-AI" 단계는 특화 AI 수준에서 열리고, "에이전트로서의 AI"처럼 완전 자율로 갈수록 오정렬·권력
-집중 같은 위험이 함께 거론된다. 과업을 한정한 ANI는 **사람이 통제권을 쥔 단계**에서 쓰기 쉽다.
+AI" 단계는 특화 AI 수준에서 열리고, "에이전트로서의 AI"처럼 완전 자율로 갈수록 오정렬(misalignment, AI의
+목표가 사람의 의도와 어긋나는 것)·권력 집중 같은 위험이 함께 거론된다. 과업을 한정한 ANI는 **사람이 통제권을 쥔 단계**에서 쓰기 쉽다.
 
 **적용 시 고려사항**
 
@@ -89,7 +89,7 @@ AI" 단계는 특화 AI 수준에서 열리고, "에이전트로서의 AI"처럼
 - AGI의 정의가 출처마다 다르므로, 도입 계획에서 "AGI 수준"을 말할 때는 어느 정의·분류를 따르는지
   명시한다
 
-> 개념 정리: [기출문제 — 에이전틱 AI(Agentic AI)](../2026-11-19-agentic-ai-components-autonomy-governance/index.md) · [에이전트의 행동 공간과 자율성 — 사람 관여 4단계와 승인 지점 설계](../../emerging-tech/2026-11-21-agent-action-space-autonomy-approval-points/index.md) · [AGI 수준 분류 — 성능·범용성·자율성 세 축](../../ai/2026-12-06-levels-of-agi-performance-generality-autonomy/index.md)
+> 개념 정리: [기출문제 — 에이전틱 AI(Agentic AI)의 정의와 구성요소, 위험과 통제 방안](../2026-11-19-agentic-ai-components-autonomy-governance/index.md) · [에이전트의 행동 공간과 자율성 — 사람 관여 4단계와 승인 지점 설계](../../emerging-tech/2026-11-21-agent-action-space-autonomy-approval-points/index.md) · [AGI 수준 분류 — 성능·범용성·자율성 세 축](../../ai/2026-12-06-levels-of-agi-performance-generality-autonomy/index.md)
 
 끝
 

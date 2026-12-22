@@ -1,5 +1,5 @@
 ---
-title: "학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI의 분담"
+title: "학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI가 각각 맡는 일"
 date: 2026-12-09
 categories: [PE]
 subcategory: emerging-tech
@@ -19,11 +19,13 @@ topic_id: pe-340
 
 ## 들어가며
 
-학교 하나가 LMS 위에 교과별로 다른 회사의 퀴즈·실습·교과서 서비스를 붙이면, 학습 기록은 서비스마다 다른 모양의
-로그로 흩어진다. 교사가 한 화면에서 진도를 보려면 이 기록을 같은 형식으로 모아야 하고, 학생이 서비스를 옮길 때마다
-다시 로그인하지 않으려면 실행과 신원 전달도 맞춰야 한다. 시험은 AI 디지털교과서나 학습분석 문제에서
-**"표준화된 학습 데이터"를 구체적인 표준 이름과 역할로 쓸 수 있는가**를 본다. 다섯 표준은 경쟁 관계가 아니라
-맡는 층이 다르다.
+이번 글에서는 여러 회사의 학습 서비스를 함께 쓸 때 서비스를 띄우고 학습 기록을 모으는 표준 5가지의 역할을 다룬다.
+
+다음 상황을 가정해 보자. 한 학교가 LMS(학습 관리 시스템) 위에 회사가 다른 퀴즈·실습·교과서 서비스를 붙였다.
+학생은 서비스를 옮길 때마다 다시 로그인하고, 교사는 한 반의 진도를 보려고 서비스마다 로그를 내려받아 엑셀로
+합친다. 기록의 모양이 제각각이라 서비스가 하나 늘 때마다 변환 작업을 새로 만들어야 한다. 이때 필요한 표준은 하나가
+아니며, 서비스를 띄우는 일과 기록을 남기는 일을 서로 다른 표준이 맡는다. 시험에서는 AI 디지털교과서나 학습분석
+문항에서 **"표준화된 학습 데이터"를 구체적인 표준 이름과 역할로 쓸 수 있는지**를 묻는다.
 
 ## 정의
 
@@ -99,9 +101,9 @@ Statement, Documents, State, Agents, Activities, Agent Profile, Activity Profile
 
 **Caliper 1.2**는 이벤트를 `actor`·`action`·`object`·`eventTime` 중심으로 정의하고(§2.1), 이벤트 종류를
 **프로파일 15개**(주석·평가·과제·피드백·토론·채점·미디어·읽기·자원 관리·검색·세션·설문·도구 실행·도구 사용·일반)로
-묶는다(§3). 센서가 Sensor API로 Endpoint에 보내고(§5·§6), 형식은 JSON-LD다(§4).
+묶는다(§3). 센서가 Sensor API로 Endpoint에 보내고(§5·§6), 형식은 JSON-LD(JSON에 용어의 뜻을 가리키는 주소를 붙인 형식)다(§4).
 
-**LTI 1.3**은 OAuth 1.0a 서명을 버리고 OpenID Connect·서명된 JWT·OAuth 2.0으로 옮겼다(§2). 플랫폼이 OpenID
+**LTI 1.3**은 OAuth 1.0a 서명을 버리고 OpenID Connect(OAuth 2.0 위에서 사용자 신원을 전달하는 규약)·서명된 JWT(서명을 붙인 JSON 토큰)·OAuth 2.0으로 옮겼다(§2). 플랫폼이 OpenID
 제공자 역할을 하며 실행 메시지를 JWT로 보낸다(§3.4). **LTI Advantage**로 묶이는 서비스는 3가지다.
 Deep Linking 2.0(도구의 콘텐츠를 골라 플랫폼에 넣기), AGS 2.0(성적 항목·점수·결과), NRPS 2.0(수강 명단과 역할)이며,
 셋 다 2019-04-16에 발행됐다.
@@ -131,7 +133,7 @@ xAPI와 Caliper는 같은 "주어–동사–목적어" 모양이지만 설계 �
 
 ## 적용 시 고려사항
 
-**① 동사 어휘를 먼저 정한다.** xAPI 동사는 IRI라 서비스마다 "끝냈다"를 다른 IRI로 보낼 수 있다. 여러 발행사의
+**① 동사 어휘를 먼저 정한다.** xAPI 동사는 IRI(URL처럼 생긴 고유 식별자)라 서비스마다 "끝냈다"를 다른 IRI로 보낼 수 있다. 여러 발행사의
 기록을 모으려면 cmi5처럼 정해 둔 동사 집합이나 공동 프로파일을 계약 조건으로 둔다. 그렇지 않으면 LRS에 같은
 뜻의 문장이 여러 모양으로 쌓여 집계가 갈린다.
 
@@ -148,7 +150,7 @@ xAPI와 Caliper는 같은 "주어–동사–목적어" 모양이지만 설계 �
 **⑤ 실행 보안은 LTI 1.3 이상으로.** LTI 1.1의 OAuth 1.0a 서명 방식은 1.3에서 OIDC·JWT로 바뀌었다(§2).
 신규 연동은 1.3으로 하고, 성적·명단이 필요하면 AGS·NRPS의 범위(scope)만큼만 권한을 준다.
 
-> 기출 답안: [기출문제 — AI 디지털교과서: 개념과 특징, 플랫폼 구조, 기능과 핵심 서비스](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md)
+> 기출 답안: [기출문제 — AI 디지털교과서의 특징과 플랫폼 구조, 핵심 서비스](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md)
 
 ## 정리
 
@@ -166,4 +168,4 @@ xAPI와 Caliper는 같은 "주어–동사–목적어" 모양이지만 설계 �
 - [1EdTech, Caliper Analytics 1.2 (2020-03-27)](https://www.imsglobal.org/spec/caliper/v1p2) — §2.1 Event, §3 Profiles, §4 JSON-LD, §5 Sensor API, §6 Endpoint
 - [1EdTech, Learning Tools Interoperability Core 1.3 (2019-04-16)](https://www.imsglobal.org/spec/lti/v1p3) — §2 보안 모델 변경, §3.1 Platform·Tool, §3.4 OpenID Connect
 - [1EdTech, LTI Deep Linking 2.0](https://www.imsglobal.org/spec/lti-dl/v2p0), [LTI Assignment and Grade Services 2.0](https://www.imsglobal.org/spec/lti-ags/v2p0), [LTI Names and Role Provisioning Services 2.0](https://www.imsglobal.org/spec/lti-nrps/v2p0) — 셋 다 2019-04-16
-- 같은 저장소: [멀티테넌트 SaaS의 테넌트 격리 모델과 요청-테넌트 매핑](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)
+- 같은 저장소: [멀티테넌트 SaaS — 고객 간 격리 모델과 요청이 어느 고객의 것인지 가려내는 방법](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)

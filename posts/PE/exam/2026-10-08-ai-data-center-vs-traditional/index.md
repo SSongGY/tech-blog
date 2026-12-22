@@ -100,7 +100,7 @@ LLM 학습은 수천 개의 GPU가 **하나의 작업**을 몇 주 동안 함께
 ### 나. 비교에서 끌어낼 점 — 3가지
 
 ① **밀도가 모든 차이의 출발점이다.** 랙 밀도가 한 자릿수 kW에서 수십~백 kW 이상으로
-오르면, 공랭이 불가능해져 액체 냉각이 들어오고, 액체 냉각이 들어오면 CDU·배관·바닥
+오르면, 공랭이 불가능해져 액체 냉각이 들어오고, 액체 냉각이 들어오면 CDU(냉각수 분배 장치)·배관·바닥
 하중·전력 선로가 전부 바뀐다. ASHRAE는 고밀도 서버에서 팬 전력이 서버 전력의 10~20%에
 이르고 50kW 랙이면 팬에만 5kW 이상이 든다고 적는다. 공랭을 고집하는 것 자체가 비용이다.
 
@@ -135,13 +135,13 @@ AI 데이터센터에서는 어떤 GPU 랙을 몇 개 들일지가 곧 냉각수
 
 외부 제약 2가지는 기술이 아니라 **설계 입력 조건**이다. 전력 계통은 계통 연계 심사와
 직접 전력구매 가능성이 구축 일정과 입지를 정하고, 열 배출·용수는 시설수 온도를 높게
-가져갈수록 냉동기 없이 외기로 열을 버리거나 난방에 재사용할 수 있어 PUE·WUE에 직접
+가져갈수록 냉동기 없이 외기로 열을 버리거나 난방에 재사용할 수 있어 PUE(전력 사용 효율)·WUE(물 사용 효율)에 직접
 반영된다.
 
 ### 다. 기술이 함께 움직이는 방식 — 학습 작업 하나
 
 1. ⑥의 스케줄러가 랙 묶음을 할당하고, ④가 그 랙들에 전력 상한 안에서 전력을 공급한다
-2. ③에서 학습 데이터를 읽어 ①의 GPU 메모리로 올린다. 두 번째 에포크부터는 로컬 캐시가 받는다
+2. ③에서 학습 데이터를 읽어 ①의 GPU 메모리로 올린다. 두 번째 에포크(epoch, 학습 데이터 전체를 한 번 도는 단위)부터는 로컬 캐시가 받는다
 3. 같은 층을 나눠 가진 GPU끼리는 랙 안 스케일업 연결로, 다른 랙과는 ②로 기울기를 교환한다
 4. GPU가 내는 열을 ⑤의 콜드플레이트가 액체로 받아 CDU를 거쳐 시설수로 넘긴다
 5. 일정 주기마다 체크포인트를 ③에 쓴다. 노드가 고장 나면 ⑥이 그 노드를 빼고 재시작한다
@@ -167,15 +167,15 @@ AI 데이터센터는 ISO/IEC 22237-1의 데이터센터 정의를 그대로 만
 **설계 단위와 IT·설비의 결합도**에 있고, 구현의 핵심은 여섯 계층을 따로 조달하는 것이
 아니라 전력 계통과 열 배출이라는 외부 제약 안에서 **한 시스템으로 설계**하는 데 있다.
 
-> 개념 정리: [데이터센터 액체 냉각 — 콜드플레이트·액침과 ASHRAE 시설수 온도 등급](../../system/2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
+> 개념 정리: [데이터센터 액체 냉각 방식과 ASHRAE 시설수 온도 등급](../../system/2026-10-08-data-center-liquid-cooling-ashrae-w-classes/index.md)
 >
-> 개념 정리: [데이터센터 효율 지표 — PUE·WUE와 ISO/IEC 30134 시리즈](../../system/2026-10-08-data-center-pue-wue-iso-iec-30134/index.md)
+> 개념 정리: [데이터센터 전력·용수 효율 지표 — PUE·WUE와 ISO/IEC 30134](../../system/2026-10-08-data-center-pue-wue-iso-iec-30134/index.md)
 >
-> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink·InfiniBand·RoCE](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
+> 개념 정리: [GPU 클러스터 인터커넥트 — NVLink와 InfiniBand·RoCE가 나눠 맡는 연결 구간](../../network/2026-10-01-gpu-cluster-interconnect-nvlink-infiniband-roce/index.md)
 >
-> 개념 정리: [LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬](../../system/2026-09-30-llm-parallelism-data-tensor-pipeline/index.md)
+> 개념 정리: [LLM 분산 학습 병렬화 — 데이터·텐서·파이프라인 병렬이 각각 나누는 것](../../system/2026-09-30-llm-parallelism-data-tensor-pipeline/index.md)
 >
-> 함께 볼 답안: [기출문제 — AI 슈퍼컴퓨팅 플랫폼](../2026-09-30-ai-supercomputing-platform/index.md) · [기출문제 — 블록·파일·객체 스토리지와 AI](../2026-10-04-block-file-object-storage-ai/index.md)
+> 함께 볼 답안: [기출문제 — AI 슈퍼컴퓨팅 플랫폼의 구성요소와 전통적 슈퍼컴퓨터·클라우드와의 차이](../2026-09-30-ai-supercomputing-platform/index.md) · [기출문제 — 블록·파일·오브젝트 스토리지 비교와 AI 학습 데이터·서비스 인프라 활용](../2026-10-04-block-file-object-storage-ai/index.md)
 
 끝
 

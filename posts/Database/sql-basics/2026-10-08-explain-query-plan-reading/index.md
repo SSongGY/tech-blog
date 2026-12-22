@@ -1,5 +1,5 @@
 ---
-title: "EXPLAIN QUERY PLAN 읽는 법 — SCAN, SEARCH, USE TEMP B-TREE"
+title: "EXPLAIN QUERY PLAN 읽는 법 — 표를 전부 읽는지 일부만 읽는지 구분하기"
 date: 2026-10-08
 categories: [Database]
 subcategory: sql-basics
@@ -22,7 +22,9 @@ topic_id: db-048
 
 ## 들어가며
 
-혼자 만든 가계부 앱이든 회사의 사내 도구든, 처음에는 순식간에 뜨던 화면이 데이터가 쌓이자 몇 초씩 걸리기 시작한다.
+이번 글에서는 SQLite가 질의를 어떻게 처리할지 보여 주는 `EXPLAIN QUERY PLAN`의 출력을 읽는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 부서별 사원을 조회하는 사내 도구에서, 처음에는 순식간에 뜨던 화면이 데이터가 쌓이자 몇 초씩 걸리기 시작한다.
 검색해 보면 "실행계획을 보라"는 답이 나오고, 시키는 대로 `EXPLAIN QUERY PLAN`을 붙여 돌리면 `SCAN`이니
 `USE TEMP B-TREE`니 하는 줄이 몇 개 나온다. 뜻을 모르니 대부분은 인덱스를 이것저것 만들어 보고 다시 시간을
 재는 쪽을 택한다. 컬럼이 다섯 개면 만들어 볼 단일 인덱스만 다섯 개, 복합 인덱스까지 치면 스무 개가 넘고,
@@ -62,7 +64,7 @@ EXPLAIN QUERY PLAN SELECT name FROM employee WHERE dept_id = 3;
   좁힌 조건이다. `(dept_id=?)`는 값 하나, `(dept_id>? AND dept_id<?)`는 범위다.
 - **`USING COVERING INDEX`**: 질의에 필요한 컬럼이 인덱스에 다 있어서 **표 본체를 읽지 않는다.**
 - **`USING INTEGER PRIMARY KEY (rowid=?)`**: 기본 키 값으로 행 하나를 바로 찾는다. 가장 싼 경로다.
-- **`USE TEMP B-TREE FOR ORDER BY`**(또는 `GROUP BY`·`DISTINCT`): 읽은 행을 임시 B-Tree에 **다시 쌓아 정렬**한다.
+- **`USE TEMP B-TREE FOR ORDER BY`**(또는 `GROUP BY`·`DISTINCT`): 읽은 행을 임시 B-Tree(값을 순서대로 담아 두는 트리 구조, 인덱스도 이 구조다)에 **다시 쌓아 정렬**한다.
   인덱스가 이미 원하는 순서를 갖고 있으면 이 줄이 사라진다.
 
 줄이 여러 개면 **위에 있는 줄이 바깥 반복**이다. 조인은 위의 표에서 한 행을 읽을 때마다 아래 표를 찾아간다.

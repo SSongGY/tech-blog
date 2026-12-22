@@ -62,7 +62,7 @@ verified: true
 
 ### 가. READ UNCOMMITTED — 사례 1: 철회된 결제가 매출 집계에 들어간다
 
-**막는 것**: 더티 라이트(P0)만 막는다. 커밋되지 않은 값을 읽을 수 있다.
+**막는 것**: 더티 라이트(P0, 남이 커밋하지 않은 값을 덮어쓰는 현상)만 막는다. 커밋되지 않은 값을 읽을 수 있다.
 
 | 시각 | T1 (결제 처리) | T2 (실시간 매출 집계) |
 |---|---|---|
@@ -109,7 +109,7 @@ verified: true
   변경된 행을 만나면 커밋을 기다렸다가 **갱신된 행으로 `WHERE` 조건을 다시 평가**하지만(13.2.1절),
   이 사례는 값을 애플리케이션에서 계산해 상수로 덮어쓰므로 그 재평가로도 막히지 않는다.
   `SET qty = qty - 2`처럼 한 문장으로 쓰거나 `SELECT ... FOR UPDATE`로 읽을 때 잠가야 한다
-- **이 수준이 맞는 업무**: 한 문장으로 끝나는 단건 조회·단건 갱신 위주의 OLTP. PostgreSQL의
+- **이 수준이 맞는 업무**: 한 문장으로 끝나는 단건 조회·단건 갱신 위주의 OLTP(짧은 거래를 많이 처리하는 업무). PostgreSQL의
   기본 수준이다(13.2.1절)
 
 ### 다. REPEATABLE READ — 사례 3: 월말 집계 도중 새 주문이 끼어든다
@@ -141,7 +141,7 @@ verified: true
 
 ### 라. SERIALIZABLE — 사례 4: 두 요청이 같은 빈 시간대를 동시에 예약한다
 
-**막는 것**: P0~P3 전부와 표준 밖의 쓰기 스큐(A5B)까지. 결과가 어떤 직렬 순서와 같다.
+**막는 것**: P0~P3 전부와 표준 밖의 쓰기 스큐(A5B, 같은 조건을 읽고 서로 다른 행을 써서 규칙이 깨지는 현상)까지. 결과가 어떤 직렬 순서와 같다.
 
 | 시각 | T1 (회의실 예약 — 김 대리) | T2 (회의실 예약 — 이 과장) |
 |---|---|---|
@@ -159,7 +159,7 @@ verified: true
 - **이 수준에서 막히는 방식**
   - 잠금 기반: 조건(술어) 잠금을 커밋까지 쥐므로 t3·t4의 삽입이 상대 잠금과 충돌해 대기하거나
     교착으로 한쪽이 철회된다
-  - PostgreSQL(SSI): 읽기·쓰기 의존 관계를 감시하다 한쪽을 "could not serialize access due to
+  - PostgreSQL(SSI, 직렬 가능 스냅숏 격리): 읽기·쓰기 의존 관계를 감시하다 한쪽을 "could not serialize access due to
     read/write dependencies among transactions"로 실패시킨다. 문서의 `mytab` 예(각 트랜잭션이
     상대 분류의 합을 읽고 자기 분류에 행을 넣는 사례)가 같은 구조다(13.2.3절)
   - MySQL InnoDB: 자동 커밋이 꺼져 있으면 일반 `SELECT`를 `SELECT ... FOR SHARE`로 바꿔 실행한다
@@ -230,7 +230,7 @@ verified: true
 
 > 개념 정리: [트랜잭션 ACID와 격리 수준 — 이상현상으로 수준을 정의하는 방식](../../database/2026-09-23-acid-and-isolation-levels/index.md)
 >
-> 개념 정리: [술어 잠금과 다음 키 잠금 — 팬텀을 막는 잠금 범위 설계](../../database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md)
+> 개념 정리: [술어 잠금과 다음 키 잠금 — 아직 없는 행이 끼어드는 팬텀을 막으려면 무엇을 잠가야 하는가](../../database/2026-12-05-predicate-lock-next-key-lock-phantom/index.md)
 
 끝
 

@@ -18,12 +18,14 @@ topic_id: db-018
 > **같은 기능을 다른 환경에서 다룬 글** (`null-semantics`)
 > - [NULL이 인덱스, 집계, 비교에서 각각 다르게 동작하는 이유](../../2026-10-03-null-index-group-unique-distinct/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [COALESCE와 NULLIF — NULL을 다루는 두 함수](../2026-09-28-coalesce-nullif-null-handling/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [NULL 비교 — = NULL이 안 되는 이유](../2026-10-02-null-comparison-three-valued-logic/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [NULL 비교 — WHERE 컬럼 = NULL이 한 행도 찾지 못하는 이유](../2026-10-02-null-comparison-three-valued-logic/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며
 
-회원 관리 화면에 "전체 회원 수"와 "휴대폰 등록 회원 수"를 띄우려고 두 질의를 짰는데, 둘 다
+이번 글에서는 `COUNT` 괄호 안에 무엇을 쓰느냐에 따라 세는 대상이 어떻게 달라지는지를 다룬다.
+
+다음 상황을 가정해 보자. 회원 관리 화면에 "전체 회원 수"와 "휴대폰 등록 회원 수"를 띄우려고 두 질의를 짰는데, 둘 다
 `COUNT`를 썼는데도 하나는 5, 하나는 3이 나온다. 같은 표를 셌는데 숫자가 다르니 보통은 데이터가
 잘못 들어갔다고 의심하고 표를 처음부터 훑는다. 다음 날에는 회원별 주문 수 보고서에서 주문이 한 번도
 없는 회원이 "1건"으로 찍힌다. 두 일은 원인이 같다. `COUNT` 괄호 안에 무엇을 넣느냐에 따라 세는

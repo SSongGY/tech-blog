@@ -18,18 +18,20 @@ topic_id: db-052
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../oracle/2026-12-22-oracle19c-window-clause/index.md) — Oracle 19c
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [RANK와 DENSE_RANK — 동점을 어떻게 셀까](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [누적합과 이동평균 — SUM OVER의 프레임](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [NTILE — 데이터를 n등분하는 법](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음](../2026-10-16-ntile-quartile-remainder/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](../2026-11-06-percent-rank-cume-dist/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-가게 매출을 월별로 정리하는 작은 대시보드를 만든다고 하자. "지난달보다 얼마나 늘었나" 칸을 넣으려면 이번 달
+이번 글에서는 앞 행이나 뒤 행의 값을 현재 행 옆에 가져오는 `LAG`와 `LEAD`를 다룬다.
+
+다음 상황을 가정해 보자. 매장별 월 매출 대시보드에 "지난달보다 얼마나 늘었나" 칸을 넣어 달라는 요청이 왔다. 이번 달
 행 옆에 지난달 매출이 있어야 한다. 흔히 택하는 방법은 같은 표를 한 번 더 붙이는 자기 조인이다. 그런데
 "지난달"을 조건으로 적으려면 달 문자열을 계산하거나 "나보다 앞선 달 가운데 가장 늦은 달"을 찾는 하위 질의를
 행마다 돌려야 한다. 매장이 여럿이면 매장 조건이 또 붙는다. 실습 12번의 자기 조인은 하위 질의를 포함해
@@ -70,7 +72,7 @@ SQLite는 먼저 `PARTITION BY` 값으로 행을 나누고, 파티션마다 `ORD
 여기서 두 가지가 정해진다. 첫째, "앞"은 **행의 위치**다. 달이 비어 있어도 LAG는 알 수 없다. 둘째, 기본값은 **행이
 없을 때만** 쓰인다. 앞 행이 있고 그 행의 값이 NULL이면 그 NULL을 그대로 가져온다.
 
-문서는 `lag()`·`lead()`가 프레임 지정(`ROWS BETWEEN …`)을 무시한다고 적는다. 프레임을 현재 행 하나로 좁힌
+문서는 `lag()`·`lead()`가 프레임(계산에 넣을 앞뒤 행의 범위) 지정(`ROWS BETWEEN …`)을 무시한다고 적는다. 프레임을 현재 행 하나로 좁힌
 실습 11번에서도 LAG는 앞 행의 값을 가져왔다. 같은 프레임에서 `FIRST_VALUE`는 자기 값을 냈다.
 
 ## 실습 예제
@@ -126,7 +128,7 @@ SQLite는 먼저 `PARTITION BY` 값으로 행을 나누고, 파티션마다 `ORD
       판교점 | 2026-04 | 110 | 2026-02 | 95
 ```
 
-4월의 "전월 매출"로 2월 값 95가 들어갔다. 7번처럼 재귀 CTE로 달력을 만들어 `LEFT JOIN`한 뒤 LAG를 걸면 3월이
+4월의 "전월 매출"로 2월 값 95가 들어갔다. 7번처럼 재귀 CTE(자기 결과를 다시 읽어 행을 이어 만드는 `WITH` 절)로 달력을 만들어 `LEFT JOIN`한 뒤 LAG를 걸면 3월이
 NULL 행으로 들어오고, 4월의 앞 행 값도 NULL이 된다.
 
 ### 음수 offset은 에러가 나지 않았다

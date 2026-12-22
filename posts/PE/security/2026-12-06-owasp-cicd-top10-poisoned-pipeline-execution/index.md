@@ -1,5 +1,5 @@
 ---
-title: "OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE)"
+title: "OWASP CI/CD 10대 보안 위험과 오염된 파이프라인 실행(PPE) — 저장소 권한만으로 빌드가 조작되는 경로"
 date: 2026-12-06
 categories: [PE]
 subcategory: security
@@ -15,11 +15,13 @@ topic_id: pe-332
 
 ## 들어가며
 
-CI/CD 보안 문제는 "파이프라인에 SAST를 붙인다"로 답하기 쉽다. 그런데 파이프라인 자체가 공격받으면
-그 위에 붙인 검사 도구도 함께 넘어간다. OWASP는 파이프라인 고유의 위험을 따로 10가지로 정리했고,
-그중 **오염된 파이프라인 실행(PPE)** 은 빌드 서버에 접근하지 못하는 공격자가 저장소 쓰기 권한만으로
-빌드를 움직인다는 점에서 기존 웹 취약점 목록에 없는 유형이다. 시험에서는 10개 목록과 PPE 변형, 대응을
-짝지어 묻는다.
+이번 글에서는 빌드·배포 파이프라인 자체를 노리는 위험 10가지와, 그중 저장소 권한만으로 빌드를 움직이는 공격인
+**오염된 파이프라인 실행(PPE)** 을 다룬다.
+
+다음 상황을 가정해 보자. 협력사 계정이 올린 PR 하나가 검토를 기다리는 동안 CI가 자동으로 돌았다. PR에는 Makefile
+한 줄이 바뀌어 있었고, 그 줄은 빌드 노드에 있던 배포용 비밀을 밖으로 보내는 명령이었다. 리뷰어가 PR을 열어 봤을
+때는 이미 실행이 끝난 뒤다. 팀은 CI 설정 파일을 보호 브랜치로 옮기고 정적 분석을 추가하지만, 설정이 부르는
+Makefile은 여전히 누구나 고칠 수 있어 같은 공격이 다시 통한다. 시험에서는 10개 목록과 PPE 변형, 대응을 짝지어 묻는다.
 
 > **실행 검증 없음.** OWASP Top 10 CI/CD Security Risks 프로젝트의 목록 페이지와 위험별 페이지 10개를
 > 직접 읽고 정리했다. 특정 CI 제품에서 재현한 결과는 싣지 않는다.
@@ -136,4 +138,4 @@ OWASP의 PPE 페이지와 예제 2개(GitHub Actions 워크플로 변조, Jenkin
 - [OWASP CICD-SEC-5: Insufficient PBAC](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-05-Insufficient-PBAC)
 - [OWASP CICD-SEC-6: Insufficient Credential Hygiene](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-06-Insufficient-Credential-Hygiene)
 - [OWASP CICD-SEC-10: Insufficient Logging and Visibility](https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-10-Insufficient-Logging-And-Visibility)
-- 같은 저장소: [DevSecOps와 CI/CD 파이프라인 공급망 보안](../2026-11-21-devsecops-cicd-supply-chain-security/index.md), [SAST·DAST·SCA·퍼즈 테스트의 탐지 범위](../2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md), [공급망 보안과 제로트러스트 아키텍처](../../exam/2026-11-30-supply-chain-security-zero-trust-architecture/index.md)
+- 같은 저장소: [DevSecOps — CI/CD 파이프라인의 단계마다 넣는 공급망 보안 통제](../2026-11-21-devsecops-cicd-supply-chain-security/index.md), [SAST·DAST·SCA·퍼즈 테스트의 탐지 범위](../2026-12-02-sast-dast-sca-fuzzing-coverage-limits/index.md), [공급망 보안과 제로트러스트 아키텍처](../../exam/2026-11-30-supply-chain-security-zero-trust-architecture/index.md)

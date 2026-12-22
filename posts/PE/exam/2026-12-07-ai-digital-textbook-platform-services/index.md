@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — AI 디지털교과서: 개념과 특징, 플랫폼 구조, 기능과 핵심 서비스"
+title: "기출문제 — AI 디지털교과서의 특징과 플랫폼 구조, 핵심 서비스"
 date: 2026-12-07
 categories: [PE]
 subcategory: exam
@@ -106,7 +106,7 @@ AI 디지털교과서(AIDT)는 **학생 개인의 능력과 수준에 맞는 맞
 | ③ | AI 디지털교과서 포털 | **통합 인증, 책장, 교과 통합 대시보드**. 한 번 로그인으로 교과별 서비스에 들어간다. 개인정보 동의도 여기서 받는다 |
 | ④ | 학습데이터 허브 | **국가 수준 학습분석, 학습이력 통합 관리**. 발행사가 보낸 국가 수준 학습데이터셋을 모은다 |
 
-**민간 영역 (발행사·에듀테크 기업이 개발)**
+**민간 영역 (발행사·에듀테크(교육에 IT를 접목한 사업) 기업이 개발)**
 
 | 번호 | 구성요소 | 역할 |
 |---|---|---|
@@ -213,9 +213,9 @@ AI 디지털교과서는 교과서라는 이름을 달았지만 실체는 **공�
 
 > 관련 답안: [기출문제 — 개인정보보호를 위한 가명처리 기법](../2026-10-11-pseudonymization-techniques/index.md)
 >
-> 개념 정리: [멀티테넌트 SaaS의 테넌트 격리 모델과 요청-테넌트 매핑](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)
+> 개념 정리: [멀티테넌트 SaaS — 고객 간 격리 모델과 요청이 어느 고객의 것인지 가려내는 방법](../../cloud/2026-11-20-multitenant-saas-isolation-tenant-mapping/index.md)
 >
-> 개념 정리: [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI의 분담](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)
+> 개념 정리: [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI가 각각 맡는 일](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)
 >
 > 개념 정리: [지능형 튜터링 시스템(ITS)과 적응형 학습 — 학습자 모델·지식 추적](../../ai/2026-12-09-intelligent-tutoring-system-knowledge-tracing/index.md)
 

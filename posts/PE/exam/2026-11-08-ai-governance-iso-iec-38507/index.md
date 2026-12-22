@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — AI 거버넌스: 거버넌스체의 평가·지시·감시와 정책 영역 6가지"
+title: "기출문제 — AI 거버넌스에서 거버넌스체가 하는 일과 정책 영역 6가지"
 date: 2026-11-08
 categories: [PE]
 subcategory: exam
@@ -43,7 +43,7 @@ ISO/IEC 38500을 인용 규격으로 삼아, 그 원칙과 모델을 AI 사용�
   적용하는 것** 전부이고, AI를 공급하거나 쓰는 **상대방과의 관계까지** 포함한다.
   외부 모델을 사다 쓰는 조직도 대상이다.
 - **경영과 구별된다.** 정책의 운영 측면은 **경영(management)이 구현한다.** 거버넌스는
-  방향을 정하고 지켜보는 층이고, 위험관리·편향 관리·품질·컴플라이언스의 세부는
+  방향을 정하고 지켜보는 층이고, 위험관리·편향 관리·품질·컴플라이언스(compliance, 법규 준수)의 세부는
   다른 표준으로 넘긴다.
 
 ## Ⅱ. 구성요소 — AI의 차이 3가지와 정책 영역 6가지
@@ -102,20 +102,20 @@ NIST AI RMF는 같은 내용을 한 프레임워크 안에서 **통제(GOVERN) �
   거버넌스체가 이 의무를 6.6절 컴플라이언스 정책에 올리지 않으면 경영 층에서
   증빙이 흩어진다.
 - **감시는 지표와 재평가 주기로 만든다.** 적응형 시스템(5.2.3)은 승인 뒤에도
-  성능과 편향이 바뀐다. 성능 저하·드리프트·민원 건수 같은 지표를 정기 보고에
+  성능과 편향이 바뀐다. 성능 저하·드리프트(drift, 운영 데이터가 학습 때와 달라지는 현상)·민원 건수 같은 지표를 정기 보고에
   넣고, **중대한 변경이 있으면 재승인**하도록 정해야 평가·지시·감시가 한 바퀴 돈다.
 
-> 관련 답안: [기출문제 — ISO/IEC 42001:2023 인공지능 경영시스템](../2026-10-25-iso-iec-42001-ai-management-system/index.md)
+> 관련 답안: [기출문제 — ISO/IEC 42001:2023 인공지능 경영시스템의 요구사항과 부속서 구성](../2026-10-25-iso-iec-42001-ai-management-system/index.md)
 >
-> 관련 답안: [기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
+> 관련 답안: [기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md)
 >
 > 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능: 정의, 활용 영역, 사업자의 안전성·신뢰성 확보 활동](../2026-10-05-high-impact-ai-basic-act/index.md)
 >
-> 개념 정리: [IT 거버넌스 — COBIT 2019 구성요소](../../it-management/2026-10-16-it-governance-cobit-2019/index.md)
+> 개념 정리: [IT 거버넌스와 COBIT 2019 — 설계요인 11가지에서 목표 40개를 고르는 구조](../../it-management/2026-10-16-it-governance-cobit-2019/index.md)
 >
-> 개념 정리: [ISO/IEC 23894 인공지능 위험관리 — ISO 31000을 AI에 옮긴 세 덩어리와 부속서 3개](../../it-management/2026-10-29-iso-iec-23894-ai-risk-management/index.md)
+> 개념 정리: [ISO/IEC 23894 인공지능 위험관리 — ISO 31000에 AI 전용으로 더해진 것](../../it-management/2026-10-29-iso-iec-23894-ai-risk-management/index.md)
 >
-> 개념 정리: [ISO/IEC 38507 AI 거버넌스 — 38500을 AI 사용에 적용한 거버넌스체 지침](../../it-management/2026-11-08-iso-iec-38507-ai-governance-implications/index.md)
+> 개념 정리: [ISO/IEC 38507 AI 거버넌스 — AI 사용에서 이사회가 판단하고 책임질 것](../../it-management/2026-11-08-iso-iec-38507-ai-governance-implications/index.md)
 
 끝
 

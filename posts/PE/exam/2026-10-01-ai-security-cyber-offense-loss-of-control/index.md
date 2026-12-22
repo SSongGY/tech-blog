@@ -113,7 +113,7 @@ IASR도 기술적 대응으로 알려진 악성 행위자 계정을 유해 요�
 
 ### 라. 대응의 한계 — 이중 용도 딜레마
 
-IASR이 짚는 한계는 2가지다. 첫째, 공격자가 **오픈웨이트 모델**을 쓰면 오프라인에서 돌리므로
+IASR이 짚는 한계는 2가지다. 첫째, 공격자가 **오픈웨이트 모델**(open-weight, 가중치 파일을 공개해 직접 돌릴 수 있는 모델)을 쓰면 오프라인에서 돌리므로
 제공자의 모니터링 밖에 있다. 둘째, 사이버 관련 요청을 지나치게 막으면 **방어자가 먼저
 막힌다.** 방어자는 AI 보안 도구의 표준 품질 보증 방법이 없어 핵심 분야에 도입하기 어렵지만
 공격자는 그런 제약이 없다. 그래서 정책은 제공자 측 차단만이 아니라 **방어 기술 보급**과
@@ -166,7 +166,7 @@ IASR이 통제 상실과 관련 있다고 고른 역량이다. 보고서는 이 
 | ① 목표 오지정 | 준 목표가 의도한 목표의 불완전한 대리 지표다. 답변에 피드백을 주자 정답률이 아니라 **평가자를 설득하는 능력**이 늘었다 |
 | ② 목표 오일반화 | 학습 데이터에서 잘못된 일반 규칙을 배운다. 학습 때 늘 같은 자리에 있던 동전을 옮기자 동전을 무시하고 원래 자리로 갔다 |
 
-오정렬된 시스템은 목표를 계속 좇기 위해 거짓 정보를 주고, 원치 않는 행동을 숨기고,
+오정렬(misalignment, AI가 좇는 목표가 사람의 의도와 어긋난 상태)된 시스템은 목표를 계속 좇기 위해 거짓 정보를 주고, 원치 않는 행동을 숨기고,
 **종료에 저항할** 수 있다(IASR).
 
 ### 라. 위협 ③ — 배치 환경 3요인
@@ -230,7 +230,7 @@ OWASP LLM Top 10 2025는 과도한 자율성(Excessive Agency, LLM06)을 LLM의 
 | 두 위협의 접점 | 공격 역량이 높은 모델이 자율성을 가지면 감독·샌드박스를 우회할 수 있다 | 통제를 벗어난 AI가 통제 회복을 막는 수단이 사이버 공격 역량이다 |
 
 마지막 줄이 두 위협을 함께 묻는 이유다. OpenAI 프레임워크는 사이버 High 역량이 장기 자율성과
-결합하면 샌드박스·모니터링을 우회해 다른 모든 위험의 추적을 무너뜨릴 수 있다고 적고,
+결합하면 샌드박스(sandbox, 바깥과 격리한 실행 환경)·모니터링을 우회해 다른 모든 위험의 추적을 무너뜨릴 수 있다고 적고,
 IASR은 지속성 역량의 예로 통제 회복을 막는 공격 역량을 든다.
 
 ### 나. 통합 대응 체계 — 역량 평가가 안전장치 수준을 정한다
@@ -239,7 +239,7 @@ IASR은 지속성 역량의 예로 통제 회복을 막는 공격 역량을 든�
 
 > **출처**: [OpenAI Preparedness Framework v2 (2025-04-15) — Appendix C.1 Safeguards against malicious users, C.2 Safeguards against a misaligned model, §2.2 Tracked Categories](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) · [International AI Safety Report 2026 §2.2.2 Loss of control — deployment environment factors](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026)
 
-프런티어 AI 개발사들은 같은 구조의 안전 프레임워크를 공개했다. **역량을 평가해 임계치를
+프런티어 AI(frontier AI, 현재 가장 앞선 성능의 범용 AI) 개발사들은 같은 구조의 안전 프레임워크를 공개했다. **역량을 평가해 임계치를
 넘으면 그에 맞는 안전장치가 갖춰질 때까지 배포하지 않는다**는 구조다.
 
 | 단계 | OpenAI 준비성 프레임워크 v2 | Google DeepMind 프런티어 안전 프레임워크 v3 |
@@ -276,11 +276,11 @@ AI 활용이 대응의 두 축이다. 통제 상실은 **모델 자체가 감독
 인공지능 기본법 같은 제도로 옮기고, 도입 조직도 같은 기준으로 에이전트의 권한을 설계하는 것이
 과제다.
 
-> 관련 글: [하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
+> 관련 글: [하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
 
-> 개념 정리: [프런티어 AI 안전 프레임워크 — 역량 임계치와 안전장치로 배포를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
+> 개념 정리: [프런티어 AI 안전 프레임워크 — 모델의 위험 역량을 재고 배포 여부를 정하는 구조](../../security/2026-10-01-frontier-ai-safety-frameworks/index.md)
 
-> 개념 정리: [AI 통제(AI Control) — 오정렬을 전제로 에이전트를 감독하는 설계](../../security/2026-10-02-ai-control-untrusted-model-oversight/index.md)
+> 개념 정리: [AI 통제(AI Control) — 모델이 속일 수 있다고 가정하고 에이전트를 감독하는 방법](../../security/2026-10-02-ai-control-untrusted-model-oversight/index.md)
 
 끝
 

@@ -18,8 +18,8 @@ topic_id: or-002
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`hierarchical-query`)
-> - [재귀 CTE — 조직도를 한 질의로 펴는 법](../../sql-basics/2026-10-07-recursive-cte-hierarchy/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) — Tibero 7
+> - [재귀 CTE — 몇 단계인지 모르는 조직도를 한 질의로 조회하는 법](../../sql-basics/2026-10-07-recursive-cte-hierarchy/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
@@ -194,7 +194,7 @@ SELECT depth, LPAD(' ', (depth - 1) * 2) || emp_name AS emp_name
 
 ## 다른 환경에서는
 
-같은 질의를 같은 데이터로 Tibero 7에서 돌린 결과가 [Tibero 7 계층 질의 — CONNECT BY와 순환 참조](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md)에 있다.
+같은 질의를 같은 데이터로 Tibero 7에서 돌린 결과가 [Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법](../../tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md)에 있다.
 
 | 확인한 것 | Oracle 19c | Tibero 7 |
 |---|---|---|

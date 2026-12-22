@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 타원곡선 암호(ECC)"
+title: "기출문제 — 타원곡선 암호(ECC)의 구조와 RSA와의 키 길이 비교"
 date: 2026-11-21
 categories: [PE]
 subcategory: exam
@@ -15,7 +15,7 @@ verified: true
 
 기출문제에서 타원곡선 암호(ECC)를 묻는다. TLS 인증서와 모바일 기기의 서명이 RSA에서 ECC로
 넘어온 이유는 **같은 보안 강도를 훨씬 짧은 키로 얻기** 때문이다. 단답형에서 점수가 갈리는 곳은
-정의에 **ECDLP**를 넣는가, RSA와의 키 길이 대비를 **표준의 수치**로 쓰는가, 그리고 양자 컴퓨팅에
+정의에 **ECDLP**(타원곡선 이산대수 문제)를 넣는가, RSA와의 키 길이 대비를 **표준의 수치**로 쓰는가, 그리고 양자 컴퓨팅에
 대한 **전환 일정**까지 내려가는가다.
 
 > 실행 검증 없음 — 정의와 구조를 묻는 개념 문제라 NIST 표준(SP 800-186, FIPS 186-5,
@@ -25,7 +25,7 @@ verified: true
 
 ## Ⅰ. 정의
 
-**타원곡선 암호(ECC, Elliptic Curve Cryptography)** 는 **유한체 위에 정의한 타원곡선의 점들이
+**타원곡선 암호(ECC, Elliptic Curve Cryptography)** 는 **유한체(원소 수가 유한하고 사칙연산이 되는 수 체계) 위에 정의한 타원곡선의 점들이
 이루는 군에서, 기점 G와 점 Q = dG가 주어졌을 때 정수 d를 찾는 타원곡선 이산대수 문제(ECDLP)가
 어렵다는 데 안전성을 두는 공개키 암호 방식**이다.
 
@@ -57,7 +57,7 @@ ECC는 그 자체가 하나의 알고리즘이 아니라 **키 합의(ECDH)와 �
 
 곡선 위 두 점의 덧셈은 두 점을 잇는 직선(같은 점이면 접선)이 곡선과 만나는 셋째 점을 x축에 대해
 뒤집는 **현-접선 규칙**으로 정의되고, 무한원점이 항등원이다(SP 800-186 §2.1.1). 스칼라 곱 dG는
-이 덧셈을 반복한 것이다.
+이 덧셈을 반복한 것이다. 위수 n은 G를 거듭 더해 처음으로 무한원점이 되는 횟수다.
 
 ### 나. RSA와의 키 길이 비교 (SP 800-57 Part 1 비교 표, §5.6.1.1)
 
@@ -98,9 +98,9 @@ TLS 핸드셰이크의 키 교환(ECDHE)과 서버 인증서 서명, 코드 서�
 
 > 관련 글: [RSA 공개키 암호 — 키 생성, 암복호, 서명을 작은 수로 계산하기](../../security/2026-11-15-rsa-key-generation-encrypt-sign/index.md)
 >
-> 관련 글: [대칭키와 공개키 — 쓰임이 갈리는 지점](../../security/2026-09-29-symmetric-vs-public-key-hybrid/index.md)
+> 관련 글: [대칭키와 공개키 — 두 암호 방식의 차이와 함께 섞어 쓰는 이유](../../security/2026-09-29-symmetric-vs-public-key-hybrid/index.md)
 >
-> 개념 정리: [타원곡선 암호(ECC) — 점 덧셈과 스칼라 곱, ECDH·ECDSA를 작은 체에서 계산하기](../../security/2026-11-22-ecc-point-addition-ecdh-ecdsa-small-field/index.md)
+> 개념 정리: [타원곡선 암호(ECC) — 점 덧셈부터 키 합의(ECDH)와 서명(ECDSA)까지 작은 수로 계산하기](../../security/2026-11-22-ecc-point-addition-ecdh-ecdsa-small-field/index.md)
 
 끝
 

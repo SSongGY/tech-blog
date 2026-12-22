@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — ISO/IEC 42001:2023 인공지능 경영시스템"
+title: "기출문제 — ISO/IEC 42001:2023 인공지능 경영시스템의 요구사항과 부속서 구성"
 date: 2026-10-25
 categories: [PE]
 subcategory: exam
@@ -17,7 +17,7 @@ verified: true
 "AI를 잘 관리하자는 표준" 수준으로 쓰면 점수가 붙지 않는다. 점수가 갈리는 곳은
 **이것이 가이드가 아니라 인증 심사를 받는 요구사항 규격**이라는 성격, 본문
 4~10절이 다른 경영시스템 표준과 **같은 공통 구조**를 쓴다는 점, 그리고
-**AI 영향평가**라는 이 규격에만 있는 요구사항이다. 세 가지를 짚으면 NIST AI RMF
+**AI 영향평가**라는 이 규격에만 있는 요구사항이다. 세 가지를 짚으면 NIST AI RMF(미국 국립표준기술연구소의 AI 위험관리 프레임워크)
 같은 자발적 프레임워크와 섞이지 않는다.
 
 > 실행 검증 없음. 표준 원문은 유료 발행물이라 열람하지 못했다. 발행 정보·적용
@@ -90,7 +90,7 @@ Management system)은 조직이 **인공지능 경영시스템(AIMS, AI Manageme
 
 - **통제는 전부 적용하는 것이 아니다.** 6.1.3 위험처리에서 조직의 위험에 비추어
   필요한 것을 **고르고**, 고르지 않은 것은 **제외 사유**를 적는다. 그 결과물이
-  **적용성 선언서(SoA, Statement of Applicability)** 다. 부속서 A에 없는 통제를
+  **적용성 선언서(SoA, Statement of Applicability, 통제마다 적용 여부와 그 이유를 적은 문서)** 다. 부속서 A에 없는 통제를
   조직이 새로 설계해 쓰는 것도 허용된다.
 - 정보보호 경영시스템을 아는 사람에게는 익숙한 구조다. **ISO/IEC 27001의 부속서
   A와 SoA가 하는 일을, AI 쪽에서 그대로 한다**고 보면 된다.
@@ -113,9 +113,9 @@ Management system)은 조직이 **인공지능 경영시스템(AIMS, AI Manageme
 
 > 관련 답안: [기출문제 — 인공지능 기본법의 고영향 인공지능: 정의, 활용 영역, 사업자의 안전성·신뢰성 확보 활동](../2026-10-05-high-impact-ai-basic-act/index.md)
 >
-> 개념 정리: [AI 시스템 영향평가 — ISO/IEC 42005와 기본권 영향평가](../../it-management/2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
+> 개념 정리: [AI 시스템 영향평가 — ISO/IEC 42005 절차와 국내법·EU AI법이 요구하는 평가 항목](../../it-management/2026-10-05-ai-system-impact-assessment-iso-42005/index.md)
 >
-> 개념 정리: [ISO/IEC 23894 인공지능 위험관리 — ISO 31000을 AI에 옮긴 세 덩어리와 부속서 3개](../../it-management/2026-10-29-iso-iec-23894-ai-risk-management/index.md)
+> 개념 정리: [ISO/IEC 23894 인공지능 위험관리 — ISO 31000에 AI 전용으로 더해진 것](../../it-management/2026-10-29-iso-iec-23894-ai-risk-management/index.md)
 
 끝
 

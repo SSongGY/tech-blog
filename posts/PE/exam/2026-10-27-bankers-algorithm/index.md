@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 은행가 알고리즘"
+title: "기출문제 — 은행가 알고리즘이 교착상태를 피하는 방법"
 date: 2026-10-27
 categories: [PE]
 subcategory: exam
@@ -13,8 +13,9 @@ verification: executed
 verified: true
 ---
 
-기출문제에서 은행가 알고리즘을 묻는다. 교착상태를 다루는 네 가지 방법 가운데 **회피**에
-해당하고, 회피 기법 중 자원 유형마다 인스턴스가 여럿일 때 쓰는 쪽이다. 이름이 은행에서
+기출문제에서 은행가 알고리즘을 묻는다. 교착상태(deadlock, 프로세스들이 서로가 가진 자원을
+기다리며 모두 멈춘 상태)를 다루는 네 가지 방법 가운데 **회피**에 해당하고, 회피 기법 중
+자원 유형마다 인스턴스(같은 유형에 속한 자원 하나하나)가 여럿일 때 쓰는 쪽이다. 이름이 은행에서
 온 이유는, 은행이 고객 신용 한도의 합보다 적은 현금을 들고도 파산하지 않는 조건과 같은
 것을 보기 때문이다 — **한도 전액을 한꺼번에 요구받아도 모두 갚게 할 수 있는 순서가
 남아 있는가.**
@@ -111,7 +112,7 @@ verified: true
   요청을 제약하고, **회피는 요청을 그때그때 심사하며**, 탐지와 복구는 일어난 뒤에 희생자를
   고른다. 회피는 **선언 비용을 치르고 예방보다 나은 이용률을 얻는** 중간 선택지다
 
-> 개념 정리: [교착상태 4조건과 해결 기법](../../system/2026-10-12-deadlock-conditions-bankers-algorithm/index.md) · [자원 할당 그래프와 대기 그래프 — 교착 탐지](../../system/2026-11-02-resource-allocation-graph-and-wait-for-graph/index.md)
+> 개념 정리: [교착상태 4조건과 해결 기법](../../system/2026-10-12-deadlock-conditions-bankers-algorithm/index.md) · [자원 할당 그래프와 대기 그래프로 교착상태를 찾는 방법](../../system/2026-11-02-resource-allocation-graph-and-wait-for-graph/index.md)
 
 끝
 

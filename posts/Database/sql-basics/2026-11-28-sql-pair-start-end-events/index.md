@@ -1,5 +1,5 @@
 ---
-title: "로그인·로그아웃 행을 한 줄 구간으로 — 시작·종료 이벤트 짝짓기"
+title: "로그인·로그아웃 기록을 짝지어 접속 시간 구하기 — 로그아웃이 빠지면 부풀려지는 이유"
 date: 2026-11-28
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-136
 
 ## 들어가며
 
-사내 서비스의 접속 기록을 보고 "사용자별 하루 접속 시간"을 뽑아 달라는 요청을 받는다.
+이번 글에서는 따로 찍힌 로그인 행과 로그아웃 행을 짝지어 접속 시간을 구하는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 사내 서비스의 접속 기록을 보고 "사용자별 하루 접속 시간"을 뽑아 달라는 요청을 받는다.
 기록 표에는 로그인과 로그아웃이 각각 한 행씩 따로 찍혀 있다. 대부분 "로그인마다 그 뒤에 나온
 첫 로그아웃을 찾아 붙인다"는 질의를 먼저 쓰고, 테스트 데이터에서 숫자가 맞으니 그대로 낸다.
 그런데 브라우저를 그냥 닫아 로그아웃이 안 찍힌 세션이 하나만 섞여도, 그 로그인은 몇 시간 뒤
@@ -152,7 +154,7 @@ U1과 U3의 로그인은 두 방법이 같았다. 갈린 것은 U2 하나다. �
 그래도 방법 A를 고르려면 **누락이 없다는 보장**이 먼저다. 보장이 없으면 빠른 것이 이득이 아니다.
 
 **③ 정렬 키가 하나로 정해져야 한다.** 같은 분에 로그아웃과 다음 로그인이 찍히면 `ORDER BY ts`만으로는
-둘의 순서가 정해지지 않는다. 예제처럼 `event_id` 같은 단조 증가 키를 정렬 키에 붙인다.
+둘의 순서가 정해지지 않는다. 예제처럼 `event_id` 같은 단조 증가 키(새 행이 들어올 때마다 커지기만 하는 번호)를 정렬 키에 붙인다.
 
 **④ 짝 없는 행은 버리지 말고 따로 센다.** [3]의 U3 09:05 로그아웃은 방법 A·B 모두 결과에 안 나온다.
 수집 시작 전의 세션이면 정상이지만, 많이 쌓인다면 로그 수집이 끊겼다는 신호이므로 숫자로 남겨 둔다.
@@ -169,4 +171,4 @@ U1과 U3의 로그인은 두 방법이 같았다. 갈린 것은 U2 하나다. �
 - [SQLite — Window Functions: Built-in Window Functions](https://www.sqlite.org/windowfunctions.html#built_in_window_functions) — `lead(expr, offset, default)`, `lag(expr, offset, default)`가 파티션 안의 다음·이전 행 값을 돌려주고 그 행이 없으면 NULL
 - [SQLite — Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html) — 집계 함수가 NULL 입력을 건너뛰는 규칙, `count(X)`
 - [SQLite — Date And Time Functions](https://www.sqlite.org/lang_datefunc.html) — `julianday()`로 두 시각의 차이를 일 단위 실수로 구한다
-- 같은 저장소: [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [시간 간격으로 세션 나누기 — LAG로 끊는 자리를 찾고 누적 SUM으로 번호 붙이기](../2026-11-19-sql-sessionize-by-time-gap/index.md)(종료 이벤트가 아예 없을 때 시간 간격으로 세션을 자르는 글)
+- 같은 저장소: [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md), [클릭 기록을 30분 간격으로 끊어 세션 번호를 붙이는 방법 — LAG와 누적 SUM](../2026-11-19-sql-sessionize-by-time-gap/index.md)(종료 이벤트가 아예 없을 때 시간 간격으로 세션을 자르는 글)

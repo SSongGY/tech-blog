@@ -1,5 +1,5 @@
 ---
-title: "상위 N개와 나머지를 '기타'로 묶기 — ROW_NUMBER와 CASE, 동점과 정렬에서 틀리는 자리"
+title: "상위 N개만 남기고 나머지를 '기타'로 묶기 — 정렬·동점·이름 겹침에서 결과가 틀리는 이유"
 date: 2026-12-02
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-140
 
 ## 들어가며
 
-품목별 매출을 원 그래프로 그려 달라는 요청을 받으면 먼저 `GROUP BY`로 품목별 합계를 뽑는다. 품목이 8개면
+이번 글에서는 합계가 큰 몇 개만 이름을 남기고 나머지를 '기타' 한 줄로 합치는 SQL을 다룬다.
+
+다음 상황을 가정해 보자. 품목별 매출을 원 그래프로 그려 달라는 요청을 받고 `GROUP BY`로 품목별 합계를 뽑았다. 품목이 8개면
 괜찮지만 300개면 그래프 조각이 300개가 되어 아무것도 읽히지 않는다. 그래서 흔히 결과를 엑셀로 내려받아
 위에서 3줄만 남기고, 나머지 297줄을 손으로 더해 '기타' 한 줄을 만든다. 보고서가 지점별·월별로 나뉘면 이
 일을 지점 수 × 달 수만큼 되풀이한다. 같은 일을 질의 하나로 할 수 있다. 다만 **정렬, 동점, 이름 겹침**
@@ -234,4 +236,4 @@ ORDER BY MIN(rn);
 - [SQLite — Window Functions: Introduction](https://www.sqlite.org/windowfunctions.html#introduction_to_window_functions) — 창 함수가 행을 묶지 않고 값을 붙인다는 설명
 - [SQLite — The WITH Clause](https://www.sqlite.org/lang_with.html) — CTE 문법과 구체화(materialization) 힌트
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — 실행계획 출력 읽는 법
-- 같은 저장소: [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md), [RANK와 DENSE_RANK — 동점 처리](../2026-10-06-rank-dense-rank-ties/index.md), [구성비와 반올림](../2026-11-20-sql-percent-of-total-rounding/index.md)
+- 같은 저장소: [ROW_NUMBER로 그룹별 상위 N개 고르기](../2026-10-03-window-function-row-number-top-per-group/index.md), [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md), [구성비와 반올림](../2026-11-20-sql-percent-of-total-rounding/index.md)

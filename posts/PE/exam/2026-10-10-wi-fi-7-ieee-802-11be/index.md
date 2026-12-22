@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — Wi-Fi 7(IEEE 802.11be)"
+title: "기출문제 — Wi-Fi 7(IEEE 802.11be)의 핵심 기술 6가지와 Wi-Fi 6과의 차이"
 date: 2026-10-10
 categories: [PE]
 subcategory: exam
@@ -32,7 +32,7 @@ verified: true
 IEEE 802.11be의 범위는 두 가지 목표로 적혀 있다.
 
 - 1~7.250 GHz 대역에서 **최대 처리량 30 Gbit/s 이상**을 내는 동작 모드를 최소 하나 둔다
-- **최악 지연(worst-case latency)과 지터를 개선**한 동작 모드를 최소 하나 둔다
+- **최악 지연(worst-case latency)과 지터(jitter, 지연 시간이 들쭉날쭉한 정도)를 개선**한 동작 모드를 최소 하나 둔다
 
 2.4·5·6 GHz 대역의 기존 802.11 장치와 하위 호환과 공존을 유지하는 것도 범위에 들어 있다.
 처리량만이 아니라 **지연의 상한**을 표준 목표로 올린 것이 이전 세대와 다른 점이다.
@@ -52,7 +52,7 @@ IEEE 802.11be의 범위는 두 가지 목표로 적혀 있다.
 | MAC | ⑤ **다중 링크 동작(MLO)** | 2.4·5·6 GHz의 링크 여러 개를 한 연결로 묶어 동시에 또는 골라 쓴다 |
 | MAC | ⑥ **512 압축 블록 ACK** | 한 번의 블록 확인 응답이 덮는 프레임 수를 늘려 확인 응답 오버헤드를 줄인다 |
 
-①②③⑤⑥은 Wi-Fi CERTIFIED 7 문서가 드는 기능이고, ④는 EHT 서베이 논문이 PHY 개선 항목으로
+①②③⑤⑥은 Wi-Fi CERTIFIED 7 문서가 드는 기능이고, ④는 EHT 서베이 논문이 PHY(물리 계층) 개선 항목으로
 드는 것이다. 802.11ax의 프리앰블 펑처링은 다중 사용자 프레임에만 쓸 수 있었고, 단일 사용자
 프레임은 연속된 채널 폭 전체를 써야 했다. EHT는 이 제약을 푸는 방향으로 논의됐다.
 
@@ -87,7 +87,7 @@ IEEE 802.11be의 범위는 두 가지 목표로 적혀 있다.
 ### 나. 고려사항 — 4가지
 
 ① **유선 구간이 먼저 막히지 않는지 본다.** AP의 무선 처리량이 오르면 AP 업링크 포트와
-스위치·백홀이 병목이 된다. 무선 규격만 바꾸고 유선을 그대로 두면 ①②의 이득이 사라진다.
+스위치·백홀(backhaul, AP에서 상위망까지 잇는 구간)이 병목이 된다. 무선 규격만 바꾸고 유선을 그대로 두면 ①②의 이득이 사라진다.
 
 ② **6 GHz 대역 사용 조건을 확인한다.** 320 MHz 채널은 6 GHz 대역에서만 쓸 수 있고, 6 GHz
 대역의 허용 폭과 출력은 나라별 전파 규정이 정한다. 6 GHz는 주파수가 높아 같은 출력에서
@@ -101,7 +101,7 @@ IEEE 802.11be의 범위는 두 가지 목표로 적혀 있다.
 실제 처리량은 채널 폭, 공간 스트림 수, 신호 품질, 경쟁 단말 수에 따라 갈린다. 도입 효과는
 현장에서 측정한 처리량과 지연 분포로 판단한다.
 
-> 개념 정리: [IEEE 802.11 DCF와 CSMA/CA — IFS·백오프·RTS/CTS](../../network/2026-10-04-ieee-802-11-dcf-csma-ca/index.md) · [무선 다중 접속 방식 — FDMA·TDMA·CDMA·OFDMA](../../network/2026-10-04-wireless-multiple-access-fdma-tdma-cdma-ofdma/index.md) · [Wi-Fi 7 다중 링크 동작(MLO) — 동기·비동기 다중 링크와 링크 간 간섭](../../network/2026-10-10-wi-fi-7-multi-link-operation-str-nstr/index.md)
+> 개념 정리: [IEEE 802.11 DCF와 CSMA/CA — 무선랜이 IFS·백오프·RTS/CTS로 충돌을 피하는 절차](../../network/2026-10-04-ieee-802-11-dcf-csma-ca/index.md) · [무선 다중 접속 방식 — FDMA·TDMA·CDMA·OFDMA가 자원을 나누는 기준](../../network/2026-10-04-wireless-multiple-access-fdma-tdma-cdma-ofdma/index.md) · [Wi-Fi 7 다중 링크 동작(MLO) — 동기·비동기 다중 링크와 링크 간 간섭](../../network/2026-10-10-wi-fi-7-multi-link-operation-str-nstr/index.md)
 
 끝
 

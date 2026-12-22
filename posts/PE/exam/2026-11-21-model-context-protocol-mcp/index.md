@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — MCP(Model Context Protocol)"
+title: "기출문제 — AI를 외부 데이터·도구와 잇는 MCP(Model Context Protocol)의 구조와 기능"
 date: 2026-11-21
 categories: [PE]
 subcategory: exam
@@ -28,7 +28,7 @@ MCP는 그 사이에 공통 규격을 두어 **기능 쪽은 서버를 한 번, 
 ## Ⅰ. 정의
 
 **MCP(Model Context Protocol)** 는 **LLM 애플리케이션과 외부 데이터 원천·도구 사이의 연동을
-하나의 규격으로 정한 개방형 프로토콜**이다. 메시지는 JSON-RPC 2.0을 따르고, 호스트 안의
+하나의 규격으로 정한 개방형 프로토콜**이다. 메시지는 JSON-RPC 2.0(JSON으로 원격 함수를 호출하는 규약)을 따르고, 호스트 안의
 클라이언트가 서버와 1:1로 연결되어 서버가 내놓는 도구·자원·프롬프트를 LLM이 쓰게 한다.
 
 | 핵심 | 뜻 |
@@ -63,7 +63,8 @@ MCP는 그 사이에 공통 규격을 두어 **기능 쪽은 서버를 한 번, 
 | 서버 | ③ 프롬프트 (Prompts) | 사용자가 고르는 메시지 템플릿·작업 흐름 | **사용자** (user-controlled) |
 | 클라이언트 | ④ 정보 요청 (Elicitation) | 서버가 클라이언트를 거쳐 사용자에게 추가 정보를 묻는다. 폼·URL 두 방식 | 사용자 응답 |
 
-개정판 2026-07-28에서 클라이언트 기능이던 **샘플링(Sampling)과 루트(Roots)는 폐지 예정**이 되어
+개정판 2026-07-28에서 클라이언트 기능이던 **샘플링(Sampling, 서버가 클라이언트의 LLM에 생성을 요청하는 기능)과
+루트(Roots, 서버가 다룰 파일 범위를 클라이언트가 알려 주는 기능)는 폐지 예정**이 되어
 새 구현에 쓰지 않도록 했고, 로깅 유틸리티도 폐지 예정이다. 이전 개정판 기준 교재에는 클라이언트
 기능이 3가지로 나오므로, 답안에는 개정판을 밝히고 쓴다.
 
@@ -105,11 +106,11 @@ MCP는 그 사이에 공통 규격을 두어 **기능 쪽은 서버를 한 번, 
 
 > 관련 답안: [기출문제 — MCP로 AI 서비스를 구축할 때의 보안 취약점과 대응 방안](../2026-11-11-mcp-ai-service-security-threats-and-controls/index.md)
 >
-> 개념 정리: [MCP 인가 구조 — OAuth 2.1, 보호 자원 메타데이터, 자원 지시자와 토큰 대상 검증](../../security/2026-11-11-mcp-authorization-oauth-resource-audience/index.md)
+> 개념 정리: [MCP 인가 구조 — OAuth 2.1 토큰을 서버 하나에만 쓰이도록 묶는 방법](../../security/2026-11-11-mcp-authorization-oauth-resource-audience/index.md)
 >
-> 개념 정리: [MCP 개정판 2026-07-28의 무상태 전환 — 핸드셰이크 제거, 요청별 버전·능력 선언, server/discover](../../emerging-tech/2026-11-22-mcp-stateless-revision-2026-07-28/index.md)
+> 개념 정리: [MCP 개정판 2026-07-28의 무상태 전환 — 세션과 초기 연결 절차를 없앤 이유와 바뀐 점](../../emerging-tech/2026-11-22-mcp-stateless-revision-2026-07-28/index.md)
 >
-> MCP 구조: [에이전트 간 상호운용 프로토콜 — 능력 공표와 과업 수명주기](../../emerging-tech/2026-10-20-agent-interop-capability-and-task-lifecycle/index.md)
+> MCP 구조: [에이전트 간 상호운용 프로토콜(A2A) — 상대를 찾고 과업을 맡기는 규약](../../emerging-tech/2026-10-20-agent-interop-capability-and-task-lifecycle/index.md)
 
 끝
 

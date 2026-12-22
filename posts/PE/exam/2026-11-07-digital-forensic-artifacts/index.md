@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 디지털 포렌식의 아티팩트"
+title: "기출문제 — 디지털 포렌식에서 아티팩트의 정의와 식별·추출 방법"
 date: 2026-11-07
 categories: [PE]
 subcategory: exam
@@ -13,7 +13,8 @@ verification: manual-only
 verified: true
 ---
 
-기출문제에서 디지털 포렌식의 아티팩트를 묻는다. "증거가 되는 파일"로 한 줄 쓰고 레지스트리·
+기출문제에서 디지털 포렌식(digital forensics, 디지털 기기에 남은 흔적을 모아 사건을 밝히는 조사)의
+아티팩트를 묻는다. "증거가 되는 파일"로 한 줄 쓰고 레지스트리(registry, Windows의 설정 저장소)·
 프리패치 같은 이름을 나열하기 쉬운 문제다. 점수는 아티팩트가 **누가 일부러 남긴 것이 아니라
 시스템이 일상 동작에서 남긴 흔적**이라는 점, 그리고 그 흔적을 **어디서 찾고 어떻게 꺼내며 왜
 잘못 읽을 수 있는지**를 표준 문서의 개수로 쓰는 데서 난다.
@@ -101,7 +102,7 @@ NIST IR 8354는 휴대폰이 특정 차량에 연결된 적이 있는지 묻는 
 **보존 기간과 별도 저장소**, 서버 간 **시각 동기화**, 아티팩트를 해석할 때 필요한 **운영체제·
 애플리케이션 버전 기록**을 미리 갖춰야 ①·③의 요인을 줄일 수 있다.
 
-> 개념 정리: [디지털 포렌식 절차와 증거 무결성](../../security/2026-09-28-digital-forensics-process-evidence-integrity/index.md)
+> 개념 정리: [디지털 포렌식 절차와 증거 무결성 — 수집한 증거가 바뀌지 않았음을 증명하는 방법](../../security/2026-09-28-digital-forensics-process-evidence-integrity/index.md)
 >
 > 개념 정리: [안티 포렌식 — 데이터 은닉·흔적 삭제·시각 변조와 탐지](../../security/2026-11-07-anti-forensics-hiding-wiping-timestamp-detection/index.md)
 

@@ -1,5 +1,5 @@
 ---
-title: "ALL·ANY 비교를 SQLite에서 쓰는 법 — MAX·MIN과 NOT EXISTS 재작성이 빈 집합과 NULL에서 갈리는 자리"
+title: "SQLite에 없는 ALL·ANY 비교 — MIN과 NOT EXISTS로 바꿔 쓸 때 결과가 달라지는 경우"
 date: 2026-11-14
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-123
 
 ## 들어가며
 
-다른 DB 에서 쓰던 질의를 SQLite 로 옮기다 보면 `WHERE price < ALL (SELECT …)` 같은 줄에서 문법 오류가 난다. "경쟁사 가격 전부보다 싼 상품"을 뽑는 흔한 질의다. 대부분은 검색해서 나온 대체 형태, `price < (SELECT MIN(…))` 로 바꾸고 결과가 나오면 넘어간다. 그런데 결과 행 수가 원래 DB 와 맞는지는 잘 확인하지 않는다. 이 글의 예제에서는 상품 4개 중 2개가 바뀐 질의에서 다르게 판정됐다. 경쟁 가격이 하나도 없는 분류와, 가격이 비어 있는 경쟁 행이 있는 분류다. 이 둘을 찾으려고 분류마다 손으로 비교하면 분류 수만큼 일이 늘어난다.
+이번 글에서는 SQLite 가 받지 않는 `ALL`·`ANY` 비교를 다른 문법으로 바꿔 쓰는 방법과, 그때 결과가 달라지는 경우를 다룬다.
+
+다음 상황을 가정해 보자. 다른 DB 에서 쓰던 가격 비교 보고서를 SQLite 로 옮기는데, "경쟁사 가격 전부보다 싼 상품"을 뽑는 `WHERE price < ALL (SELECT …)` 줄에서 문법 오류가 난다. 대부분은 검색해서 나온 대체 형태, `price < (SELECT MIN(…))` 로 바꾸고 결과가 나오면 넘어간다. 그런데 결과 행 수가 원래 DB 와 맞는지는 잘 확인하지 않는다. 이 글의 예제에서는 상품 4개 중 2개가 바뀐 질의에서 다르게 판정됐다. 경쟁 가격이 하나도 없는 분류와, 가격이 비어 있는 경쟁 행이 있는 분류다. 이 둘을 찾으려고 분류마다 손으로 비교하면 분류 수만큼 일이 늘어난다.
 
 ## 개념
 
@@ -36,7 +38,7 @@ SQLite 는 이 문법을 지원하지 않는다. SQLite 의 식 문서에는 ALL
 | `x > ANY (…)` | `x > (SELECT MIN(…))` | `EXISTS (… WHERE x > 값)` |
 | `x < ANY (…)` | `x < (SELECT MAX(…))` | `EXISTS (… WHERE x < 값)` |
 
-부질의에 값이 하나 이상 있고 NULL 이 없으면 세 형태는 같은 답을 낸다. 갈리는 것은 그 두 조건이 깨질 때다.
+부질의에 값이 하나 이상 있고 NULL(값이 없거나 모른다는 표시) 이 없으면 세 형태는 같은 답을 낸다. 갈리는 것은 그 두 조건이 깨질 때다.
 
 ## 구조
 
@@ -151,4 +153,4 @@ note 는 행이 2개인데 가격이 있는 행은 1개고, MIN 은 3000 이다.
 - [SQLite — SQL Language Keywords](https://www.sqlite.org/lang_keywords.html) — SQLite 키워드 목록(ALL 은 있고 ANY 는 없다)
 - [SQLite — Built-in Aggregate Functions §min(X)](https://www.sqlite.org/lang_aggfunc.html#min_agg) — NULL 이 아닌 값이 없을 때만 NULL 을 돌려준다는 규칙
 - [SQLite — SQL Language Expressions §The EXISTS operator](https://www.sqlite.org/lang_expr.html#the_exists_operator) — EXISTS 가 늘 0 또는 1 이라는 규칙
-- [IN, EXISTS, NOT IN — 결과가 갈리는 지점](../2026-09-28-in-exists-not-in-null/index.md) — 같은 저장소에서 IN·NOT IN 의 NULL 함정을 다룬 글
+- [IN, EXISTS, NOT IN — NULL이 섞이면 NOT IN만 결과가 비는 이유](../2026-09-28-in-exists-not-in-null/index.md) — 같은 저장소에서 IN·NOT IN 의 NULL 함정을 다룬 글

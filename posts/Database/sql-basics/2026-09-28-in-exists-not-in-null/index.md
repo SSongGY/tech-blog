@@ -1,5 +1,5 @@
 ---
-title: "IN, EXISTS, NOT IN — 결과가 갈리는 지점"
+title: "IN, EXISTS, NOT IN — NULL이 섞이면 NOT IN만 결과가 비는 이유"
 date: 2026-09-28
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,10 @@ topic_id: bas-012
 
 ## 들어가며
 
-쇼핑몰 운영팀이 "가입만 하고 한 번도 안 산 고객에게 쿠폰을 보내자"고 한다. 구매 표에 없는 고객을
+이번 글에서는 다른 표에 있는지 없는지를 묻는 `IN`, `EXISTS`, `NOT IN`이 NULL을 만났을 때 결과가
+어떻게 달라지는지를 다룬다.
+
+다음 상황을 가정해 보자. 쇼핑몰 운영팀이 "가입만 하고 한 번도 안 산 고객에게 쿠폰을 보내자"고 한다. 구매 표에 없는 고객을
 뽑으면 되니 `WHERE id NOT IN (SELECT customer_id FROM purchase)`를 쓴다. 결과가 0행이다.
 전원이 한 번씩은 샀다는 뜻으로 읽고 넘어가면 쿠폰은 한 장도 나가지 않는다. 의심이 들어 고객을 한 명씩
 `WHERE customer_id = 4`로 확인하기 시작하면 고객 수만큼 질의를 돌리게 된다. 고객이 5명이면 5번,

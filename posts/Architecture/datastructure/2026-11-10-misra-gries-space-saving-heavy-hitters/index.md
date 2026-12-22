@@ -1,5 +1,5 @@
 ---
-title: "Misra-Gries와 Space-Saving — 칸 m개로 상위 빈도 항목 찾기와 오차 상한"
+title: "칸 몇 개만으로 가장 자주 나오는 항목 찾기 — Misra-Gries와 Space-Saving"
 date: 2026-11-10
 categories: [Architecture]
 subcategory: datastructure
@@ -16,12 +16,14 @@ topic_id: gen-034
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`frequency-estimation`)
-> - [Count-Min Sketch — 고정 메모리로 빈도를 세고 과대 추정의 상한을 보장하는 법](../2026-11-08-count-min-sketch-frequency-error-bound/index.md) — Python 3.13.5, Windows 11
+> - [Count-Min Sketch — 정해진 메모리로 횟수를 세고 오차의 상한을 지키는 방법](../2026-11-08-count-min-sketch-frequency-error-bound/index.md) — Python 3.13.5, Windows 11
 <!-- related:end -->
 
 ## 들어가며
 
-로그 수집기에서 "지금 가장 많이 들어오는 URL 상위 20개"를 대시보드에 띄우는 일은 흔하다. 처음에는 URL 을 키로 하는 해시 맵에 횟수를 더하고, 주기마다 정렬해 위에서 20개를 자른다. 그런데 고유 URL 이 쿼리 문자열까지 붙어 수백만 개가 되면 맵이 그만큼 커지고, 정렬도 매번 수백만 개를 한다. 보고 싶은 것은 20개인데 한 번 왔다 간 키 수백만 개를 기억하는 비용을 치르는 셈이다. [Count-Min Sketch](../2026-11-08-count-min-sketch-frequency-error-bound/index.md)는 메모리를 고정하지만 키를 주고 물어야 횟수를 답하는 구조라, 어떤 키가 상위인지는 따로 기억해야 한다. 키 자체를 칸 몇 개에만 두는 방법이 있다.
+이번 글에서는 칸 몇 개만 두고 가장 자주 나오는 항목을 찾는 두 알고리즘, Misra-Gries 와 Space-Saving 을 다룬다.
+
+다음 상황을 가정해 보자. 로그 수집기에 들어오는 요청 가운데 "지금 가장 많이 들어오는 URL 상위 20개"를 현황판에 띄워야 한다. 처음에는 URL 을 키로 하는 해시 맵에 횟수를 더하고, 주기마다 정렬해 위에서 20개를 자른다. 그런데 고유 URL 이 쿼리 문자열까지 붙어 수백만 개가 되면 맵이 그만큼 커지고, 정렬도 매번 수백만 개를 한다. 보고 싶은 것은 20개인데 한 번 왔다 간 키 수백만 개를 기억하는 비용을 치르는 셈이다. [Count-Min Sketch](../2026-11-08-count-min-sketch-frequency-error-bound/index.md)는 메모리를 고정하지만 키를 주고 물어야 횟수를 답하는 구조라, 어떤 키가 상위인지는 따로 기억해야 한다. 키 자체를 칸 몇 개에만 두는 방법이 있다.
 
 ## 개념
 
@@ -48,7 +50,7 @@ Misra-Gries 는 1982년에 발표됐고, 2002년에 같은 알고리즘이 두 �
 
 **Misra-Gries** 는 칸 m개를 전부 1씩 줄이고 새 항목은 버린다. 이 한 번의 감소로 스트림 도착 m+1 개(칸 m개의 1씩과 버린 새 항목 1개)가 기록에서 지워진다. 감소를 d 번 했다면 `n = 칸 값의 합 + (m+1)·d` 가 성립하고, 칸 값의 합이 0 이상이므로 `d ≤ n/(m+1)` 이다. 어떤 항목이든 감소 한 번에 많아야 1만큼 덜 세어지므로, 실제 빈도와 추정값의 차이는 d 를 넘지 않는다. 빈도가 n/(m+1) 보다 큰 항목은 d 번 깎여도 0 이 되지 않으니 반드시 칸에 남는다.
 
-**Space-Saving** 은 값이 가장 작은 칸(값 min)을 새 항목에 넘기고 그 값에 1을 더한다. 새 항목이 실제로는 1번 왔을 수도, min+1 번 왔을 수도 있으니 일단 큰 쪽으로 쳐 두고, 물려받은 min 을 그 항목의 오차 ε 로 적는다. 칸에서 지워지는 값이 없으니 칸 값의 합은 언제나 n 이고(Lemma 1), 그래서 가장 작은 칸은 `n/m` 이하다(Lemma 2). 모든 항목의 과대 추정은 ε ≤ min 이고(Lemma 3), 빈도가 min 보다 큰 항목은 쫓겨날 수 없다(Theorem 1).
+**Space-Saving** 은 값이 가장 작은 칸(값 min)을 새 항목에 넘기고 그 값에 1을 더한다. 새 항목이 실제로는 1번 왔을 수도, min+1 번 왔을 수도 있으니 일단 큰 쪽으로 쳐 두고, 물려받은 min 을 그 항목의 오차 ε 로 적는다. 칸에서 지워지는 값이 없으니 칸 값의 합은 언제나 n 이고(Lemma 1, 논문의 보조정리 1), 그래서 가장 작은 칸은 `n/m` 이하다(Lemma 2). 모든 항목의 과대 추정은 ε ≤ min 이고(Lemma 3), 빈도가 min 보다 큰 항목은 쫓겨날 수 없다(Theorem 1).
 
 정리하면 Misra-Gries 는 **아는 만큼만 센다**, Space-Saving 은 **모르는 만큼 의심해서 더 센다.** 그리고 Space-Saving 은 ε 를 들고 있어 `값 − ε` 로 하한까지 준다.
 
@@ -56,7 +58,7 @@ Misra-Gries 는 1982년에 발표됐고, 2002년에 같은 알고리즘이 두 �
 
 전체 소스: [`code/heavy_hitters.py`](code/heavy_hitters.py) · 수행 기록: [`code/output.txt`](code/output.txt)
 
-항목 1,000개에 지수 1.1 의 Zipf 가중치를 주고 시드 42 로 10만 건을 뽑았다. 정확한 빈도는 `collections.Counter` 로 따로 셌다.
+항목 1,000개에 지수 1.1 의 Zipf 가중치(순위가 낮아질수록 빈도가 급히 줄어 소수 항목에 쏠리는 분포)를 주고 시드 42 로 10만 건을 뽑았다. 정확한 빈도는 `collections.Counter` 로 따로 셌다.
 
 **① 칸 49개.**
 

@@ -18,8 +18,8 @@ topic_id: tb-016
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`row-limiting`)
-> - [LIMIT과 OFFSET — 결과를 잘라내는 문법](../../sql-basics/2026-09-22-limit-offset-pagination/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [커서 기반 페이지네이션이 OFFSET을 이기는 지점 — SQLite 3.49.1로 잰 깊이별 비용](../../sqlite/2026-09-29-keyset-vs-offset-crossover/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [LIMIT과 OFFSET — 뒤쪽 페이지로 갈수록 느려지는 이유](../../sql-basics/2026-09-22-limit-offset-pagination/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [커서 기반 페이지네이션이 OFFSET보다 빨라지는 지점 — SQLite 3.49.1로 잰 깊이별 비용](../../sqlite/2026-09-29-keyset-vs-offset-crossover/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 > **실행 검증 없음.** 이 글은 **Tibero 7.2.6 공개 매뉴얼**의 설명과 매뉴얼에 실린 예제만 근거로 정리했다.
@@ -28,10 +28,12 @@ topic_id: tb-016
 
 ## 들어가며
 
-게시판 목록 화면을 만들면서 "조회수 많은 순으로 다섯 개"를 뽑으려고 `WHERE ROWNUM <= 5 ORDER BY view_count DESC`를
+이번 글에서는 Tibero 7에서 `ROWNUM`이 붙는 순서와, 정렬된 결과를 페이지 단위로 자르는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 게시판 목록 화면을 만들면서 "조회수 많은 순으로 다섯 개"를 뽑으려고 `WHERE ROWNUM <= 5 ORDER BY view_count DESC`를
 쓴다. 개발 DB에서는 그럴듯한 다섯 행이 나와서 넘어가는데, 운영에서 "1위 글이 목록에 없다"는 문의가 온다.
 그래서 2페이지를 만들 때 `WHERE ROWNUM BETWEEN 6 AND 10`을 써 보면 이번에는 한 행도 안 나온다. 원인을 모르면
-인라인 뷰를 한 겹씩 덧대며 결과가 맞을 때까지 고치게 되고, 페이지 크기·정렬 키·검색 조건이 바뀔 때마다 같은
+인라인 뷰(`FROM` 절 안에 괄호로 적는 부질의)를 한 겹씩 덧대며 결과가 맞을 때까지 고치게 되고, 페이지 크기·정렬 키·검색 조건이 바뀔 때마다 같은
 시행착오를 되풀이한다. 두 증상은 모두 **ROWNUM이 언제 붙는가** 하나로 설명된다.
 
 ## 개념

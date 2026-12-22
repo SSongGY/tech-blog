@@ -32,9 +32,9 @@ verified: true
 나면 업무 전체가 멈춘다. 그래서 둘 이상의 퍼블릭 클라우드를 함께 쓰는 **멀티클라우드**가
 등장했다.
 
-다만 사업자를 늘리면 API·ID·과금·SLA가 사업자 수만큼 늘어난다. 멀티클라우드의
+다만 사업자를 늘리면 API·ID·과금·SLA(서비스 수준 협약)가 사업자 수만큼 늘어난다. 멀티클라우드의
 성패는 "여러 개를 쓰는가"가 아니라 **여러 개를 하나처럼 통제할 수 있는가**에 달려
-있고, 그 통제의 책임은 사업자가 아니라 **고객(CSC)** 에게 있다.
+있고, 그 통제의 책임은 사업자(CSP)가 아니라 **고객(CSC)** 에게 있다.
 
 ## Ⅱ. 멀티클라우드의 개념 및 필요성
 
@@ -166,7 +166,7 @@ NIST SP 500-292(§3.3.3)는 CSP가 지원해야 할 장치로 셋을 든다.
 
 ### 가. 추상화 계층 — 쿠버네티스와 멀티클러스터
 
-쿠버네티스는 컴퓨트 자원을 선언형 API 뒤에 감춰, 같은 매니페스트를 어느 CSP의
+쿠버네티스는 컴퓨트 자원을 선언형 API 뒤에 감춰, 같은 매니페스트(원하는 배포 상태를 적은 파일)를 어느 CSP의
 클러스터에도 적용할 수 있게 한다. 여러 클러스터를 묶는 데는 Karmada가 쓰인다. Karmada는
 2023년 12월 CNCF 인큐베이팅 프로젝트로 받아들여졌고, 어떤 리소스를 어느 클러스터에
 나눠 둘지를 별도 정책 객체(PropagationPolicy)로 선언한다.
@@ -187,7 +187,7 @@ Terraform은 프로바이더라는 플러그인으로 각 CSP의 API를 호출�
 
 여러 CSP를 쓰면 "내부망이니 믿는다"는 경계가 성립하지 않는다. NIST SP 800-207의 제로
 트러스트는 자원 접근을 요청마다 인증·인가하므로 멀티클라우드에 맞는다. 사용자는 하나의
-IdP에서 SAML·OIDC로 연합 인증하고, CSP 사이를 오가는 워크로드는 SPIFFE처럼 CSP에
+IdP(사용자 신원을 확인해 주는 인증 서버)에서 SAML·OIDC로 연합 인증하고, CSP 사이를 오가는 워크로드는 SPIFFE처럼 CSP에
 묶이지 않은 워크로드 ID로 서로를 확인한다.
 
 ### 라. 브로커 — NIST의 3가지 서비스
@@ -219,9 +219,9 @@ CSC가 직접 관리 계층을 만들기 어려우면 이 역할을 브로커에
 
 > 개념 정리: [멀티클라우드·하이브리드·인터클라우드·연합 클라우드 — ISO/IEC 5140의 다중 CSP 배치 모델](../../cloud/2026-12-11-multi-csp-deployment-models-iso-iec-5140/index.md) ·
 > [클라우드 상호운용성과 이식성 — ISO/IEC 19941의 5개 상호운용성 층과 데이터·애플리케이션 이식성](../../cloud/2026-12-11-cloud-interoperability-portability-iso-iec-19941/index.md) ·
-> [벤더 종속(Vendor Lock-in)](../../it-management/2026-11-05-vendor-lock-in/index.md) ·
+> [벤더 종속(Vendor Lock-in) — 다른 제품으로 옮기는 비용이 커지는 이유와 줄이는 방법](../../it-management/2026-11-05-vendor-lock-in/index.md) ·
 > [제로 트러스트 아키텍처 — NIST SP 800-207의 7원칙과 3구성요소](../../security/2026-10-08-zero-trust-architecture-nist-sp-800-207/index.md) ·
-> [서비스 메시 — 데이터 플레인과 컨트롤 플레인](../../emerging-tech/2026-11-03-service-mesh-data-plane-control-plane/index.md)
+> [서비스 메시 — 통신 기능을 프록시로 옮기는 구조와 서비스 코드에 남는 기능](../../emerging-tech/2026-11-03-service-mesh-data-plane-control-plane/index.md)
 
 끝
 

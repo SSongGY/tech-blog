@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지"
+title: "기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지"
 date: 2026-10-24
 categories: [PE]
 subcategory: exam
@@ -113,7 +113,7 @@ Core는 AI 위험을 관리하기 위한 **결과(outcome)와 행동(action)** �
   시작해 생애주기 내내 이어져야 하며, Core의 수행에는 조직 밖 AI 행위자의 관점까지
   포함한 다학제적 시각이 필요하다는 것이 프레임워크의 요구다.
 
-> 관련 답안: [AI 리스크 — 개념, 보안·프라이버시·사회적 리스크](../2026-10-12-ai-risk-security-privacy-social/index.md)
+> 관련 답안: [기출문제 — AI 리스크: 개념, 보안·프라이버시·사회적 리스크](../2026-10-12-ai-risk-security-privacy-social/index.md)
 >
 > 개념 정리: [AI 편향의 3가지 범주 — 체계적·계산통계적·인간인지적](../../ai/2026-10-29-nist-ai-bias-three-categories/index.md)
 

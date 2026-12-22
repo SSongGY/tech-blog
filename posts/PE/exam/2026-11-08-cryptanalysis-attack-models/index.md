@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 암호문 공격: 암호문 단독·기지 평문·선택 평문·선택 암호문"
+title: "기출문제 — 암호문 공격의 4가지 모델: 암호문 단독·기지 평문·선택 평문·선택 암호문"
 date: 2026-11-08
 categories: [PE]
 subcategory: exam
@@ -71,7 +71,7 @@ MAC 위조가 된다고 덧붙인다.
 ### 나. 정보시스템 적용 시 고려사항 — 4가지
 
 ① **암호화 방식 선정**: 공개키 암호화는 OAEP, 키 확립은 ML-KEM처럼 **CCA2 안전성이 증명된
-방식**을 쓴다. 구식 패딩은 호환이 필요한 구간에만 남긴다.
+방식**을 쓴다. 구식 패딩(padding, 암호화 전에 정해진 길이와 형식으로 채우는 값)은 호환이 필요한 구간에만 남긴다.
 
 ② **복호 실패 응답 통일**: 패딩 오류·인증 실패·형식 오류를 **같은 응답과 같은 처리 시간**으로
 돌려준다. 오류마다 메시지가 다르면 서버가 ④의 질의 창구가 된다. RFC 8017의 OAEP 복호 절차
@@ -88,11 +88,11 @@ NIST SP 800-57 기준으로 정한다.
 >
 > 개념 정리: [암호 알고리즘 안전성 — 보안강도, 키 길이, 그리고 암호주기](../../security/2026-10-29-crypto-key-length-and-lifetime/index.md)
 >
-> 개념 정리: [양자 내성 암호(PQC)와 전환 전략](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
+> 개념 정리: [양자 내성 암호(PQC)와 전환 전략 — 양자컴퓨터가 나오기 전에 바꿔야 하는 이유](../../emerging-tech/2026-10-15-post-quantum-cryptography-transition/index.md)
 >
-> 개념 정리: [차분 암호분석과 선형 암호분석 — S-box의 차분 분포표와 선형 근사표를 직접 세어 보기](../../security/2026-11-09-differential-linear-cryptanalysis-ddt-lat/index.md)
+> 개념 정리: [차분 암호분석과 선형 암호분석 — S-box의 통계적 치우침으로 블록 암호의 키를 좁히는 원리](../../security/2026-11-09-differential-linear-cryptanalysis-ddt-lat/index.md)
 >
-> 개념 정리: [부채널 공격 — 구현이 새는 시간·전력·전자파·캐시 정보와 대응 3가지](../../security/2026-11-09-side-channel-attack-countermeasures/index.md)
+> 개념 정리: [부채널 공격 — 실행 시간·전력·전자파·캐시로 키가 새는 이유와 대응 3가지](../../security/2026-11-09-side-channel-attack-countermeasures/index.md)
 
 끝
 

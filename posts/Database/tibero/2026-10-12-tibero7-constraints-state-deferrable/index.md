@@ -18,7 +18,7 @@ topic_id: tb-017
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`constraints`)
-> - [CREATE TABLE — 타입과 기본 제약조건](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [CREATE TABLE — 타입과 제약조건이 막는 값과 통과시키는 값](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 > **실행 검증 없음.** 이 글은 **Tibero 7.2.6 공개 매뉴얼**의 설명만 근거로 정리했다.
@@ -27,11 +27,13 @@ topic_id: tb-017
 
 ## 들어가며
 
-오래된 표에 "급여는 1,000 이상" 같은 CHECK 제약을 새로 걸려는 일이 생긴다. `ALTER TABLE … ADD CONSTRAINT`를
+이번 글에서는 Tibero 7 제약조건의 종류와, 제약조건이 언제 어떤 행을 검사하는지를 다룬다.
+
+다음 상황을 가정해 보자. 오래된 표에 "급여는 1,000 이상"이라는 CHECK 제약을 새로 걸려고 `ALTER TABLE … ADD CONSTRAINT`를
 실행하면 몇 년 전에 들어간 위반 행 몇 건 때문에 문장이 실패한다. 보통은 위반 행을 찾아 하나씩 고치고 다시
 시도하는데, 행이 수천만 건이면 고칠 대상을 찾는 조회만 해도 전체를 읽어야 하고, 그동안 새 위반 행은 계속 들어온다.
-반대로 일괄 적재 때 제약을 꺼 두었다가 다시 켤 때도 같은 일이 생긴다. 이 문제를 푸는 열쇠는 제약조건이
-**언제, 어떤 행을** 검사하는지 정하는 상태 값에 있다.
+일괄 적재 때 제약을 꺼 두었다가 다시 켤 때도 같은 일이 생긴다. 이때 확인할 것은 제약조건이
+**언제, 어떤 행을** 검사하는지 정하는 상태 값이다.
 
 ## 개념
 
@@ -163,7 +165,7 @@ FOREIGN KEY에 `DEFERRABLE`을 주는 문장(8번)도 넣었다. 마지막에 �
 
 ## 다른 환경에서는
 
-같은 `constraints` 키로 [CREATE TABLE — 타입과 기본 제약조건](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md)을
+같은 `constraints` 키로 [CREATE TABLE — 타입과 제약조건이 막는 값과 통과시키는 값](../../sql-basics/2026-09-29-create-table-constraints-when-checked/index.md)을
 SQLite 3.49.1에서 썼다. 그 글은 두 행의 `UNIQUE` 값을 한 문장으로 맞바꾸면 끝 상태가 문제없어도 실패한다는 것을 확인했다.
 지연 검사 부분은 이번에 SQLite 3.49.1에서 따로 돌려 봤다.
 
@@ -177,7 +179,7 @@ SQLite 3.49.1에서 썼다. 그 글은 두 행의 `UNIQUE` 값을 한 문장으�
 
 지연 검사를 허용하는 제약이 두 제품에서 정반대다. SQLite 3.49.1은 컬럼 레벨 `UNIQUE` 뒤의 `DEFERRABLE INITIALLY DEFERRED`를
 문법 오류 없이 받아들였지만 검사는 즉시 일어났다. 에러가 나지 않으니 지연 검사가 걸린 줄 알기 쉽다.
-SQLite에서 FOREIGN KEY를 미뤄 `COMMIT` 때 검사한 결과는 [외래 키 — 참조 무결성과 ON DELETE](../../sql-basics/2026-10-01-sqlite-foreign-key-on-delete/index.md)에 있다.
+SQLite에서 FOREIGN KEY를 미뤄 `COMMIT` 때 검사한 결과는 [외래 키 — 주문이 남은 고객을 지울 때 ON DELETE가 하는 일](../../sql-basics/2026-10-01-sqlite-foreign-key-on-delete/index.md)에 있다.
 두 제품을 함께 지원하는 코드라면 지연 검사에 기대는 로직(값 맞바꾸기, 부모·자식 순서를 가리지 않는 적재)을
 임시 값을 거치는 순서 있는 DML로 바꿔 두는 편이 옮기기 쉽다.
 

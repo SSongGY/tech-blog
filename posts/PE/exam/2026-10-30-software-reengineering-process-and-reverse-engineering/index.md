@@ -26,15 +26,15 @@ verified: true
 
 인도 이후의 소프트웨어는 결함 수정·환경 적응·기능 개선·예방 조치를 위해 계속 바뀐다.
 변경이 쌓이면 설계 문서가 코드와 어긋나고, 결국 **코드만이 유일하게 믿을 수 있는 산출물**이
-되는 상태에 이른다. 이 상태에서는 변경 영향 범위를 계산할 수 없어 작은 수정에도 회귀 결함이
-따라붙는다.
+되는 상태에 이른다. 이 상태에서는 변경 영향 범위를 계산할 수 없어 작은 수정에도 회귀 결함(잘 되던
+기능이 변경 때문에 깨지는 결함)이 따라붙는다.
 
 ### 나. 두 활동의 위치
 
 소프트웨어 공학 지식체계는 유지보수 기법을 네 가지로 든다 — **프로그램 이해, 재공학, 역공학,
 그리고 변경을 자동으로 흘려보내는 통합·배포 체계**다
 ([SWEBOK Guide V4.0a, Software Maintenance KA §4](https://www.computer.org/education/bodies-of-knowledge/software-engineering)).
-재공학과 역공학은 이 가운데 **레거시를 직접 다루는 두 기법**이고, 서로 포개진 관계다.
+재공학과 역공학은 이 가운데 **레거시(legacy, 오래됐지만 계속 쓰는 시스템)를 직접 다루는 두 기법**이고, 서로 포개진 관계다.
 역공학이 재공학의 앞 구간이 된다.
 
 > **가르는 한 줄**: 역공학은 시스템을 **바꾸지 않고**, 재공학은 **바꾼다.**
@@ -56,6 +56,7 @@ verified: true
 
 Jacobson과 Lindström은 같은 뜻을 식으로 적었다 — **재공학 = 역공학 + Δ + 순공학**
 ([OOPSLA '91, Re-engineering of old systems to an object-oriented architecture](https://doi.org/10.1145/117954.117975)).
+Δ는 바꾸는 내용이고, 순공학(forward engineering)은 설계에서 구현으로 내려가는 통상의 개발이다.
 Δ가 0이면 역공학과 순공학을 붙여 원래 시스템을 다시 만든 것일 뿐이므로, **Δ를 무엇으로
 둘 것인지가 재공학 과제의 실질**이다.
 
@@ -132,7 +133,7 @@ Jacobson과 Lindström은 같은 뜻을 식으로 적었다 — **재공학 = �
 | **아키텍처 수준** | 구조와 품질 속성을 다시 잡는다 | 계층 재설계, 서비스 분할, 플랫폼 전환 | 비용과 위험이 가장 크다 |
 
 미 국방부 재공학 워크숍 용어집(SB-1, 1992)은 재공학의 하위 활동으로 **재문서화, 재구조화,
-소스코드 번역, 재목적화(retargeting), 데이터 재공학**을 든다. 이들은 서로 배타적인 선택지가
+소스코드 번역, 재목적화(retargeting, 다른 실행 환경으로 옮기는 것), 데이터 재공학**을 든다. 이들은 서로 배타적인 선택지가
 아니라 **위 표의 어느 수준에서 변환을 끝낼지에 따라 조합되는 수단**이다.
 
 ---
@@ -194,9 +195,9 @@ Jacobson과 Lindström은 같은 뜻을 식으로 적었다 — **재공학 = �
 결함을 그대로 옮기고, 아키텍처 수준까지 올리면 품질 속성을 다시 잡을 수 있으나 위험이 커진다.
 따라서 재공학 과제의 첫 산출물은 코드가 아니라 **재공학과 재개발 중 하나를 고른 근거**여야 한다.
 
-> 개념 정리: [소프트웨어 재공학과 역공학](../../software-engineering/2026-10-23-software-reengineering-reverse-engineering/index.md)
+> 개념 정리: [소프트웨어 재공학과 역공학 — 시스템을 바꾸는 활동과 바꾸지 않는 활동](../../software-engineering/2026-10-23-software-reengineering-reverse-engineering/index.md)
 >
-> 개념 정리: [데이터 역공학 — 물리 스키마에서 논리 모델 복원](../../software-engineering/2026-11-04-data-reverse-engineering-logical-schema-recovery/index.md)
+> 개념 정리: [데이터 역공학 — DDL에 없는 제약을 찾아 논리 모델을 복원하는 절차](../../software-engineering/2026-11-04-data-reverse-engineering-logical-schema-recovery/index.md)
 
 끝
 

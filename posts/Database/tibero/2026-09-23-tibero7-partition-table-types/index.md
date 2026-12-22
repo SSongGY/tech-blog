@@ -18,7 +18,7 @@ topic_id: tb-005
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`table-partitioning`)
-> - [파티셔닝이 항상 빨라지지 않는 이유 — 프루닝이 깨진 뒤에 남는 비용](../../2026-10-13-partition-pruning-global-index-cost/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용](../../2026-10-13-partition-pruning-global-index-cost/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
 > **실행 검증 완료.** 이 글의 출력은 **Tibero 7.2** 인스턴스에서 실제로 돌려 받은 것이다.
@@ -31,7 +31,9 @@ topic_id: tb-005
 
 ## 들어가며
 
-주문 테이블이 3억 행을 넘기자 "1년 지난 주문은 지워 달라"는 요청이 온다. 보통은
+이번 글에서는 Tibero 7의 파티션 테이블을 RANGE·INTERVAL·LIST·HASH·복합으로 나눠, 어떤 데이터에 무엇을 쓰는지 다룬다.
+
+다음 상황을 가정해 보자. 주문 테이블이 3억 행을 넘기자 "1년 지난 주문은 지워 달라"는 요청이 온다. 보통은
 `DELETE ... WHERE ordered_on < ...`를 밤마다 쪼개 돌리는데, 몇천만 행을 지우는 동안 리두와
 언두가 쌓이고, 지운 자리는 비어 있을 뿐 테이블 크기는 줄지 않는다. 이 테이블이 분기별
 파티션이었다면 같은 일이 `ALTER TABLE ... DROP PARTITION` 한 문장으로 끝난다.
@@ -268,8 +270,8 @@ PARTITION_NO PARTITION_NAME     NUM_ROWS
   고르게 흩으려고 HASH를 골랐다면 개수 하나가 그 목적을 없앤다.
 - **키를 바꾸는 `UPDATE`가 있으면 `ROW MOVEMENT`를 정하고 간다.** 켜지 않으면 `TBR-10019`로
   막힌다. 테이블 단위 설정이므로 필요한 테이블에만 켠다.
-- **`DROP PARTITION`은 글로벌 인덱스에 영향을 준다.** ALTER TABLE 참조는 파티션 구조를 바꿀 때
-  unusable이 되는 글로벌 인덱스를 다시 만드는 `UPDATE GLOBAL INDEXES` 절을 따로 둔다
+- **`DROP PARTITION`은 글로벌 인덱스(파티션 구분 없이 테이블 전체에 걸쳐 만든 인덱스)에 영향을 준다.** ALTER TABLE 참조는 파티션 구조를 바꿀 때
+  unusable(다시 만들기 전에는 쓸 수 없는 상태)이 되는 글로벌 인덱스를 다시 만드는 `UPDATE GLOBAL INDEXES` 절을 따로 둔다
   (매뉴얼 근거, 실행하지 않음). 이 글의 예제에는 인덱스가 없다.
 - **INTERVAL 파티션 이름을 코드에 박지 않는다.** 엔진이 `_TIBERO_P...`로 붙인다. 특정 달의
   파티션은 `USER_TAB_PARTITIONS`의 `BOUND`로 찾는다.

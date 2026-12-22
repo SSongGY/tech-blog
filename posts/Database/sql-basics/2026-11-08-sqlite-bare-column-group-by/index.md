@@ -1,5 +1,5 @@
 ---
-title: "GROUP BY에 없는 컬럼을 SELECT에 쓰면 — SQLite 맨 컬럼 규칙과 MAX()의 특례"
+title: "GROUP BY에 없는 컬럼을 SELECT에 쓰면 SQLite는 어느 행의 값을 돌려주는가"
 date: 2026-11-08
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-115
 
 ## 들어가며
 
-부서별 최고 연봉을 뽑다가 "그 사람 이름도 같이 보여 달라"는 요청을 받는다. `SELECT dept, max(salary) ... GROUP BY dept` 에 `name` 만 하나 끼워 넣고 돌려 보면 SQLite 에서는 그럴듯한 이름이 나온다. 그래서 같은 식으로 평균 연봉 옆에도 이름을 붙이고, 최저·최고 연봉을 한 줄에 같이 뽑으면서 이름을 붙인다. 그런데 이 질의를 다른 DB 로 옮기면 실행조차 안 되고, SQLite 안에서도 집계 함수를 하나 바꾸거나 **순서만 바꿔도** 이름이 달라진다. 결과가 맞아 보인다고 질의가 맞는 것은 아니다.
+이번 글에서는 `GROUP BY` 에 없는 컬럼을 `SELECT` 에 썼을 때 SQLite 가 어느 행의 값을 돌려주는지를 다룬다.
+
+다음 상황을 가정해 보자. 부서별 최고 연봉을 뽑다가 "그 사람 이름도 같이 보여 달라"는 요청을 받는다. `SELECT dept, max(salary) ... GROUP BY dept` 에 `name` 만 하나 끼워 넣고 돌려 보면 SQLite 에서는 그럴듯한 이름이 나온다. 그래서 같은 식으로 평균 연봉 옆에도 이름을 붙이고, 최저·최고 연봉을 한 줄에 같이 뽑으면서 이름을 붙인다. 그런데 이 질의를 다른 DB 로 옮기면 실행조차 안 되고, SQLite 안에서도 집계 함수를 하나 바꾸거나 **순서만 바꿔도** 이름이 달라진다. 결과가 맞아 보인다고 질의가 맞는 것은 아니다.
 
 ## 개념
 
@@ -93,7 +95,7 @@ SQLite 가 정한 규칙은 이렇다. 맨 컬럼의 값은 그 그룹을 이루
 
 `GROUP BY` 가 없으면 표 전체가 한 그룹이라 행이 없어도 결과 한 행이 나오고, `GROUP BY` 가 있으면 그룹이 하나도 없으니 0행이다.
 
-**규칙에 기대지 않는 쓰기.** 창 함수 `RANK()` 로 부서 안 순위를 매기고 1등만 남기면 동점자가 둘 다 나온다.
+**규칙에 기대지 않는 쓰기.** 창 함수(window function, 행을 합치지 않고 각 행 옆에 계산 결과를 붙이는 함수) `RANK()` 로 부서 안 순위를 매기고 1등만 남기면 동점자가 둘 다 나온다.
 
 ```sql
 SELECT dept, name, salary FROM (
@@ -110,7 +112,7 @@ WHERE rk = 1 ORDER BY dept, name;
   'sales' | 'lee' | 5100
 ```
 
-`WHERE salary = (SELECT max(salary) FROM employee WHERE dept = e.dept)` 처럼 상관 부질의로 써도 같은 4행이 나왔다. 두 방식 모두 표준 SQL 이라 다른 DB 에서도 그대로 돈다.
+`WHERE salary = (SELECT max(salary) FROM employee WHERE dept = e.dept)` 처럼 상관 부질의(correlated subquery, 바깥 행의 값을 받아 쓰는 안쪽 질의)로 써도 같은 4행이 나왔다. 두 방식 모두 표준 SQL 이라 다른 DB 에서도 그대로 돈다.
 
 ## 실무에서 주의할 점
 

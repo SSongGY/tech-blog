@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — TEXT2SQL의 개념과 활용 사례"
+title: "기출문제 — 자연어 질문을 SQL로 바꾸는 TEXT2SQL의 개념과 활용 사례"
 date: 2026-11-12
 categories: [PE]
 subcategory: exam
@@ -83,8 +83,8 @@ DIN-SQL은 ②~④를 **스키마 연결, 분류·분해, SQL 생성, 자가 수
 | 새 스키마 적용 | 규칙을 다시 작성 | 재학습이 필요 | 스키마 설명만 넣으면 시도 가능 |
 | 약점 | 표현이 조금만 달라도 실패 | 복잡한 조인·중첩에 약함 | 결과가 비결정적, 그럴듯한 오답 |
 
-서베이는 LLM 기반 방법을 **문맥 내 학습 5범주**(기본 프롬프트, 분해, 프롬프트 최적화, 추론 강화,
-실행 기반 보정)와 **미세조정 4범주**(구조 강화, 사전학습, 데이터 증강, 다중 과제 학습)로 나눈다.
+서베이는 LLM 기반 방법을 모델은 그대로 두고 프롬프트에 지시와 예시를 넣는 **문맥 내 학습 5범주**(기본
+프롬프트, 분해, 프롬프트 최적화, 추론 강화, 실행 기반 보정)와 모델을 추가로 학습시키는 **미세조정 4범주**(구조 강화, 사전학습, 데이터 증강, 다중 과제 학습)로 나눈다.
 
 ### 라. 해결 과제 4가지와 평가 지표 4가지
 
@@ -148,7 +148,7 @@ DIN-SQL은 ②~④를 **스키마 연결, 분류·분해, SQL 생성, 자가 수
 **③ 효과와 핵심**: 문서 RAG가 답하지 못하던 **집계·필터 질문**을 같은 대화 창구에서 처리한다.
 반면 사용자가 입력한 문장이 곧 SQL이 되므로 **공격 입력이 DB까지 닿는 경로**가 새로 생긴다.
 AWS 문서도 임의 SQL 실행이 모든 Text-to-SQL 응용의 보안 위험이라고 적고, 제한된 역할·읽기 전용
-DB·샌드박스를 권고하며, 포함·제외 목록은 가드레일을 대신하지 못한다고 밝힌다.
+DB·샌드박스(격리된 실행 환경)를 권고하며, 포함·제외 목록은 가드레일(허용 범위를 벗어난 동작을 막는 장치)을 대신하지 못한다고 밝힌다.
 
 ### 다. 두 사례 비교
 
@@ -202,13 +202,13 @@ TEXT2SQL은 자연어와 스키마를 받아 실행 가능한 SQL을 만드는 �
 그리고 **권한을 DBMS에서 강제하는 설계**에 달려 있다. 셀프서비스 BI에서는 지표 정의의 일관성이,
 생성형 AI 서비스에서는 인젝션과 데이터 노출 통제가 도입 검토의 첫 항목이 된다.
 
-> 개념 정리: [Text-to-SQL — 스키마 연결·분해·자가 수정과 실행 정확도](../../emerging-tech/2026-11-13-text-to-sql-pipeline-and-evaluation-metrics/index.md)
+> 개념 정리: [Text-to-SQL — 자연어로 SQL을 만드는 4단계와 정확도 지표마다 점수가 다른 이유](../../emerging-tech/2026-11-13-text-to-sql-pipeline-and-evaluation-metrics/index.md)
 >
-> 관련 개념: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
+> 관련 개념: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
 >
 > 관련 개념: [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../../security/2026-11-02-prompt-injection-defense-design/index.md)
 >
-> 관련 개념: [과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
+> 관련 개념: [과도한 에이전시(Excessive Agency) — AI 에이전트의 기능·권한·자율을 최소화하는 방법](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
 
 끝
 

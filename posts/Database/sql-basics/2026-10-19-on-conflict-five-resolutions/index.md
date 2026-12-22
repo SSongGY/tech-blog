@@ -1,5 +1,5 @@
 ---
-title: "ON CONFLICT 다섯 가지 — ROLLBACK·ABORT·FAIL·IGNORE·REPLACE"
+title: "ON CONFLICT 다섯 가지 — 제약을 어긴 행이 나오면 어디까지 되돌리는가"
 date: 2026-10-19
 categories: [Database]
 subcategory: sql-basics
@@ -16,13 +16,15 @@ topic_id: db-065
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`conflict-resolution`)
-> - [OR REPLACE 의 부작용 — UPDATE 의 충돌 처리, 외래키 CASCADE, 삭제 트리거](../2026-11-06-or-replace-side-effects/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [SQLite INSERT OR REPLACE 로 갱신하면 기존 값과 자식 행이 사라지는 이유](../2026-11-06-or-replace-side-effects/index.md) — SQLite 3.49.1, Python 3.13.5
 <!-- related:end -->
 
 ## 들어가며
 
-거래처에서 받은 입고 파일을 재고 표에 한 번에 넣는 일을 맡았다고 하자. 500행을 `INSERT` 한 문장으로
-밀어 넣었는데 `UNIQUE constraint failed`가 떨어진다. 파일 어딘가에 이미 있는 상품 코드가 하나 섞여
+이번 글에서는 넣으려는 행이 제약을 어겼을 때 SQLite가 취할 동작을 정하는 `ON CONFLICT`를 다룬다.
+
+다음 상황을 가정해 보자. 거래처에서 받은 입고 파일을 재고 표에 한 번에 넣는 일을 맡았다. 500행을 `INSERT` 한 문장으로
+넣었는데 `UNIQUE constraint failed`가 떨어진다. 파일 어딘가에 이미 있는 상품 코드가 하나 섞여
 있었던 것이다. 여기서 보통은 파일을 열어 중복을 지우고 처음부터 다시 돌린다. 그런데 **다시 돌리기
 전에 알아야 할 것이 있다.** 방금 그 실패로 앞의 몇 행은 들어갔는지, 아니면 하나도 안 들어갔는지,
 그 전에 같은 트랜잭션에서 돌린 문장까지 날아갔는지를 모르면 두 번째 실행이 중복을 더 만든다.
@@ -39,7 +41,7 @@ SQLite는 이 "어디까지 되돌리는가"를 다섯 가지 중에서 고르�
 적는 자리는 둘이다. 표를 만들 때 제약 뒤에 `ON CONFLICT <알고리즘>`으로 적어 두면 그 제약의
 기본값이 되고, 문장에 `INSERT OR IGNORE`, `UPDATE OR FAIL`처럼 적으면 그 문장에만 적용된다.
 이 글은 둘 다 다룬다. 같은 `ON CONFLICT`라는 말이 **UPSERT 문법**(`INSERT ... ON CONFLICT
-DO UPDATE`)에도 쓰이는데 그건 별개 기능이고, [UPSERT — INSERT ... ON CONFLICT](../2026-10-07-sqlite-upsert-on-conflict/index.md)에서 따로 다뤘다.
+DO UPDATE`)에도 쓰이는데 그건 별개 기능이고, [UPSERT — 있으면 고치고 없으면 넣는 INSERT ... ON CONFLICT](../2026-10-07-sqlite-upsert-on-conflict/index.md)에서 따로 다뤘다.
 
 ## 구조
 
@@ -135,7 +137,7 @@ INSERT OR FAIL INTO inventory (sku, qty, note) VALUES
 ```
 
 `note`를 문장에 적지 않았더니 기존 값 `재고조사 대상`이 남은 게 아니라 컬럼 기본값 `정상`이
-들어갔다. `rowid`도 2에서 3으로 바뀌었다. 기존 행을 **지우고 새로 넣기 때문**이다.
+들어갔다. `rowid`(SQLite가 행마다 붙이는 번호)도 2에서 3으로 바뀌었다. 기존 행을 **지우고 새로 넣기 때문**이다.
 
 `IGNORE`가 건너뛰는 범위도 확인해 둘 만하다. 키 중복만 건너뛰는 게 아니다.
 

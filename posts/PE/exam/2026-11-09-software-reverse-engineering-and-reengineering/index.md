@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 소프트웨어 역공학과 재공학"
+title: "기출문제 — 소프트웨어 역공학과 재공학의 차이와 생명주기에서의 위치"
 date: 2026-11-09
 categories: [PE]
 subcategory: exam
@@ -70,7 +70,7 @@ Chikofsky와 Cross는 요구사항·설계·구현 세 단계 사이의 움직�
 
 ### 가. 활용
 
-- **역공학**: 문서가 코드와 어긋난 레거시에서 변경 영향 범위 분석, 물리 스키마에서 논리 모델을
+- **역공학**: 문서가 코드와 어긋난 레거시(legacy, 오래 써 온 기존 시스템)에서 변경 영향 범위 분석, 물리 스키마에서 논리 모델을
   되찾는 데이터 역공학, 명세 없는 연계 인터페이스의 규약 복원.
 - **재공학**: 지원이 끊긴 언어·미들웨어·하드웨어에서 벗어나는 플랫폼 전환, 단일 구조를 서비스로
   나누는 아키텍처 재설계. 지식체계는 재공학이 유지보수성 향상보다 **노후 레거시 교체**를 위해 수행되는
@@ -87,9 +87,9 @@ Chikofsky와 Cross는 요구사항·설계·구현 세 단계 사이의 움직�
 
 > 기출 답안: [소프트웨어 재공학의 개념·목적·절차와 역공학의 활용](../2026-10-30-software-reengineering-process-and-reverse-engineering/index.md)
 >
-> 개념 정리: [소프트웨어 재공학과 역공학](../../software-engineering/2026-10-23-software-reengineering-reverse-engineering/index.md)
+> 개념 정리: [소프트웨어 재공학과 역공학 — 시스템을 바꾸는 활동과 바꾸지 않는 활동](../../software-engineering/2026-10-23-software-reengineering-reverse-engineering/index.md)
 >
-> 개념 정리: [데이터 역공학 — 물리 스키마에서 논리 모델 복원](../../software-engineering/2026-11-04-data-reverse-engineering-logical-schema-recovery/index.md)
+> 개념 정리: [데이터 역공학 — DDL에 없는 제약을 찾아 논리 모델을 복원하는 절차](../../software-engineering/2026-11-04-data-reverse-engineering-logical-schema-recovery/index.md)
 
 끝
 

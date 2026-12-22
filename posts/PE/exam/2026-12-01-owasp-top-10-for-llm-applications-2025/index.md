@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — OWASP Top 10 for LLM Applications 2025의 배경, 보안 위협, 기업의 활용 방안"
+title: "기출문제 — OWASP LLM Top 10(2025) 보안 위협과 기업의 활용 방안"
 date: 2026-12-01
 categories: [PE]
 subcategory: exam
@@ -121,7 +121,7 @@ OWASP Top 10 for LLM Applications는 **LLM을 내장한 애플리케이션에 �
 
 10개 가운데 서로 맞물리는 항목이 있다는 점을 함께 써야 한다. 프롬프트 인젝션(LLM01)은 그 자체보다
 **다른 항목의 입구**로 작동한다. 인젝션으로 모델을 조작해도 모델이 쥔 권한이 없으면 피해는 잘못된 답변에서
-그치지만, 과도한 에이전시(LLM06)가 겹치면 메일 발송·데이터 삭제가 되고, 부적절한 출력 처리(LLM05)가 겹치면
+그치지만, 과도한 에이전시(LLM06, 모델에 기능·권한·자율을 지나치게 준 상태)가 겹치면 메일 발송·데이터 삭제가 되고, 부적절한 출력 처리(LLM05)가 겹치면
 연결 시스템의 코드 실행이 된다. 문서가 인젝션의 영향이 "모델에 부여된 에이전시의 정도"에 달렸다고 적는 것도
 이 때문이다. 시스템 프롬프트 유출(LLM07)도 마찬가지로, 문서는 프롬프트 노출 자체가 아니라 그 안에 비밀을 두고
 인가 판단을 모델에 맡긴 설계가 실제 위험이라고 못 박는다. 따라서 위협을 나열할 때는 **어느 항목이 어느 항목의
@@ -176,7 +176,7 @@ OWASP Top 10 for LLM Applications는 **LLM을 내장한 애플리케이션에 �
 - **보안 요구사항의 공통 언어**: 발주·개발·보안 조직이 "LLM05 대응 여부"처럼 항목 ID로 요구사항과 점검 결과를
   주고받는다. 외주 개발 산출물 검수 기준으로도 쓴다
 - **점검표화**: 항목별 예방·완화 전략을 설계 검토·코드 리뷰·출시 전 점검 항목으로 옮긴다. 공격 시나리오는
-  레드팀 시험 사례로 바로 쓴다
+  레드팀(공격자 역할로 침투를 시도하는 팀) 시험 사례로 바로 쓴다
 - **다른 프레임워크와 연계**: 각 항목의 "관련 프레임워크·분류체계" 절을 따라 기업이 이미 쓰는 위험 관리 체계와
   잇는다. 목록은 우선순위를 주는 도구이고, 위험 관리 체계 자체를 대신하지 않는다
 - **판 갱신 추적**: 2023판에서 2025판으로 넘어오며 항목 셋이 바뀌고 둘이 새로 들어왔다. 점검표를 판 단위로
@@ -195,7 +195,7 @@ OWASP LLM Top 10 2025판은 LLM이 고객 응대와 내부 업무에 깊이 들�
 
 > 개념 정리: [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../../security/2026-11-02-prompt-injection-defense-design/index.md)
 >
-> 개념 정리: [과도한 에이전시(Excessive Agency) — 기능·권한·자율의 최소화](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
+> 개념 정리: [과도한 에이전시(Excessive Agency) — AI 에이전트의 기능·권한·자율을 최소화하는 방법](../../security/2026-11-12-excessive-agency-least-functionality-permission-autonomy/index.md)
 >
 > 개념 정리: [시스템 프롬프트 유출(System Prompt Leakage) — 프롬프트를 보안 통제로 쓰지 않는 설계](../../security/2026-12-01-system-prompt-leakage-controls-outside-llm/index.md)
 >
@@ -205,9 +205,9 @@ OWASP LLM Top 10 2025판은 LLM이 고객 응대와 내부 업무에 깊이 들�
 >
 > 개념 정리: [웹 취약점 — OWASP Top 10 분류와 대응](../../security/2026-10-29-owasp-top-10-categories-and-defenses/index.md)
 >
-> 개념 정리: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
+> 개념 정리: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
 >
-> 관련 답안: [기출문제 — 프롬프트 인젝션](../2026-10-27-prompt-injection/index.md)
+> 관련 답안: [기출문제 — 프롬프트 인젝션이 생기는 이유와 대응 방안](../2026-10-27-prompt-injection/index.md)
 >
 > 관련 답안: [기출문제 — AI 기반 소프트웨어 개발에 LLM을 도입할 때의 보안 위험과 대응 방안](../2026-11-23-llm-adoption-security-risks-in-software-development/index.md)
 

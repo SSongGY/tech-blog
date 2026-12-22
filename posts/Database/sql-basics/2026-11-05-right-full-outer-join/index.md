@@ -1,5 +1,5 @@
 ---
-title: "RIGHT JOIN과 FULL OUTER JOIN — SQLite 3.39 에서 생긴 양쪽 외부 조인"
+title: "RIGHT JOIN과 FULL OUTER JOIN — 양쪽 표에서 짝 없는 행을 한 번에 찾는 방법"
 date: 2026-11-05
 categories: [Database]
 subcategory: sql-basics
@@ -15,12 +15,14 @@ topic_id: db-106
 
 ## 들어가며
 
-월말에 주문 목록과 입금 목록을 맞춰 봐야 한다. 입금이 없는 주문도 찾아야 하고,
+이번 글에서는 두 표를 맞춰 볼 때 짝이 없는 행을 양쪽 모두 남기는 `RIGHT JOIN` 과
+`FULL OUTER JOIN` 을 다룬다.
+
+다음 상황을 가정해 보자. 월말에 주문 목록과 입금 목록을 맞춰 봐야 한다. 입금이 없는 주문도 찾아야 하고,
 반대로 주문이 없는 입금, 이를테면 번호를 잘못 적은 입금도 찾아야 한다. 대부분은
 `LEFT JOIN` 을 한 번 써서 입금 없는 주문을 뽑고, 표 순서를 뒤집어 한 번 더 써서
 주문 없는 입금을 뽑은 뒤 두 결과를 엑셀에서 합친다. 쿼리는 두 번, 합치는 손은
 한 번 더 든다. 데이터가 바뀌면 이 세 단계를 처음부터 다시 해야 한다.
-이 일을 한 번에 하는 조인이 `FULL OUTER JOIN` 이다.
 
 ## 개념
 
@@ -104,7 +106,7 @@ SCAN p
 쿼리도 같은 6행을 냈다. 결과가 같으니 `FULL OUTER JOIN` 은 이 우회를 한 줄로 줄인
 것이다. 우회 쿼리는 같은 표를 두 번 읽고 문장도 길다.
 
-**5. 대사에 쓰는 형태**는 `FULL OUTER JOIN` 에 `WHERE o.order_id IS NULL OR p.payment_id
+**5. 대사(두 장부의 내역을 맞춰 보는 일)에 쓰는 형태**는 `FULL OUTER JOIN` 에 `WHERE o.order_id IS NULL OR p.payment_id
 IS NULL` 을 붙인다. 입금 13, 주문 3, 주문 4 세 행만 남는다. 짝 없는 쪽을 찾으려면
 `NULL` 이 아닌 키 컬럼을 검사해야 한다.
 

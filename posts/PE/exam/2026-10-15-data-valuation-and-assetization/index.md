@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 데이터 가치평가와 데이터 자산화"
+title: "기출문제 — 데이터 가치평가의 세 접근법과 데이터 자산화의 핵심요소"
 date: 2026-10-15
 categories: [PE]
 subcategory: exam
@@ -90,8 +90,8 @@ verified: true
 | **수익접근법** | 이 데이터로 얼마를 더 버는가 | 경제적 수명기간 동안 발생할 미래 경제적 효익에 적정 할인율을 적용해 현재가치로 환산 | 사업화 완성도가 일정 수준 이상이라고 판단될 때 | 수명·할인율·효익 추정이 모두 가정이다. 가정이 결과를 지배한다 |
 
 세 기법은 배타적이지 않다. **데이터의 유형, 특성, 활용 목적·용도에 따라 하나 또는 둘 이상을
-함께 쓴다.** 수익접근법 안에서도 유사 데이터 거래의 경상로열티율을 참고할 수 있으면
-로열티공제법 같은 기법을 적용할 수 있다.
+함께 쓴다.** 수익접근법 안에서도 유사 데이터 거래의 경상로열티율(매출에 비례해 내는 사용료 비율)을 참고할 수 있으면
+로열티공제법(직접 보유해서 내지 않게 된 사용료를 가치로 보는 방법) 같은 기법을 적용할 수 있다.
 
 ### 라. 가치에 영향을 주는 요인 — 4가지
 
@@ -203,11 +203,11 @@ verified: true
 
 > 개념 정리: [데이터 가치평가 — 수익·원가·시장접근법과 데이터산업법 가치평가 제도](../../data-analysis/2026-10-05-data-valuation-income-cost-market-approach/index.md)
 >
-> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 체계](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
+> 개념 정리: [데이터 거버넌스와 데이터 품질 관리 — 누가 기준을 정하고 무엇으로 품질을 재는가](../../database/2026-10-06-data-governance-quality-dimensions-roles/index.md)
 >
-> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
+> 개념 정리: [데이터 계보(Data Lineage)와 메타데이터 카탈로그 — 데이터가 어디서 왔는지 자동으로 기록하는 방법](../../database/2026-10-14-data-lineage-metadata-catalog/index.md)
 >
-> 개념 정리: [데이터 자산화 — 관리적 자산화와 재무적 자산화](../../data-analysis/2026-10-20-data-assetization-managerial-vs-financial/index.md)
+> 개념 정리: [데이터 자산화의 관리적·재무적 구분 — 데이터를 장부에 올리기 어려운 이유](../../data-analysis/2026-10-20-data-assetization-managerial-vs-financial/index.md)
 >
 > 개념 정리: [ISO/IEC 38505-1 데이터 거버넌스 — 데이터 책임 지도와 가치·위험·제약](../../it-management/2026-10-20-iso-iec-38505-1-data-accountability-map/index.md)
 >

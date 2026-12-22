@@ -42,7 +42,7 @@ verified: true
 
 - **모델을 다시 학습하지 않고 동작을 바꾼다.** 대규모 언어 모델(LLM)은 입력 안의 지시와 예시만으로
   새 작업을 수행한다(문맥 내 학습). 파인튜닝은 데이터·연산·시간이 들지만, 프롬프트 변경은 배포 한 번이다.
-- **같은 모델도 입력에 따라 결과가 크게 갈린다.** The Prompt Report는 정렬(alignment) 문제의 하나로
+- **같은 모델도 입력에 따라 결과가 크게 갈린다.** The Prompt Report는 정렬(alignment, 모델의 출력을 사람의 의도에 맞추는 일) 문제의 하나로
   **프롬프트 민감도** — 문구·예시 순서·형식의 작은 차이가 출력을 바꾸는 현상 — 를 든다.
 - **업무 시스템에 붙이려면 출력이 재현 가능해야 한다.** 자유 문장으로는 후속 시스템이 처리할 수 없으므로
   출력 형식과 추출 규칙까지 설계 대상이 된다.
@@ -150,7 +150,7 @@ ReAct는 추론 단계와 행동(도구 호출) 단계를 번갈아 생성하게
 ### 다. 조직 차원의 활용 — 프롬프트 자산화
 
 - **프롬프트 저장소**: 템플릿·평가 데이터셋·평가 결과를 함께 버전 관리해 누가 언제 왜 바꿨는지 남긴다.
-- **평가 파이프라인**: 프롬프트나 모델이 바뀌면 같은 데이터셋으로 자동 평가를 돌려 회귀를 막는다.
+- **평가 파이프라인**: 프롬프트나 모델이 바뀌면 같은 데이터셋으로 자동 평가를 돌려 회귀(고치는 과정에서 되던 것이 깨지는 일)를 막는다.
   소프트웨어의 CI(지속적 통합)와 같은 자리에 둔다.
 - **공통 템플릿**: 기관 공통 역할·스타일·금지 사항을 표준 템플릿으로 두고 업무별 지시만 덧붙인다.
 
@@ -178,13 +178,13 @@ The Prompt Report는 프롬프트 기반 방어(지시 문구로 막기)만으�
 지식이 부족하면 RAG, 업무 처리가 필요하면 에이전트로 확장된다. 다만 프롬프트는 모델이 따르기를 기대하는
 지시일 뿐 강제가 아니므로, 권한·검증·비밀 관리는 프롬프트 밖의 시스템이 맡아야 한다.
 
-> 개념 정리: [프롬프트 엔지니어링 — 구성요소 6가지와 기법 분류(문맥 내 학습·사고 생성·분해·앙상블·자기 비판)](../../emerging-tech/2026-12-10-prompt-engineering-components-technique-taxonomy/index.md)
+> 개념 정리: [프롬프트 엔지니어링 — 구성요소 6가지와 기법 6개 범주, 범주마다 다른 호출 비용](../../emerging-tech/2026-12-10-prompt-engineering-components-technique-taxonomy/index.md)
 >
-> 개념 정리: [컨텍스트 엔지니어링 — 추론 시점에 모델에 들어가는 토큰을 고르는 기술](../../emerging-tech/2026-09-29-context-engineering-token-curation/index.md)
+> 개념 정리: [컨텍스트 엔지니어링 — AI 모델에 매번 무엇을 넣고 무엇을 뺄지 고르는 방법](../../emerging-tech/2026-09-29-context-engineering-token-curation/index.md)
 >
-> 개념 정리: [하네스 엔지니어링 — 가이드·센서·세션 밖 상태로 에이전트를 통제하는 구조](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
+> 개념 정리: [하네스 엔지니어링 — AI 에이전트를 통제하려고 모델 바깥에 두는 장치](../../emerging-tech/2026-09-28-harness-engineering-guides-sensors/index.md)
 >
-> 개념 정리: [RAG 구성요소와 검색 품질 지표](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
+> 개념 정리: [RAG 구성요소와 검색 품질 지표 — Recall@k·Precision@k·MRR·nDCG가 재는 것](../../emerging-tech/2026-10-14-rag-components-retrieval-metrics/index.md)
 >
 > 개념 정리: [프롬프트 인젝션 방어 설계 — 신뢰 경계와 최소권한](../../security/2026-11-02-prompt-injection-defense-design/index.md)
 >
@@ -194,7 +194,7 @@ The Prompt Report는 프롬프트 기반 방어(지시 문구로 막기)만으�
 >
 > 관련 답안: [기출문제 — 프롬프트 엔지니어링과 하네스 엔지니어링 비교](../2026-09-28-prompt-vs-harness-engineering/index.md)
 >
-> 관련 답안: [기출문제 — 프롬프트 인젝션](../2026-10-27-prompt-injection/index.md)
+> 관련 답안: [기출문제 — 프롬프트 인젝션이 생기는 이유와 대응 방안](../2026-10-27-prompt-injection/index.md)
 
 끝
 

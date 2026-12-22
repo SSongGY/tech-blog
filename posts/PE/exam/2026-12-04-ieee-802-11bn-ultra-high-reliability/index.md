@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — IEEE 802.11bn(UHR, Wi-Fi 8)"
+title: "기출문제 — IEEE 802.11bn(Wi-Fi 8)의 목표와 다중 AP 협력 기술"
 date: 2026-12-04
 categories: [PE]
 subcategory: exam
@@ -28,7 +28,7 @@ verified: true
 ## Ⅰ. 정의
 
 **IEEE 802.11bn**은 IEEE 802.11 작업반 TGbn이 개발 중인 무선랜 개정 표준으로, Wi-Fi 7
-(802.11be, EHT) 대비 **처리량·지연·MPDU 손실을 각각 25% 이상 개선**해 무선 전송의
+(802.11be, EHT) 대비 **처리량·지연·MPDU(MAC 계층의 전송 단위) 손실을 각각 25% 이상 개선**해 무선 전송의
 신뢰성을 높이는 것을 목표로 한다. 업계에서는 **Wi-Fi 8**로 부른다.
 
 TGbn 상태 페이지가 옮겨 둔 표준화 범위(PAR)는 EHT 대비 세 지표를 든다.
@@ -52,7 +52,7 @@ TGbn 상태 페이지가 옮겨 둔 표준화 범위(PAR)는 EHT 대비 세 지�
 
 ### 가. 다중 AP 협력(MAPC) — 5가지
 
-Wi-Fi 7까지는 AP 하나가 자기 BSS만 스케줄했다. 이웃 AP(OBSS)는 경쟁 상대였다.
+Wi-Fi 7까지는 AP 하나가 자기 BSS(AP 하나와 거기 붙은 단말들의 묶음)만 스케줄했다. 이웃 AP(OBSS)는 경쟁 상대였다.
 802.11bn은 **이웃 AP끼리 전송 시점·출력·빔을 맞추는 협력**을 표준 안으로 들인다.
 Wilhelmi 외가 802.11bn 초안 D1.4를 기준으로 정리한 방식은 다음과 같다.
 
@@ -115,10 +115,10 @@ ELR·DRU·NPCA·DSO·SMD·DPS는 Samsung Research 글과 Rohde & Schwarz 백서 
 도입 효과는 **가장자리 단말의 처리량, 95번째 백분위수 지연, 로밍 중 손실률**로 측정해야
 한다. 최대 전송률로 비교하면 Wi-Fi 7과 차이가 없어 보일 수 있다.
 
-④ **유선 백홀과 컨트롤러 부하를 함께 본다.** AP 간 협력과 이동 도메인은 AP끼리
+④ **유선 백홀(backhaul, AP와 내부망을 잇는 구간)과 컨트롤러 부하를 함께 본다.** AP 간 협력과 이동 도메인은 AP끼리
 상태를 주고받아야 하므로 유선 구간의 지연과 컨트롤러 처리 능력이 무선 성능의 전제가 된다.
 
-> 개념 정리: [무선랜 다중 AP 협력(MAPC) — Co-TDMA·Co-SR·Co-BF와 이동 도메인](../../network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) · [Wi-Fi 7 다중 링크 동작(MLO) — 동기·비동기 다중 링크와 링크 간 간섭](../../network/2026-10-10-wi-fi-7-multi-link-operation-str-nstr/index.md) · [IEEE 802.11 DCF와 CSMA/CA — IFS·백오프·RTS/CTS](../../network/2026-10-04-ieee-802-11-dcf-csma-ca/index.md) · [기출문제 — Wi-Fi 7(IEEE 802.11be)](../2026-10-10-wi-fi-7-ieee-802-11be/index.md)
+> 개념 정리: [무선랜 다중 AP 협력(MAPC) — Wi-Fi 8에서 이웃 AP끼리 전송 시간·출력·빔을 맞추는 방법](../../network/2026-12-05-wi-fi-8-multi-ap-coordination-mapc/index.md) · [Wi-Fi 7 다중 링크 동작(MLO) — 동기·비동기 다중 링크와 링크 간 간섭](../../network/2026-10-10-wi-fi-7-multi-link-operation-str-nstr/index.md) · [IEEE 802.11 DCF와 CSMA/CA — 무선랜이 IFS·백오프·RTS/CTS로 충돌을 피하는 절차](../../network/2026-10-04-ieee-802-11-dcf-csma-ca/index.md) · [기출문제 — Wi-Fi 7(IEEE 802.11be)의 핵심 기술 6가지와 Wi-Fi 6과의 차이](../2026-10-10-wi-fi-7-ieee-802-11be/index.md)
 
 끝
 

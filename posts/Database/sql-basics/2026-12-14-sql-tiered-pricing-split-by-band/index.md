@@ -15,7 +15,9 @@ topic_id: db-150
 
 ## 들어가며
 
-전기·수도처럼 쓸수록 단가가 오르는 요금을 계산하는 기능은 사내 정산 도구든 개인 가계부 앱이든 한 번은 만나게 된다.
+이번 글에서는 쓸수록 단가가 오르는 누진 요금을 구간 표와 조인해 계산하는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 입주사별 전기 사용량으로 청구 금액을 내는 사내 정산 도구를 맡았는데, 사용량이 많을수록 단가가 오르는 요금제다.
 처음에는 "사용량이 어느 구간에 속하는지 찾아서 그 단가를 곱한다"고 생각하기 쉽고, 실제로 그렇게 짠 질의가
 테스트 몇 건을 통과하기도 한다. 그런데 이 방식은 구간 경계를 한 단위만 넘어도 요금이 크게 뛴다.
 이 글의 예제에서 사용량 200은 20,000원인데 201은 40,200원이 나왔다. 정답은 20,200원이다.
@@ -143,4 +145,4 @@ min(u.used_qty, coalesce(b.upper_qty, u.used_qty)) - b.lower_qty
 - [SQLite — max(X,Y,...)](https://www.sqlite.org/lang_corefunc.html#max_scalar) — 인자에 NULL이 있으면 NULL을 돌려준다
 - [SQLite — min(X,Y,...)](https://www.sqlite.org/lang_corefunc.html#min_scalar) — 최솟값 인자를 돌려준다(NULL 규칙은 적혀 있지 않음)
 - [SQLite — sum() and total()](https://www.sqlite.org/lang_aggfunc.html#sumunc) — NULL이 아닌 값만 더한다
-- 같은 저장소: [LEFT JOIN — 없는 쪽을 남기는 조인](../2026-09-23-left-join-basics/index.md), [COALESCE와 NULLIF](../2026-09-28-coalesce-nullif-null-handling/index.md), [BETWEEN과 IN](../2026-10-13-between-in-range-list/index.md), [스칼라 max와 집계 MAX](../2026-11-07-scalar-max-vs-aggregate-max/index.md)
+- 같은 저장소: [LEFT JOIN — 조건을 ON에 쓸 때와 WHERE에 쓸 때 결과가 다른 이유](../2026-09-23-left-join-basics/index.md), [COALESCE와 NULLIF](../2026-09-28-coalesce-nullif-null-handling/index.md), [BETWEEN과 IN](../2026-10-13-between-in-range-list/index.md), [스칼라 max와 집계 MAX](../2026-11-07-scalar-max-vs-aggregate-max/index.md)

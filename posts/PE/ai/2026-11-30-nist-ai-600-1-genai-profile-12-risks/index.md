@@ -15,11 +15,13 @@ topic_id: pe-312
 
 ## 들어가며
 
-생성형 AI 위험을 묻는 문항에서 국내 윤리기준이나 가이드북만으로 답을 쓰면 "무엇이 위험한가"는
-채워도 "그 위험을 어떻게 관리 활동으로 바꾸는가"가 비기 쉽다. NIST AI 600-1은 위험 12가지를 이름
-붙여 정의하고, 그 위험마다 AI RMF의 관리 기능에 묶인 조치를 붙여 둔 문서다. 그래서 위험 목록과
-관리 체계를 한 번에 인용할 수 있는 1차 자료로 쓰인다. 실무에서는 생성형 AI 도입 시 위험 등록부를
-만들 때 항목 이름과 분류 기준을 그대로 빌려 쓸 수 있다.
+이번 글에서는 미국 NIST가 생성형 AI의 위험 12가지를 정의하고 관리 조치와 연결한 문서, NIST AI 600-1을 다룬다.
+
+다음 상황을 가정해 보자. 사내 문서를 요약하는 생성형 AI 도입을 앞두고 보안 담당자가 위험 등록부를 만든다.
+부서별로 걱정되는 점을 모으니 "환각", "틀린 답", "거짓 정보"가 서로 다른 줄에 적히고, 기밀 유출은 이용자 실수인지
+모델 문제인지 구분 없이 한 줄로 끝난다. 회의를 거듭해 이름을 맞춰도 각 위험에 어떤 조치를 붙일지는 처음부터 다시
+정해야 한다. 600-1은 위험의 이름과 정의, 그리고 위험마다 태그로 묶인 조치를 이미 갖춘 문서라 이 작업의 출발점이 된다.
+시험에서는 생성형 AI의 위험 유형과, 그 위험을 관리 활동으로 바꾸는 방법을 묻는다.
 
 > 실행 검증 없음 — NIST AI 600-1 원문(2024년 7월판)을 근거로 정리한 개념 글이다. 위험 이름과 정의,
 > 3갈래 분류, 주요 고려사항은 원문 쪽수를 확인해 옮겼다. 조치 항목의 총수는 세어 확인하지 않아
@@ -164,7 +166,7 @@ AI RMF는 "무엇을 관리 활동으로 해야 하는가"의 틀이고, 600-1�
 
 > 기출 답안: [기출문제 — 국가 인공지능 윤리기준의 3대 원칙·10대 요건과 생성형 AI의 역기능](../../exam/2026-11-29-national-ai-ethics-standard-and-generative-ai-harms/index.md)
 >
-> 관련 글: [기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../../exam/2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md) · [AI 편향의 3가지 범주](../2026-10-29-nist-ai-bias-three-categories/index.md) · [AI 생성물 표시와 콘텐츠 출처·이력(C2PA)](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [EU 범용 AI 행동강령 — 투명성·저작권·안전보안 3개 장](../2026-11-20-eu-gpai-code-of-practice-three-chapters/index.md)
+> 관련 글: [기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지](../../exam/2026-10-24-nist-ai-rmf-core-and-trustworthy-characteristics/index.md) · [AI 편향의 3가지 범주](../2026-10-29-nist-ai-bias-three-categories/index.md) · [AI 생성물 표시 방법 — 워터마크·메타데이터·C2PA가 각각 끊기는 지점](../../emerging-tech/2026-11-05-c2pa-ai-content-provenance-labeling/index.md) · [EU 범용 AI 행동강령 — 투명성·저작권·안전보안 3개 장](../2026-11-20-eu-gpai-code-of-practice-three-chapters/index.md)
 
 ## 정리
 

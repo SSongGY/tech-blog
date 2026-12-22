@@ -19,9 +19,12 @@ topic_id: pe-341
 
 ## 들어가며
 
-AI 디지털교과서 기출 답안에서 "개인 맞춤형 학습"이라고 쓰면, 채점자가 묻고 싶은 것은 **무엇을 근거로 맞추는가**다.
-그 답이 ITS의 학습자 모델이고, 학습자 모델을 문항 응답에서 계산해 내는 기법이 지식 추적이다. 교육 서비스뿐 아니라
-사내 교육 플랫폼, 자격 시험 대비 앱도 같은 구조를 쓰므로 AI 응용 문항의 배경으로 나온다.
+이번 글에서는 학습자가 무엇을 아는지 추정해 다음 문항을 고르는 지능형 튜터링 시스템(ITS)의 구성과, 그 추정에 쓰는 지식 추적을 다룬다.
+
+다음 상황을 가정해 보자. 자격 시험 대비 앱을 만드는 팀이 "연속으로 두 번 맞히면 다음 단원으로 넘긴다"는 규칙을 넣었다.
+그런데 찍어서 맞힌 사람은 모르는 채로 넘어가고, 잘 아는 사람은 한 번 실수했다고 같은 문항을 반복한다. 팀은 횟수를 세 번, 네 번으로
+바꿔 보지만, 이 글의 계산에서 숙련 판정까지 필요한 연속 정답은 찍어서 맞힐 확률이 0.1이면 2번, 0.5면 5번으로 문항마다 다르다.
+정답 횟수 대신 "지금 알고 있을 확률"을 계산해 두어야 하는 이유다. 시험에서는 맞춤형 학습이 **무엇을 근거로 맞추는가**를 묻는다.
 
 ## 정의
 
@@ -71,7 +74,7 @@ ARL의 GIFT 개념 문서는 대부분의 ITS에 "학습자, 교수, 도메인�
 | 추측 | P(G) | 모르는데 맞힐 확률 |
 | 실수 | P(S) | 아는데 틀릴 확률 |
 
-pyBKT 논문은 BKT를 은닉 마르코프 모형으로 설명하고, 망각 P(F)를 다섯 번째 모수로 둘 수 있지만 표준 BKT는
+pyBKT 논문은 BKT를 은닉 마르코프 모형(보이지 않는 상태를 관측값으로 추정하는 확률 모형)으로 설명하고, 망각 P(F)를 다섯 번째 모수로 둘 수 있지만 표준 BKT는
 P(F) = 0으로 둔다고 적는다(1절). 갱신은 두 단계다.
 
 ```text
@@ -174,7 +177,7 @@ G가 평균값으로 뭉개진다. pyBKT는 문항 차이를 반영하는 확장
 추천처럼 예측 정확도가 우선이면 DKT 계열이 맞는다. 둘을 같이 두고 화면에는 BKT 값을 쓰는 구성도 가능하다.
 
 **⑤ 학습 이력 데이터의 형식과 보관을 정한다.** 지식 추적은 정오 이력이 전부이므로 문항 ID·기능 ID·정오·시각이
-빠짐없이 쌓여야 한다. GIFT는 학습 성취를 xAPI 문장으로 기록 저장소에 남길 수 있게 했다(2017 문서 13쪽).
+빠짐없이 쌓여야 한다. GIFT는 학습 성취를 xAPI(학습 활동 기록을 주고받는 표준 형식) 문장으로 기록 저장소에 남길 수 있게 했다(2017 문서 13쪽).
 표준 형식은 [학습 경험 데이터 표준 글](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)에서 다뤘다.
 
 ## 정리
@@ -192,4 +195,4 @@ G가 평균값으로 뭉개진다. pyBKT는 문항 차이를 반영하는 확장
 - [Piech 외, Deep Knowledge Tracing, NeurIPS 2015, arXiv:1506.05908](https://arxiv.org/abs/1506.05908) — 3.1절 모형, 3.2절 입력 부호화, 4.1절 교육과정 개선, 표 1 AUC
 - [Corbett, Anderson, Knowledge tracing: Modeling the acquisition of procedural knowledge, User Modeling and User-Adapted Interaction 4(4), 253–278, 1994](https://doi.org/10.1007/BF01099821) — BKT 원 논문 (열람 못 함, 서지만 확인)
 - [Shen 외, A Survey of Knowledge Tracing: Models, Variants, and Applications, arXiv:2105.15106](https://arxiv.org/abs/2105.15106) — BKT·DKT 계열 정리
-- 같은 저장소: [AI 디지털교과서 기출 답안](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md), [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)
+- 같은 저장소: [AI 디지털교과서 기출 답안](../../exam/2026-12-07-ai-digital-textbook-platform-services/index.md), [학습 경험 데이터 표준 — xAPI·LRS·cmi5·Caliper·LTI가 각각 맡는 일](../../emerging-tech/2026-12-09-xapi-lrs-caliper-lti-cmi5-learning-data-standards/index.md)

@@ -1,5 +1,5 @@
 ---
-title: "전년 동기 대비 — 날짜를 1년 밀어 붙일 때 2월 29일과 빠진 달에서 생기는 일"
+title: "전년 동기 대비 매출 구하기 — 빠진 달과 2월 29일에서 숫자가 틀어지는 이유"
 date: 2026-12-05
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-143
 
 ## 들어가며
 
-가게 매출이든 사이트 방문자든 월별 숫자를 쌓아 두면 곧 "작년 같은 달보다 얼마나 늘었나"라는 질문을 받는다.
+이번 글에서는 이번 달 매출을 작년 같은 달과 나란히 놓고 비교하는 SQL을 다룬다.
+
+다음 상황을 가정해 보자. 월별 매출을 정리해 보고했더니 "작년 같은 달보다 얼마나 늘었나"라는 질문이 돌아온다.
 보통은 월별 합계를 엑셀로 내려받아 올해 열 옆에 작년 열을 붙이고, 행을 손으로 맞춘 뒤 증감률 수식을 끌어내린다.
 12개월이면 12번 맞추고, 중간에 휴점해서 행이 없는 달이 하나라도 있으면 그 아래가 전부 한 칸씩 밀린다.
 SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방법에 따라 같은 종류의 실수가 숨어 들어온다.
@@ -143,4 +145,4 @@ SQL 안에서 하면 맞추는 일은 사라지지만, 날짜를 1년 미는 방
 - [SQLite 3.46.0 Release Notes](https://www.sqlite.org/releaselog/3_46_0.html) — `ceiling`·`floor` 수정자 추가
 - [SQLite — Window Functions](https://www.sqlite.org/windowfunctions.html) — `LAG(expr, offset)`가 파티션 안에서 offset 행 앞을 돌려준다는 정의
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — `SCAN`과 `SEARCH`를 읽는 법
-- 같은 저장소: [LAG와 LEAD](../2026-10-12-lag-lead-previous-next-row/index.md), [날짜·시간 저장과 계산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — 컬럼에 함수를 씌우면](../2026-10-15-expression-index-function-on-column/index.md), [generate_series로 빈 날짜 채우기](../2026-10-27-generate-series-virtual-table/index.md)
+- 같은 저장소: [LAG와 LEAD](../2026-10-12-lag-lead-previous-next-row/index.md), [날짜·시간 저장과 계산](../2026-10-01-sql-date-time-storage-arithmetic/index.md), [표현식 인덱스 — lower(email)처럼 함수를 씌운 조건도 인덱스로 찾는 방법](../2026-10-15-expression-index-function-on-column/index.md), [generate_series로 빈 날짜 채우기](../2026-10-27-generate-series-virtual-table/index.md)

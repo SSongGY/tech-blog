@@ -1,5 +1,5 @@
 ---
-title: "두 스냅샷 비교 — 추가·삭제·변경된 행을 한 질의로 가르기"
+title: "어제 표와 오늘 표 비교하기 — 추가·삭제·변경된 행을 한 질의로 찾는 방법"
 date: 2026-12-04
 categories: [Database]
 subcategory: sql-basics
@@ -16,8 +16,10 @@ topic_id: db-142
 
 ## 들어가며
 
-쇼핑몰 상품표나 거래처 목록을 매일 밤 통째로 내려받아 두는 일은 흔하다. 그러다 "어제와 비교해 무엇이
-새로 생겼고, 무엇이 없어졌고, 무엇의 값이 바뀌었는지" 알려 달라는 요청을 받는다. 보통은 두 파일을 엑셀에
+이번 글에서는 같은 표의 어제 내용과 오늘 내용을 비교해 새로 생긴 행, 없어진 행, 값이 바뀐 행을 찾는 SQL을 다룬다.
+
+다음 상황을 가정해 보자. 쇼핑몰 상품표를 매일 밤 통째로 복사해 두고 있는데, 가격 담당자가 "어제와 비교해 무엇이
+새로 생겼고, 무엇이 없어졌고, 무엇의 값이 바뀌었는지" 알려 달라고 한다. 보통은 두 파일을 엑셀에
 나란히 붙여 놓고 VLOOKUP을 걸거나, 상품 번호마다 두 표를 따로 조회해 눈으로 맞춘다. 상품이 5천 개면 5천 번
 조회하고, 값이 NULL인 칸은 수식이 에러를 내서 따로 걸러야 한다. 두 표가 이미 DB에 있다면 질의 하나로 끝난다.
 
@@ -154,7 +156,7 @@ EXCEPT 방식만 행이 10배 늘 때 명령 수가 약 95배 늘었다. 실행�
     |  `--SCAN o
 ```
 
-EXCEPT 자체는 임시 B-Tree로 처리되지만, 그 결과를 담은 `new_side`·`old_side`에는 인덱스가 없다. `SCAN o
+EXCEPT 자체는 임시 B-Tree(질의 동안만 값을 정렬해 담아 두는 트리 구조)로 처리되지만, 그 결과를 담은 `new_side`·`old_side`에는 인덱스가 없다. `SCAN o
 LEFT-JOIN`은 `new_side` 한 행마다 `old_side`를 처음부터 훑는다는 뜻이다. 바뀐 행이 1만 개씩이면 1억 번
 비교한다. 바뀐 키만 `UNION`으로 모은 뒤 원래 표의 기본키로 `NOT EXISTS`를 확인하면(EXCEPT+키, 전체 질의는
 [`code/snapshot_diff.py`](code/snapshot_diff.py)의 `EXCEPT_KEYED_SQL`) 네 방법 중 가장 적은 명령으로 같은 답을 냈다.
@@ -174,4 +176,4 @@ LEFT-JOIN`은 `new_side` 한 행마다 `old_side`를 처음부터 훑는다는 �
 - [SQLite — Datatypes: Type Conversions Prior To Comparison](https://www.sqlite.org/datatype3.html#type_conversions_prior_to_comparison) — 비교 전에 친화도를 입히는 규칙
 - [SQLite — Datatypes: Sorting, Grouping and Compound SELECTs](https://www.sqlite.org/datatype3.html#sorting_grouping_and_compound_selects) — 집합 연산의 비교에는 친화도가 붙지 않는다는 규칙
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html) — 실행계획 출력 읽는 법
-- 같은 저장소: [RIGHT JOIN과 FULL OUTER JOIN](../2026-11-05-right-full-outer-join/index.md), [IS DISTINCT FROM — NULL을 안전하게 비교하기](../2026-11-12-sql-is-distinct-from-null-safe-compare/index.md), [INTERSECT와 EXCEPT](../2026-10-12-intersect-except-set-operators/index.md), [동적 타입과 친화도](../2026-10-06-sqlite-dynamic-typing-affinity/index.md)
+- 같은 저장소: [RIGHT JOIN과 FULL OUTER JOIN](../2026-11-05-right-full-outer-join/index.md), [두 표에서 바뀐 행을 찾을 때 NULL이 든 행이 빠지는 이유 — IS NOT과 IS DISTINCT FROM](../2026-11-12-sql-is-distinct-from-null-safe-compare/index.md), [INTERSECT와 EXCEPT](../2026-10-12-intersect-except-set-operators/index.md), [동적 타입과 친화도](../2026-10-06-sqlite-dynamic-typing-affinity/index.md)

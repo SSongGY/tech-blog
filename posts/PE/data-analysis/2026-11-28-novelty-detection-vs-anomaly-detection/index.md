@@ -21,11 +21,14 @@ topic_id: pe-308
 
 ## 들어가며
 
-공장 설비 감시 시스템을 만들 때 고장 데이터는 거의 없다. 고장 사례를 모으려면 같은 설비를 여러
-방식으로 망가뜨려야 하기 때문이다. 그래서 정상 운전 데이터만으로 "정상이 어떤 모습인지"를 배우고,
-거기서 벗어나는 것을 잡는다. 이것이 신규성 탐지다. 시험에서는 이상 탐지·아웃라이어 탐지와 무엇이
-다른지를 묻는 형태로 나오고, 답이 갈리는 곳은 **학습 데이터가 깨끗하다는 전제**와 **검출 뒤에
-정상 모델을 고치느냐**의 두 지점이다.
+이번 글에서는 정상 데이터만 배운 뒤 처음 보는 패턴을 찾아내는 신규성 탐지가 이상 탐지와 어떻게 다른지를 다룬다.
+
+다음 상황을 가정해 보자. 공장 설비 감시 시스템을 만드는데 고장 데이터가 거의 없다. 고장 사례를 모으려면 같은
+설비를 여러 방식으로 망가뜨려야 하므로, 정상 운전 데이터만으로 정상의 모습을 배우고 거기서 벗어나는 것을 잡기로
+한다. 이때 흔히 운영 기록을 거르지 않고 통째로 학습시키는데, 그 안에 섞인 장애 구간까지 정상으로 배워 정작 새
+고장을 놓친다. 본문의 계산에서는 학습 데이터의 약 9%가 오염되자 새 패턴 20건을 하나도 잡지 못했다. 시험에서는
+이상 탐지와의 차이를 묻고, 답은 **학습 데이터가 깨끗하다는 전제**와 **검출 뒤에 정상 모델을 고치느냐**의 두
+지점에서 갈린다.
 
 ## 정의
 
@@ -125,7 +128,7 @@ scikit-learn 사용자 안내서는 이 구분을 학습 데이터가 오염됐�
 이상 탐지, 신규성 탐지를 준지도 이상 탐지라고도 부른다(§2.7). 같은 이유로 `LocalOutlierFactor`는
 `novelty=True`를 줘야 새 데이터에 `predict`를 쓸 수 있다.
 
-개념 드리프트는 Lu 외가 시점 t와 t+1 사이에 결합 분포 P(X, y)가 달라지는 것으로 정의한다(§2.1).
+개념 드리프트(concept drift, 시간이 지나며 데이터의 분포가 바뀌는 현상)는 Lu 외가 시점 t와 t+1 사이에 결합 분포 P(X, y)가 달라지는 것으로 정의한다(§2.1).
 P(X)만 바뀌면 가상 드리프트, P(y|X)가 바뀌면 실제 드리프트다. 신규성 탐지는 **개별 관측값**이
 새로운지를 묻고 드리프트 탐지는 **분포**가 바뀌었는지를 묻는다. 위 [4]처럼 새 패턴이 계속 들어와
 자리 잡으면 같은 현상을 두 관점에서 본 것이 되고, 편입은 드리프트에 대한 적응의 한 형태가 된다.
@@ -145,7 +148,7 @@ P(X)만 바뀌면 가상 드리프트, P(y|X)가 바뀌면 실제 드리프트�
 다시 추정한다.
 
 **④ 임곗값 k는 탐지율과 오경보율의 교환이다.** Pimentel 외는 신규 데이터를 맞힌 비율과 정상을
-신규로 잘못 판정한 비율(오경보율)을 함께 평가하고 ROC 곡선으로 그 교환을 나타낸다고 적는다(§1.3).
+신규로 잘못 판정한 비율(오경보율)을 함께 평가하고 ROC 곡선(임곗값을 바꿔 가며 두 비율을 찍은 곡선)으로 그 교환을 나타낸다고 적는다(§1.3).
 k를 정할 때는 경보 한 건을 처리하는 비용과 한 건을 놓치는 비용을 같이 놓고 본다.
 
 ## 정리
@@ -162,4 +165,4 @@ k를 정할 때는 경보 한 건을 처리하는 비용과 한 건을 놓치는
 - [Chandola, Banerjee & Kumar, Anomaly Detection: A Survey, ACM Computing Surveys 41(3), Article 15, July 2009](https://doi.org/10.1145/1541880.1541882) — §1.1 신규성 탐지는 검출된 새 패턴을 정상 모델에 편입한다
 - [scikit-learn 1.9.1 User Guide §2.7 Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html#novelty-and-outlier-detection) — 학습 데이터 오염 여부로 가르는 구분, §2.7.4 `LocalOutlierFactor(novelty=True)`
 - [Lu, Liu, Dong, Gu, Gama & Zhang, Learning under Concept Drift: A Review, arXiv:2004.05785](https://arxiv.org/abs/2004.05785) — §2.1 결합 분포 변화로서의 개념 드리프트, 가상·실제 드리프트
-- 같은 저장소: [기출문제 — 아웃라이어의 개념, 노이즈와의 차이, 전역·맥락·군집 유형](../../exam/2026-11-27-outlier-noise-global-contextual-collective/index.md)(이 개념이 나온 답안), [맥락 아웃라이어 탐지 — 맥락 속성과 행동 속성을 나누는 설계](../2026-11-28-contextual-outlier-context-behavioral-attributes/index.md), [오토인코더 기반 이상 탐지 — 재구성 오차로 정상에서 벗어난 것을 찾는 원리](../2026-10-07-autoencoder-reconstruction-anomaly-detection/index.md), [강건 통계량 — 중앙값, MAD, 절사평균의 붕괴점](../2026-10-23-robust-statistics-breakdown-point/index.md)
+- 같은 저장소: [기출문제 — 아웃라이어(이상치)의 개념, 노이즈와의 차이, 전역·맥락·군집 유형](../../exam/2026-11-27-outlier-noise-global-contextual-collective/index.md)(이 개념이 나온 답안), [맥락 아웃라이어 탐지 — 맥락 속성과 행동 속성을 나누는 설계](../2026-11-28-contextual-outlier-context-behavioral-attributes/index.md), [오토인코더 기반 이상 탐지 — 재구성 오차로 정상에서 벗어난 것을 찾는 원리](../2026-10-07-autoencoder-reconstruction-anomaly-detection/index.md), [강건 통계량의 붕괴점 — 중앙값·MAD·절사평균이 이상치를 견디는 한계](../2026-10-23-robust-statistics-breakdown-point/index.md)

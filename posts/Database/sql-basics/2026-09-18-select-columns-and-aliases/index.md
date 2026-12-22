@@ -1,11 +1,11 @@
 ---
-title: "SELECT 기본 — 컬럼 고르기와 별칭"
+title: "SELECT 기본 — 필요한 컬럼만 골라야 하는 이유와 별칭을 쓸 수 있는 자리"
 date: 2026-09-18
 categories: [Database]
 subcategory: sql-basics
 track: basics
 tags: [sql, basics, beginner]
-description: "SELECT * 대신 필요한 컬럼만 고르면 같은 질의가 53ms에서 11ms가 된다. 별칭을 어디에 쓸 수 있는지, SQLite가 표준과 다르게 허용하는 자리가 어디인지 20만 행으로 확인했다."
+description: "SELECT * 대신 필요한 컬럼만 고르면 같은 질의가 52ms에서 11ms가 된다. 별칭을 어디에 쓸 수 있는지, SQLite가 표준과 다르게 허용하는 자리가 어디인지 20만 행으로 확인했다."
 difficulty: 입문
 feature:
 environment: ["SQLite 3.49.1", "Python 3.13.5"]
@@ -16,17 +16,14 @@ topic_id: bas-001
 
 ## 들어가며
 
-SQL을 처음 배우면 대개 `SELECT * FROM 테이블` 로 시작한다. 별표 하나로 모든 컬럼이
-나오니 편하고, 화면에 다 보이니 안심도 된다. 그래서 조회 화면을 만들 때도 일단 별표로
-가져와서 애플리케이션 코드에서 필요한 값만 꺼내 쓰게 된다.
+이번 글에서는 SELECT 뒤에 필요한 컬럼만 적으면 왜 빨라지는지, 그리고 컬럼에 새 이름을
+붙이는 별칭(alias)을 어디에 쓸 수 있는지를 다룬다.
 
-문제는 목록 화면에서 드러난다. 화면에 내보내는 컬럼은 제목 하나인데, 질의는 본문과
-가격과 저자까지 전부 가져온다. 행이 4만 개면 쓰지도 않을 값을 4만 번 읽어 4만 번
-버리는 셈이다. 실제로 재 보면 같은 조건, 같은 결과 행 수인데 시간이 다섯 배 가까이
-차이 난다.
-
-이 글은 SELECT 목록에 무엇을 쓰는지가 DB 입장에서 어떤 일을 만드는지 보고,
-컬럼에 새 이름을 붙이는 별칭(alias)을 어디까지 쓸 수 있는지 확인한다.
+다음 상황을 가정해 보자. 도서 관리 화면에 장르별 책 제목 목록을 붙이는 일을 맡았다.
+일단 `SELECT * FROM book` 으로 전부 가져온 뒤 애플리케이션 코드에서 제목만 꺼내 쓴다.
+화면에 내보내는 컬럼은 제목 하나인데, 질의는 본문과 가격과 저자까지 전부 가져온다.
+행이 4만 개면 쓰지도 않을 값을 4만 번 읽어 4만 번 버리는 셈이다. 실제로 재 보면 같은
+조건, 같은 결과 행 수인데 시간이 다섯 배 가까이 차이 난다.
 
 ## 개념
 
@@ -53,7 +50,7 @@ SELECT title AS book_title, price / 1000 AS price_in_thousand FROM book;
 > (필요한 모든 컬럼이 인덱스에 있으면 원본 테이블을 찾아가지 않는다는 점),
 > [SQLite Database File Format §2.2 Representation Of SQL Indices](https://www.sqlite.org/fileformat2.html#representation_of_sql_indices)
 > (인덱스 항목이 인덱싱된 컬럼 값 뒤에 해당 행의 rowid를 붙여 저장한다는 점).
-> 그림의 측정값 10.87ms / 52.75ms는 이 글에서 직접 측정한 값이다.
+> 그림의 측정값 10.53ms / 51.64ms는 이 글에서 직접 측정한 값이다.
 
 `book(genre, title)` 인덱스에는 `genre`, `title`, 그리고 그 행을 가리키는 `rowid`가
 들어 있다. 그래서 `SELECT title` 은 인덱스만 읽고 끝난다. 이것을
@@ -69,9 +66,9 @@ rowid를 얻어 **행마다 테이블로 되돌아가야** 한다. 조건에 맞
 같은 조건으로 돌리면 이렇게 갈린다.
 
 ```text
-SELECT *      52.75ms  40,262행
+SELECT *      51.64ms  40,262행
     SEARCH book USING INDEX ix_book_genre_title (genre=?)
-SELECT title  10.87ms  40,262행
+SELECT title  10.53ms  40,262행
     SEARCH book USING COVERING INDEX ix_book_genre_title (genre=?)
 ```
 
@@ -106,7 +103,7 @@ SELECT 목록을 계산한다. `WHERE` 를 볼 시점에는 별칭이 아직 존
 20만 행이 전부 통과했다. 별칭으로 해석됐다면 21,189행이어야 했다.
 같은 질의를 다른 DB로 옮기면 여기서 에러가 나거나 결과가 달라진다.
 
-`SELECT *` 의 또 다른 문제는 스키마가 바뀔 때다.
+`SELECT *` 의 또 다른 문제는 스키마(schema, 테이블에 어떤 컬럼이 있는지 정해 둔 구조)가 바뀔 때다.
 
 ```text
 추가 전: 6컬럼 [... 'summary', 'price']   마지막 값 = 85982
@@ -133,7 +130,7 @@ SELECT 목록을 계산한다. `WHERE` 를 볼 시점에는 별칭이 아직 존
 ## 정리
 
 - SELECT 목록은 "무엇을 보여줄지"가 아니라 "DB가 어디를 읽을지"를 정한다.
-- 필요한 컬럼만 고르면 인덱스만 읽고 끝나 52.75ms가 10.87ms가 됐다. 조건과 결과 행 수는 같다.
+- 필요한 컬럼만 고르면 인덱스만 읽고 끝나 51.64ms가 10.53ms가 됐다. 조건과 결과 행 수는 같다.
 - 별칭은 `AS` 로 붙이고 `ORDER BY` 에서 쓴다. `WHERE` 에서는 쓰지 않는다.
 - SQLite가 `WHERE` 의 별칭을 허용하는 것은 표준이 아니다. 다른 DB에서 깨진다.
 - 확인 방법은 하나다. `EXPLAIN QUERY PLAN` 을 붙여 직접 보는 것.

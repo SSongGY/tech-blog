@@ -26,7 +26,7 @@ verified: true
 **머신러닝 성능지표**는 **학습된 모델의 예측이 실제값(또는 데이터의 구조)과 얼마나 맞는지를 과업 유형에
 맞는 척도로 수치화한 값**이다. 학습에 쓰지 않은 검증·시험 데이터에서 계산해야 일반화 성능을 나타낸다.
 
-지표는 모델 비교, 하이퍼파라미터 선택, 운영 중 성능 저하 감시의 공통 기준이 된다. 같은 모델이라도
+지표는 모델 비교, 하이퍼파라미터(학습 전에 사람이 정하는 설정값) 선택, 운영 중 성능 저하 감시의 공통 기준이 된다. 같은 모델이라도
 어떤 지표를 고르느냐에 따라 "더 나은 모델"이 바뀌므로, **지표 선택이 곧 업무 요구사항의 정의**다.
 
 ## Ⅱ. 구성요소 — 과업 유형별 3가지
@@ -114,9 +114,9 @@ MAE는 둘 다 2다. 한 점에서 12를 틀린 모델 B는 RMSE가 두 배를 �
 정보시스템 관점에서는 지표를 **모델 개발 단계의 선택 기준**에 그치지 않고 **운영 감시 항목**으로 등록한다.
 배포 후 같은 지표를 같은 방식으로 계속 계산해야 데이터 분포가 바뀌어 성능이 떨어지는 것을 잡을 수 있다.
 
-> 개념 정리: [머신러닝 모델 평가 지표 — 혼동행렬에서 정밀도와 재현율이 갈리는 곳](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
+> 개념 정리: [머신러닝 모델 평가 지표 — 정확도가 높아도 쓸모없는 모델을 정밀도와 재현율로 가려내는 법](../../emerging-tech/2026-09-30-ml-evaluation-metrics-confusion-matrix/index.md)
 >
-> 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz와 엘보 기법](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
+> 개념 정리: [군집 타당성 지표 — 실루엣·Davies-Bouldin·Calinski-Harabasz·엘보로 군집 수를 정하는 방법과 한계](../../data-analysis/2026-12-04-cluster-validity-indices-elbow/index.md)
 >
 > 개념 정리: [회귀 모델 평가 지표 — MAE·RMSE·R²·MAPE가 서로 다른 모델을 고르는 이유](../../data-analysis/2026-12-17-regression-metrics-mae-rmse-r2-mape/index.md)
 >

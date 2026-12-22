@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 모델 전도 공격"
+title: "기출문제 — 모델 전도 공격이 복원하는 것과 대응 방안"
 date: 2026-10-27
 categories: [PE]
 subcategory: exam
@@ -25,7 +25,7 @@ verified: true
 ## Ⅰ. 정의
 
 **모델 전도 공격(Model Inversion Attack)** 은 **배포된 기계학습 모델에 질의를 반복하고
-돌아오는 예측 신뢰도를 이용해, 목표 클래스의 학습 데이터가 가진 특징을 역방향으로
+돌아오는 예측 신뢰도(confidence, 모델이 그 클래스라고 보는 정도)를 이용해, 목표 클래스의 학습 데이터가 가진 특징을 역방향으로
 복원해 내는 프라이버시 공격**이다.
 
 분류 체계상 위치를 함께 적으면 정의가 단단해진다.
@@ -97,9 +97,10 @@ Fredrikson·Jha·Ristenpart가 2015년에 발표한 논문이 예측과 함께 �
 
 ### 나. 대응 — 차분 프라이버시를 중심에 두되 경계를 적는다
 
-분류 체계는 재구성 공격의 발견이 **차분 프라이버시**의 엄밀한 정의를 낳았다고 적고,
+분류 체계는 재구성 공격의 발견이 **차분 프라이버시**(differential privacy, 한 사람의 데이터가 들어 있든 없든 결과
+분포가 거의 같도록 잡음을 더하는 기법)의 엄밀한 정의를 낳았다고 적고,
 차분 프라이버시가 **데이터 재구성과 멤버십 추론에 대한 완화책이 된다**고 분명히 쓴다.
-기계학습 학습 알고리즘으로는 DP-SGD가 가장 널리 쓰이고, DP-FTRL과 행렬 분해 기반
+기계학습 학습 알고리즘으로는 DP-SGD(기울기의 크기를 자르고 잡음을 더해 학습하는 방식)가 가장 널리 쓰이고, DP-FTRL과 행렬 분해 기반
 개선이 뒤따른다.
 
 **다만 만능이 아니다.** 같은 절이 경계를 두 군데 긋는다.
@@ -131,7 +132,7 @@ Fredrikson·Jha·Ristenpart가 2015년에 발표한 논문이 예측과 함께 �
   파라미터를 보호해도, **배포된 모델에 질의하는 공격자는 여전히 정보를 빼낼 수 있다.**
   모델 전도는 배포 시점의 공격이므로 학습 단계 대책으로 막히지 않는다
 
-> 개념 정리: [적대적 머신러닝 공격 분류 — 회피·오염·프라이버시·오용 허용](../../security/2026-10-13-adversarial-ml-attack-taxonomy/index.md) · [멤버십 추론 공격과 학습 데이터 암기](../../security/2026-10-13-membership-inference-memorization/index.md) · [차분 프라이버시 — 프라이버시 손실 매개변수 ε과 누적 손실](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md) · [기계 학습 제거 — 정확 제거와 근사 제거](../../security/2026-11-02-machine-unlearning-exact-and-approximate/index.md)
+> 개념 정리: [적대적 머신러닝 공격 분류 — 회피·오염·프라이버시·오용 허용](../../security/2026-10-13-adversarial-ml-attack-taxonomy/index.md) · [멤버십 추론 공격과 학습 데이터 암기](../../security/2026-10-13-membership-inference-memorization/index.md) · [차분 프라이버시(Differential Privacy) — 통계를 공개할 때 개인정보 노출 한도를 ε으로 정하는 방법](../../security/2026-10-03-differential-privacy-epsilon-composition/index.md) · [기계 학습 제거(Machine Unlearning) — 정확 제거와 근사 제거](../../security/2026-11-02-machine-unlearning-exact-and-approximate/index.md)
 
 끝
 

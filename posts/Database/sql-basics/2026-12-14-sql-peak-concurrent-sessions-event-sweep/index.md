@@ -1,5 +1,5 @@
 ---
-title: "동시에 열려 있던 세션의 최대치 — 시작 +1, 종료 -1 사건으로 풀어 누적 합"
+title: "가장 붐빌 때 동시에 열린 세션 수 구하기 — 시작 +1, 종료 -1의 누적 합"
 date: 2026-12-14
 categories: [Database]
 subcategory: sql-basics
@@ -15,7 +15,9 @@ topic_id: db-151
 
 ## 들어가며
 
-라이선스가 동시 접속 수로 묶인 도구를 쓰거나 회의실 예약 현황을 보다 보면 "가장 붐빌 때 몇 개가 동시에 열려 있었나"를 알아야 할 때가 온다.
+이번 글에서는 시작 시각과 종료 시각이 적힌 세션 기록에서, 동시에 열려 있던 세션이 가장 많을 때 몇 개였는지 구하는 방법을 다룬다.
+
+다음 상황을 가정해 보자. 동시 접속 수로 값을 매기는 도구의 라이선스를 갱신하려는데, 몇 개를 사야 하는지 정하려면 "가장 붐빌 때 몇 개가 동시에 열려 있었나"를 알아야 한다.
 표에는 세션마다 시작 시각과 종료 시각이 한 행씩 있을 뿐이다. 이때 흔히 1분 단위 시각표를 만들어 놓고 분마다 열려 있는 세션을 세는데,
 하루면 1,440번, 일주일이면 10,080번을 세어야 하고 초 단위로 바꾸면 60배가 된다. 동시 수가 바뀌는 순간은 세션이 시작하거나 끝날 때뿐이므로
 그 순간만 보면 된다.
@@ -150,4 +152,4 @@ SQLite는 정렬할 때 `NULL`을 가장 작은 값으로 다룬다. 종료 사�
 - [SQLite SELECT — Compound Select Statements](https://www.sqlite.org/lang_select.html#compound_select_statements) — `UNION ALL`
 - [SQLite SELECT — The ORDER BY clause](https://www.sqlite.org/lang_select.html#the_order_by_clause) — 정렬할 때 `NULL`을 가장 작은 값으로 다룬다
 - [SQLite — Progress Handler Callbacks](https://www.sqlite.org/c3ref/progress_handler.html) — 명령 수를 세는 데 쓴 콜백
-- 같은 저장소: [SUM() OVER의 프레임 — ROWS와 RANGE](../2026-10-06-sum-over-frame-rows-range/index.md), [겹치는 구간 합치기](../2026-11-29-sql-merge-overlapping-intervals/index.md), [UNION과 UNION ALL](../2026-09-28-union-vs-union-all/index.md)
+- 같은 저장소: [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md), [겹치는 구간 합치기](../2026-11-29-sql-merge-overlapping-intervals/index.md), [UNION과 UNION ALL](../2026-09-28-union-vs-union-all/index.md)

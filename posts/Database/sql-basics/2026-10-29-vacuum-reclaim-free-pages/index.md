@@ -1,5 +1,5 @@
 ---
-title: "VACUUM — 지웠는데 파일이 안 줄어들 때"
+title: "VACUUM — 행을 지워도 SQLite 파일 크기가 줄지 않는 이유"
 date: 2026-10-29
 categories: [Database]
 subcategory: sql-basics
@@ -15,8 +15,11 @@ topic_id: db-078
 
 ## 들어가며
 
-개인 프로젝트로 만든 수집기가 몇 달째 돌면서 SQLite 파일이 5GB 가까이 불었다.
-오래된 로그는 더 볼 일이 없으니 `DELETE FROM log WHERE created_at < '2026-01-01'`
+이번 글에서는 SQLite 에서 행을 지워도 파일이 줄지 않는 이유와, 빈 공간을 실제로
+돌려받는 `VACUUM` 명령을 다룬다.
+
+다음 상황을 가정해 보자. 개인 프로젝트로 만든 수집기가 몇 달째 돌면서 SQLite 파일이
+5GB 가까이 불었다. 오래된 로그는 더 볼 일이 없으니 `DELETE FROM log WHERE created_at < '2026-01-01'`
 한 줄로 90%를 지운다. 커밋까지 끝냈는데 탐색기에서 보니 파일 크기가 **1바이트도
 줄지 않았다.**
 
@@ -25,8 +28,6 @@ topic_id: db-078
 결국 "SQLite 가 지워지지 않는다"고 결론 내리고 파일을 새로 만들어
 필요한 행만 옮겨 담는다. 5GB 를 다시 쓰는 작업을 디스크가 꽉 찰 때마다
 반복하게 되는 셈이다.
-
-지워진 행이 어디로 갔는지 알면 그럴 필요가 없다. 명령 한 줄이면 된다.
 
 ## 개념
 
@@ -50,7 +51,7 @@ DELETE 가 한 페이지의 마지막 행까지 비우면 SQLite 는 그 페이�
 > **출처**: [SQLite Database File Format §1.5 The Freelist](https://www.sqlite.org/fileformat2.html#the_freelist), [§1.3 The Database Header](https://www.sqlite.org/fileformat2.html#the_database_header), [VACUUM §3 How VACUUM works](https://www.sqlite.org/lang_vacuum.html)
 
 freelist 는 **트렁크 페이지**가 빈 페이지 번호들을 모아 담는 구조다.
-파일 헤더의 오프셋 32에 첫 트렁크 페이지 번호가, 오프셋 36에 freelist 전체
+파일 헤더의 오프셋(offset, 파일 맨 앞에서부터 센 바이트 위치) 32에 첫 트렁크 페이지 번호가, 오프셋 36에 freelist 전체
 페이지 수가 들어간다. 뒤쪽 값이 바로 `PRAGMA freelist_count` 가 읽어 주는
 숫자다.
 

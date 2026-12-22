@@ -1,4 +1,4 @@
-# 예제 코드 — 중앙값 구하기 — 함수가 없을 때 ROW_NUMBER와 COUNT로 홀짝 행을 함께 처리하는 법
+# 예제 코드 — 중앙값 함수가 없는 SQLite에서 ROW_NUMBER와 COUNT로 중앙값을 구하는 방법
 
 파이썬 표준 라이브러리(`sqlite3`, `statistics`)만 쓴다. 설치할 것이 없다.
 

@@ -58,7 +58,7 @@ SIEM과 나란히 도구의 예로 이름을 들 뿐이다. 그래서 위 정의
 | ⑦ CSF 2.0 위치 | Detect (DE.CM ~ DE.AE) | Detect 후반 ~ Respond (DE.AE ~ RS.MI) |
 
 ③에서 SOAR가 따르는 절차를 업계에서는 플레이북(playbook)이라 부른다.
-⑦은 NIST SP 800-61r3이 사고 대응을 CSF 2.0의 Function에 맞춰 배열한 표에 두 도구가 놓이는 자리다.
+⑦은 NIST SP 800-61r3이 사고 대응을 CSF 2.0(NIST 사이버보안 프레임워크)의 Function(기능 분류)에 맞춰 배열한 표에 두 도구가 놓이는 자리다.
 
 ### 다. 둘의 관계 — 3가지
 

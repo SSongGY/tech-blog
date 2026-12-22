@@ -1,4 +1,4 @@
-# 예제 코드 — DISTINCT — 중복 제거가 정렬을 부르는 이유
+# 예제 코드 — DISTINCT — 중복을 없앤 결과가 정렬된 것처럼 보이는 이유
 
 표준 라이브러리만 쓴다. 메모리 DB에 8행짜리 `employee` 테이블을 만들고
 `EXPLAIN QUERY PLAN`으로 `DISTINCT`가 어떤 연산으로 바뀌는지 뽑는다.

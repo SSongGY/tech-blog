@@ -1,5 +1,5 @@
 ---
-title: "NTILE — 데이터를 n등분하는 법"
+title: "NTILE — 상위 25%를 뽑을 때 나누고 남는 행이 가는 묶음"
 date: 2026-10-16
 categories: [Database]
 subcategory: sql-basics
@@ -18,18 +18,20 @@ topic_id: db-063
 > **같은 기능을 다른 환경에서 다룬 글** (`window-function`)
 > - [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../oracle/2026-12-22-oracle19c-window-clause/index.md) — Oracle 19c
 > - [윈도우 함수 입문 — ROW_NUMBER로 그룹별 1등 뽑기](../2026-10-03-window-function-row-number-top-per-group/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [RANK와 DENSE_RANK — 동점을 어떻게 셀까](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [누적합과 이동평균 — SUM OVER의 프레임](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [RANK와 DENSE_RANK — 동점 다음 등수를 매기는 방식의 차이](../2026-10-06-rank-dense-rank-ties/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
+> - [누적합과 이동평균 — SUM OVER가 어느 행까지 더하는지 정하는 법](../2026-10-06-sum-over-frame-rows-range/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 > - [LAG와 LEAD — 앞뒤 행의 값을 같은 줄에 놓기](../2026-10-12-lag-lead-previous-next-row/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
-> - [FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유](../2026-10-16-first-value-last-value-window-frame/index.md) — SQLite 3.49.1, Python 3.13.5
 > - [PERCENT_RANK와 CUME_DIST — 내 점수가 상위 몇 퍼센트인가](../2026-11-06-percent-rank-cume-dist/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [윈도우 프레임 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
-> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
+> - [윈도우 함수 EXCLUDE 절 — 나를 뺀 평균과 동점을 뺀 합계를 구하는 방법](../2026-11-09-window-frame-exclude-clause/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [Tibero 7 분석 함수의 윈도우 절 — ROWS와 RANGE의 결과가 달라지는 경우](../../tibero/2026-09-23-tibero7-window-clause/index.md) — Tibero 7
 <!-- related:end -->
 
 ## 들어가며
 
-고객별 매출 표를 놓고 "상위 25%에게 쿠폰을 보내 달라"는 요청을 받는다. 정렬은
+이번 글에서는 정렬한 행을 원하는 개수의 묶음으로 나눠 번호를 붙이는 `NTILE`을 다룬다.
+
+다음 상황을 가정해 보자. 고객별 매출 표를 놓고 "상위 25%에게 쿠폰을 보내 달라"는 요청을 받는다. 정렬은
 이미 돼 있으니 어렵지 않아 보인다. 고객이 13명이니 4로 나눠 3.25, 반올림해서 넷.
 
 ```sql
@@ -37,9 +39,8 @@ SELECT customer FROM sales ORDER BY amount DESC LIMIT 4;
 ```
 
 다음 달에 고객이 17명이 되면 이 숫자를 다시 센다. 지역을 나눠 각 지역의 상위 25%를
-달라고 하면 지역 수만큼 질의를 쓰거나 지역별 행 수를 미리 세야 한다. 등급을 넷이
-아니라 다섯으로 바꾸자는 말이 나오면 처음부터 다시 센다. **행 수를 사람이 세는 한
-요구가 바뀔 때마다 숫자를 다시 계산해야 한다.**
+달라고 하면 지역 수만큼 질의를 쓰거나 지역별 행 수를 미리 세야 한다. **행 수를 사람이
+세는 한 요구가 바뀔 때마다 숫자를 다시 계산해야 한다.**
 
 `NTILE`은 그 나눗셈을 대신 한다. 다만 13을 4로 나누면 나머지가 남고, **그 남는 행이
 어디로 가는지**를 모르면 "상위 25%"라고 보낸 쿠폰이 실제로는 30.8%에게 간다.
@@ -60,7 +61,7 @@ SELECT customer FROM sales ORDER BY amount DESC LIMIT 4;
 | `NTILE(n)` | **묶음 번호** | 1 ~ n |
 
 `ROW_NUMBER`는 "몇 번째인가"를, `NTILE`은 "어느 덩어리인가"를 답한다. 상위 25%,
-사분위, 10분위, A·B·C 등급처럼 **개수가 아니라 비율로 자르는 요구**가 `NTILE`의
+사분위(행을 넷으로 나눈 묶음), 10분위, A·B·C 등급처럼 **개수가 아니라 비율로 자르는 요구**가 `NTILE`의
 자리다. 그래서 `n`에는 보통 4(사분위), 5(5분위), 10(10분위)이 들어간다.
 
 ## 구조
@@ -74,7 +75,7 @@ SELECT customer FROM sales ORDER BY amount DESC LIMIT 4;
 
 ## 동작 원리
 
-규칙은 나눗셈 한 번으로 끝난다. 파티션의 행 수를 `N`, 묶음 수를 `n`이라 하면
+규칙은 나눗셈 한 번으로 끝난다. 파티션(`PARTITION BY`로 나눈 행 묶음, 나누지 않으면 결과 전체)의 행 수를 `N`, 묶음 수를 `n`이라 하면
 
 - 몫 `q = N / n` (나머지 버림)
 - 나머지 `r = N - n × q`
@@ -218,7 +219,7 @@ customer`처럼. 그래야 같은 데이터에서 같은 결과가 나온다.
 옵티마이저가 스캔 방식을 바꾸면 결과가 달라질 수 있다. **분위수를 매기는데
 `ORDER BY`가 없으면 거의 항상 빠뜨린 것이다.**
 
-**3. 프레임을 적어도 무시된다.** `ROWS BETWEEN ...`을 붙여도 결과가 그대로다.
+**3. 프레임(계산에 넣을 앞뒤 행의 범위)을 적어도 무시된다.** `ROWS BETWEEN ...`을 붙여도 결과가 그대로다.
 직접 돌려 비교하면 두 결과가 완전히 같다.
 
 ```text

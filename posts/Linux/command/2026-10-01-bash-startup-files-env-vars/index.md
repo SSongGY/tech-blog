@@ -1,5 +1,5 @@
 ---
-title: "환경변수와 셸 초기화 순서"
+title: "bash가 시작할 때 읽는 초기화 파일의 순서와 환경변수를 두는 위치"
 date: 2026-10-01
 categories: [Linux]
 subcategory: command
@@ -16,7 +16,9 @@ topic_id: lx-028
 
 ## 들어가며
 
-서버에 새 도구를 깔고 `~/.bashrc`에 `export PATH=$PATH:/opt/tool/bin`을 넣는다. 터미널을 새로 열면 잘 되는데, SSH로 막 접속한 셸에서는
+이번 글에서는 bash가 시작하는 방식에 따라 어떤 초기화 파일을 읽는지, 환경변수를 어디에 두어야 하는지를 다룬다.
+
+다음 상황을 가정해 보자. 서버에 새 도구를 깔고 `~/.bashrc`에 `export PATH=$PATH:/opt/tool/bin`을 넣는다. 터미널을 새로 열면 잘 되는데, SSH로 막 접속한 셸에서는
 `command not found`가 나고, cron에 건 스크립트에서는 아예 변수가 비어 있다. 대부분은 이때 `.bash_profile`·`.profile`·`/etc/profile`에
 같은 줄을 하나씩 더 넣어 본다. 그러다 보면 셸을 하나 더 띄울 때마다 PATH에 같은 경로가 또 붙는다. 이 예제에서는 셸 세 겹에서 `/opt/demo/bin`이
 세 번 붙었다. 어느 파일이 언제 읽히는지 모르고 파일을 늘리면 문제가 옮겨 갈 뿐이다.

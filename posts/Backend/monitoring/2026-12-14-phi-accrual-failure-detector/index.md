@@ -1,5 +1,5 @@
 ---
-title: "φ 누적 장애 감지기 — 고정 타임아웃 대신 하트비트 간격 분포로 의심 정도를 재기"
+title: "φ 누적 장애 감지기 — 멀쩡한 서버를 죽었다고 판단하는 일을 줄이는 방법"
 date: 2026-12-14
 categories: [Backend]
 subcategory: monitoring
@@ -15,8 +15,10 @@ topic_id: gen-064
 
 ## 들어가며
 
-클러스터를 직접 운영해 보면 "노드가 죽었다"는 알림이 왔는데 확인해 보니 멀쩡한 일을 겪는다. 원인은 대개 하트비트(살아 있다는 신호)를
-기다리는 타임아웃이다. 오판이 잦으면 타임아웃을 늘리고, 늘리면 진짜 장애를 늦게 알아채서 다시 줄인다. 이 조정을 망 상태가
+이번 글에서는 서버가 죽었는지를 고정된 대기 시간 대신 평소 신호 간격을 보고 판단하는 φ 누적 장애 감지기를 다룬다.
+
+다음 상황을 가정해 보자. 새벽에 "노드가 죽었다"는 알림을 받고 접속해 보니 노드는 멀쩡하다. 원인은 하트비트(살아 있다는 신호)를
+기다리는 타임아웃이다. 보통은 오판이 잦으면 타임아웃을 늘리고, 늘리면 실제 장애를 늦게 알아채서 다시 줄인다. 이 조정을 망 상태가
 바뀔 때마다 사람이 반복한다. 이 글의 시뮬레이션에서 지터(도착 시각의 흔들림)가 30ms인 망에 150ms 타임아웃을 걸자 약 1만 9천 번의
 판정 중 2,368번을 오판했다. 조용한 망에서는 한 번도 틀리지 않던 값이다.
 
@@ -58,7 +60,7 @@ P_later(t) = 1 − F(t)        F: 평균 μ, 분산 σ²인 정규 분포의 누
     Φ= 8  P_later = 10^-8  z = 5.612  평균 100·표준편차 2 ->  111.2ms   평균 100·표준편차 30 ->  268.4ms
 ```
 
-구현은 두 갈래다. Akka는 정규 분포 CDF를 로지스틱 함수로 근사하고, 인자로 받은 **허용 정지 시간**(acceptable heartbeat pause)을
+구현은 두 갈래다. Akka(메시지 기반 분산 처리 라이브러리)는 정규 분포 CDF(누적 분포 함수)를 로지스틱 함수(S자 곡선 함수)로 근사하고, 인자로 받은 **허용 정지 시간**(acceptable heartbeat pause)을
 평균에 더하며, 표준편차에 하한을 둔다. Cassandra는 정규 분포 대신 지수 분포를 써서 `t / mean`에 1/ln10을 곱한 값을 임계값과 비교한다.
 
 ## 실습 예제
@@ -98,7 +100,7 @@ P_later(t) = 1 − F(t)        F: 평균 μ, 분산 σ²인 정규 분포의 누
 ## 실무에서 주의할 점
 
 **① 조용한 망일수록 허용 정지 시간이 필요하다.** 표준편차가 작으면 의심 시점이 평균 바로 위에 붙어서, 하트비트 하나만 빠져도 장애로 본다(B).
-GC 정지처럼 띄엄띄엄 생기는 지연도 같다. Akka 구현이 허용 정지와 표준편차 하한을 따로 받는 이유가 여기 있다.
+GC 정지(메모리를 회수하느라 프로그램이 멈추는 시간)처럼 띄엄띄엄 생기는 지연도 같다. Akka 구현이 허용 정지와 표준편차 하한을 따로 받는 이유가 여기 있다.
 
 **② Φ를 "확률"로만 읽지 않는다.** 10%·1%라는 해석은 도착 간격이 정규 분포라는 가정 위에서만 성립한다. 유실이 섞이면 B처럼 실제 오판률이 가정과 크게 다르다.
 Φ는 실제 망에서 오판 수와 감지 시간을 재 보고 정한다.
@@ -121,4 +123,4 @@ GC 정지처럼 띄엄띄엄 생기는 지연도 같다. Akka 구현이 허용 �
 - [Akka 2.11.1 — Phi Accrual Failure Detector](https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html#failure-detector-threshold) — 임계값 기본값 8, 허용 정지 시간 설정
 - [Akka PhiAccrualFailureDetector.scala](https://github.com/akka/akka/blob/main/akka-remote/src/main/scala/akka/remote/PhiAccrualFailureDetector.scala) — 로지스틱 근사(1.5976, 0.070566), 허용 정지를 평균에 더함, 표준편차 하한
 - [Apache Cassandra FailureDetector.java](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/gms/FailureDetector.java) — `PHI_FACTOR = 1/ln10`, `t / mean`, 표본 1,000개
-- 같은 저장소: [지수가중 이동평균(EWMA) — 응답 시간 감시에서 α가 정하는 반응 속도와 잡음](../2026-11-19-ewma-alpha-response-noise/index.md), [재시도에 지수 백오프와 지터가 둘 다 필요한 이유](../../2026-10-06-retry-backoff-jitter/index.md), [타임아웃을 계층마다 다르게 줘야 하는 이유](../../2026-10-15-timeout-budget-per-layer/index.md)
+- 같은 저장소: [지수가중 이동평균(EWMA) — α 값에 따라 응답 시간 경보가 얼마나 늦고 얼마나 잘못 울리는가](../2026-11-19-ewma-alpha-response-noise/index.md), [재시도 간격을 늘려도 요청이 한꺼번에 몰리는 이유 — 지수 백오프와 지터](../../2026-10-06-retry-backoff-jitter/index.md), [타임아웃을 계층마다 다르게 줘야 하는 이유](../../2026-10-15-timeout-budget-per-layer/index.md)
