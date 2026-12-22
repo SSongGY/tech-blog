@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — NIST AI RMF의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지"
+title: "기출문제 — NIST AI 위험관리 프레임워크(AI RMF)의 핵심구조 4가지와 신뢰 가능한 AI 특성 7가지"
 date: 2026-10-24
 categories: [PE]
 subcategory: exam

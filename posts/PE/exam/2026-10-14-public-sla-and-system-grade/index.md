@@ -1,5 +1,5 @@
 ---
-title: "기출문제 — 공공 SLA와 정보시스템 등급제"
+title: "기출문제 — 공공 SLA(서비스수준협약)와 정보시스템 등급제의 등급별 적용방식"
 date: 2026-10-14
 categories: [PE]
 subcategory: exam
