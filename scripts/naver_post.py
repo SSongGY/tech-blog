@@ -81,29 +81,55 @@ def needs_human(page) -> str | None:
     return None
 
 
+def wait_for_login(context, page) -> bool:
+    """로그인이 안 돼 있으면 로그인 화면을 띄우고 사람이 끝낼 때까지 기다린다.
+
+    어느 명령에서든 부른다. 로그인 쿠키가 세션 쿠키라 창을 닫으면 사라지기 때문에,
+    login 을 따로 돌리고 창을 닫았다가 다시 여는 방식으로는 이어지지 않는다.
+    같은 창에서 로그인하고 그대로 이어가야 한다.
+    """
+    if is_logged_in(context):
+        return True
+    page.goto("https://nid.naver.com/nidlogin.login")
+    print("열린 Edge 창에서 네이버에 로그인한다. 비밀번호는 이 스크립트가 보지 않는다.")
+    print("'로그인 상태 유지'를 체크하면 다음부터 이 단계를 건너뛴다.")
+    print(f"로그인이 확인되면 자동으로 이어간다. (최대 {LOGIN_WAIT_SECONDS}초)")
+
+    deadline = time.time() + LOGIN_WAIT_SECONDS
+    try:
+        while time.time() < deadline and not is_logged_in(context):
+            time.sleep(2)
+        logged_in = is_logged_in(context)
+    except Exception:
+        # 로그인 전에 창을 닫으면 쿠키를 읽는 순간 연결이 끊겨 있다
+        print("[NG] 로그인이 끝나기 전에 창이 닫혔다. 창을 닫지 말고 로그인한 뒤 기다린다.")
+        return False
+    if not logged_in:
+        print("[NG] 시간 안에 로그인이 확인되지 않았다.")
+    return logged_in
+
+
+def login_survives_restart(context) -> bool:
+    """로그인 쿠키에 만료일이 있는가. 없으면 창을 닫는 순간 로그인이 풀린다."""
+    for cookie in context.cookies("https://naver.com"):
+        if cookie["name"] == "NID_AUT":
+            return cookie.get("expires", -1) > 0
+    return False
+
+
 def cmd_login(args) -> int:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as pw:
         context = open_context(pw)
         page = context.pages[0] if context.pages else context.new_page()
-        page.goto("https://nid.naver.com/nidlogin.login")
-        print("열린 Edge 창에서 네이버에 로그인한다. 비밀번호는 이 스크립트가 보지 않는다.")
-        print(f"로그인이 확인되면 자동으로 이어간다. (최대 {LOGIN_WAIT_SECONDS}초)")
-
-        deadline = time.time() + LOGIN_WAIT_SECONDS
-        try:
-            while time.time() < deadline and not is_logged_in(context):
-                time.sleep(2)
-            logged_in = is_logged_in(context)
-        except Exception:
-            # 로그인 전에 창을 닫으면 쿠키를 읽는 순간 연결이 끊겨 있다
-            print("[NG] 로그인이 끝나기 전에 창이 닫혔다. 창을 닫지 말고 로그인한 뒤 기다린다.")
+        if not wait_for_login(context, page):
             return 1
-        if not logged_in:
-            print("[NG] 시간 안에 로그인이 확인되지 않았다.")
-            context.close()
-            return 1
+        if login_survives_restart(context):
+            print("로그인이 창을 닫아도 유지된다.")
+        else:
+            print("[주의] '로그인 상태 유지' 없이 로그인했다. 창을 닫으면 풀리므로,")
+            print("       probe·post 를 돌릴 때마다 그 창에서 다시 로그인하게 된다.")
 
         # 내 블로그 주소로 보내면 blog.naver.com/<아이디> 로 이동한다. 거기서 아이디를 읽는다.
         page.goto("https://blog.naver.com/MyBlog.naver")
@@ -176,6 +202,8 @@ def cmd_probe(args) -> int:
     with sync_playwright() as pw:
         context = open_context(pw)
         page = context.pages[0] if context.pages else context.new_page()
+        if not wait_for_login(context, page):
+            return 1
         page.goto(write_url(blog_id))
         page.wait_for_load_state("domcontentloaded")
         reason = needs_human(page)
@@ -200,9 +228,34 @@ def cmd_probe(args) -> int:
         print("본문 후보:")
         for selector in BODY_SELECTORS:
             print(f"  {frame.locator(selector).count():>3}개  {selector}")
-        buttons = frame.locator("button").all_inner_texts()
-        shown = [b.strip() for b in buttons if b.strip()]
-        print(f"\n버튼 글자 {len(shown)}개: {shown[:30]}")
+        # 화면을 못 보는 사람(또는 도구)이 이 출력만으로 셀렉터를 고칠 수 있게 구조를 찍는다.
+        # 글 내용은 없고(빈 에디터다) 태그·클래스·안내 문구뿐이다.
+        structure = frame.evaluate(
+            """() => {
+                const short = el => el.tagName.toLowerCase() + '.' +
+                    [...el.classList].slice(0, 4).join('.');
+                const text = el => (el.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 30);
+                return {
+                    editable: [...document.querySelectorAll('[contenteditable=true]')]
+                        .slice(0, 10).map(short),
+                    placeholders: [...document.querySelectorAll('.se-placeholder')]
+                        .slice(0, 10).map(el => short(el.parentElement) + ' → ' + text(el)),
+                    components: [...document.querySelectorAll('.se-component')]
+                        .slice(0, 10).map(short),
+                    buttons: [...document.querySelectorAll('button')]
+                        .filter(el => text(el)).slice(0, 40)
+                        .map(el => text(el) + ' ← ' + short(el)),
+                    popups: [...document.querySelectorAll('[class*=popup], [class*=layer]')]
+                        .filter(el => el.offsetParent !== null).slice(0, 10).map(short),
+                };
+            }"""
+        )
+        for label, key in (("편집 가능한 곳", "editable"), ("안내 문구", "placeholders"),
+                           ("컴포넌트", "components"), ("보이는 팝업·레이어", "popups"),
+                           ("버튼", "buttons")):
+            print(f"\n{label} {len(structure[key])}개")
+            for line in structure[key]:
+                print(f"  {line}")
         context.close()
     return 0
 
@@ -335,6 +388,9 @@ def cmd_post(args) -> int:
     done = 0
     with sync_playwright() as pw:
         context = open_context(pw)
+        first = context.pages[0] if context.pages else context.new_page()
+        if not wait_for_login(context, first):
+            return 1
         for turn in range(args.count):
             waiting, posted = blog.naver_waiting()
             if not waiting:
