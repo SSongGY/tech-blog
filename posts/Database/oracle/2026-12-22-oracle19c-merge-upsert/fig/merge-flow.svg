@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect width="880" height="450" fill="#fbfbf8"/>
+
+  <text x="24" y="32" font-size="16" font-weight="bold" fill="#1b1b1b">MERGE 가 행을 나누어 보내는 순서</text>
+  <text x="24" y="54" font-size="13" fill="#555">조인을 자료 쪽에서 몰고 간다. 그래서 타깃에만 있는 행은 어느 절에도 오지 않는다</text>
+
+  <!-- 입력 -->
+  <rect x="24" y="76" width="180" height="104" rx="6" fill="#ffffff" stroke="#c9c9c0"/>
+  <text x="40" y="98" font-size="13" font-weight="bold" fill="#1b1b1b">타깃 stock_item</text>
+  <text x="40" y="120" font-size="13" fill="#9d0208">1 볼트 10 — 자료에 없다</text>
+  <text x="40" y="142" font-size="13" fill="#444">2 너트 20</text>
+  <text x="40" y="164" font-size="13" fill="#444">3 와셔 30</text>
+
+  <rect x="24" y="196" width="180" height="104" rx="6" fill="#ffffff" stroke="#c9c9c0"/>
+  <text x="40" y="218" font-size="13" font-weight="bold" fill="#1b1b1b">자료 stock_feed</text>
+  <text x="40" y="240" font-size="13" fill="#444">2 너트 25</text>
+  <text x="40" y="262" font-size="13" fill="#b45309">3 와셔 0 — 줄어든다</text>
+  <text x="40" y="284" font-size="13" fill="#444">4 핀 40</text>
+
+  <!-- ON -->
+  <rect x="236" y="140" width="130" height="96" rx="6" fill="#f4f4f0" stroke="#888"/>
+  <text x="252" y="180" font-size="13" font-weight="bold" fill="#1b1b1b">ON</text>
+  <text x="252" y="202" font-size="13" fill="#444">item_id 가</text>
+  <text x="252" y="222" font-size="13" fill="#444">같은가</text>
+
+  <path d="M 204 128 L 236 170" stroke="#888" stroke-width="1.5" fill="none"/>
+  <path d="M 204 248 L 236 206" stroke="#888" stroke-width="1.5" fill="none"/>
+
+  <path d="M 366 168 L 408 136" stroke="#2d6a4f" stroke-width="1.5"/>
+  <path d="M 366 208 L 408 300" stroke="#2d6a4f" stroke-width="1.5"/>
+
+  <!-- MATCHED 경로 -->
+  <rect x="408" y="88" width="448" height="170" rx="6" fill="#ffffff" stroke="#2d6a4f"/>
+  <text x="424" y="112" font-size="14" font-weight="bold" fill="#2d6a4f">WHEN MATCHED — 2·3번</text>
+
+  <rect x="424" y="126" width="190" height="52" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="438" y="146" font-size="13" fill="#2d6a4f">UPDATE SET qty</text>
+  <text x="438" y="166" font-size="13" fill="#b45309">WHERE s.qty &gt; t.qty</text>
+
+  <path d="M 614 152 L 648 152" stroke="#2d6a4f" stroke-width="1.5"/>
+  <rect x="648" y="126" width="190" height="52" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="662" y="146" font-size="13" fill="#2d6a4f">DELETE WHERE</text>
+  <text x="662" y="166" font-size="13" fill="#2d6a4f">갱신된 뒤의 값을 본다</text>
+
+  <rect x="424" y="192" width="414" height="52" rx="4" fill="#f7eaea" stroke="#9d0208"/>
+  <text x="438" y="212" font-size="13" fill="#9d0208">3번은 UPDATE 의 WHERE 에서 빠진다 (0 &gt; 30 이 거짓)</text>
+  <text x="438" y="232" font-size="13" fill="#9d0208">빠진 행은 DELETE 판정으로 넘어가지 않는다 — 그대로 남는다</text>
+
+  <!-- NOT MATCHED -->
+  <rect x="408" y="276" width="448" height="76" rx="6" fill="#ffffff" stroke="#2d6a4f"/>
+  <text x="424" y="300" font-size="14" font-weight="bold" fill="#2d6a4f">WHEN NOT MATCHED — 4번</text>
+  <text x="424" y="326" font-size="13" fill="#444">INSERT. 받는 것은 자료 쪽 행이다</text>
+  <text x="424" y="344" font-size="13" fill="#444"></text>
+
+  <!-- 타깃 전용 -->
+  <rect x="408" y="370" width="448" height="62" rx="6" fill="#f7eaea" stroke="#9d0208"/>
+  <text x="424" y="394" font-size="14" font-weight="bold" fill="#9d0208">1번 — 어느 절도 받지 않는다</text>
+  <text x="424" y="418" font-size="13" fill="#9d0208">타깃에만 있는 행은 MERGE 로 손댈 수 없다</text>
+
+  <path d="M 204 118 L 300 118 L 300 400 L 404 400" stroke="#9d0208" stroke-width="1.5"
+        fill="none" stroke-dasharray="5 4"/>
+</svg>
