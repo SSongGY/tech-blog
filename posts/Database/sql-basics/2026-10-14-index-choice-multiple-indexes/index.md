@@ -16,14 +16,11 @@ topic_id: db-049
 
 ## 들어가며
 
-사원 테이블에서 사번으로 한 명을 찾는 화면을 만든다고 하자. 조건은 보통 둘이 된다.
-재직 중인 사람 중에서 이 사번인 사람. `WHERE status = '재직' AND emp_no = 'E01234'` 이다.
+이번 글에서는 쓸 수 있는 인덱스가 여럿일 때 DB가 무엇을 보고 하나를 고르는지 다룬다.
 
-인덱스는 이미 있다. 누군가 `status` 로 목록을 뽑느라 하나 만들어 뒀고, 사번 조회가
-느리다는 말이 나와서 `emp_no` 로도 하나 만들었다. 조건이 둘, 인덱스가 둘이니
-둘 다 쓰이겠거니 하고 넘어가기 쉽다.
-
-그런데 조회가 느리다. 2,000행짜리 표에서 사번 하나를 찾는데 1,980행을 읽고 있다.
+다음 상황을 가정해 보자. 재직 중인 사원을 사번으로 찾는 화면이 있고, 조건은
+`WHERE status = '재직' AND emp_no = 'E01234'` 이다. `status` 인덱스와 `emp_no` 인덱스가 하나씩
+있으니 둘 다 쓰이겠거니 하고 넘어가기 쉽다. 그런데 조회가 느리다. 2,000행짜리 표에서 사번 하나를 찾는데 1,980행을 읽고 있다.
 인덱스를 더 만들어 보고, 순서를 바꿔 써 보고, 쿼리를 다시 짜 본다. 원인은 그중
 어디에도 없다. DB가 **둘 중 하나만 고르는데, 고를 근거를 아직 못 받았기 때문**이다.
 
@@ -45,12 +42,12 @@ FROM 절의 각 테이블은 **인덱스를 최대 하나만** 쓴다. 둘 이�
 
 ![통계 유무에 따라 인덱스 선택의 근거가 달라지는 과정](fig/index-choice-cost.svg)
 
-> **출처**: [SQLite Query Optimizer Overview §8 Choosing Between Multiple Indexes](https://www.sqlite.org/optoverview.html#choosing_between_multiple_indexes) · [§6 Skip-scan 의 기본 가정](https://www.sqlite.org/optoverview.html#skipscan) · [SQLite File Format §2.6.1 The sqlite_stat1 table](https://www.sqlite.org/fileformat2.html#the_sqlite_stat1_table)
+> **출처**: [SQLite Query Optimizer Overview §8 Choosing Between Multiple Indexes](https://www.sqlite.org/optoverview.html#choosing_between_multiple_indexes) · [§6 Skip-scan 의 기본 가정](https://www.sqlite.org/optoverview.html#skipscan) · [SQLite File Format §2.6.4 The sqlite_stat1 table](https://www.sqlite.org/fileformat2.html#the_sqlite_stat1_table)
 
 ## 동작 원리
 
 `ANALYZE` 를 돌리면 SQLite가 `sqlite_stat1` 이라는 내부 표를 채운다. 파일 포맷 명세의
-sqlite_stat1 항목(§2.6.1)에 따르면 이 표의 `stat` 칸은 정수 목록이고, **첫 정수는
+sqlite_stat1 항목(§2.6.4)에 따르면 이 표의 `stat` 칸은 정수 목록이고, **첫 정수는
 인덱스에 든 행 수**, **두 번째 정수는 인덱스 첫 컬럼의 값이 같은 행의 평균 개수**다.
 K개 컬럼짜리 인덱스면 정수가 K+1개 들어가고, 유일한 인덱스면 마지막 정수가 1이다.
 
@@ -64,7 +61,7 @@ idx_emp_status   2000 1000
 읽는 법은 간단하다. `emp_no` 로 찾으면 평균 1행이 나오고, `status` 로 찾으면 평균
 1,000행이 나온다. 어느 쪽이 적게 읽는지가 숫자 하나로 드러난다.
 
-그러면 `ANALYZE` 를 안 돌렸을 때는 무엇을 보는가. 같은 문서의 스킵 스캔 절(§6)이
+그러면 `ANALYZE` 를 안 돌렸을 때는 무엇을 보는가. 최적화 문서의 스킵 스캔(skip-scan, 인덱스 첫 컬럼에 조건이 없어도 그 인덱스를 쓰는 방식) 절(§6)이
 그 가정을 밝혀 둔다. 통계가 없으면 SQLite는 데이터의 생김새를 추측해야 하고,
 **기본 추측은 인덱스 첫 컬럼의 값 하나당 평균 10행이 있다는 것**이다.
 
@@ -137,7 +134,7 @@ QUERY = "SELECT name FROM employee WHERE status = '재직' AND emp_no = ?"
 **평균은 쏠림을 담지 못한다.** `stat1` 의 두 번째 정수는 값 하나당 **평균** 행 수다.
 부서가 넷인데 한 부서에 95%가 몰려 있어도 통계에는 "평균 500행"으로만 남는다.
 그래서 쏠린 값을 조건으로 줄 때와 드문 값을 줄 때가 같은 계획을 받는다.
-값마다 분포를 보려면 히스토그램이 필요한데, 같은 문서의 범위 질의 절(§8.2)은 그것이
+값마다 분포를 보려면 히스토그램(값이나 구간마다 행이 얼마나 있는지 적은 통계)이 필요한데, 같은 문서의 범위 질의 절(§8.2)은 그것이
 `SQLITE_ENABLE_STAT4` 같은 빌드 옵션에 달려 있다고 적는다. 쓰는 판에 그 기능이
 들어 있는지 먼저 확인해야 한다.
 
@@ -162,6 +159,6 @@ QUERY = "SELECT name FROM employee WHERE status = '재직' AND emp_no = ?"
 
 - [SQLite Query Optimizer Overview — §8 Choosing Between Multiple Indexes](https://www.sqlite.org/optoverview.html#choosing_between_multiple_indexes)
 - [SQLite Query Optimizer Overview — §6 Skip-scan](https://www.sqlite.org/optoverview.html#skipscan)
-- [SQLite File Format — §2.6.1 The sqlite_stat1 table](https://www.sqlite.org/fileformat2.html#the_sqlite_stat1_table)
+- [SQLite File Format — §2.6.4 The sqlite_stat1 table](https://www.sqlite.org/fileformat2.html#the_sqlite_stat1_table)
 - [SQLite — ANALYZE](https://www.sqlite.org/lang_analyze.html)
 - [SQLite — EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)

@@ -1,5 +1,5 @@
 ---
-title: "커버링 인덱스 — 테이블을 안 보고 끝내기"
+title: "커버링 인덱스 — 표를 찾아가지 않고 인덱스만 읽어 빨라지는 이유"
 date: 2026-10-14
 categories: [Database]
 subcategory: sql-basics
@@ -16,7 +16,9 @@ topic_id: db-059
 
 ## 들어가며
 
-회원 가입 추이를 보여 주는 관리 화면을 만든다. 특정 이메일 구간의 회원 수와 가입일
+이번 글에서는 필요한 컬럼이 인덱스에 다 들어 있어 표를 읽지 않아도 되는 커버링 인덱스를 다룬다.
+
+다음 상황을 가정해 보자. 회원 가입 추이를 보여 주는 관리 화면을 만든다. 특정 이메일 구간의 회원 수와 가입일
 최솟값·최댓값을 뽑는 질의인데, 회원이 10만 명쯤 되니 화면이 뜨는 데 체감될 만큼
 걸린다.
 
@@ -48,9 +50,9 @@ SQLite 문서는 이렇게 정의한다. **인덱스가 질의에 필요한 데�
 > **출처**: [SQLite Database File Format §2.5 Representation Of SQL Indices](https://www.sqlite.org/fileformat2.html#representation_of_sql_indices) · [SQLite Query Optimizer Overview §9 Covering Indexes](https://www.sqlite.org/optoverview.html#covering_indexes)
 
 파일 포맷 명세는 인덱스 b-tree의 키를 이렇게 적는다. **색인하는 컬럼들의 값 뒤에
-그 행의 키가 따라붙는다.** 보통 표에서 그 키는 rowid다.
+그 행의 키가 따라붙는다.** 보통 표에서 그 키는 rowid(SQLite가 행마다 붙이는 번호)다.
 
-그래서 인덱스로 행을 찾는 일은 원래 **이진 탐색 두 번**이다. 인덱스에서 한 번 찾아
+그래서 인덱스로 행을 찾는 일은 원래 **이진 탐색**(정렬된 값에서 찾을 범위를 절반씩 좁혀 가는 방법) **두 번**이다. 인덱스에서 한 번 찾아
 rowid를 꺼내고, 그 rowid로 표에서 한 번 더 찾는다. 질의가 고르는 컬럼이 인덱스
 안에 다 있으면 두 번째 탐색이 통째로 사라진다.
 

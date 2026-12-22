@@ -1,5 +1,5 @@
 ---
-title: "FIRST_VALUE와 LAST_VALUE — 구간의 처음과 끝"
+title: "FIRST_VALUE와 LAST_VALUE — LAST_VALUE가 그룹의 마지막 값을 주지 않는 이유"
 date: 2026-10-16
 categories: [Database]
 subcategory: sql-basics
@@ -28,7 +28,9 @@ topic_id: db-062
 
 ## 들어가며
 
-부서별로 급여가 가장 낮은 사람과 가장 높은 사람을 한 줄에 같이 보여 달라는 요청을
+이번 글에서는 구간의 첫 값과 마지막 값을 가져오는 `FIRST_VALUE`와 `LAST_VALUE`를 다룬다.
+
+다음 상황을 가정해 보자. 부서별로 급여가 가장 낮은 사람과 가장 높은 사람을 한 줄에 같이 보여 달라는 요청을
 받는다. 사원 목록은 이미 뽑아 뒀으니 집계 함수로 따로 뽑아 조인하는 대신, 윈도우
 함수로 한 번에 붙이기로 한다. 이름이 그대로라 고민할 것도 없어 보인다 —
 처음은 `FIRST_VALUE`, 끝은 `LAST_VALUE`.
@@ -41,8 +43,8 @@ LAST_VALUE(salary)  OVER (PARTITION BY dept_name ORDER BY salary)  -- 최고?
 돌려 보면 `FIRST_VALUE` 쪽은 맞는데 `LAST_VALUE` 쪽이 이상하다. 부서 최고 급여가
 나와야 할 자리에 **각 행의 자기 급여**가 그대로 들어 있다. 여기서 많은 사람이
 `LAST_VALUE`를 포기하고 `MAX(salary) OVER (PARTITION BY dept_name)`로 바꾼다.
-그러면 이 경우는 넘어가지만, 같은 함정이 `NTH_VALUE`에서, 이동 평균에서, 누적
-구간 질의에서 계속 돌아온다. 원인 하나를 알면 전부 같은 자리다.
+그러면 이 경우는 넘어가지만, 같은 문제를 `NTH_VALUE`(구간의 n번째 값을 가져오는 함수)나
+이동 평균, 누적 구간 질의에서 다시 만난다. 원인은 전부 같다.
 
 ## 개념
 
@@ -59,7 +61,7 @@ SQLite 문서는 이렇게 적는다.
 
 > The default frame-spec is: RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
 
-파티션 처음부터 **현재 행까지**다. 파티션 끝까지가 아니다. `FIRST_VALUE`가 맞았던
+파티션(`PARTITION BY`로 나눈 묶음) 처음부터 **현재 행까지**다. 파티션 끝까지가 아니다. `FIRST_VALUE`가 맞았던
 이유도 여기에 있다 — 구간의 시작은 어느 행에서 보든 파티션의 첫 행이라 기본값으로도
 의도와 맞는다. 구간의 끝은 행마다 움직이고, 그 끝이 곧 현재 행이다.
 
@@ -164,7 +166,7 @@ FIRST_VALUE(salary) OVER (PARTITION BY dept_name ORDER BY salary DESC) AS highes
 여기서 `window_first`가 `4200 → 4700`로 뛰는 자리가 `ROWS`를 썼다는 증거다.
 `RANGE`였다면 동등 행인 `이두리`와 `박세진`이 같은 프레임을 가졌을 것이다.
 
-**⑤ 실행계획**은 프레임을 바꿔도 모양이 같다. 정렬한 결과를 코루틴으로 한 번
+**⑤ 실행계획**은 프레임을 바꿔도 모양이 같다. 정렬한 결과를 코루틴(co-routine, 안쪽 질의가 행을 하나씩 만들어 바깥 질의에 넘기는 방식)으로 한 번
 훑는 구조다.
 
 ```text
