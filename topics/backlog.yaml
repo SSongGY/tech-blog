@@ -10593,7 +10593,7 @@ topics:
     angle: "운영 요청 사본을 새 버전에 보내 응답을 비교하는 구조와, 쓰기 요청이 두 번 수행되는 문제를 막는 방법. 카나리·다크 론칭과 비교"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-373
     title: "기능 토글(Feature Toggle)의 4가지 유형과 수명 관리"
     category: PE
@@ -10602,6 +10602,39 @@ topics:
     tags: [정보관리기술사, software-engineering, 개념정리]
     difficulty: 중급
     angle: "릴리스·실험·운영·권한 토글을 수명과 판정 빈도로 구분하고, 남은 토글을 제거하는 기준"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-374
+    title: "카오스 엔지니어링의 원칙과 실험 절차"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "Principles of Chaos Engineering의 정상 상태 가설·실험 절차·폭발 반경 제한, 장애 주입 시험·재해 복구 훈련과 비교"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-375
+    title: "소비자 주도 계약 테스트의 구조와 절차"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "소비자가 기대를 계약으로 남기고 제공자가 검증하는 흐름, 통합 테스트·스키마 검증과 비교, 계약이 놓치는 것"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-376
+    title: "성능 테스트의 유형 — 부하·스트레스·스파이크·내구성·용량"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "ISO/IEC/IEEE 29119와 ISTQB 성능 테스트 실라버스의 유형 정의를 대조하고, 부하 모양과 판정 지표로 구분"
     code: none
     origin: exam
     status: todo

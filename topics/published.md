@@ -875,3 +875,4 @@
 | 2026-12-22 | or-002 | Database | Oracle 19c 계층 질의 — 조건을 WHERE에 두느냐 CONNECT BY에 두느냐 |
 | 2026-12-22 | or-003 | Database | Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가 |
 | 2026-12-22 | or-004 | Database | Oracle 19c MERGE 문 — UPDATE의 WHERE에 걸러진 행은 DELETE 판정도 받지 않는다 |
+| 2026-12-22 | pe-372 | PE | 섀도 테스트(트래픽 미러링) |
