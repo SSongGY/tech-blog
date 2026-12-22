@@ -1,0 +1,424 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# 원격 Oracle 에 SSH 로 붙어 돌렸다 (§6). 접속 정보는 저장소에 두지 않는다.
+#
+# 명령      : sqlplus <계정>/<비밀번호>@<접속문자열> @sequence_examples.sql
+#             (SET ECHO ON 으로 문장과 결과를 함께 남겼다. sqlplus -S 는 문장을
+#              찍지 않으므로 쓰지 않았다.)
+# 수행 시각 : 2026-12-22 01:28 (인스턴스 로컬 시각. 배너에 그대로 찍혀 있다)
+# 환경      : Oracle Database 19c Enterprise Edition 19.3.0.0.0 / Linux x86_64
+#             컨테이너로 띄운 인스턴스, PDB 하나에 예제 전용 빈 스키마
+# 종료 코드 : 0  (스크립트 마지막의 남은 객체 수가 0 이면 정리까지 끝난 것이다)
+#
+# 출력에서 호스트명·경로·IP 를 지웠다. 에러는 제약을 보여주려고 일부러 일으킨
+# 것이며 code/README.md 에 목록이 있다.
+#
+# IDENTITY 컬럼이 만드는 시퀀스 이름의 숫자(ISEQ$$_NNNNN)는 객체 ID 라서
+# 환경마다 다르다. 이름을 그대로 가져다 쓰지 않는다.
+
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 22 01:28:07 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Connected.
+SQL> 
+SQL> -- ================================================================
+SQL> -- 1. 기본형. 생략한 속성의 실측 기본값을 바로 확인한다.
+SQL> -- ================================================================
+SQL> CREATE SEQUENCE order_seq;
+
+Sequence created.
+
+SQL> 
+SQL> COL sequence_name FORMAT A14
+SQL> COL max_value FORMAT 9999999999999999999999999999
+SQL> SELECT sequence_name, min_value, max_value, increment_by,
+  2  	    cycle_flag, order_flag, cache_size, last_number
+  3    FROM user_sequences WHERE sequence_name = 'ORDER_SEQ';
+
+SEQUENCE_NAME	MIN_VALUE		      MAX_VALUE INCREMENT_BY C O CACHE_SIZE LAST_NUMBER
+-------------- ---------- ----------------------------- ------------ - - ---------- -----------
+ORDER_SEQ		1  9999999999999999999999999999 	   1 N N	 20	      1
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 2. CURRVAL 은 같은 세션에서 NEXTVAL 을 먼저 불러야 한다.
+SQL> --    첫 문장은 에러, 이어지는 두 문장은 각각 1 을 반환한다.
+SQL> -- ================================================================
+SQL> SELECT order_seq.CURRVAL FROM dual;
+SELECT order_seq.CURRVAL FROM dual
+       *
+ERROR at line 1:
+ORA-08002: sequence ORDER_SEQ.CURRVAL is not yet defined in this session
+
+
+SQL> SELECT order_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> SELECT order_seq.CURRVAL FROM dual;
+
+   CURRVAL
+----------
+	 1
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 3. 내림차순. START WITH 를 생략하면 MAXVALUE 에서 시작한다.
+SQL> -- ================================================================
+SQL> CREATE SEQUENCE countdown_seq INCREMENT BY -1 MAXVALUE 1000 MINVALUE 1 NOCYCLE;
+
+Sequence created.
+
+SQL> SELECT countdown_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+      1000
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 4. 생성 단계에서 막히는 조합들. 전부 일부러 일으킨 에러다.
+SQL> -- ================================================================
+SQL> 
+SQL> -- 오름차순 CYCLE 인데 MAXVALUE 가 없다
+SQL> CREATE SEQUENCE bad_cycle_seq START WITH 1 MINVALUE 1 INCREMENT BY 1 CYCLE;
+CREATE SEQUENCE bad_cycle_seq START WITH 1 MINVALUE 1 INCREMENT BY 1 CYCLE
+*
+ERROR at line 1:
+ORA-04015: ascending sequences that CYCLE must specify MAXVALUE
+
+
+SQL> 
+SQL> -- 캐시 크기가 한 사이클보다 크다 (사이클 12 개에 캐시 20 개)
+SQL> CREATE SEQUENCE bad_cache_seq START WITH 1 MINVALUE 1 MAXVALUE 12
+  2  	 INCREMENT BY 1 CYCLE CACHE 20;
+CREATE SEQUENCE bad_cache_seq START WITH 1 MINVALUE 1 MAXVALUE 12
+*
+ERROR at line 1:
+ORA-04013: number to CACHE must be less than one cycle
+
+
+SQL> 
+SQL> -- INCREMENT 가 MAXVALUE - MINVALUE 보다 크다
+SQL> CREATE SEQUENCE big_step_seq MINVALUE 1 MAXVALUE 10 INCREMENT BY 100;
+CREATE SEQUENCE big_step_seq MINVALUE 1 MAXVALUE 10 INCREMENT BY 100
+*
+ERROR at line 1:
+ORA-04005: INCREMENT must be less than MAXVALUE minus MINVALUE
+
+
+SQL> 
+SQL> -- START WITH 가 MINVALUE 보다 작다
+SQL> CREATE SEQUENCE below_min_seq MINVALUE 10 MAXVALUE 100 START WITH 5;
+CREATE SEQUENCE below_min_seq MINVALUE 10 MAXVALUE 100 START WITH 5
+*
+ERROR at line 1:
+ORA-04006: START WITH cannot be less than MINVALUE
+
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 5. 캐시가 소진되는 지점. CACHE 2 로 두고 세 번 뽑는다.
+SQL> --    last_number 는 "다음에 디스크에서 가져올 값"이지 마지막으로 준 값이 아니다.
+SQL> -- ================================================================
+SQL> CREATE SEQUENCE tiny_seq START WITH 1 INCREMENT BY 1 CACHE 2;
+
+Sequence created.
+
+SQL> 
+SQL> SELECT sequence_name, last_number, cache_size FROM user_sequences
+  2   WHERE sequence_name = 'TINY_SEQ';
+
+SEQUENCE_NAME  LAST_NUMBER CACHE_SIZE
+-------------- ----------- ----------
+TINY_SEQ		 1	    2
+
+SQL> 
+SQL> SELECT tiny_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> SELECT sequence_name, last_number FROM user_sequences WHERE sequence_name = 'TINY_SEQ';
+
+SEQUENCE_NAME  LAST_NUMBER
+-------------- -----------
+TINY_SEQ		 3
+
+SQL> 
+SQL> SELECT tiny_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 2
+
+SQL> SELECT tiny_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 3
+
+SQL> SELECT sequence_name, last_number FROM user_sequences WHERE sequence_name = 'TINY_SEQ';
+
+SEQUENCE_NAME  LAST_NUMBER
+-------------- -----------
+TINY_SEQ		 5
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 6. CYCLE. 한 바퀴를 돌면 MINVALUE 로 돌아간다.
+SQL> --    캐시는 사이클보다 작아야 하므로 NOCACHE 로 둔다.
+SQL> -- ================================================================
+SQL> CREATE SEQUENCE ring_seq START WITH 1 MINVALUE 1 MAXVALUE 3
+  2  	 INCREMENT BY 1 CYCLE NOCACHE;
+
+Sequence created.
+
+SQL> SELECT ring_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> SELECT ring_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 2
+
+SQL> SELECT ring_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 3
+
+SQL> SELECT ring_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 7. NOCYCLE 은 끝에 닿으면 에러로 멈춘다. 값을 돌려주지 않는다.
+SQL> -- ================================================================
+SQL> CREATE SEQUENCE wall_seq START WITH 1 MINVALUE 1 MAXVALUE 2
+  2  	 INCREMENT BY 1 NOCYCLE NOCACHE;
+
+Sequence created.
+
+SQL> SELECT wall_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> SELECT wall_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 2
+
+SQL> SELECT wall_seq.NEXTVAL FROM dual;
+SELECT wall_seq.NEXTVAL FROM dual
+*
+ERROR at line 1:
+ORA-08004: sequence WALL_SEQ.NEXTVAL exceeds MAXVALUE and cannot be instantiated
+
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 8. IDENTITY 컬럼 (12c 이상). 뒤에 시퀀스가 자동으로 생긴다.
+SQL> --    GENERATED ALWAYS 는 값을 직접 넣는 것을 막는다.
+SQL> -- ================================================================
+SQL> CREATE TABLE emp_identity (
+  2  	 id   NUMBER GENERATED ALWAYS AS IDENTITY,
+  3  	 name VARCHAR2(20)
+  4  );
+
+Table created.
+
+SQL> 
+SQL> COL table_name FORMAT A14
+SQL> COL column_name FORMAT A8
+SQL> COL generation_type FORMAT A10
+SQL> COL sequence_name FORMAT A22
+SQL> SELECT table_name, column_name, generation_type, sequence_name
+  2    FROM user_tab_identity_cols WHERE table_name = 'EMP_IDENTITY';
+
+TABLE_NAME     COLUMN_N GENERATION SEQUENCE_NAME
+-------------- -------- ---------- ----------------------
+EMP_IDENTITY   ID	ALWAYS	   ISEQ$$_73069
+
+SQL> 
+SQL> INSERT INTO emp_identity (name) VALUES ('kim');
+
+1 row created.
+
+SQL> INSERT INTO emp_identity (name) VALUES ('lee');
+
+1 row created.
+
+SQL> SELECT id, name FROM emp_identity ORDER BY id;
+
+	ID NAME
+---------- --------------------
+	 1 kim
+	 2 lee
+
+SQL> 
+SQL> -- GENERATED ALWAYS 라서 막힌다
+SQL> INSERT INTO emp_identity (id, name) VALUES (99, 'park');
+INSERT INTO emp_identity (id, name) VALUES (99, 'park')
+                          *
+ERROR at line 1:
+ORA-32795: cannot insert into a generated always identity column
+
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 9. ALTER SEQUENCE. START WITH 는 못 바꾸고 나머지는 바뀐다.
+SQL> -- ================================================================
+SQL> CREATE SEQUENCE alt_seq START WITH 1 INCREMENT BY 1 CACHE 20;
+
+Sequence created.
+
+SQL> SELECT alt_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> 
+SQL> -- START WITH 는 ALTER 로 못 바꾼다
+SQL> ALTER SEQUENCE alt_seq START WITH 100;
+ALTER SEQUENCE alt_seq START WITH 100
+                       *
+ERROR at line 1:
+ORA-02283: cannot alter starting sequence number
+
+
+SQL> 
+SQL> -- 증가폭과 캐시는 바뀐다
+SQL> ALTER SEQUENCE alt_seq INCREMENT BY 10 CACHE 5;
+
+Sequence altered.
+
+SQL> SELECT alt_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	11
+
+SQL> SELECT sequence_name, increment_by, cache_size, last_number
+  2    FROM user_sequences WHERE sequence_name = 'ALT_SEQ';
+
+SEQUENCE_NAME	       INCREMENT_BY CACHE_SIZE LAST_NUMBER
+---------------------- ------------ ---------- -----------
+ALT_SEQ 			 10	     5		61
+
+SQL> 
+SQL> -- 19c 에는 RESTART 가 있다 (18c 에서 들어왔다)
+SQL> ALTER SEQUENCE alt_seq RESTART START WITH 1;
+
+Sequence altered.
+
+SQL> SELECT alt_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 11. RESTART 는 어디로 돌아가는가. START WITH 를 생략했을 때를 본다.
+SQL> --     START WITH 1000 으로 만들었으니 1000 으로 갈지 MINVALUE 로 갈지가 갈린다.
+SQL> -- ================================================================
+SQL> CREATE SEQUENCE back_seq START WITH 1000 INCREMENT BY 1 NOCACHE;
+
+Sequence created.
+
+SQL> SELECT back_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+      1000
+
+SQL> 
+SQL> ALTER SEQUENCE back_seq RESTART;
+
+Sequence altered.
+
+SQL> SELECT back_seq.NEXTVAL FROM dual;
+
+   NEXTVAL
+----------
+	 1
+
+SQL> 
+SQL> -- CREATE 에서도 RESTART 를 쓸 수 있는지
+SQL> CREATE SEQUENCE bad_restart_seq RESTART START WITH 5;
+CREATE SEQUENCE bad_restart_seq RESTART START WITH 5
+                                *
+ERROR at line 1:
+ORA-64602: CREATE SEQUENCE cannot have a RESTART clause
+
+
+SQL> 
+SQL> -- ================================================================
+SQL> -- 10. 정리. 남은 개수가 0 이어야 한다.
+SQL> -- ================================================================
+SQL> DROP SEQUENCE back_seq;
+
+Sequence dropped.
+
+SQL> DROP SEQUENCE order_seq;
+
+Sequence dropped.
+
+SQL> DROP SEQUENCE countdown_seq;
+
+Sequence dropped.
+
+SQL> DROP SEQUENCE tiny_seq;
+
+Sequence dropped.
+
+SQL> DROP SEQUENCE ring_seq;
+
+Sequence dropped.
+
+SQL> DROP SEQUENCE wall_seq;
+
+Sequence dropped.
+
+SQL> DROP SEQUENCE alt_seq;
+
+Sequence dropped.
+
+SQL> DROP TABLE emp_identity PURGE;
+
+Table dropped.
+
+SQL> 
+SQL> SELECT COUNT(*) AS seq_left FROM user_sequences;
+
+  SEQ_LEFT
+----------
+	 0
+
+SQL> SELECT COUNT(*) AS tab_left FROM user_tables;
+
+  TAB_LEFT
+----------
+	 0
+
+SQL> 
+SQL> EXIT
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0

@@ -1237,7 +1237,7 @@ topics:
     difficulty: 입문
     angle: "CACHE 설정과 RAC 환경에서 순번이 어긋나는 조건"
     code: sql
-    status: todo
+    status: done
   - id: or-002
     title: "Oracle 19c 계층 질의 — CONNECT BY와 순환 참조"
     category: Database

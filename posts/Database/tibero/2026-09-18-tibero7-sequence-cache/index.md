@@ -16,6 +16,11 @@ verified: true
 topic_id: tb-001
 ---
 
+<!-- related:start -->
+> **같은 기능을 다른 환경에서 다룬 글** (`sequence`)
+> - [Oracle 19c 시퀀스 — 캐시가 번호를 건너뛰는 지점](../../oracle/2026-12-22-oracle19c-sequence-cache/index.md) — Oracle 19c
+<!-- related:end -->
+
 > **실행 검증 완료.** 이 글의 모든 출력은 **Tibero 7.2** 인스턴스에서 실제로 돌려
 > 받은 것이다. 버전은 `SELECT * FROM v$version`으로 확인했고 `PRODUCT_MAJOR 7`,
 > `PRODUCT_MINOR 2`다. 인용한 매뉴얼은 **7.2.6판**으로, 인스턴스 버전과는 다른
