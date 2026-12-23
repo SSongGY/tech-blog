@@ -10660,3 +10660,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-379
+    title: "VEX — 취약점이 제품에 실제로 영향을 주는지 알리는 문서의 상태 4가지와 근거 5가지"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "SBOM 대조 결과의 경보를 VEX가 어떻게 거르는지, 상태 4가지와 영향 없음 근거 5가지, CSAF·OpenVEX·CycloneDX 형식 차이"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-380
+    title: "오픈소스 소프트웨어 위험 10가지 — OWASP 목록의 유형과 대응 통제"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "OWASP 오픈소스 위험 10가지를 코드 결함·공급 경로 침해·관리 부재·법적 위험으로 묶고, 위험마다 SBOM·SCA·해시 고정·도입 심사 중 무엇이 대응하는지"
+    code: none
+    origin: exam
+    status: todo
