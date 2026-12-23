@@ -134,7 +134,8 @@ SBOM 서명과 변조 탐지를 검토하라고 적는다.
 
 > 개념 정리: [AI-BOM — 모델과 학습 데이터까지 적는 부품 명세서, SPDX 3.0과 CycloneDX 비교](../../software-engineering/2026-09-30-ai-bom-spdx-cyclonedx/index.md)
 >
-> 기출 답안: [기출문제 — AI 생성 코드와 오픈웨이트 모델의 오픈소스 라이선스 컴플라이언스](../../exam/2026-09-29-ai-code-open-weight-license-compliance/index.md)
+> 기출 답안: [기출문제 — AI 생성 코드와 오픈웨이트 모델의 오픈소스 라이선스 컴플라이언스](../../exam/2026-09-29-ai-code-open-weight-license-compliance/index.md) ·
+> [기출문제 — SBOM과 오픈소스 소프트웨어 취약점, SBOM 기반 오픈소스 관리 방안](../../exam/2026-12-24-sbom-open-source-vulnerability-management/index.md)
 
 ## 정리
 
