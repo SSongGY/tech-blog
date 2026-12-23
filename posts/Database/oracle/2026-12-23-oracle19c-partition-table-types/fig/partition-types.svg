@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#fbfbf8"/>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">파티션 종류별로 행이 들어갈 자리를 정하는 방식</text>
+  <text x="30" y="56" font-size="13" fill="#555">Oracle 19c · 초록은 정해진 값의 칸, 주황은 나머지 값을 처리하는 방법</text>
+
+  <!-- RANGE -->
+  <rect x="30" y="76" width="190" height="52" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.5"/>
+  <text x="125" y="98" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">RANGE (sold_on)</text>
+  <text x="125" y="118" font-size="13" text-anchor="middle" fill="#444">값이 경계보다 작은 첫 칸</text>
+  <rect x="30" y="140" width="190" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="42" y="162" font-size="13" fill="#333">P2026Q1  &lt; 04-01</text>
+  <rect x="30" y="180" width="190" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="42" y="202" font-size="13" fill="#333">P2026Q2  &lt; 07-01</text>
+  <rect x="30" y="220" width="190" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="42" y="242" font-size="13" fill="#333">P2026Q3  &lt; 10-01</text>
+  <rect x="30" y="260" width="190" height="34" rx="4" fill="#fdf3e4" stroke="#b45309"/>
+  <text x="42" y="282" font-size="13" fill="#b45309">MAXVALUE 칸 또는 INTERVAL</text>
+
+  <!-- LIST -->
+  <rect x="240" y="76" width="190" height="52" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.5"/>
+  <text x="335" y="98" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">LIST (region)</text>
+  <text x="335" y="118" font-size="13" text-anchor="middle" fill="#444">값이 목록에 있는 칸</text>
+  <rect x="240" y="140" width="190" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="252" y="162" font-size="13" fill="#333">SEOUL, GYEONGGI</text>
+  <rect x="240" y="180" width="190" height="34" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="252" y="202" font-size="13" fill="#333">BUSAN, ULSAN</text>
+  <rect x="240" y="260" width="190" height="34" rx="4" fill="#fdf3e4" stroke="#b45309"/>
+  <text x="252" y="282" font-size="13" fill="#b45309">DEFAULT 칸 또는 AUTOMATIC</text>
+
+  <!-- HASH -->
+  <rect x="450" y="76" width="190" height="52" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.5"/>
+  <text x="545" y="98" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">HASH (member_id)</text>
+  <text x="545" y="118" font-size="13" text-anchor="middle" fill="#444">해시 값이 정하는 칸</text>
+  <rect x="450" y="140" width="190" height="74" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="545" y="172" font-size="13" text-anchor="middle" fill="#333">1번 ~ 4번 칸</text>
+  <text x="545" y="194" font-size="13" text-anchor="middle" fill="#333">어떤 값이든 한 칸에 들어간다</text>
+  <text x="545" y="282" font-size="13" text-anchor="middle" fill="#555">나머지 칸이 필요 없다</text>
+
+  <!-- COMPOSITE -->
+  <rect x="660" y="76" width="190" height="52" rx="6" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.5"/>
+  <text x="755" y="98" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b1b1b">복합 RANGE → LIST</text>
+  <text x="755" y="118" font-size="13" text-anchor="middle" fill="#444">날짜로 한 번, 채널로 한 번</text>
+  <rect x="660" y="140" width="190" height="74" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="755" y="164" font-size="13" text-anchor="middle" fill="#333">P2026H1</text>
+  <text x="755" y="192" font-size="13" text-anchor="middle" fill="#333">WEB | STORE | DEFAULT</text>
+  <rect x="660" y="220" width="190" height="74" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="755" y="244" font-size="13" text-anchor="middle" fill="#333">P2026H2</text>
+  <text x="755" y="272" font-size="13" text-anchor="middle" fill="#333">WEB | STORE | DEFAULT</text>
+
+  <rect x="30" y="320" width="820" height="72" rx="6" fill="#fbeaea" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="46" y="348" font-size="14" font-weight="bold" fill="#9d0208">주황 칸이 없을 때 맞는 칸이 없는 값은 INSERT 가 실패한다</text>
+  <text x="46" y="374" font-size="13" fill="#333">RANGE 의 10-01 과 NULL, LIST 의 JEJU 와 NULL → ORA-14400</text>
+</svg>

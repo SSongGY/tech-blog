@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1073편** · 갱신 2026-12-23
+총 **1074편** · 갱신 2026-12-23
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -154,10 +154,11 @@
 | 2026-09-21 | [ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리](posts/Database/sql-basics/2026-09-21-order-by-null-placement/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [SELECT 기본 — 필요한 컬럼만 골라야 하는 이유와 별칭을 쓸 수 있는 자리](posts/Database/sql-basics/2026-09-18-select-columns-and-aliases/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## DB기능 (product) — 25편
+## DB기능 (product) — 26편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-23 | [Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/oracle/2026-12-23-oracle19c-partition-table-types/index.md) | 심화 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-22 | [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](posts/Database/oracle/2026-12-22-oracle19c-window-clause/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-22 | [Oracle 19c 시퀀스 — 캐시가 번호를 건너뛰는 지점](posts/Database/oracle/2026-12-22-oracle19c-sequence-cache/index.md) | 입문 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-22 | [Oracle 19c MERGE 문 — UPDATE의 WHERE에 걸러진 행은 DELETE 판정도 받지 않는다](posts/Database/oracle/2026-12-22-oracle19c-merge-upsert/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
@@ -1218,6 +1219,7 @@
 
 **`table-partitioning`**
 
+- [Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/oracle/2026-12-23-oracle19c-partition-table-types/index.md) — Oracle 19c
 - [파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용](posts/Database/sql-basics/2026-10-13-partition-pruning-global-index-cost/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/tibero/2026-09-23-tibero7-partition-table-types/index.md) — Tibero 7
 

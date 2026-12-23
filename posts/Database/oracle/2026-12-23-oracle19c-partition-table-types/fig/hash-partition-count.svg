@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="350" viewBox="0 0 880 350" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect x="0" y="0" width="880" height="350" fill="#fbfbf8"/>
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#1b1b1b">같은 1,000행을 HASH 파티션 개수만 바꿔 나눈 결과</text>
+  <text x="30" y="56" font-size="13" fill="#555">위아래로 겹친 칸이 같은 행 묶음이다. 괄호는 파티션 번호</text>
+
+  <!-- 3 -->
+  <text x="30" y="103" font-size="14" font-weight="bold" fill="#9d0208">3개</text>
+  <rect x="90" y="80" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="180" y="103" font-size="13" text-anchor="middle" fill="#333">234 (1)</text>
+  <rect x="280" y="80" width="370" height="36" rx="4" fill="#fbeaea" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="465" y="103" font-size="13" font-weight="bold" text-anchor="middle" fill="#9d0208">505 (2)</text>
+  <rect x="660" y="80" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="750" y="103" font-size="13" text-anchor="middle" fill="#333">261 (3)</text>
+
+  <!-- 4 -->
+  <text x="30" y="163" font-size="14" font-weight="bold" fill="#2d6a4f">4개</text>
+  <rect x="90" y="140" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="180" y="163" font-size="13" text-anchor="middle" fill="#333">234 (1)</text>
+  <rect x="280" y="140" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="370" y="163" font-size="13" text-anchor="middle" fill="#333">244 (2)</text>
+  <rect x="470" y="140" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="560" y="163" font-size="13" text-anchor="middle" fill="#333">261 (4)</text>
+  <rect x="660" y="140" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="750" y="163" font-size="13" text-anchor="middle" fill="#333">261 (3)</text>
+
+  <!-- 5 -->
+  <text x="30" y="223" font-size="14" font-weight="bold" fill="#9d0208">5개</text>
+  <rect x="90" y="200" width="85" height="36" rx="4" fill="#fdf3e4" stroke="#b45309"/>
+  <text x="132" y="223" font-size="13" text-anchor="middle" fill="#b45309">122 (1)</text>
+  <rect x="185" y="200" width="85" height="36" rx="4" fill="#fdf3e4" stroke="#b45309"/>
+  <text x="227" y="223" font-size="13" text-anchor="middle" fill="#b45309">112 (5)</text>
+  <rect x="280" y="200" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="370" y="223" font-size="13" text-anchor="middle" fill="#333">244 (2)</text>
+  <rect x="470" y="200" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="560" y="223" font-size="13" text-anchor="middle" fill="#333">261 (4)</text>
+  <rect x="660" y="200" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="750" y="223" font-size="13" text-anchor="middle" fill="#333">261 (3)</text>
+
+  <!-- 8 -->
+  <text x="30" y="283" font-size="14" font-weight="bold" fill="#2d6a4f">8개</text>
+  <rect x="90" y="260" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="180" y="283" font-size="13" text-anchor="middle" fill="#333">122 (1) | 112 (5)</text>
+  <rect x="280" y="260" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="370" y="283" font-size="13" text-anchor="middle" fill="#333">123 (2) | 121 (6)</text>
+  <rect x="470" y="260" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="560" y="283" font-size="13" text-anchor="middle" fill="#333">117 (4) | 144 (8)</text>
+  <rect x="660" y="260" width="180" height="36" rx="4" fill="#eef5f0" stroke="#2d6a4f"/>
+  <text x="750" y="283" font-size="13" text-anchor="middle" fill="#333">126 (3) | 135 (7)</text>
+
+  <text x="30" y="328" font-size="13" fill="#333">3개일 때의 2번 칸은 4개일 때의 2번과 4번을 합친 크기다. 5개일 때는 1번 칸만 둘로 갈라졌다.</text>
+</svg>

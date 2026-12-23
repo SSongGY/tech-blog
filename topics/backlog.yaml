@@ -1296,7 +1296,7 @@ topics:
     difficulty: 심화
     angle: "RANGE·LIST·HASH·COMPOSITE를 선택 기준으로 갈라 정리"
     code: sql
-    status: todo
+    status: done
   - id: or-006
     title: "Oracle 19c 인덱스 종류 — B-Tree 말고 무엇이 있는가"
     category: Database

@@ -1,0 +1,819 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\oracle\2026-12-23-oracle19c-partition-table-types
+# 명령      : sqlplus <사용자>/<비밀번호>@<접속문자열> @partition_types.sql
+# 수행 시각 : 2026-12-23 19:10 (대한민국 표준시)
+# 소요      : 43.8초
+# 실행 환경 : 원격 Oracle 인스턴스 (접속 지점은 기록하지 않는다)
+#             Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+# 선언 환경 : Oracle 19c
+# 올린 파일 : partition_types.sql
+# 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄
+
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Dec 23 10:10:42 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+SQL> Connected.
+>> SQL> SQL> -- Oracle 19c 파티션 테이블
+>> SELECT banner FROM v$version WHERE banner LIKE 'Oracle%';
+
+BANNER
+------------------------------------------------------------------------
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+
+1 row selected.
+
+[1] RANGE
+>> CREATE TABLE sale_range (
+>>   sale_id NUMBER NOT NULL,
+>>   sold_on DATE,
+>>   amount  NUMBER NOT NULL
+>> )
+>> PARTITION BY RANGE (sold_on) (
+>>   PARTITION p2026q1 VALUES LESS THAN (DATE '2026-04-01'),
+>>   PARTITION p2026q2 VALUES LESS THAN (DATE '2026-07-01'),
+>>   PARTITION p2026q3 VALUES LESS THAN (DATE '2026-10-01')
+>> );
+
+Table created.
+
+>> INSERT INTO sale_range VALUES (1, DATE '2026-02-10', 100);
+
+1 row created.
+
+>> INSERT INTO sale_range VALUES (2, DATE '2026-03-31', 200);
+
+1 row created.
+
+>> INSERT INTO sale_range VALUES (3, DATE '2026-04-01', 300);
+
+1 row created.
+
+>> INSERT INTO sale_range VALUES (4, DATE '2026-08-15', 400);
+
+1 row created.
+
+>> INSERT INTO sale_range VALUES (5, DATE '2026-10-01', 500);
+INSERT INTO sale_range VALUES (5, DATE '2026-10-01', 500)
+            *
+ERROR at line 1:
+ORA-14400: inserted partition key does not map to any partition
+
+
+>> INSERT INTO sale_range VALUES (6, NULL, 600);
+INSERT INTO sale_range VALUES (6, NULL, 600)
+            *
+ERROR at line 1:
+ORA-14400: inserted partition key does not map to any partition
+
+
+>> ALTER TABLE sale_range ADD PARTITION pmax VALUES LESS THAN (MAXVALUE);
+
+Table altered.
+
+>> INSERT INTO sale_range VALUES (5, DATE '2026-10-01', 500);
+
+1 row created.
+
+>> INSERT INTO sale_range VALUES (6, NULL, 600);
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT sale_id, TO_CHAR(sold_on, 'YYYY-MM-DD') AS sold_on
+>>   FROM sale_range PARTITION (pmax) ORDER BY sale_id;
+
+   SALE_ID SOLD_ON
+---------- ------------------------------
+         5 2026-10-01
+         6 (null)
+
+2 rows selected.
+
+>> ALTER TABLE sale_range ADD PARTITION p2026q4 VALUES LESS THAN (DATE '2027-01-01');
+ALTER TABLE sale_range ADD PARTITION p2026q4 VALUES LESS THAN (DATE '2027-01-01')
+                                     *
+ERROR at line 1:
+ORA-14074: partition bound must collate higher than that of the last partition
+
+
+>> ALTER TABLE sale_range SPLIT PARTITION pmax AT (DATE '2027-01-01')
+>>   INTO (PARTITION p2026q4, PARTITION pmax);
+
+Table altered.
+
+>> SELECT 'P2026Q4' AS part, sale_id FROM sale_range PARTITION (p2026q4)
+>> UNION ALL
+>> SELECT 'PMAX', sale_id FROM sale_range PARTITION (pmax);
+
+PART          SALE_ID
+---------- ----------
+P2026Q4             5
+PMAX                6
+
+2 rows selected.
+
+>> UPDATE sale_range SET sold_on = DATE '2026-05-10' WHERE sale_id = 1;
+UPDATE sale_range SET sold_on = DATE '2026-05-10' WHERE sale_id = 1
+       *
+ERROR at line 1:
+ORA-14402: updating partition key column would cause a partition change
+
+
+>> ALTER TABLE sale_range ENABLE ROW MOVEMENT;
+
+Table altered.
+
+>> UPDATE sale_range SET sold_on = DATE '2026-05-10' WHERE sale_id = 1;
+
+1 row updated.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT sale_id FROM sale_range PARTITION (p2026q2) ORDER BY sale_id;
+
+   SALE_ID
+----------
+         1
+         3
+
+2 rows selected.
+
+[2] 프루닝
+>> EXPLAIN PLAN FOR
+>> SELECT sale_id FROM sale_range
+>>  WHERE sold_on >= DATE '2026-04-01' AND sold_on < DATE '2026-07-01';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 3990587037
+
+-------------------------------------------------------------
+| Id  | Operation              | Name       | Pstart| Pstop |
+-------------------------------------------------------------
+|   0 | SELECT STATEMENT       |            |       |       |
+|   1 |  PARTITION RANGE SINGLE|            |     2 |     2 |
+|   2 |   TABLE ACCESS FULL    | SALE_RANGE |     2 |     2 |
+-------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT sale_id FROM sale_range WHERE TO_CHAR(sold_on, 'YYYYMM') = '202605';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2302950478
+
+----------------------------------------------------------
+| Id  | Operation           | Name       | Pstart| Pstop |
+----------------------------------------------------------
+|   0 | SELECT STATEMENT    |            |       |       |
+|   1 |  PARTITION RANGE ALL|            |     1 |     5 |
+|*  2 |   TABLE ACCESS FULL | SALE_RANGE |     1 |     5 |
+----------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(TO_CHAR(INTERNAL_FUNCTION("SOLD_ON"),'YYYYMM')='202605')
+
+14 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT sale_id FROM sale_range WHERE TRUNC(sold_on) = DATE '2026-05-10';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2302950478
+
+----------------------------------------------------------
+| Id  | Operation           | Name       | Pstart| Pstop |
+----------------------------------------------------------
+|   0 | SELECT STATEMENT    |            |       |       |
+|   1 |  PARTITION RANGE ALL|            |     1 |     5 |
+|*  2 |   TABLE ACCESS FULL | SALE_RANGE |     1 |     5 |
+----------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(TRUNC(INTERNAL_FUNCTION("SOLD_ON"))=TO_DATE(' 2026-05-10
+              00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+
+15 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT sale_id FROM sale_range WHERE TRUNC(sold_on, 'MM') = DATE '2026-05-01';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2302950478
+
+----------------------------------------------------------
+| Id  | Operation           | Name       | Pstart| Pstop |
+----------------------------------------------------------
+|   0 | SELECT STATEMENT    |            |       |       |
+|   1 |  PARTITION RANGE ALL|            |     1 |     5 |
+|*  2 |   TABLE ACCESS FULL | SALE_RANGE |     1 |     5 |
+----------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(TRUNC(INTERNAL_FUNCTION("SOLD_ON"),'fmmm')=TO_DATE('
+              2026-05-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+
+15 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT sale_id FROM sale_range WHERE sold_on = TIMESTAMP '2026-05-10 00:00:00';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2302950478
+
+----------------------------------------------------------
+| Id  | Operation           | Name       | Pstart| Pstop |
+----------------------------------------------------------
+|   0 | SELECT STATEMENT    |            |       |       |
+|   1 |  PARTITION RANGE ALL|            |     1 |     5 |
+|*  2 |   TABLE ACCESS FULL | SALE_RANGE |     1 |     5 |
+----------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(INTERNAL_FUNCTION("SOLD_ON")=TIMESTAMP' 2026-05-10
+              00:00:00.000000000')
+
+15 rows selected.
+
+[3] INTERVAL
+>> CREATE TABLE sale_interval (
+>>   sale_id NUMBER NOT NULL,
+>>   sold_on DATE
+>> )
+>> PARTITION BY RANGE (sold_on)
+>> INTERVAL (NUMTOYMINTERVAL(1, 'MONTH')) (
+>>   PARTITION p202609 VALUES LESS THAN (DATE '2026-10-01')
+>> );
+
+Table created.
+
+>> INSERT INTO sale_interval VALUES (1, DATE '2026-10-05');
+
+1 row created.
+
+>> INSERT INTO sale_interval VALUES (2, DATE '2027-01-20');
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT partition_position AS pos, partition_name, interval, high_value
+>>   FROM user_tab_partitions
+>>  WHERE table_name = 'SALE_INTERVAL' ORDER BY partition_position;
+
+ POS PARTITION_NAME   INTERVAL  HIGH_VALUE
+---- ---------------- --------- --------------------------------------------
+   1 P202609          NO        TO_DATE(' 2026-10-01 00:00:00', 'SYYYY-MM-DD
+   2 SYS_P261         YES       TO_DATE(' 2026-11-01 00:00:00', 'SYYYY-MM-DD
+   3 SYS_P262         YES       TO_DATE(' 2027-02-01 00:00:00', 'SYYYY-MM-DD
+
+3 rows selected.
+
+>> INSERT INTO sale_interval VALUES (3, NULL);
+INSERT INTO sale_interval VALUES (3, NULL)
+            *
+ERROR at line 1:
+ORA-14300: partitioning key maps to a partition outside maximum permitted number of partitions
+
+
+>> SELECT sale_id FROM sale_interval PARTITION FOR (DATE '2027-01-01');
+
+   SALE_ID
+----------
+         2
+
+1 row selected.
+
+[4] LIST
+>> CREATE TABLE store_list (
+>>   store_id NUMBER NOT NULL,
+>>   region   VARCHAR2(10)
+>> )
+>> PARTITION BY LIST (region) (
+>>   PARTITION p_capital VALUES ('SEOUL', 'GYEONGGI'),
+>>   PARTITION p_south   VALUES ('BUSAN', 'ULSAN')
+>> );
+
+Table created.
+
+>> INSERT INTO store_list VALUES (1, 'SEOUL');
+
+1 row created.
+
+>> INSERT INTO store_list VALUES (2, 'BUSAN');
+
+1 row created.
+
+>> INSERT INTO store_list VALUES (3, 'JEJU');
+INSERT INTO store_list VALUES (3, 'JEJU')
+            *
+ERROR at line 1:
+ORA-14400: inserted partition key does not map to any partition
+
+
+>> INSERT INTO store_list VALUES (4, NULL);
+INSERT INTO store_list VALUES (4, NULL)
+            *
+ERROR at line 1:
+ORA-14400: inserted partition key does not map to any partition
+
+
+>> ALTER TABLE store_list ADD PARTITION p_etc VALUES (DEFAULT);
+
+Table altered.
+
+>> INSERT INTO store_list VALUES (3, 'JEJU');
+
+1 row created.
+
+>> INSERT INTO store_list VALUES (4, NULL);
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT store_id, region FROM store_list PARTITION (p_etc) ORDER BY store_id;
+
+  STORE_ID REGION
+---------- ----------
+         3 JEJU
+         4 (null)
+
+2 rows selected.
+
+>> CREATE TABLE store_list2 (
+>>   store_id NUMBER NOT NULL,
+>>   region   VARCHAR2(10),
+>>   channel  VARCHAR2(10)
+>> )
+>> PARTITION BY LIST (region, channel) (
+>>   PARTITION p_seoul_web VALUES (('SEOUL', 'WEB')),
+>>   PARTITION p_etc       VALUES (DEFAULT)
+>> );
+
+Table created.
+
+>> INSERT INTO store_list2 VALUES (1, 'SEOUL', 'WEB');
+
+1 row created.
+
+>> INSERT INTO store_list2 VALUES (2, 'SEOUL', 'PHONE');
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT store_id, region, channel FROM store_list2 PARTITION (p_seoul_web);
+
+  STORE_ID REGION     CHANNEL
+---------- ---------- ------------------------------
+         1 SEOUL      WEB
+
+1 row selected.
+
+>> CREATE TABLE store_auto (
+>>   store_id NUMBER NOT NULL,
+>>   region   VARCHAR2(10)
+>> )
+>> PARTITION BY LIST (region) AUTOMATIC (
+>>   PARTITION p_seoul VALUES ('SEOUL')
+>> );
+
+Table created.
+
+>> INSERT INTO store_auto VALUES (1, 'SEOUL');
+
+1 row created.
+
+>> INSERT INTO store_auto VALUES (2, 'JEJU');
+
+1 row created.
+
+>> INSERT INTO store_auto VALUES (3, 'Jeju');
+
+1 row created.
+
+>> INSERT INTO store_auto VALUES (4, NULL);
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT partition_position AS pos, partition_name, high_value
+>>   FROM user_tab_partitions
+>>  WHERE table_name = 'STORE_AUTO' ORDER BY partition_position;
+
+ POS PARTITION_NAME   HIGH_VALUE
+---- ---------------- --------------------------------------------
+   1 P_SEOUL          'SEOUL'
+   2 SYS_P263         'JEJU'
+   3 SYS_P264         'Jeju'
+   4 SYS_P265         ''
+
+4 rows selected.
+
+[5] HASH
+>> CREATE TABLE member_hash3 (member_id NUMBER NOT NULL)
+>>   PARTITION BY HASH (member_id) PARTITIONS 3;
+
+Table created.
+
+>> CREATE TABLE member_hash4 (member_id NUMBER NOT NULL)
+>>   PARTITION BY HASH (member_id) PARTITIONS 4;
+
+Table created.
+
+>> CREATE TABLE member_hash5 (member_id NUMBER NOT NULL)
+>>   PARTITION BY HASH (member_id) PARTITIONS 5;
+
+Table created.
+
+>> CREATE TABLE member_hash8 (member_id NUMBER NOT NULL)
+>>   PARTITION BY HASH (member_id) PARTITIONS 8;
+
+Table created.
+
+>> INSERT INTO member_hash3 SELECT LEVEL FROM dual CONNECT BY LEVEL <= 1000;
+
+1000 rows created.
+
+>> INSERT INTO member_hash4 SELECT LEVEL FROM dual CONNECT BY LEVEL <= 1000;
+
+1000 rows created.
+
+>> INSERT INTO member_hash5 SELECT LEVEL FROM dual CONNECT BY LEVEL <= 1000;
+
+1000 rows created.
+
+>> INSERT INTO member_hash8 SELECT LEVEL FROM dual CONNECT BY LEVEL <= 1000;
+
+1000 rows created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'MEMBER_HASH3')
+
+PL/SQL procedure successfully completed.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'MEMBER_HASH4')
+
+PL/SQL procedure successfully completed.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'MEMBER_HASH5')
+
+PL/SQL procedure successfully completed.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'MEMBER_HASH8')
+
+PL/SQL procedure successfully completed.
+
+>> SELECT partition_position AS pos,
+>>        MAX(CASE table_name WHEN 'MEMBER_HASH3' THEN num_rows END) AS hash3,
+>>        MAX(CASE table_name WHEN 'MEMBER_HASH4' THEN num_rows END) AS hash4,
+>>        MAX(CASE table_name WHEN 'MEMBER_HASH5' THEN num_rows END) AS hash5,
+>>        MAX(CASE table_name WHEN 'MEMBER_HASH8' THEN num_rows END) AS hash8
+>>   FROM user_tab_partitions
+>>  WHERE table_name LIKE 'MEMBER_HASH%'
+>>  GROUP BY partition_position ORDER BY partition_position;
+
+ POS      HASH3      HASH4      HASH5      HASH8
+---- ---------- ---------- ---------- ----------
+   1        234        234        122        122
+   2        505        244        244        123
+   3        261        261        261        126
+   4 (null)            261        261        117
+   5 (null)     (null)            112        112
+   6 (null)     (null)     (null)            121
+   7 (null)     (null)     (null)            135
+   8 (null)     (null)     (null)            144
+
+8 rows selected.
+
+>> EXPLAIN PLAN FOR SELECT member_id FROM member_hash4 WHERE member_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 3937029738
+
+--------------------------------------------------------------
+| Id  | Operation             | Name         | Pstart| Pstop |
+--------------------------------------------------------------
+|   0 | SELECT STATEMENT      |              |       |       |
+|   1 |  PARTITION HASH SINGLE|              |     3 |     3 |
+|   2 |   TABLE ACCESS FULL   | MEMBER_HASH4 |     3 |     3 |
+--------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR SELECT member_id FROM member_hash4 WHERE member_id BETWEEN 77 AND 78;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1781809809
+
+-----------------------------------------------------------
+| Id  | Operation          | Name         | Pstart| Pstop |
+-----------------------------------------------------------
+|   0 | SELECT STATEMENT   |              |       |       |
+|   1 |  PARTITION HASH ALL|              |     1 |     4 |
+|   2 |   TABLE ACCESS FULL| MEMBER_HASH4 |     1 |     4 |
+-----------------------------------------------------------
+
+9 rows selected.
+
+[6] 복합
+>> CREATE TABLE order_comp (
+>>   order_id   NUMBER NOT NULL,
+>>   ordered_on DATE NOT NULL,
+>>   channel    VARCHAR2(10)
+>> )
+>> PARTITION BY RANGE (ordered_on)
+>> SUBPARTITION BY LIST (channel)
+>> SUBPARTITION TEMPLATE (
+>>   SUBPARTITION s_web   VALUES ('WEB'),
+>>   SUBPARTITION s_store VALUES ('STORE'),
+>>   SUBPARTITION s_etc   VALUES (DEFAULT)
+>> ) (
+>>   PARTITION p2026h1 VALUES LESS THAN (DATE '2026-07-01'),
+>>   PARTITION p2026h2 VALUES LESS THAN (DATE '2027-01-01')
+>> );
+
+Table created.
+
+>> INSERT INTO order_comp VALUES (1, DATE '2026-03-02', 'WEB');
+
+1 row created.
+
+>> INSERT INTO order_comp VALUES (2, DATE '2026-08-11', 'PHONE');
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT partition_name, subpartition_name
+>>   FROM user_tab_subpartitions WHERE table_name = 'ORDER_COMP'
+>>  ORDER BY partition_name, subpartition_position;
+
+PARTITION_NAME   SUBPARTITION_NAME
+---------------- --------------------
+P2026H1          P2026H1_S_WEB
+P2026H1          P2026H1_S_STORE
+P2026H1          P2026H1_S_ETC
+P2026H2          P2026H2_S_WEB
+P2026H2          P2026H2_S_STORE
+P2026H2          P2026H2_S_ETC
+
+6 rows selected.
+
+>> SELECT order_id, channel FROM order_comp SUBPARTITION (p2026h2_s_etc);
+
+  ORDER_ID CHANNEL
+---------- ------------------------------
+         2 PHONE
+
+1 row selected.
+
+>> EXPLAIN PLAN FOR SELECT order_id FROM order_comp WHERE channel = 'WEB';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PARTITION'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1187740355
+
+-------------------------------------------------------------
+| Id  | Operation              | Name       | Pstart| Pstop |
+-------------------------------------------------------------
+|   0 | SELECT STATEMENT       |            |       |       |
+|   1 |  PARTITION RANGE ALL   |            |     1 |     2 |
+|   2 |   PARTITION LIST SINGLE|            |   KEY |   KEY |
+|   3 |    TABLE ACCESS FULL   | ORDER_COMP |   KEY |   KEY |
+-------------------------------------------------------------
+
+10 rows selected.
+
+[7] DROP PARTITION 과 글로벌 인덱스
+>> CREATE TABLE sale_drop (
+>>   sale_id NUMBER NOT NULL,
+>>   sold_on DATE NOT NULL,
+>>   CONSTRAINT pk_sale_drop PRIMARY KEY (sale_id)
+>> )
+>> PARTITION BY RANGE (sold_on) (
+>>   PARTITION p1 VALUES LESS THAN (DATE '2026-02-01'),
+>>   PARTITION p2 VALUES LESS THAN (DATE '2026-03-01'),
+>>   PARTITION p3 VALUES LESS THAN (DATE '2026-04-01')
+>> );
+
+Table created.
+
+>> CREATE INDEX ix_sale_drop_sold_on ON sale_drop (sold_on) LOCAL;
+
+Index created.
+
+>> INSERT INTO sale_drop
+>>   SELECT LEVEL, DATE '2026-01-01' + MOD(LEVEL, 90) FROM dual CONNECT BY LEVEL <= 9000;
+
+9000 rows created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> ALTER TABLE sale_drop DROP PARTITION p1;
+
+Table altered.
+
+>> SELECT index_name, status, orphaned_entries AS orphaned
+>>   FROM user_indexes WHERE index_name = 'PK_SALE_DROP';
+
+INDEX_NAME       STATUS     ORPHANED
+---------------- ---------- --------
+PK_SALE_DROP     UNUSABLE   NO
+
+1 row selected.
+
+>> SELECT partition_name, status
+>>   FROM user_ind_partitions WHERE index_name = 'IX_SALE_DROP_SOLD_ON'
+>>  ORDER BY partition_position;
+
+PARTITION_NAME   STATUS
+---------------- ----------
+P2               USABLE
+P3               USABLE
+
+2 rows selected.
+
+>> INSERT INTO sale_drop VALUES (9001, DATE '2026-03-05');
+INSERT INTO sale_drop VALUES (9001, DATE '2026-03-05')
+*
+ERROR at line 1:
+ORA-01502: index 'BLOGDEMO.PK_SALE_DROP' or partition of such index is in unusable state
+
+
+>> ALTER INDEX pk_sale_drop REBUILD;
+
+Index altered.
+
+>> ALTER TABLE sale_drop DROP PARTITION p2 UPDATE INDEXES;
+
+Table altered.
+
+>> SELECT index_name, status, orphaned_entries AS orphaned
+>>   FROM user_indexes WHERE index_name = 'PK_SALE_DROP';
+
+INDEX_NAME       STATUS     ORPHANED
+---------------- ---------- --------
+PK_SALE_DROP     VALID      YES
+
+1 row selected.
+
+>> INSERT INTO sale_drop VALUES (9001, DATE '2026-03-05');
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> ALTER INDEX pk_sale_drop COALESCE CLEANUP;
+
+Index altered.
+
+>> SELECT index_name, status, orphaned_entries AS orphaned
+>>   FROM user_indexes WHERE index_name = 'PK_SALE_DROP';
+
+INDEX_NAME       STATUS     ORPHANED
+---------------- ---------- --------
+PK_SALE_DROP     VALID      NO
+
+1 row selected.
+
+정리
+>> DROP TABLE sale_range PURGE;
+
+Table dropped.
+
+>> DROP TABLE sale_interval PURGE;
+
+Table dropped.
+
+>> DROP TABLE store_list PURGE;
+
+Table dropped.
+
+>> DROP TABLE store_list2 PURGE;
+
+Table dropped.
+
+>> DROP TABLE store_auto PURGE;
+
+Table dropped.
+
+>> DROP TABLE member_hash3 PURGE;
+
+Table dropped.
+
+>> DROP TABLE member_hash4 PURGE;
+
+Table dropped.
+
+>> DROP TABLE member_hash5 PURGE;
+
+Table dropped.
+
+>> DROP TABLE member_hash8 PURGE;
+
+Table dropped.
+
+>> DROP TABLE order_comp PURGE;
+
+Table dropped.
+
+>> DROP TABLE sale_drop PURGE;
+
+Table dropped.
+
+>> SELECT COUNT(*) AS tab_left FROM user_tables;
+
+  TAB_LEFT
+----------
+         0
+
+1 row selected.
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
