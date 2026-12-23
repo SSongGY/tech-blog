@@ -18,6 +18,7 @@ topic_id: tb-005
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`table-partitioning`)
+> - [Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가](../../oracle/2026-12-23-oracle19c-partition-table-types/index.md) — Oracle 19c
 > - [파티션을 나눈 뒤 느려지는 조회가 생기는 이유 — 파티션 프루닝이 안 될 때의 비용](../../sql-basics/2026-10-13-partition-pruning-global-index-cost/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 

@@ -16,6 +16,7 @@ topic_id: db-010
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`table-partitioning`)
+> - [Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가](../../oracle/2026-12-23-oracle19c-partition-table-types/index.md) — Oracle 19c
 > - [Tibero 7 파티션 테이블 — 종류별로 언제 쓰는가](../../tibero/2026-09-23-tibero7-partition-table-types/index.md) — Tibero 7
 <!-- related:end -->
 
