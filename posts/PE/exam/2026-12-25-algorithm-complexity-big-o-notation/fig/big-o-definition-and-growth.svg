@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="14">
+  <rect x="0" y="0" width="880" height="400" fill="#fafaf7"/>
+
+  <!-- 왼쪽: O 표기의 정의 -->
+  <text x="230" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b1b1b">① O 표기의 정의 — 점근 상한</text>
+  <line x1="60" y1="330" x2="405" y2="330" stroke="#333" stroke-width="1.5"/>
+  <line x1="60" y1="330" x2="60" y2="60" stroke="#333" stroke-width="1.5"/>
+  <text x="405" y="352" text-anchor="end" fill="#333">입력 크기 n</text>
+  <text x="66" y="56" fill="#333">연산 횟수</text>
+
+  <path d="M60,300 Q250,270 390,90" fill="none" stroke="#9d0208" stroke-width="2.5"/>
+  <path d="M60,250 C130,235 170,240 210,225 S320,190 390,150" fill="none" stroke="#2d6a4f" stroke-width="2.5"/>
+  <text x="376" y="80" text-anchor="end" fill="#9d0208" font-weight="bold">c·g(n)</text>
+  <text x="398" y="172" text-anchor="end" fill="#2d6a4f" font-weight="bold">f(n)</text>
+
+  <line x1="285" y1="330" x2="285" y2="70" stroke="#555" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="285" y="352" text-anchor="middle" fill="#333" font-weight="bold">k</text>
+  <text x="172" y="130" text-anchor="middle" fill="#555" font-size="13">k 이전은 따지지 않는다</text>
+  <text x="230" y="384" text-anchor="middle" fill="#1b1b1b">n ≥ k 이면 0 ≤ f(n) ≤ c·g(n)  →  f(n) = O(g(n))</text>
+
+  <!-- 오른쪽: 유형별 증가 -->
+  <text x="670" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b1b1b">② 유형별 증가 모양</text>
+  <line x1="500" y1="330" x2="850" y2="330" stroke="#333" stroke-width="1.5"/>
+  <line x1="500" y1="330" x2="500" y2="60" stroke="#333" stroke-width="1.5"/>
+  <text x="850" y="352" text-anchor="end" fill="#333">입력 크기 n</text>
+  <text x="506" y="56" fill="#333">연산 횟수</text>
+
+  <line x1="500" y1="315" x2="830" y2="315" stroke="#2d6a4f" stroke-width="2.5"/>
+  <path d="M500,315 Q560,280 830,265" fill="none" stroke="#2d6a4f" stroke-width="2.5"/>
+  <line x1="500" y1="330" x2="830" y2="170" stroke="#2d6a4f" stroke-width="2.5"/>
+  <path d="M500,330 Q700,250 810,80" fill="none" stroke="#2d6a4f" stroke-width="2.5"/>
+  <path d="M500,330 Q660,320 730,80" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <path d="M500,330 Q620,330 650,80" fill="none" stroke="#9d0208" stroke-width="2.5"/>
+
+  <text x="650" y="70" text-anchor="middle" fill="#9d0208" font-weight="bold">O(2ⁿ)</text>
+  <text x="732" y="70" text-anchor="middle" fill="#b45309" font-weight="bold">O(n²)</text>
+  <text x="818" y="70" text-anchor="middle" fill="#2d6a4f" font-weight="bold">O(n log n)</text>
+  <text x="852" y="158" text-anchor="end" fill="#2d6a4f" font-weight="bold">O(n)</text>
+  <text x="852" y="256" text-anchor="end" fill="#2d6a4f" font-weight="bold">O(log n)</text>
+  <text x="852" y="306" text-anchor="end" fill="#2d6a4f" font-weight="bold">O(1)</text>
+  <text x="670" y="384" text-anchor="middle" fill="#1b1b1b">n이 커질수록 유형 사이의 차이가 벌어진다</text>
+</svg>

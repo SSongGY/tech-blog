@@ -10693,3 +10693,14 @@ topics:
     code: sql
     origin: manual
     status: done
+  - id: pe-381
+    title: "점근 표기법 O·Ω·Θ와 최선·평균·최악 분석"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, 알고리즘, 개념정리]
+    difficulty: 중급
+    angle: "O를 상한으로만 읽어야 하는 이유, 같은 알고리즘의 최악과 평균이 다른 유형이 되는 예(퀵 정렬), 분할 상환 분석까지"
+    code: none
+    origin: exam
+    status: todo
