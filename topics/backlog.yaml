@@ -10682,3 +10682,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: db-159
+    title: "SQL로 만 나이와 근속 연수 구하기 — 연도만 빼면 틀리는 날"
+    category: Database
+    subcategory: sql-basics
+    track: basics
+    tags: [sql, datetime, age, basics]
+    difficulty: 입문
+    angle: "연도 빼기, 일수를 365.25로 나누기, 월일 비교, timediff 네 가지를 같은 사람들에게 돌려 어느 날짜에서 답이 갈리는지 본다. 2월 29일생과 생일 당일이 경계다"
+    code: sql
+    origin: manual
+    status: done
