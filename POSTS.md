@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1078편** · 갱신 2026-12-26
+총 **1079편** · 갱신 2026-12-26
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -685,10 +685,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sql-basics/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 204편
+## 기출문제 (exam) — 205편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-26 | [기출문제 — 다차원 색인 구조의 개념, 유형, 활용 사례](posts/PE/exam/2026-12-26-multidimensional-index-structures/index.md) | 중급 | Guttman, R-Trees, SIGMOD 1984, Bentley, CACM 18(9), 1975, Nievergelt et al., ACM TODS 9(1), 1984, Weber et al., VLDB 1998, PostgreSQL 16 문서 11.2절·68장·69장 (2026-12-26 확인), MySQL 8.4 Reference Manual 13.4.10 (2026-12-26 확인), SQLite R*Tree Module 문서 (2026-12-26 확인) | 문서 근거 |
 | 2026-12-25 | [기출문제 — 알고리즘 복잡도와 O 표기법의 유형별 연산 시간](posts/PE/exam/2026-12-25-algorithm-complexity-big-o-notation/index.md) | 중급 | Python 3.13.5, NIST Dictionary of Algorithms and Data Structures (2019 개정 항목) | 실행 검증 |
 | 2026-12-24 | [기출문제 — SBOM과 오픈소스 소프트웨어 취약점, SBOM 기반 오픈소스 관리 방안](posts/PE/exam/2026-12-24-sbom-open-source-vulnerability-management/index.md) | 중급 | NTIA SBOM Minimum Elements (2021-07-12), NIST SP 800-218 SSDF 1.1 (2022-02), CISA SBOM Sharing Lifecycle Report (2023-04-17), CISA VEX Status Justifications (2022-06), OWASP Top 10 Risks for Open Source Software (2026-12 열람), SW 공급망 보안 가이드라인 1.0 (2024-05-13) | 문서 근거 |
 | 2026-12-23 | [기출문제 — 소프트웨어 테스트 원리와 명세 기반·구조 기반·경험 기반 기법이 잡는 결함의 차이](posts/PE/exam/2026-12-23-software-testing-spec-structure-experience-techniques/index.md) | 중급 | ISTQB CTFL Syllabus v4.0.1 (2024-09-15), ISO/IEC/IEEE 29119-4:2021 (2판), Python 3.13.5, coverage.py 7.6.10 | 실행 검증 |
