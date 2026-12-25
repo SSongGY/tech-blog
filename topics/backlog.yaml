@@ -10704,3 +10704,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-382
+    title: "R-tree — 객체를 최소 사각형으로 묶어 영역 검색을 받는 색인 구조와 노드 분할"
+    category: PE
+    subcategory: database
+    track: pe
+    tags: [정보관리기술사, database, 개념정리]
+    difficulty: 중급
+    angle: "Guttman 1984의 6가지 성질, 삽입 시 넓이 증가 최소 선택, 분할 알고리즘 3가지(전수·2차·선형)를 작은 예로 직접 계산해 보이고, 겹침이 탐색 경로를 늘리는 이유와 R*-tree가 고친 점을 정리"
+    code: none
+    origin: exam
+    status: todo
