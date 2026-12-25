@@ -152,7 +152,7 @@ A/B는 **v2가 더 나은지**를 본다. 안전성을 확인하지 않은 버�
 따라서 도입 순서는 전략의 이름을 고르는 것보다 **버전별 지표와 자동 중단 기준을 먼저 갖추는 것**이 앞선다.
 그 위에서 변경의 위험도에 따라 단계를 더하거나 빼도록 배포 파이프라인에 규칙으로 넣는다.
 
-> 개념 정리: [무중단 배포 전략 — 롤링·블루그린·카나리의 차이와 스키마를 나눠 바꾸는 순서](../../software-engineering/2026-10-09-zero-downtime-deployment-expand-contract/index.md) · [섀도 테스트 — 운영 요청의 사본으로 새 버전을 비교하고 쓰기 중복을 막는 방법](../../software-engineering/2026-12-22-shadow-testing-traffic-mirroring/index.md)
+> 개념 정리: [무중단 배포 전략 — 롤링·블루그린·카나리의 차이와 스키마를 나눠 바꾸는 순서](../../software-engineering/2026-10-09-zero-downtime-deployment-expand-contract/index.md) · [섀도 테스트 — 운영 요청의 사본으로 새 버전을 비교하고 쓰기 중복을 막는 방법](../../software-engineering/2026-12-22-shadow-testing-traffic-mirroring/index.md) · [기능 토글의 4가지 유형 — 수명과 판정 방식으로 나누고 제거 기준을 정하는 방법](../../software-engineering/2026-12-25-feature-toggle-four-types-lifecycle/index.md)
 >
 > 관련 답안: [기출문제 — 소프트웨어 무중단 배포 방식: 롤링·블루그린·카나리](../2026-10-09-zero-downtime-deployment-strategies/index.md) · [기출문제 — A/B 테스팅의 구성요소와 지표, 표본 크기와 결과를 판정하는 방법](../2026-11-09-ab-testing-online-controlled-experiments/index.md)
 

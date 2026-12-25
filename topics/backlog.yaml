@@ -10604,7 +10604,7 @@ topics:
     angle: "릴리스·실험·운영·권한 토글을 수명과 판정 빈도로 구분하고, 남은 토글을 제거하는 기준"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-374
     title: "카오스 엔지니어링의 원칙과 실험 절차"
     category: PE
