@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1079편** · 갱신 2026-12-26
+총 **1080편** · 갱신 2026-12-26
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -155,10 +155,11 @@
 | 2026-09-21 | [ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리](posts/Database/sql-basics/2026-09-21-order-by-null-placement/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [SELECT 기본 — 필요한 컬럼만 골라야 하는 이유와 별칭을 쓸 수 있는 자리](posts/Database/sql-basics/2026-09-18-select-columns-and-aliases/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## DB기능 (product) — 26편
+## DB기능 (product) — 27편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-26 | [Oracle 19c 인덱스 종류 — B-Tree 말고 무엇이 있는가](posts/Database/oracle/2026-12-26-oracle19c-index-types/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-23 | [Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/oracle/2026-12-23-oracle19c-partition-table-types/index.md) | 심화 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-22 | [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](posts/Database/oracle/2026-12-22-oracle19c-window-clause/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-22 | [Oracle 19c 시퀀스 — 캐시가 번호를 건너뛰는 지점](posts/Database/oracle/2026-12-22-oracle19c-sequence-cache/index.md) | 입문 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
@@ -1178,6 +1179,11 @@
 - [Oracle 19c 계층 질의 — 조건을 WHERE에 두느냐 CONNECT BY에 두느냐](posts/Database/oracle/2026-12-22-oracle19c-connect-by-hierarchy/index.md) — Oracle 19c
 - [재귀 CTE — 몇 단계인지 모르는 조직도를 한 질의로 조회하는 법](posts/Database/sql-basics/2026-10-07-recursive-cte-hierarchy/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) — Tibero 7
+
+**`index-types`**
+
+- [Oracle 19c 인덱스 종류 — B-Tree 말고 무엇이 있는가](posts/Database/oracle/2026-12-26-oracle19c-index-types/index.md) — Oracle 19c
+- [Tibero 7 인덱스 종류 — B-Tree 말고 무엇이 있는가](posts/Database/tibero/2026-09-28-tibero7-index-types/index.md) — Tibero 7
 
 **`index-usage`**
 
