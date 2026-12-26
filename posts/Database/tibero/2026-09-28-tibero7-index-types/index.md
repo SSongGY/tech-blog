@@ -16,6 +16,11 @@ verified: true
 topic_id: tb-006
 ---
 
+<!-- related:start -->
+> **같은 기능을 다른 환경에서 다룬 글** (`index-types`)
+> - [Oracle 19c 인덱스 종류 — B-Tree 말고 무엇이 있는가](../../oracle/2026-12-26-oracle19c-index-types/index.md) — Oracle 19c
+<!-- related:end -->
+
 > **실행 검증 없음.** 이 글은 **Tibero 7.2.6 공개 매뉴얼**의 문법과 예제만 근거로 정리했다.
 > 글을 쓴 시점에 검증용 Tibero 인스턴스에 접속할 수 없었다(`TBR-2131`).
 > 본문의 에러 코드는 **매뉴얼 예제에 적힌 것**이고, 직접 돌려 받은 출력이 아니다.
