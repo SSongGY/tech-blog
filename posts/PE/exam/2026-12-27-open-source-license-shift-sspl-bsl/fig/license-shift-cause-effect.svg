@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#333333"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#9d0208"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="450" fill="#fafafa"/>
+
+  <text x="30" y="32" font-size="15" font-weight="bold" fill="#222222">배경 — 소스는 무상으로 쓰이고 수익은 서비스 제공자에게 간다</text>
+
+  <rect x="30" y="50" width="220" height="70" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="140" y="80" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">원 개발사</text>
+  <text x="140" y="102" font-size="13" text-anchor="middle" fill="#444444">허용형 라이선스로 소스 공개</text>
+
+  <rect x="330" y="50" width="220" height="70" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="440" y="80" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">클라우드 사업자</text>
+  <text x="440" y="102" font-size="13" text-anchor="middle" fill="#444444">관리형 서비스로 판매</text>
+
+  <rect x="630" y="50" width="220" height="70" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="740" y="80" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">이용 기업</text>
+  <text x="740" y="102" font-size="13" text-anchor="middle" fill="#444444">서비스 요금 지불</text>
+
+  <line x1="250" y1="75" x2="328" y2="75" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="290" y="66" font-size="13" text-anchor="middle" fill="#333333">소스</text>
+  <line x1="630" y1="75" x2="552" y2="75" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="590" y="66" font-size="13" text-anchor="middle" fill="#333333">요금</text>
+
+  <path d="M440,120 L440,152 L140,152 L140,122" fill="none" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <text x="290" y="172" font-size="13" text-anchor="middle" fill="#9d0208">수익·기여가 돌아오지 않는다</text>
+
+  <text x="30" y="212" font-size="15" font-weight="bold" fill="#222222">변경과 영향</text>
+
+  <rect x="30" y="228" width="220" height="74" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="140" y="258" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">라이선스 변경</text>
+  <text x="140" y="282" font-size="13" text-anchor="middle" fill="#444444">SSPL · BSL (새 판부터)</text>
+
+  <rect x="330" y="228" width="220" height="74" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="440" y="254" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">이전 판에서 포크</text>
+  <text x="440" y="274" font-size="13" text-anchor="middle" fill="#444444">OpenSearch · OpenTofu</text>
+  <text x="440" y="292" font-size="13" text-anchor="middle" fill="#444444">Valkey (재단이 운영)</text>
+
+  <rect x="630" y="228" width="220" height="74" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="740" y="254" font-size="15" font-weight="bold" text-anchor="middle" fill="#222222">이용 기업의 재검토</text>
+  <text x="740" y="274" font-size="13" text-anchor="middle" fill="#444444">판별 라이선스 추적</text>
+  <text x="740" y="292" font-size="13" text-anchor="middle" fill="#444444">원본·포크 중 선택</text>
+
+  <line x1="250" y1="265" x2="328" y2="265" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <text x="290" y="256" font-size="13" text-anchor="middle" fill="#b45309">제한</text>
+  <line x1="550" y1="265" x2="628" y2="265" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="590" y="256" font-size="13" text-anchor="middle" fill="#333333">대체재</text>
+
+  <line x1="140" y1="302" x2="140" y2="348" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="152" y="330" font-size="13" fill="#333333">이후</text>
+
+  <rect x="30" y="350" width="820" height="62" rx="6" fill="#f0f7f3" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="440" y="376" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">OSI 승인 라이선스(AGPL)를 선택지로 다시 추가</text>
+  <text x="440" y="398" font-size="13" text-anchor="middle" fill="#444444">Elasticsearch (2024-08) · Redis 8 (2025-05)</text>
+
+  <text x="30" y="436" font-size="13" fill="#555555">점선: 변경의 배경이 된 흐름 · 주황: 원 개발사의 조치 · 초록: OSI 승인 라이선스로 돌아온 경로</text>
+</svg>

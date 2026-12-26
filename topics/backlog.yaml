@@ -10715,3 +10715,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-383
+    title: "소스 공개형 라이선스(SSPL·BSL)와 오픈소스 정의 10가지 기준"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "OSI 오픈소스 정의 10가지 기준에 SSPL 서비스 제공 조항과 BSL의 추가 사용 허가·전환일·전환 라이선스를 대조해 어느 기준에서 갈리는지 정리한다"
+    code: none
+    origin: exam
+    status: todo
