@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="420" fill="#f8fafc"/>
+  <text x="440" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Oracle 19c 인덱스 종류 — 기본 B-Tree에서 무엇을 바꾸는가</text>
+
+  <rect x="250" y="50" width="380" height="56" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="440" y="74" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">B-Tree 인덱스 (기본)</text>
+  <text x="440" y="95" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#334155">INDEX_TYPE = NORMAL</text>
+
+  <path d="M440 106 V124 M150 124 H730 M150 124 V140 M440 124 V140 M730 124 V140" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="20" y="140" width="260" height="40" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="150" y="165" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">키 값을 제한한다</text>
+  <rect x="310" y="140" width="260" height="40" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="440" y="165" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">키를 만드는 방법을 바꾼다</text>
+  <rect x="600" y="140" width="260" height="40" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="730" y="165" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">저장하는 방식을 바꾼다</text>
+
+  <rect x="20" y="196" width="260" height="92" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="150" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">UNIQUE</text>
+  <text x="150" y="246" text-anchor="middle" font-size="14" fill="#0f172a">중복된 키를 거부한다</text>
+  <text x="150" y="272" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#334155">NORMAL, UNIQUENESS = UNIQUE</text>
+
+  <rect x="310" y="196" width="260" height="92" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="440" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">함수 기반 — UPPER(email)</text>
+  <text x="440" y="246" text-anchor="middle" font-size="14" fill="#0f172a">식의 결과를 키로 저장한다</text>
+  <text x="440" y="272" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#334155">FUNCTION-BASED NORMAL</text>
+
+  <rect x="310" y="304" width="260" height="92" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="440" y="330" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">내림차순 — joined_at DESC</text>
+  <text x="440" y="354" text-anchor="middle" font-size="14" fill="#0f172a">키를 큰 값부터 정렬해 둔다</text>
+  <text x="440" y="380" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#334155">FUNCTION-BASED NORMAL</text>
+
+  <rect x="600" y="196" width="260" height="92" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="730" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">리버스 키 — REVERSE</text>
+  <text x="730" y="246" text-anchor="middle" font-size="14" fill="#0f172a">키의 바이트 순서를 뒤집는다</text>
+  <text x="730" y="272" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#334155">NORMAL/REV</text>
+
+  <rect x="600" y="304" width="260" height="92" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="730" y="330" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">비트맵 — BITMAP</text>
+  <text x="730" y="354" text-anchor="middle" font-size="14" fill="#0f172a">키 값마다 비트맵을 하나씩 둔다</text>
+  <text x="730" y="380" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#334155">BITMAP</text>
+</svg>

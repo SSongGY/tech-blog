@@ -1,0 +1,845 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\oracle\2026-12-26-oracle19c-index-types
+# 명령      : sqlplus <사용자>/<비밀번호>@<접속문자열> @index_types.sql
+# 수행 시각 : 2026-12-26 19:07 (대한민국 표준시)
+# 소요      : 43.8초
+# 실행 환경 : 원격 Oracle 인스턴스 (접속 지점은 기록하지 않는다)
+#             Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+# 선언 환경 : Oracle 19c
+# 올린 파일 : index_types.sql
+# 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄
+
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Sat Dec 26 10:08:24 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+SQL> Connected.
+>> SQL> SQL> -- Oracle 19c 인덱스 종류
+>> SELECT banner FROM v$version WHERE banner LIKE 'Oracle%';
+
+BANNER
+------------------------------------------------------------------------
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+
+1 row selected.
+
+[0] 예제 데이터
+>> CREATE TABLE member_account (
+>>   member_id NUMBER       NOT NULL,
+>>   email     VARCHAR2(60) NOT NULL,
+>>   grade     VARCHAR2(10) NOT NULL,
+>>   region    VARCHAR2(10) NOT NULL,
+>>   joined_at DATE         NOT NULL,
+>>   CONSTRAINT pk_member_account PRIMARY KEY (member_id)
+>> );
+
+Table created.
+
+>> INSERT INTO member_account
+>> SELECT LEVEL,
+>>        'User' || LEVEL || '@Example.com',
+>>        DECODE(MOD(LEVEL, 5), 0, 'VIP', 1, 'GOLD', 2, 'SILVER', 3, 'BRONZE', 'BASIC'),
+>>        DECODE(MOD(LEVEL, 4), 0, 'SEOUL', 1, 'BUSAN', 2, 'DAEGU', 'JEJU'),
+>>        DATE '2024-01-01' + MOD(LEVEL, 1000)
+>>   FROM dual CONNECT BY LEVEL <= 100000;
+
+100000 rows created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'MEMBER_ACCOUNT')
+
+PL/SQL procedure successfully completed.
+
+>> SELECT member_id, email, grade, region, TO_CHAR(joined_at, 'YYYY-MM-DD') AS joined_at
+>>   FROM member_account WHERE member_id <= 3 ORDER BY member_id;
+
+ MEMBER_ID EMAIL                    GRADE    REGION   JOINED_AT
+---------- ------------------------ -------- -------- ----------
+         1 User1@Example.com        GOLD     BUSAN    2024-01-02
+         2 User2@Example.com        SILVER   DAEGU    2024-01-03
+         3 User3@Example.com        BRONZE   JEJU     2024-01-04
+
+3 rows selected.
+
+>> SELECT COUNT(*) AS row_count, COUNT(DISTINCT grade) AS grades,
+>>        COUNT(DISTINCT region) AS regions, COUNT(DISTINCT joined_at) AS join_days
+>>   FROM member_account;
+
+ ROW_COUNT     GRADES    REGIONS  JOIN_DAYS
+---------- ---------- ---------- ----------
+    100000          5          4       1000
+
+1 row selected.
+
+[1] UNIQUE
+>> SELECT index_name, index_type, uniqueness
+>>   FROM user_indexes WHERE table_name = 'MEMBER_ACCOUNT';
+
+INDEX_NAME                     INDEX_TYPE             UNIQUENESS
+------------------------------ ---------------------- ----------
+PK_MEMBER_ACCOUNT              NORMAL                 UNIQUE
+
+1 row selected.
+
+>> CREATE UNIQUE INDEX ux_member_account_dup ON member_account (member_id);
+CREATE UNIQUE INDEX ux_member_account_dup ON member_account (member_id)
+                                                             *
+ERROR at line 1:
+ORA-01408: such column list already indexed
+
+
+>> INSERT INTO member_account
+>> VALUES (1, 'dup@example.com', 'VIP', 'SEOUL', DATE '2026-01-01');
+INSERT INTO member_account
+*
+ERROR at line 1:
+ORA-00001: unique constraint (BLOGDEMO.PK_MEMBER_ACCOUNT) violated
+
+
+>> CREATE TABLE coupon (
+>>   coupon_id NUMBER NOT NULL,
+>>   owner_id  NUMBER,
+>>   code      VARCHAR2(10)
+>> );
+
+Table created.
+
+>> CREATE UNIQUE INDEX ux_coupon_code ON coupon (code);
+
+Index created.
+
+>> INSERT INTO coupon VALUES (1, NULL, NULL);
+
+1 row created.
+
+>> INSERT INTO coupon VALUES (2, NULL, NULL);
+
+1 row created.
+
+>> CREATE UNIQUE INDEX ux_coupon_owner_code ON coupon (owner_id, code);
+
+Index created.
+
+>> INSERT INTO coupon VALUES (3, NULL, NULL);
+
+1 row created.
+
+>> INSERT INTO coupon VALUES (4, 7, NULL);
+
+1 row created.
+
+>> INSERT INTO coupon VALUES (5, 7, NULL);
+INSERT INTO coupon VALUES (5, 7, NULL)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (BLOGDEMO.UX_COUPON_OWNER_CODE) violated
+
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT coupon_id, owner_id, code FROM coupon ORDER BY coupon_id;
+
+ COUPON_ID   OWNER_ID CODE
+---------- ---------- --------
+         1 (null)     (null)
+         2 (null)     (null)
+         3 (null)     (null)
+         4          7 (null)
+
+4 rows selected.
+
+[2] 함수 기반 인덱스
+>> CREATE INDEX ix_member_account_email ON member_account (email);
+
+Index created.
+
+>> EXPLAIN PLAN FOR
+>> SELECT member_id FROM member_account WHERE UPPER(email) = 'USER777@EXAMPLE.COM';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1527872767
+
+--------------------------------------------
+| Id  | Operation         | Name           |
+--------------------------------------------
+|   0 | SELECT STATEMENT  |                |
+|*  1 |  TABLE ACCESS FULL| MEMBER_ACCOUNT |
+--------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(UPPER("EMAIL")='USER777@EXAMPLE.COM')
+
+13 rows selected.
+
+>> CREATE INDEX ix_member_account_upper_email ON member_account (UPPER(email));
+
+Index created.
+
+>> EXPLAIN PLAN FOR
+>> SELECT member_id FROM member_account WHERE UPPER(email) = 'USER777@EXAMPLE.COM';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 565931193
+
+-----------------------------------------------------------------------------
+| Id  | Operation                           | Name                          |
+-----------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                               |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| MEMBER_ACCOUNT                |
+|*  2 |   INDEX RANGE SCAN                  | IX_MEMBER_ACCOUNT_UPPER_EMAIL |
+-----------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(UPPER("EMAIL")='USER777@EXAMPLE.COM')
+
+14 rows selected.
+
+>> SELECT index_name, index_type FROM user_indexes
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_UPPER_EMAIL';
+
+INDEX_NAME                     INDEX_TYPE
+------------------------------ ----------------------
+IX_MEMBER_ACCOUNT_UPPER_EMAIL  FUNCTION-BASED NORMAL
+
+1 row selected.
+
+>> SELECT index_name, column_expression FROM user_ind_expressions
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_UPPER_EMAIL';
+
+INDEX_NAME                     COLUMN_EXPRESSION
+------------------------------ ------------------------------
+IX_MEMBER_ACCOUNT_UPPER_EMAIL  UPPER("EMAIL")
+
+1 row selected.
+
+>> CREATE INDEX ix_member_account_days ON member_account (SYSDATE - joined_at);
+CREATE INDEX ix_member_account_days ON member_account (SYSDATE - joined_at)
+                                                       *
+ERROR at line 1:
+ORA-01743: only pure functions can be indexed
+
+
+>> CREATE TABLE contact (
+>>   contact_id NUMBER       NOT NULL,
+>>   email      VARCHAR2(60) NOT NULL
+>> );
+
+Table created.
+
+>> INSERT INTO contact VALUES (1, 'Doyun.Kim@Example.com');
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> CREATE OR REPLACE FUNCTION email_domain (p_email IN VARCHAR2) RETURN VARCHAR2
+>> IS
+>> BEGIN
+>>   RETURN LOWER(SUBSTR(p_email, INSTR(p_email, '@') + 1));
+>> END;
+>> /
+
+Function created.
+
+>> CREATE INDEX ix_contact_domain ON contact (email_domain(email));
+CREATE INDEX ix_contact_domain ON contact (email_domain(email))
+                                           *
+ERROR at line 1:
+ORA-30553: The function is not deterministic
+
+
+>> CREATE OR REPLACE FUNCTION email_domain (p_email IN VARCHAR2) RETURN VARCHAR2
+>> DETERMINISTIC
+>> IS
+>> BEGIN
+>>   RETURN LOWER(SUBSTR(p_email, INSTR(p_email, '@') + 1));
+>> END;
+>> /
+
+Function created.
+
+>> CREATE INDEX ix_contact_domain ON contact (email_domain(email));
+
+Index created.
+
+>> SELECT index_name, status, funcidx_status FROM user_indexes
+>>  WHERE index_name = 'IX_CONTACT_DOMAIN';
+
+INDEX_NAME                     STATUS   FUNCIDX_STATUS
+------------------------------ -------- --------------
+IX_CONTACT_DOMAIN              VALID    ENABLED
+
+1 row selected.
+
+>> CREATE OR REPLACE FUNCTION email_domain (p_email IN VARCHAR2) RETURN VARCHAR2
+>> DETERMINISTIC
+>> IS
+>> BEGIN
+>>   RETURN UPPER(SUBSTR(p_email, INSTR(p_email, '@') + 1));
+>> END;
+>> /
+
+Function created.
+
+>> SELECT index_name, status, funcidx_status FROM user_indexes
+>>  WHERE index_name = 'IX_CONTACT_DOMAIN';
+
+INDEX_NAME                     STATUS   FUNCIDX_STATUS
+------------------------------ -------- --------------
+IX_CONTACT_DOMAIN              VALID    ENABLED
+
+1 row selected.
+
+>> INSERT INTO contact VALUES (2, 'seojun@example.com');
+
+1 row created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> SELECT contact_id FROM contact WHERE email_domain(email) = 'EXAMPLE.COM';
+
+CONTACT_ID
+----------
+         2
+
+1 row selected.
+
+>> SELECT /*+ FULL(c) */ contact_id FROM contact c
+>>  WHERE email_domain(email) = 'EXAMPLE.COM' ORDER BY contact_id;
+
+CONTACT_ID
+----------
+         1
+         2
+
+2 rows selected.
+
+>> ALTER INDEX ix_contact_domain REBUILD;
+
+Index altered.
+
+>> SELECT contact_id FROM contact WHERE email_domain(email) = 'EXAMPLE.COM';
+
+CONTACT_ID
+----------
+         1
+         2
+
+2 rows selected.
+
+>> DROP INDEX ix_contact_domain;
+
+Index dropped.
+
+>> CREATE INDEX ix_contact_domain ON contact (email_domain(email));
+
+Index created.
+
+>> SELECT contact_id FROM contact WHERE email_domain(email) = 'EXAMPLE.COM';
+
+CONTACT_ID
+----------
+         1
+         2
+
+2 rows selected.
+
+>> DROP FUNCTION email_domain;
+
+Function dropped.
+
+>> SELECT index_name, status, funcidx_status FROM user_indexes
+>>  WHERE index_name = 'IX_CONTACT_DOMAIN';
+
+INDEX_NAME                     STATUS   FUNCIDX_STATUS
+------------------------------ -------- --------------
+IX_CONTACT_DOMAIN              VALID    DISABLED
+
+1 row selected.
+
+>> INSERT INTO contact VALUES (3, 'jiwoo@example.com');
+INSERT INTO contact VALUES (3, 'jiwoo@example.com')
+*
+ERROR at line 1:
+ORA-30554: function-based index BLOGDEMO.IX_CONTACT_DOMAIN is disabled
+
+
+>> SELECT contact_id FROM contact ORDER BY contact_id;
+
+CONTACT_ID
+----------
+         1
+         2
+
+2 rows selected.
+
+[3] 비트맵 인덱스
+>> CREATE INDEX ix_member_account_grade ON member_account (grade);
+
+Index created.
+
+>> SELECT index_name, index_type, leaf_blocks, distinct_keys FROM user_indexes
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_GRADE';
+
+INDEX_NAME                     INDEX_TYPE             LEAF_BLOCKS DISTINCT_KEYS
+------------------------------ ---------------------- ----------- -------------
+IX_MEMBER_ACCOUNT_GRADE        NORMAL                         235             5
+
+1 row selected.
+
+>> DROP INDEX ix_member_account_grade;
+
+Index dropped.
+
+>> CREATE BITMAP INDEX bx_member_account_grade ON member_account (grade);
+
+Index created.
+
+>> SELECT index_name, index_type, leaf_blocks, distinct_keys FROM user_indexes
+>>  WHERE index_name = 'BX_MEMBER_ACCOUNT_GRADE';
+
+INDEX_NAME                     INDEX_TYPE             LEAF_BLOCKS DISTINCT_KEYS
+------------------------------ ---------------------- ----------- -------------
+BX_MEMBER_ACCOUNT_GRADE        BITMAP                          13             5
+
+1 row selected.
+
+>> SELECT index_name, index_type, leaf_blocks, distinct_keys FROM user_indexes
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_EMAIL';
+
+INDEX_NAME                     INDEX_TYPE             LEAF_BLOCKS DISTINCT_KEYS
+------------------------------ ---------------------- ----------- -------------
+IX_MEMBER_ACCOUNT_EMAIL        NORMAL                         459        100000
+
+1 row selected.
+
+>> DROP INDEX ix_member_account_email;
+
+Index dropped.
+
+>> CREATE BITMAP INDEX bx_member_account_email ON member_account (email);
+
+Index created.
+
+>> SELECT index_name, index_type, leaf_blocks, distinct_keys FROM user_indexes
+>>  WHERE index_name = 'BX_MEMBER_ACCOUNT_EMAIL';
+
+INDEX_NAME                     INDEX_TYPE             LEAF_BLOCKS DISTINCT_KEYS
+------------------------------ ---------------------- ----------- -------------
+BX_MEMBER_ACCOUNT_EMAIL        BITMAP                         585        100000
+
+1 row selected.
+
+>> DROP INDEX bx_member_account_email;
+
+Index dropped.
+
+>> CREATE BITMAP INDEX bx_member_account_region ON member_account (region);
+
+Index created.
+
+>> EXPLAIN PLAN FOR
+>> SELECT COUNT(*) FROM member_account WHERE grade = 'VIP' AND region = 'JEJU';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 236952894
+
+-----------------------------------------------------------------
+| Id  | Operation                    | Name                     |
+-----------------------------------------------------------------
+|   0 | SELECT STATEMENT             |                          |
+|   1 |  SORT AGGREGATE              |                          |
+|   2 |   BITMAP CONVERSION COUNT    |                          |
+|   3 |    BITMAP AND                |                          |
+|*  4 |     BITMAP INDEX SINGLE VALUE| BX_MEMBER_ACCOUNT_GRADE  |
+|*  5 |     BITMAP INDEX SINGLE VALUE| BX_MEMBER_ACCOUNT_REGION |
+-----------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   4 - access("GRADE"='VIP')
+   5 - access("REGION"='JEJU')
+
+18 rows selected.
+
+>> SELECT COUNT(*) AS vip_jeju FROM member_account WHERE grade = 'VIP' AND region = 'JEJU';
+
+  VIP_JEJU
+----------
+      5000
+
+1 row selected.
+
+>> CREATE UNIQUE BITMAP INDEX bx_member_account_u ON member_account (joined_at);
+CREATE UNIQUE BITMAP INDEX bx_member_account_u ON member_account (joined_at)
+              *
+ERROR at line 1:
+ORA-00968: missing INDEX keyword
+
+
+>> CREATE BITMAP INDEX bx_member_account_rev ON member_account (joined_at) REVERSE;
+CREATE BITMAP INDEX bx_member_account_rev ON member_account (joined_at) REVERSE
+                                                                              *
+ERROR at line 1:
+ORA-28605: bitmap indexes cannot be reversed
+
+
+>> CREATE BITMAP INDEX bx_member_account_cmp ON member_account (joined_at) COMPRESS;
+CREATE BITMAP INDEX bx_member_account_cmp ON member_account (joined_at) COMPRESS
+                                                                        *
+ERROR at line 1:
+ORA-02158: invalid CREATE INDEX option
+
+
+[4] 리버스 키 인덱스
+>> CREATE TABLE order_log (
+>>   order_id NUMBER       NOT NULL,
+>>   note     VARCHAR2(10) NOT NULL
+>> );
+
+Table created.
+
+>> INSERT INTO order_log SELECT LEVEL, 'N' || LEVEL FROM dual CONNECT BY LEVEL <= 100000;
+
+100000 rows created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> CREATE UNIQUE INDEX ux_order_log_id ON order_log (order_id) REVERSE;
+
+Index created.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'ORDER_LOG')
+
+PL/SQL procedure successfully completed.
+
+>> SELECT index_name, index_type, uniqueness FROM user_indexes
+>>  WHERE index_name = 'UX_ORDER_LOG_ID';
+
+INDEX_NAME                     INDEX_TYPE             UNIQUENESS
+------------------------------ ---------------------- ----------
+UX_ORDER_LOG_ID                NORMAL/REV             UNIQUE
+
+1 row selected.
+
+>> EXPLAIN PLAN FOR SELECT note FROM order_log WHERE order_id = 500;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1357374171
+
+-------------------------------------------------------
+| Id  | Operation                   | Name            |
+-------------------------------------------------------
+|   0 | SELECT STATEMENT            |                 |
+|   1 |  TABLE ACCESS BY INDEX ROWID| ORDER_LOG       |
+|*  2 |   INDEX UNIQUE SCAN         | UX_ORDER_LOG_ID |
+-------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("ORDER_ID"=500)
+
+14 rows selected.
+
+>> EXPLAIN PLAN FOR SELECT note FROM order_log WHERE order_id BETWEEN 500 AND 510;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 3443447561
+
+---------------------------------------
+| Id  | Operation         | Name      |
+---------------------------------------
+|   0 | SELECT STATEMENT  |           |
+|*  1 |  TABLE ACCESS FULL| ORDER_LOG |
+---------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("ORDER_ID"<=510 AND "ORDER_ID">=500)
+
+13 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ INDEX(order_log ux_order_log_id) */ note
+>>   FROM order_log WHERE order_id BETWEEN 500 AND 510;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1378377146
+
+---------------------------------------------------------------
+| Id  | Operation                           | Name            |
+---------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                 |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| ORDER_LOG       |
+|*  2 |   INDEX FULL SCAN                   | UX_ORDER_LOG_ID |
+---------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("ORDER_ID"<=510 AND "ORDER_ID">=500)
+
+14 rows selected.
+
+>> ALTER INDEX ux_order_log_id REBUILD NOREVERSE;
+
+Index altered.
+
+>> SELECT index_name, index_type FROM user_indexes WHERE index_name = 'UX_ORDER_LOG_ID';
+
+INDEX_NAME                     INDEX_TYPE
+------------------------------ ----------------------
+UX_ORDER_LOG_ID                NORMAL
+
+1 row selected.
+
+>> EXPLAIN PLAN FOR SELECT note FROM order_log WHERE order_id BETWEEN 500 AND 510;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1080704591
+
+---------------------------------------------------------------
+| Id  | Operation                           | Name            |
+---------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                 |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| ORDER_LOG       |
+|*  2 |   INDEX RANGE SCAN                  | UX_ORDER_LOG_ID |
+---------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("ORDER_ID">=500 AND "ORDER_ID"<=510)
+
+14 rows selected.
+
+[5] 내림차순 키
+>> CREATE INDEX ix_member_account_reg_asc ON member_account (region, joined_at);
+
+Index created.
+
+>> EXPLAIN PLAN FOR
+>> SELECT region, joined_at FROM member_account
+>>  WHERE region IN ('JEJU', 'SEOUL')
+>>  ORDER BY region, joined_at DESC;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 663165302
+
+-----------------------------------------------------------
+| Id  | Operation             | Name                      |
+-----------------------------------------------------------
+|   0 | SELECT STATEMENT      |                           |
+|   1 |  SORT ORDER BY        |                           |
+|*  2 |   INDEX FAST FULL SCAN| IX_MEMBER_ACCOUNT_REG_ASC |
+-----------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("REGION"='JEJU' OR "REGION"='SEOUL')
+
+14 rows selected.
+
+>> DROP INDEX ix_member_account_reg_asc;
+
+Index dropped.
+
+>> CREATE INDEX ix_member_account_reg_desc ON member_account (region, joined_at DESC);
+
+Index created.
+
+>> SELECT index_name, index_type FROM user_indexes
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_REG_DESC';
+
+INDEX_NAME                     INDEX_TYPE
+------------------------------ ----------------------
+IX_MEMBER_ACCOUNT_REG_DESC     FUNCTION-BASED NORMAL
+
+1 row selected.
+
+>> SELECT column_position AS pos, column_name, descend FROM user_ind_columns
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_REG_DESC' ORDER BY column_position;
+
+       POS COLUMN_NAME    DESCEND
+---------- -------------- -------
+         1 REGION         ASC
+         2 SYS_NC00007$   DESC
+
+2 rows selected.
+
+>> SELECT column_position AS pos, column_expression FROM user_ind_expressions
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_REG_DESC';
+
+       POS COLUMN_EXPRESSION
+---------- ------------------------------
+         2 "JOINED_AT"
+
+1 row selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT region, joined_at FROM member_account
+>>  WHERE region IN ('JEJU', 'SEOUL')
+>>  ORDER BY region, joined_at DESC;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1506587273
+
+--------------------------------------------------------
+| Id  | Operation         | Name                       |
+--------------------------------------------------------
+|   0 | SELECT STATEMENT  |                            |
+|   1 |  INLIST ITERATOR  |                            |
+|*  2 |   INDEX RANGE SCAN| IX_MEMBER_ACCOUNT_REG_DESC |
+--------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("REGION"='JEJU' OR "REGION"='SEOUL')
+
+14 rows selected.
+
+[6] INVISIBLE
+>> ALTER INDEX ix_member_account_upper_email INVISIBLE;
+
+Index altered.
+
+>> SELECT index_name, status, visibility FROM user_indexes
+>>  WHERE index_name = 'IX_MEMBER_ACCOUNT_UPPER_EMAIL';
+
+INDEX_NAME                     STATUS   VISIBILITY
+------------------------------ -------- ----------
+IX_MEMBER_ACCOUNT_UPPER_EMAIL  VALID    INVISIBLE
+
+1 row selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT member_id FROM member_account WHERE UPPER(email) = 'USER777@EXAMPLE.COM';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1527872767
+
+--------------------------------------------
+| Id  | Operation         | Name           |
+--------------------------------------------
+|   0 | SELECT STATEMENT  |                |
+|   1 |  TABLE ACCESS FULL| MEMBER_ACCOUNT |
+--------------------------------------------
+
+8 rows selected.
+
+>> ALTER INDEX ix_member_account_upper_email VISIBLE;
+
+Index altered.
+
+[정리]
+>> DROP TABLE member_account PURGE;
+
+Table dropped.
+
+>> DROP TABLE coupon PURGE;
+
+Table dropped.
+
+>> DROP TABLE contact PURGE;
+
+Table dropped.
+
+>> DROP TABLE order_log PURGE;
+
+Table dropped.
+
+>> SELECT COUNT(*) AS tab_left FROM user_tables;
+
+  TAB_LEFT
+----------
+         0
+
+1 row selected.
+
+>> Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0

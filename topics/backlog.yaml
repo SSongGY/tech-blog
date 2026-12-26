@@ -1309,7 +1309,7 @@ topics:
     difficulty: 중급
     angle: "함수 기반·비트맵·리버스·유니크를 쓸 자리 기준으로"
     code: sql
-    status: todo
+    status: done
   - id: or-007
     title: "Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인"
     category: Database
