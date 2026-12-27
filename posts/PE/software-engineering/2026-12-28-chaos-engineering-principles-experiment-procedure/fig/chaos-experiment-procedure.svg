@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#52606d"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2d6a4f"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-red"viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9d0208"/>
+    </marker>
+  </defs>
+  <rect width="880" height="410" fill="#fbfbf8"/>
+  <text x="440" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2933">카오스 실험 절차 4단계</text>
+
+  <!-- 윗줄: 절차 4단계 -->
+  <rect x="30" y="58" width="180" height="66" rx="6" fill="#ffffff" stroke="#52606d" stroke-width="1.5"/>
+  <text x="120" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">① 정상 상태 정의</text>
+  <text x="120" y="108" text-anchor="middle" font-size="13" fill="#3e4c59">측정할 수 있는 출력</text>
+
+  <rect x="240" y="58" width="180" height="66" rx="6" fill="#ffffff" stroke="#52606d" stroke-width="1.5"/>
+  <text x="330" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">② 가설 수립</text>
+  <text x="330" y="108" text-anchor="middle" font-size="13" fill="#3e4c59">두 집단 모두 유지된다</text>
+
+  <rect x="450" y="58" width="180" height="66" rx="6" fill="#fdf3e4" stroke="#b45309" stroke-width="2"/>
+  <text x="540" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">③ 실제 사건 주입</text>
+  <text x="540" y="108" text-anchor="middle" font-size="13" fill="#3e4c59">서버 종료·지연·단절</text>
+
+  <rect x="660" y="58" width="190" height="66" rx="6" fill="#ffffff" stroke="#52606d" stroke-width="1.5"/>
+  <text x="755" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">④ 가설 반증 시도</text>
+  <text x="755" y="108" text-anchor="middle" font-size="13" fill="#3e4c59">두 집단의 차이를 찾는다</text>
+
+  <g stroke="#52606d" stroke-width="1.5" fill="none">
+    <path d="M210 91H238" marker-end="url(#arrow-gray)"/>
+    <path d="M420 91H448" marker-end="url(#arrow-gray)"/>
+    <path d="M630 91H658" marker-end="url(#arrow-gray)"/>
+  </g>
+
+  <!-- 아랫줄: 운영 트래픽을 두 집단으로 나눠 견준다 -->
+  <rect x="30" y="218" width="140" height="70" rx="6" fill="#ffffff" stroke="#52606d" stroke-width="1.5"/>
+  <text x="100" y="248" text-anchor="middle" font-size="15" fill="#1f2933">운영 트래픽</text>
+  <text x="100" y="270" text-anchor="middle" font-size="13" fill="#3e4c59">일부만 떼어 낸다</text>
+
+  <rect x="240" y="172" width="180" height="62" rx="6" fill="#fdf3e4" stroke="#b45309" stroke-width="2"/>
+  <text x="330" y="199" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">실험군</text>
+  <text x="330" y="220" text-anchor="middle" font-size="13" fill="#3e4c59">사건을 넣는다</text>
+
+  <rect x="240" y="272" width="180" height="62" rx="6" fill="#e6f2ec" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="330" y="299" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">대조군</text>
+  <text x="330" y="320" text-anchor="middle" font-size="13" fill="#3e4c59">아무것도 넣지 않는다</text>
+
+  <rect x="490" y="218" width="170" height="70" rx="6" fill="#ffffff" stroke="#52606d" stroke-width="1.5"/>
+  <text x="575" y="248" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">정상 상태 지표</text>
+  <text x="575" y="270" text-anchor="middle" font-size="13" fill="#3e4c59">같은 시간대끼리 비교</text>
+
+  <g stroke="#52606d" stroke-width="1.5" fill="none">
+    <path d="M170 240H204V203H238" marker-end="url(#arrow-gray)"/>
+    <path d="M170 266H204V303H238" marker-end="url(#arrow-gray)"/>
+    <path d="M420 203H454V240H488" marker-end="url(#arrow-gray)"/>
+    <path d="M420 303H454V266H488" marker-end="url(#arrow-gray)"/>
+  </g>
+
+  <!-- ③ 은 실험군에만 닿는다 -->
+  <path d="M540 124V148H330V170" stroke="#b45309" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arrow-amber)"/>
+
+  <!-- 결과 두 갈래 -->
+  <path d="M660 240H694" stroke="#2d6a4f" stroke-width="2" fill="none" marker-end="url(#arrow-green)"/>
+  <path d="M660 266H694" stroke="#9d0208" stroke-width="2" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="702" y="238" font-size="13" fill="#2d6a4f">차이 없음: 신뢰 확보</text>
+  <text x="702" y="279" font-size="13" fill="#9d0208">차이 있음: 약점 개선</text>
+
+  <text x="30" y="376" font-size="13" fill="#b45309">폭발 반경 = 실험군의 크기. 정상 상태 지표가 한계를 넘으면 실험을 멈춘다.</text>
+</svg>

@@ -10615,7 +10615,7 @@ topics:
     angle: "Principles of Chaos Engineering의 정상 상태 가설·실험 절차·폭발 반경 제한, 장애 주입 시험·재해 복구 훈련과 비교"
     code: none
     origin: exam
-    status: writing
+    status: done
   - id: pe-375
     title: "소비자 주도 계약 테스트의 구조와 절차"
     category: PE
