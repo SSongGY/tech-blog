@@ -10615,7 +10615,7 @@ topics:
     angle: "Principles of Chaos Engineering의 정상 상태 가설·실험 절차·폭발 반경 제한, 장애 주입 시험·재해 복구 훈련과 비교"
     code: none
     origin: exam
-    status: todo
+    status: writing
   - id: pe-375
     title: "소비자 주도 계약 테스트의 구조와 절차"
     category: PE
@@ -10723,6 +10723,17 @@ topics:
     tags: [정보관리기술사, it-management, 개념정리]
     difficulty: 중급
     angle: "OSI 오픈소스 정의 10가지 기준에 SSPL 서비스 제공 조항과 BSL의 추가 사용 허가·전환일·전환 라이선스를 대조해 어느 기준에서 갈리는지 정리한다"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-384
+    title: "우발 계획과 대체 계획 — 우발사태 예비비와 관리 예비비의 구분"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "발동 조건이 충족되면 쓰는 우발 계획과 1차 대응이 실패했을 때 쓰는 대체 계획을 가르고, 식별된 위험에 쓰는 우발사태 예비비와 식별하지 못한 위험에 쓰는 관리 예비비가 원가 기준선의 안팎 어디에 놓이는지 정리한다"
     code: none
     origin: exam
     status: todo

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#333333"/>
+    </marker>
+    <marker id="arrowWarn" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="300" fill="#fafaf7"/>
+  <text x="440" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2933">리스크 대응 계획 수립 절차 — 6단계</text>
+
+  <g font-size="14" font-weight="bold" fill="#1f2933" text-anchor="middle">
+    <rect x="20" y="70" width="124" height="86" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="82" y="102">① 입력 확인</text>
+    <rect x="156" y="70" width="124" height="86" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="218" y="102">② 담당자 지정</text>
+    <rect x="292" y="70" width="124" height="86" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="354" y="102">③ 선택안 도출</text>
+    <rect x="428" y="70" width="124" height="86" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="490" y="102">④ 평가·선정</text>
+    <rect x="564" y="70" width="124" height="86" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="626" y="102">⑤ 조치 구체화</text>
+    <rect x="700" y="70" width="124" height="86" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+    <text x="762" y="102">⑥ 계획 반영</text>
+  </g>
+
+  <g font-size="13" fill="#3e4c59" text-anchor="middle">
+    <text x="82" y="130">위험 등록부</text>
+    <text x="218" y="130">Risk Owner</text>
+    <text x="354" y="130">위협 5·기회 5</text>
+    <text x="490" y="130">비용 대 효과</text>
+    <text x="626" y="130">발동 조건</text>
+    <text x="762" y="130">변경요청</text>
+  </g>
+
+  <g stroke="#333333" stroke-width="1.5" fill="none">
+    <line x1="144" y1="113" x2="155" y2="113" marker-end="url(#arrow)"/>
+    <line x1="280" y1="113" x2="291" y2="113" marker-end="url(#arrow)"/>
+    <line x1="416" y1="113" x2="427" y2="113" marker-end="url(#arrow)"/>
+    <line x1="552" y1="113" x2="563" y2="113" marker-end="url(#arrow)"/>
+    <line x1="688" y1="113" x2="699" y2="113" marker-end="url(#arrow)"/>
+  </g>
+
+  <path d="M762,156 L762,210 L82,210 L82,158" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrowWarn)"/>
+  <text x="422" y="236" text-anchor="middle" font-size="14" fill="#b45309">잔존 위험·2차 위험은 등록부에 올려 다시 분석한다</text>
+  <text x="422" y="272" text-anchor="middle" font-size="13" fill="#3e4c59">남은 위험을 받아들일 수 없으면 ③으로 돌아가 추가 대응을 고른다</text>
+</svg>
