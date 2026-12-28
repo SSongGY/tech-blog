@@ -21,3 +21,43 @@ posted:
     posted_at: '2026-12-28'
     category: Linux·Infra > 인프라
     by: routine
+  2026-09-21-atam:
+    url: https://daily-devnote.tistory.com/5
+    posted_at: '2026-12-28'
+    category: 정보관리기술사 > 예상 답변 만들기
+    by: routine
+  2026-09-21-dark-factory:
+    url: https://daily-devnote.tistory.com/6
+    posted_at: '2026-12-28'
+    category: 정보관리기술사 > 예상 답변 만들기
+    by: routine
+  2026-09-21-pmc-pmo:
+    url: https://daily-devnote.tistory.com/7
+    posted_at: '2026-12-28'
+    category: 정보관리기술사 > 예상 답변 만들기
+    by: routine
+  2026-09-22-hybrid-search-lexical-vector:
+    url: https://daily-devnote.tistory.com/8
+    posted_at: '2026-12-28'
+    category: 정보관리기술사 > 예상 답변 만들기
+    by: routine
+  2026-09-22-iso-iec-25010-product-quality-model:
+    url: https://daily-devnote.tistory.com/9
+    posted_at: '2026-12-28'
+    category: 정보관리기술사 > 예상 답변 만들기
+    by: routine
+  2026-09-29-balance-sheet-debt-vs-equity:
+    url: https://daily-devnote.tistory.com/10
+    posted_at: '2026-12-28'
+    category: 개인 취미 > 재무제표
+    by: routine
+  2026-10-06-idempotency-key-duplicate-payment:
+    url: https://daily-devnote.tistory.com/11
+    posted_at: '2026-12-28'
+    category: Backend·Architecture > 백엔드
+    by: routine
+  2026-09-22-awk-log-aggregation:
+    url: https://daily-devnote.tistory.com/12
+    posted_at: '2026-12-28'
+    category: Linux·Infra > 리눅스 명령
+    by: routine
