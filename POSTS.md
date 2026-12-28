@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1084편** · 갱신 2026-12-29
+총 **1085편** · 갱신 2026-12-29
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -688,10 +688,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sql-basics/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## 기출문제 (exam) — 207편
+## 기출문제 (exam) — 208편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-29 | [기출문제 — 멀티 GPU 학습 기술의 개념·장점과 환경 구축 시 고려사항](posts/PE/exam/2026-12-29-multi-gpu-training-concept-and-setup-considerations/index.md) | 중급 | PyTorch 2.16 문서, TensorFlow Distributed training 가이드 (2026-12 확인), NVIDIA NCCL 2.32.3 문서, NVIDIA Mixed Precision Training 가이드 (2026-12 확인), Goyal et al., arXiv:1706.02677 v2 (2018-04), Sergeev & Del Balso, arXiv:1802.05799 v3 (2018-02), Shoeybi et al., arXiv:1909.08053 v4 (2020-03) | 문서 근거 |
 | 2026-12-28 | [기출문제 — IT 프로젝트의 리스크 대응 계획 수립 절차와 위협·기회 대응 전략](posts/PE/exam/2026-12-28-risk-response-planning-threat-opportunity-strategies/index.md) | 중급 | PMBOK Guide 6th Edition (PMI, 2017), ISO 31000:2018, NIST SP 800-39 (2011-03) | 문서 근거 |
 | 2026-12-27 | [기출문제 — 오픈소스 라이선스가 허용형에서 SSPL·BSL로 바뀌는 배경과 소프트웨어 산업에 미치는 영향](posts/PE/exam/2026-12-27-open-source-license-shift-sspl-bsl/index.md) | 중급 | OSI Open Source Definition 1.9, Server Side Public License v1 (2018-10-16), Business Source License 1.1, GNU AGPL v3 (2007-11-19), OSI 이사회 성명 (2021-01-19), ISO/IEC 5230:2020 | 문서 근거 |
 | 2026-12-26 | [기출문제 — 다차원 색인 구조의 개념, 유형, 활용 사례](posts/PE/exam/2026-12-26-multidimensional-index-structures/index.md) | 중급 | Guttman, R-Trees, SIGMOD 1984, Bentley, CACM 18(9), 1975, Nievergelt et al., ACM TODS 9(1), 1984, Weber et al., VLDB 1998, PostgreSQL 16 문서 11.2절·68장·69장 (2026-12-26 확인), MySQL 8.4 Reference Manual 13.4.10 (2026-12-26 확인), SQLite R*Tree Module 문서 (2026-12-26 확인) | 문서 근거 |
