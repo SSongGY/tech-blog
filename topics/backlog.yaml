@@ -10737,3 +10737,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-385
+    title: "대규모 미니배치 학습 — 선형 스케일링 규칙과 워밍업"
+    category: PE
+    subcategory: data-analysis
+    track: pe
+    tags: [정보관리기술사, data-analysis, 개념정리]
+    difficulty: 중급
+    angle: "배치를 k배 키울 때 학습률을 k배 하는 근거와 그 근사가 깨지는 조건, 점진적 워밍업, 워커별 배치 정규화 통계 (Goyal et al. 2017)"
+    code: none
+    origin: exam
+    status: todo
