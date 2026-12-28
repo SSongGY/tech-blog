@@ -45,7 +45,7 @@ HTTP 표준은 PUT·DELETE와 안전한 메서드(GET 등)를 멱등 메서드�
 
 > **출처**: 오류 응답 400·422·409는 [IETF draft-ietf-httpapi-idempotency-key-header-07 §2.7 Error Handling](https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.html#section-2.7),
 > 요청 본문 지문은 [같은 초안 §2.4 Idempotency Fingerprint](https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.html#section-2.4)를 따랐다.
-> 선점·만료·넘겨받기 흐름은 이 글 예제(`claim_first`)의 구현이고, 결과는 [`code/output.txt`](code/output.txt)에 있다.
+> 선점·만료·넘겨받기 흐름은 이 글 예제(`claim_first`)의 구현이다. 결과는 [`code/output.txt`](code/output.txt)에 있다.
 
 ## 동작 원리
 
@@ -67,19 +67,194 @@ HTTP 표준은 PUT·DELETE와 안전한 메서드(GET 등)를 멱등 메서드�
 ## 실습 예제
 
 전체 소스: [`code/idempotency_key.py`](code/idempotency_key.py), 실행 기록: [`code/output.txt`](code/output.txt).
+
 결제 건수는 결제사 객체가 실제로 승인한 건수로 센다. 시각은 정수 틱이다.
+아래 코드 블록은 한 파일의 구간들이고, 위에서부터 이어 붙인 파일을 다음 명령으로 돌린다.
+
+```bash
+python idempotency_key.py
+```
+
+### 키 표와 결제사 만들기
+
+머리 부분과 결제사 객체다. 결제사는 승인할 때마다 `charges`에 한 건을 더하고, `honors_key`가 참이면 같은 키의 두 번째 호출에 첫 승인 번호를 돌려준다.
+
+```python
+import hashlib
+import json
+import sqlite3
+import tempfile
+import threading
+from pathlib import Path
+
+LEASE_TICKS = 30  # '처리 중' 선점이 이보다 오래되면 주인이 죽은 것으로 보고 다시 처리한다
+
+
+class PaymentGateway:
+    """외부 결제사 흉내. 우리 DB 트랜잭션 밖에 있으므로 함께 롤백되지 않는다."""
+
+    def __init__(self, honors_key: bool) -> None:
+        self.honors_key = honors_key
+        self.charges: list[tuple[str, int]] = []
+        self._by_key: dict[str, str] = {}
+        self._lock = threading.Lock()
+        # 첫 호출만 응답을 붙잡아 두어 "결제사 응답이 느린 동안"을 만든다
+        self.hold_first = False
+        self.entered = threading.Event()
+        self.release = threading.Event()
+
+    def charge(self, amount: int, key: str | None = None) -> str:
+        if self.hold_first:
+            self.hold_first = False
+            self.entered.set()
+            self.release.wait()
+        with self._lock:
+            if self.honors_key and key in self._by_key:
+                return self._by_key[key]
+            charge_id = f"ch_{len(self.charges) + 1}"
+            self.charges.append((charge_id, amount))
+            if key:
+                self._by_key[key] = charge_id
+            return charge_id
+```
+
+서버는 만들어질 때 키 표 `idempotency_key`를 새로 만든다. `idem_key`가 기본 키다.
+
+```python
+class Crash(Exception):
+    """응답을 저장하기 직전에 프로세스가 죽은 상황."""
+
+
+def fingerprint(body: dict) -> str:
+    canonical = json.dumps(body, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode()).hexdigest()[:16]
+
+
+class PaymentServer:
+    def __init__(self, mode: str, gateway: PaymentGateway, db_path: Path) -> None:
+        self.mode = mode
+        self.gateway = gateway
+        self.db_path = db_path
+        self.crash_before_save = False
+        conn = self._connect()
+        try:
+            conn.execute("DROP TABLE IF EXISTS idempotency_key")
+            conn.execute("""
+CREATE TABLE idempotency_key (
+    idem_key    TEXT PRIMARY KEY,
+    fingerprint TEXT,
+    status      TEXT NOT NULL,      -- processing | done
+    started_at  INTEGER NOT NULL,
+    response    TEXT
+)""")
+        finally:
+            conn.close()
+
+    def _connect(self) -> sqlite3.Connection:
+        return sqlite3.connect(self.db_path, timeout=5, isolation_level=None)
+```
+
+### 세 구현의 처리 코드
+
+`naive`는 `handle` 안에서 바로 결제하고, `check_then_act`는 조회 → 결제 → 저장 순서로 문장을 수행한다.
+
+```python
+    def handle(self, key: str | None, body: dict, now: int) -> tuple[int, dict]:
+        if self.mode == "naive":
+            charge_id = self.gateway.charge(body["amount"])
+            return 201, {"charge_id": charge_id}
+        # 요청마다 연결을 따로 연다 — 스레드가 연결을 나눠 쓰지 않게
+        conn = self._connect()
+        try:
+            if self.mode == "check_then_act":
+                return self._check_then_act(conn, key, body, now)
+            return self._claim_first(conn, key, body, now)
+        finally:
+            conn.close()
+
+    def _check_then_act(
+        self, conn: sqlite3.Connection, key: str, body: dict, now: int
+    ) -> tuple[int, dict]:
+        row = conn.execute(
+            "SELECT response FROM idempotency_key WHERE idem_key = ?", (key,)
+        ).fetchone()
+        if row:
+            return 201, json.loads(row[0])
+        charge_id = self.gateway.charge(body["amount"])
+        response = {"charge_id": charge_id}
+        if self.crash_before_save:
+            raise Crash
+        conn.execute(
+            "INSERT OR REPLACE INTO idempotency_key VALUES (?, NULL, 'done', ?, ?)",
+            (key, now, json.dumps(response)),
+        )
+        return 201, response
+```
+
+`claim_first`는 `INSERT`를 먼저 수행하고, UNIQUE 위반이 나면 저장된 행을 읽어 422·재생·409·넘겨받기를 가른다.
+
+```python
+    def _claim_first(
+        self, conn: sqlite3.Connection, key: str, body: dict, now: int
+    ) -> tuple[int, dict]:
+        body_fp = fingerprint(body)
+        try:
+            conn.execute(
+                "INSERT INTO idempotency_key VALUES (?, ?, 'processing', ?, NULL)",
+                (key, body_fp, now),
+            )
+        except sqlite3.IntegrityError:
+            stored_fp, status, started_at, response = conn.execute(
+                "SELECT fingerprint, status, started_at, response "
+                "FROM idempotency_key WHERE idem_key = ?",
+                (key,),
+            ).fetchone()
+            if stored_fp != body_fp:
+                return 422, {"error": "이 키는 다른 요청 본문에 이미 쓰였다"}
+            if status == "done":
+                return 201, json.loads(response)
+            if now - started_at <= LEASE_TICKS:
+                return 409, {"error": "같은 키의 요청이 아직 처리 중이다"}
+            # 선점한 쪽이 죽었다 — 선점을 넘겨받아 같은 키로 다시 처리한다
+            conn.execute(
+                "UPDATE idempotency_key SET started_at = ? WHERE idem_key = ?",
+                (now, key),
+            )
+        charge_id = self.gateway.charge(body["amount"], key=key)
+        response = {"charge_id": charge_id}
+        if self.crash_before_save:
+            raise Crash
+        conn.execute(
+            "UPDATE idempotency_key SET status = 'done', response = ? WHERE idem_key = ?",
+            (json.dumps(response), key),
+        )
+        return 201, response
+```
 
 ### A. 응답 유실 후 재시도
 
+```python
+def new_server(mode: str, workdir: Path, honors_key: bool = True) -> PaymentServer:
+    return PaymentServer(mode, PaymentGateway(honors_key), workdir / f"{mode}.db")
+
+
+def scenario_a(workdir: Path) -> None:
+    print("\n==== A. 응답 유실 후 재시도 ====")
+    body = {"order_id": "ORD-1", "amount": 30000}
+    for mode in ("naive", "check_then_act", "claim_first"):
+        server = new_server(mode, workdir)
+        first = server.handle("key-A", body, now=0)   # 이 응답이 클라이언트에 닿지 못했다
+        retry = server.handle("key-A", body, now=5)
+        print(f"  {mode:<15} 첫 요청 {first}  재시도 {retry}"
+              f"  → 승인 {len(server.gateway.charges)}건")
+```
+
+**실행 결과**
+
 ```text
+==== A. 응답 유실 후 재시도 ====
   naive           첫 요청 (201, {'charge_id': 'ch_1'})  재시도 (201, {'charge_id': 'ch_2'})  → 승인 2건
->> SELECT response FROM idempotency_key WHERE idem_key = 'key-A'
->> INSERT OR REPLACE INTO idempotency_key VALUES ('key-A', NULL, 'done', 0, '{"charge_id": "ch_1"}')
   check_then_act  첫 요청 (201, {'charge_id': 'ch_1'})  재시도 (201, {'charge_id': 'ch_1'})  → 승인 1건
->> INSERT INTO idempotency_key VALUES ('key-A', 'c9ede300a2d00123', 'processing', 0, NULL)
->> UPDATE idempotency_key SET status = 'done', response = '{"charge_id": "ch_1"}' WHERE idem_key = 'key-A'
->> INSERT INTO idempotency_key VALUES ('key-A', 'c9ede300a2d00123', 'processing', 5, NULL)
->> SELECT fingerprint, status, started_at, response FROM idempotency_key WHERE idem_key = 'key-A'
   claim_first     첫 요청 (201, {'charge_id': 'ch_1'})  재시도 (201, {'charge_id': 'ch_1'})  → 승인 1건
 ```
 
@@ -87,9 +262,23 @@ HTTP 표준은 PUT·DELETE와 안전한 메서드(GET 등)를 멱등 메서드�
 
 ### B. 같은 키, 다른 금액
 
+```python
+def scenario_b(workdir: Path) -> None:
+    print("\n==== B. 같은 키, 다른 금액 ====")
+    for mode in ("check_then_act", "claim_first"):
+        server = new_server(mode, workdir)
+        server.handle("key-B", {"order_id": "ORD-2", "amount": 30000}, now=0)
+        second = server.handle("key-B", {"order_id": "ORD-2", "amount": 50000}, now=5)
+        print(f"  {mode:<15} 두 번째(50000원) 요청 응답 {second}"
+              f"  → 승인 {server.gateway.charges}")
+```
+
+**실행 결과**
+
 ```text
+==== B. 같은 키, 다른 금액 ====
   check_then_act  두 번째(50000원) 요청 응답 (201, {'charge_id': 'ch_1'})  → 승인 [('ch_1', 30000)]
-  claim_first     두 번째(50000원) 요청 응답 (422, {'error': '이 키는 다른 요청 본문에 이미 쓰였다'})
+  claim_first     두 번째(50000원) 요청 응답 (422, {'error': '이 키는 다른 요청 본문에 이미 쓰였다'})  → 승인 [('ch_1', 30000)]
 ```
 
 `check_then_act`는 50,000원 요청에 30,000원 결제 결과를 성공으로 돌려줬다. 클라이언트가 키를 재사용하는 버그가 있으면
@@ -97,12 +286,30 @@ HTTP 표준은 PUT·DELETE와 안전한 메서드(GET 등)를 멱등 메서드�
 
 ### C. 첫 요청이 결제사 응답을 기다리는 동안 같은 키 요청이 또 온다
 
+```python
+def scenario_c(workdir: Path) -> None:
+    print("\n==== C. 첫 요청이 결제사 응답을 기다리는 동안 같은 키 요청이 또 온다 ====")
+    body = {"order_id": "ORD-3", "amount": 30000}
+    for mode in ("check_then_act", "claim_first"):
+        server = new_server(mode, workdir)
+        server.gateway.hold_first = True
+        first = []
+        worker = threading.Thread(
+            target=lambda: first.append(server.handle("key-C", body, now=0)))
+        worker.start()
+        server.gateway.entered.wait()      # 첫 요청이 결제사 안에 들어갈 때까지
+        second = server.handle("key-C", body, now=1)
+        server.gateway.release.set()
+        worker.join()
+        print(f"  {mode:<15} 첫 요청 {first[0]}  두 번째 요청 {second}"
+              f"  → 승인 {len(server.gateway.charges)}건")
+```
+
+**실행 결과**
+
 ```text
->> SELECT response FROM idempotency_key WHERE idem_key = 'key-C'
->> -- 위 문장을 2번 수행
+==== C. 첫 요청이 결제사 응답을 기다리는 동안 같은 키 요청이 또 온다 ====
   check_then_act  첫 요청 (201, {'charge_id': 'ch_2'})  두 번째 요청 (201, {'charge_id': 'ch_1'})  → 승인 2건
->> SELECT fingerprint, status, started_at, response FROM idempotency_key WHERE idem_key = 'key-C'
->> UPDATE idempotency_key SET status = 'done', response = '{"charge_id": "ch_1"}' WHERE idem_key = 'key-C'
   claim_first     첫 요청 (201, {'charge_id': 'ch_1'})  두 번째 요청 (409, {'error': '같은 키의 요청이 아직 처리 중이다'})  → 승인 1건
 ```
 
@@ -111,18 +318,63 @@ HTTP 표준은 PUT·DELETE와 안전한 메서드(GET 등)를 멱등 메서드�
 
 ### D. 결제 후, 응답 저장 전에 서버가 죽음
 
+```python
+def scenario_d(workdir: Path) -> None:
+    print("\n==== D. 외부 결제 후, 응답 저장 전에 서버가 죽음 ====")
+    body = {"order_id": "ORD-4", "amount": 30000}
+    cases = [
+        ("check_then_act", True, [5]),
+        ("claim_first", True, [5, 40]),
+        ("claim_first", False, [5, 40]),
+    ]
+    for mode, honors_key, retry_times in cases:
+        server = new_server(mode, workdir, honors_key=honors_key)
+        server.crash_before_save = True
+        try:
+            server.handle("key-D", body, now=0)
+        except Crash:
+            pass
+        server.crash_before_save = False
+        if mode == "check_then_act":
+            label = f"{mode} (결제사에 키를 넘기지 않음)"
+        else:
+            label = f"{mode} (결제사가 키를 {'인식' if honors_key else '무시'})"
+        print(f"  {label}")
+        for now in retry_times:
+            print(f"    t={now:<3} 재시도 {server.handle('key-D', body, now=now)}")
+        print(f"    → 승인 {len(server.gateway.charges)}건 {server.gateway.charges}")
+
+
+def main() -> None:
+    print(f"Python sqlite3 / SQLite {sqlite3.sqlite_version}")
+    print(f"선점 유효 시간 LEASE_TICKS = {LEASE_TICKS}")
+    with tempfile.TemporaryDirectory() as tmp:
+        workdir = Path(tmp)
+        scenario_a(workdir)
+        scenario_b(workdir)
+        scenario_c(workdir)
+        scenario_d(workdir)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+**실행 결과**
+
 ```text
+==== D. 외부 결제 후, 응답 저장 전에 서버가 죽음 ====
   check_then_act (결제사에 키를 넘기지 않음)
     t=5   재시도 (201, {'charge_id': 'ch_2'})
-    → 승인 2건
+    → 승인 2건 [('ch_1', 30000), ('ch_2', 30000)]
   claim_first (결제사가 키를 인식)
     t=5   재시도 (409, {'error': '같은 키의 요청이 아직 처리 중이다'})
     t=40  재시도 (201, {'charge_id': 'ch_1'})
-    → 승인 1건
+    → 승인 1건 [('ch_1', 30000)]
   claim_first (결제사가 키를 무시)
-    t=5   재시도 (409, ...)
+    t=5   재시도 (409, {'error': '같은 키의 요청이 아직 처리 중이다'})
     t=40  재시도 (201, {'charge_id': 'ch_2'})
-    → 승인 2건
+    → 승인 2건 [('ch_1', 30000), ('ch_2', 30000)]
 ```
 
 예상과 달랐던 것은 마지막 줄이다. 선점·지문·만료를 다 갖춘 `claim_first`도 **결제사가 키를 무시하면** 두 번 결제했다.
