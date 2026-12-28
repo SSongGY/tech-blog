@@ -1276,7 +1276,7 @@ def cmd_tistory(args: argparse.Namespace) -> int:
 
 # --- 티스토리 이관 대장 ------------------------------------------------------
 #
-# 매일 새벽 1시 회차가 2편씩 옮긴다. 기술사 답안 1편과, 다른 분류의 글 1편이다.
+# 매일 오전 9시 회차가 2편씩 옮긴다. 기술사 답안 1편과, 다른 분류의 글 1편이다.
 # 답안은 최신 회차부터 써 왔으므로 오래된 글부터 옮기면 올해 시험이 먼저 나간다.
 
 TISTORY_LEDGER_PATH = ROOT / "topics" / "tistory.yaml"
@@ -3397,7 +3397,7 @@ def main() -> int:
     p_td.add_argument("slug")
     p_td.add_argument("--url", required=True, help="올라간 글 주소")
     p_td.add_argument("--by", choices=("routine", "hand"), default="routine",
-                      help="routine: 새벽 1시 회차 (하루 2편에 센다) / hand: 따로 요청받은 글")
+                      help="routine: 오전 9시 회차 (하루 2편에 센다) / hand: 따로 요청받은 글")
     p_td.set_defaults(func=cmd_tistory_done)
 
     p_tc = sub.add_parser("tistory-check", help="본문 SQL 을 돌려 '실행 결과' 블록과 대조 (SQLite)")
