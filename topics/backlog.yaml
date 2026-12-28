@@ -10626,7 +10626,7 @@ topics:
     angle: "소비자가 기대를 계약으로 남기고 제공자가 검증하는 흐름, 통합 테스트·스키마 검증과 비교, 계약이 놓치는 것"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-376
     title: "성능 테스트의 유형 — 부하·스트레스·스파이크·내구성·용량"
     category: PE
