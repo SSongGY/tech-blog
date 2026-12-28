@@ -70,6 +70,38 @@ topic_id: lx-007
 10줄짜리 접근 로그와 빈 줄이 섞인 CSV를 스크립트가 만들어 돌렸다. 전체 소스:
 [`code/awk_aggregate.sh`](code/awk_aggregate.sh), 실행 기록: [`code/output.txt`](code/output.txt)
 
+예제 데이터는 다음 두 파일이다. 먼저 접근 로그 `access.log`를 만든다.
+
+```bash
+cat > access.log <<'EOF'
+10.0.0.4 - - [22/Sep/2026:09:00:01] "GET /api/orders HTTP/1.1" 200 41
+10.0.0.7 - - [22/Sep/2026:09:00:02] "GET /api/stock HTTP/1.1" 200 18
+10.0.0.4 - - [22/Sep/2026:09:00:05] "POST /api/orders HTTP/1.1" 500 5002
+10.0.0.9 - - [22/Sep/2026:09:00:06] "GET /api/orders HTTP/1.1" 200 39
+10.0.0.4 - - [22/Sep/2026:09:00:08] "GET /healthz HTTP/1.1" 200 2
+10.0.0.7 - - [22/Sep/2026:09:00:09] "POST /api/orders HTTP/1.1" 201 88
+10.0.0.9 - - [22/Sep/2026:09:00:12] "GET /api/stock HTTP/1.1" 503 3001
+10.0.0.4 - - [22/Sep/2026:09:00:13] "POST /api/orders HTTP/1.1" 201 91
+10.0.0.2 - - [22/Sep/2026:09:00:15] "GET /api/orders HTTP/1.1" 404 7
+10.0.0.7 - - [22/Sep/2026:09:00:16] "GET /healthz HTTP/1.1" 200 2
+EOF
+```
+
+이어서 `latency.csv`를 만든다.
+
+```bash
+cat > latency.csv <<'EOF'
+service,region,latency_ms
+orders,seoul,41
+"orders,legacy",busan,39
+stock,seoul,18
+orders,seoul,5002
+
+stock,busan,3001
+healthz,seoul,2
+EOF
+```
+
 ### 옵션은 네 갈래로 묶인다
 
 `awk --help`가 내놓는 목록을 하는 일로 묶었다. 이 글에서 실제로 돌려 본 것에 표시를 붙였다.
@@ -104,8 +136,13 @@ topic_id: lx-007
 
 ### 필드 번호를 먼저 확인한다
 
+```bash
+awk 'NR==1 {for (i = 1; i <= NF; i++) printf "%d:%s\n", i, $i}' access.log
+```
+
+**실행 결과**
+
 ```text
-$ awk 'NR==1 {for (i = 1; i <= NF; i++) printf "%d:%s\n", i, $i}' access.log
 1:10.0.0.4
 2:-
 3:-
@@ -122,8 +159,13 @@ $ awk 'NR==1 {for (i = 1; i <= NF; i++) printf "%d:%s\n", i, $i}' access.log
 
 ### 집계는 연관배열 한 줄이다
 
+```bash
+awk '{count[$8]++} END {for (code in count) print code, count[code]}' access.log
+```
+
+**실행 결과**
+
 ```text
-$ awk '{count[$8]++} END {for (code in count) print code, count[code]}' access.log
 200 5
 201 2
 404 1
@@ -133,8 +175,13 @@ $ awk '{count[$8]++} END {for (code in count) print code, count[code]}' access.l
 
 `grep`을 다섯 번 돌려 얻을 것을 한 번에 얻는다. 키를 둘로 늘리면 표가 된다.
 
+```bash
+awk '{n[$6]++; sum[$6]+=$9} END {for (p in n) printf "%-14s %3d %7d %9.1f\n", p, n[p], sum[p], sum[p]/n[p]}' access.log | sort
+```
+
+**실행 결과**
+
 ```text
-$ awk '{n[$6]++; sum[$6]+=$9} END {for (p in n) printf "%-14s %3d %7d %9.1f\n", p, n[p], sum[p], sum[p]/n[p]}' access.log | sort
 /api/orders      6    5268     878.0
 /api/stock       2    3019    1509.5
 /healthz         2       4       2.0
@@ -148,11 +195,24 @@ $ awk '{n[$6]++; sum[$6]+=$9} END {for (p in n) printf "%-14s %3d %7d %9.1f\n", 
 
 값에 쉼표가 들어간 CSV 한 줄(`"orders,legacy",busan,39`)을 두 방식으로 나눴다.
 
+```bash
+awk -F, 'NR==3 {print NF; print $1}' latency.csv
+```
+
+**실행 결과**
+
 ```text
-$ awk -F, 'NR==3 {print NF; print $1}' latency.csv
 4
 "orders
-$ awk --csv 'NR==3 {print NF; print $1}' latency.csv
+```
+
+```bash
+awk --csv 'NR==3 {print NF; print $1}' latency.csv
+```
+
+**실행 결과**
+
+```text
 3
 orders,legacy
 ```
@@ -165,8 +225,13 @@ gawk 5.3.0에서 들어온 옵션이라 그 이전 버전에서는 쓸 수 없�
 
 같은 CSV에서 `latency_ms` 자리에 글자가 들어간 줄이 섞이면 이렇게 된다.
 
+```bash
+awk -F, 'NR>1 && NF && $3 > 100 {print $3}' latency.csv
+```
+
+**실행 결과**
+
 ```text
-$ awk -F, 'NR>1 && NF && $3 > 100 {print $3}' latency.csv
 busan
 5002
 3001
@@ -176,8 +241,13 @@ busan
 한쪽이 숫자 꼴이 아니므로 **문자열 비교로 바뀌어** `"busan" > "100"`이 참이 된 것이다.
 명시적으로 문자열 비교를 시키면 숫자들도 전부 통과한다.
 
+```bash
+awk -F, 'NR>1 && NF && $3 "" > "100" {print $3}' latency.csv
+```
+
+**실행 결과**
+
 ```text
-$ awk -F, 'NR>1 && NF && $3 "" > "100" {print $3}' latency.csv
 41
 busan
 18
@@ -191,9 +261,16 @@ busan
 
 ### 빈 줄도 레코드다
 
+```bash
+awk 'END {print NR}' latency.csv
+awk 'NF {c++} END {print c}' latency.csv
+```
+
+**실행 결과**
+
 ```text
-$ awk 'END {print NR}' latency.csv   →  8
-$ awk 'NF {c++} END {print c}' latency.csv →  7
+8
+7
 ```
 
 파일 중간의 빈 줄이 `NR`에 들어간다. `NF`를 패턴으로 쓰면 필드가 0개인 줄이 빠진다.
@@ -201,13 +278,25 @@ $ awk 'NF {c++} END {print c}' latency.csv →  7
 
 ### 출력 모양과 종료 코드
 
+```bash
+awk -v OFS=, '{print $1, $8}' access.log | head -3
+```
+
+**실행 결과**
+
 ```text
-$ awk -v OFS=, '{print $1, $8}' access.log | head -3
 10.0.0.4,200
 10.0.0.7,200
 10.0.0.4,500
+```
 
-$ awk -v OFS=, 'NR==1 {$1 = $1; print}' access.log
+```bash
+awk -v OFS=, 'NR==1 {$1 = $1; print}' access.log
+```
+
+**실행 결과**
+
+```text
 10.0.0.4,-,-,[22/Sep/2026:09:00:01],"GET,/api/orders,HTTP/1.1",200,41
 ```
 
@@ -215,19 +304,39 @@ $ awk -v OFS=, 'NR==1 {$1 = $1; print}' access.log
 `$1 = $1`처럼 필드에 대입해야 `$0`이 `OFS`로 다시 조립된다. 관용 표현이지만 처음 보면
 아무 일도 안 하는 줄로 보인다.
 
+```bash
+awk '$8 >= 500 {found=1} END {exit !found}' access.log; echo "종료 코드 $?"
+awk '$8 >= 900 {found=1} END {exit !found}' access.log; echo "종료 코드 $?"
+```
+
+**실행 결과**
+
 ```text
-$ awk '$8 >= 500 {found=1} END {exit !found}' access.log  →  종료 코드 0
-$ awk '$8 >= 900 {found=1} END {exit !found}' access.log  →  종료 코드 1
+종료 코드 0
+종료 코드 1
 ```
 
 `exit`에 준 값이 종료 코드가 된다. 감시 스크립트에서 `if awk ...; then` 으로 분기할 때 쓴다.
 
 ### --posix는 gawk 확장을 막는다
 
+```bash
+awk 'BEGIN {print gensub(/api/, "v2", "g", "/api/orders")}'
+```
+
+**실행 결과**
+
 ```text
-$ awk 'BEGIN {print gensub(/api/, "v2", "g", "/api/orders")}'
 /v2/orders
-$ awk --posix 'BEGIN {print gensub(/api/, "v2", "g", "/api/orders")}'
+```
+
+```bash
+awk --posix 'BEGIN {print gensub(/api/, "v2", "g", "/api/orders")}'
+```
+
+**실행 결과**
+
+```text
 awk: cmd. line:1: fatal: function `gensub' not defined
 ```
 
