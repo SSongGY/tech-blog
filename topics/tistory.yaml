@@ -11,3 +11,13 @@ posted:
     posted_at: '2026-12-22'
     category: Database > SQL 기본
     by: hand
+  2026-09-21-ai-driven-bpr:
+    url: https://daily-devnote.tistory.com/3
+    posted_at: '2026-12-28'
+    category: 정보관리기술사 > 예상 답변 만들기
+    by: routine
+  2026-09-21-tls-handshake-openssl:
+    url: https://daily-devnote.tistory.com/4
+    posted_at: '2026-12-28'
+    category: Linux·Infra > 인프라
+    by: routine
