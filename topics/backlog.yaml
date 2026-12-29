@@ -10748,3 +10748,25 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-386
+    title: "대한민국 인공지능 윤리원칙 — 3대 가치·7대 원칙과 2020년 윤리기준에서 달라진 것"
+    category: PE
+    subcategory: ai
+    track: pe
+    tags: [정보관리기술사, ai, ai-ethics, 개념정리]
+    difficulty: 중급
+    angle: "2026-08-21 공표된 윤리원칙의 3대 가치와 7대 원칙을 원문(KISDI 윤리 소통채널)으로 정리하고, 2020년 3대 원칙·10대 요건과 대조해 빠진 것·합쳐진 것·새로 들어온 것(신뢰성, 이용자 역할)을 표로 만든다"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-387
+    title: "자동화된 결정에 대한 정보주체의 권리 — 거부·설명·검토 요구가 시스템에 요구하는 것"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, privacy, 개념정리]
+    difficulty: 중급
+    angle: "개인정보 보호법 제37조의2와 시행령의 완전 자동화 판단 기준, 거부권과 설명 요구권의 요건 차이, 사람이 개입해 재처리하는 업무 흐름을 GDPR 제22조와 비교한다"
+    code: none
+    origin: exam
+    status: todo

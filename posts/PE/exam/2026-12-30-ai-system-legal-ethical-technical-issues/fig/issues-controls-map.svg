@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="470" fill="#f8fafc"/>
+  <text x="210" y="32" font-size="16" font-weight="bold" text-anchor="middle" fill="#9d0208">문제</text>
+  <text x="670" y="32" font-size="16" font-weight="bold" text-anchor="middle" fill="#2d6a4f">해결 방안</text>
+
+  <!-- 법 -->
+  <rect x="40" y="50" width="340" height="80" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="210" y="82" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">법적 이슈 — 누가 책임지는가</text>
+  <text x="210" y="108" font-size="14" text-anchor="middle" fill="#111827">책임 · 저작권 · 개인정보 · 규제 의무</text>
+  <line x1="380" y1="90" x2="496" y2="90" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="500" y="50" width="340" height="80" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="670" y="82" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">법적 대응 — 의무를 요구사항으로</text>
+  <text x="670" y="108" font-size="14" text-anchor="middle" fill="#111827">의무 분류 · 계약 · 고지와 표시</text>
+
+  <!-- 윤리 -->
+  <rect x="40" y="160" width="340" height="80" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="210" y="192" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">윤리적 문제 — 누가 피해를 입는가</text>
+  <text x="210" y="218" font-size="14" text-anchor="middle" fill="#111827">차별 · 자율성 · 허위 정보 · 감시</text>
+  <line x1="380" y1="200" x2="496" y2="200" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="500" y="160" width="340" height="80" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="670" y="192" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">윤리적 대응 — 원칙을 절차로</text>
+  <text x="670" y="218" font-size="14" text-anchor="middle" fill="#111827">영향평가 · 사람 감독 · 이의제기</text>
+
+  <!-- 기술 -->
+  <rect x="40" y="270" width="340" height="80" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="210" y="302" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">기술적 문제 — 왜 틀리는가</text>
+  <text x="210" y="328" font-size="14" text-anchor="middle" fill="#111827">데이터 · 환각 · 불투명 · 공격 · 드리프트</text>
+  <line x1="380" y1="310" x2="496" y2="310" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="500" y="270" width="340" height="80" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="670" y="302" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">기술적 대응 — 측정과 통제로</text>
+  <text x="670" y="328" font-size="14" text-anchor="middle" fill="#111827">데이터 검증 · 시험 · 운영 감시</text>
+
+  <!-- 기술 문제에서 윤리, 법으로 -->
+  <line x1="210" y1="270" x2="210" y2="244" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="210" y1="160" x2="210" y2="134" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 공통 기반 -->
+  <line x1="670" y1="386" x2="670" y2="354" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="40" y="390" width="800" height="56" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="440" y="414" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">공통 기반 — 기록</text>
+  <text x="440" y="436" font-size="14" text-anchor="middle" fill="#111827">데이터 이력 · 모델 버전 · 판단 로그 · 사람 개입 기록</text>
+</svg>
