@@ -20,7 +20,7 @@ verified: true
 거쳐야 하는 대상이다.
 
 > 알고리즘 문제이므로 답안의 수식을 다섯 개짜리 표본에서 직접 계산해 검산했다.
-> 계산 기록은 [code/output.txt](code/output.txt)에 있다. (§7)
+> 계산 기록은 [code/output.txt](code/output.txt)에 있다.
 
 ---
 
