@@ -1322,7 +1322,7 @@ topics:
     difficulty: 심화
     angle: "힌트가 무시되는 조건과 적용 여부를 확인하는 방법"
     code: sql
-    status: todo
+    status: done
   - id: or-008
     title: "Oracle 19c 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN"
     category: Database

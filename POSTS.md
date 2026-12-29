@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1085편** · 갱신 2026-12-29
+총 **1086편** · 갱신 2026-12-29
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -155,10 +155,11 @@
 | 2026-09-21 | [ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리](posts/Database/sql-basics/2026-09-21-order-by-null-placement/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [SELECT 기본 — 필요한 컬럼만 골라야 하는 이유와 별칭을 쓸 수 있는 자리](posts/Database/sql-basics/2026-09-18-select-columns-and-aliases/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## DB기능 (product) — 27편
+## DB기능 (product) — 28편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-29 | [Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인](posts/Database/oracle/2026-12-29-oracle19c-optimizer-hints/index.md) | 심화 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-26 | [Oracle 19c 인덱스 종류 — B-Tree 말고 무엇이 있는가](posts/Database/oracle/2026-12-26-oracle19c-index-types/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-23 | [Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/oracle/2026-12-23-oracle19c-partition-table-types/index.md) | 심화 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-22 | [Oracle 19c 분석 함수의 윈도우 절 — ROWS와 RANGE는 어디서 갈리는가](posts/Database/oracle/2026-12-22-oracle19c-window-clause/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
@@ -1219,6 +1220,7 @@
 
 **`optimizer-hint`**
 
+- [Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인](posts/Database/oracle/2026-12-29-oracle19c-optimizer-hints/index.md) — Oracle 19c
 - [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](posts/Database/sql-basics/2026-10-07-optimizer-hint-three-checks/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 옵티마이저 힌트 — 쓰는 문법과 적용됐는지 확인하는 방법](posts/Database/tibero/2026-09-29-tibero7-optimizer-hints/index.md) — Tibero 7
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <rect x="0" y="0" width="880" height="440" fill="#f8fafc"/>
+  <text x="440" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">힌트 보고서에서 내가 적은 힌트를 찾아 읽는 방법</text>
+
+  <rect x="250" y="50" width="380" height="44" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="440" y="77" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">적은 힌트가 보고서에 나오는가</text>
+
+  <path d="M440 94 V114 M160 114 H610 M160 114 V150 M610 114 V150" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <text x="172" y="138" font-size="14" font-weight="bold" fill="#9d0208">나오지 않는다</text>
+  <text x="622" y="138" font-size="14" font-weight="bold" fill="#0f172a">나온다 — 앞에 붙은 글자를 본다</text>
+
+  <rect x="20" y="150" width="280" height="264" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="160" y="180" text-anchor="middle" font-size="15" font-weight="bold" fill="#9d0208">힌트로 읽히지 않았다</text>
+  <text x="40" y="216" font-size="14" fill="#0f172a">별표와 + 사이에 공백이 있다</text>
+  <text x="40" y="248" font-size="14" fill="#0f172a">SELECT 바로 뒤가 아니다</text>
+  <text x="40" y="280" font-size="14" fill="#0f172a">둘째 힌트 주석이다</text>
+  <text x="40" y="312" font-size="14" fill="#0f172a">앞에 설명 글이나 쉼표가 있다</text>
+  <text x="40" y="344" font-size="14" fill="#0f172a">앞에 문법이 틀린 힌트가 있다</text>
+  <text x="40" y="376" font-size="14" fill="#0f172a">스키마 이름을 붙였다</text>
+
+  <rect x="330" y="150" width="530" height="57" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="350" y="184" font-size="16" font-weight="bold" font-family="Consolas, monospace" fill="#9d0208">E</text>
+  <text x="390" y="174" font-size="14" font-weight="bold" fill="#0f172a">문법 오류 (Syntax error)</text>
+  <text x="390" y="196" font-size="13" fill="#334155">힌트 이름의 철자와 괄호를 고친다</text>
+
+  <rect x="330" y="219" width="530" height="57" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5"/>
+  <text x="350" y="253" font-size="16" font-weight="bold" font-family="Consolas, monospace" fill="#9d0208">N</text>
+  <text x="390" y="243" font-size="14" font-weight="bold" fill="#0f172a">대상을 못 찾음 (Unresolved)</text>
+  <text x="390" y="265" font-size="13" fill="#334155">별칭과 질의 블록을 고친다</text>
+
+  <rect x="330" y="288" width="530" height="57" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="350" y="322" font-size="16" font-weight="bold" font-family="Consolas, monospace" fill="#b45309">U</text>
+  <text x="390" y="312" font-size="14" font-weight="bold" fill="#0f172a">쓰이지 않음 (Unused)</text>
+  <text x="390" y="334" font-size="13" fill="#334155">충돌하는 힌트, 인덱스 이름, 조인 순서를 확인한다</text>
+
+  <rect x="330" y="357" width="530" height="57" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="350" y="391" font-size="16" font-weight="bold" font-family="Consolas, monospace" fill="#2d6a4f">-</text>
+  <text x="390" y="381" font-size="14" font-weight="bold" fill="#0f172a">글자 없음 — 쓰였다</text>
+  <text x="390" y="403" font-size="13" fill="#334155">계획이 의도한 모양인지는 따로 확인한다</text>
+</svg>

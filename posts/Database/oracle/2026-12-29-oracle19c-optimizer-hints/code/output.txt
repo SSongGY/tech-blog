@@ -1,0 +1,1242 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\oracle\2026-12-29-oracle19c-optimizer-hints
+# 명령      : sqlplus <사용자>/<비밀번호>@<접속문자열> @optimizer_hints.sql
+# 수행 시각 : 2026-12-29 19:12 (대한민국 표준시)
+# 소요      : 42.7초
+# 실행 환경 : 원격 Oracle 인스턴스 (접속 지점은 기록하지 않는다)
+#             Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+# 선언 환경 : Oracle Database 19c Enterprise Edition 19.3.0.0.0
+# 올린 파일 : optimizer_hints.sql
+# 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄
+
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 29 10:12:36 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+SQL> Connected.
+>> SQL> SQL> -- Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인
+>> SELECT banner FROM v$version WHERE banner LIKE 'Oracle%';
+
+BANNER
+------------------------------------------------------------------------
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+
+1 row selected.
+
+[0] 예제 데이터
+>> CREATE TABLE customer (
+>>   customer_id NUMBER       NOT NULL,
+>>   region      VARCHAR2(10) NOT NULL,
+>>   CONSTRAINT pk_customer PRIMARY KEY (customer_id)
+>> );
+
+Table created.
+
+>> CREATE TABLE purchase (
+>>   purchase_id NUMBER       NOT NULL,
+>>   customer_id NUMBER       NOT NULL,
+>>   status      VARCHAR2(10) NOT NULL,
+>>   memo        VARCHAR2(10),
+>>   CONSTRAINT pk_purchase PRIMARY KEY (purchase_id)
+>> );
+
+Table created.
+
+>> INSERT INTO customer
+>> SELECT LEVEL, DECODE(MOD(LEVEL, 4), 0, 'SEOUL', 1, 'BUSAN', 2, 'DAEGU', 'JEJU')
+>>   FROM dual CONNECT BY LEVEL <= 1000;
+
+1000 rows created.
+
+>> INSERT INTO purchase
+>> SELECT LEVEL, MOD(LEVEL, 1000) + 1, DECODE(MOD(LEVEL, 10), 0, 'CANCEL', 'DONE'), 'M' || LEVEL
+>>   FROM dual CONNECT BY LEVEL <= 50000;
+
+50000 rows created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> CREATE INDEX ix_purchase_customer ON purchase (customer_id);
+
+Index created.
+
+>> CREATE INDEX ix_purchase_status ON purchase (status);
+
+Index created.
+
+>> CREATE INDEX ix_purchase_memo ON purchase (memo);
+
+Index created.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'CUSTOMER')
+
+PL/SQL procedure successfully completed.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'PURCHASE')
+
+PL/SQL procedure successfully completed.
+
+>> SELECT index_name, column_name FROM user_ind_columns ORDER BY index_name;
+
+INDEX_NAME                 COLUMN_NAME
+-------------------------- --------------
+IX_PURCHASE_CUSTOMER       CUSTOMER_ID
+IX_PURCHASE_MEMO           MEMO
+IX_PURCHASE_STATUS         STATUS
+PK_CUSTOMER                CUSTOMER_ID
+PK_PURCHASE                PURCHASE_ID
+
+5 rows selected.
+
+[1] 기준과 적용된 힌트
+>> EXPLAIN PLAN FOR
+>> SELECT memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+           -  FULL(p)
+
+15 rows selected.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'TYPICAL'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+------------------------------------------------------------------------------
+| Id  | Operation         | Name     | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |          |    50 |   550 |    68   (0)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| PURCHASE |    50 |   550 |    68   (0)| 00:00:01 |
+------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("CUSTOMER_ID"=77)
+
+13 rows selected.
+
+[2] 이름과 자리
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(purchase) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (N - Unresolved (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1
+         N -  FULL(purchase)
+
+16 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(blogdemo.purchase) */ memo FROM blogdemo.purchase WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /* +FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT memo /*+ FULL(p) */ FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ NO_PARALLEL(p) */ /*+ FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+         U -  NO_PARALLEL(p)
+
+16 rows selected.
+
+[3] 잘못 쓴 힌트가 같은 주석의 다른 힌트에 주는 영향
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FUL(p) FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (E - Syntax error (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1
+         E -  FUL
+
+16 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(p) FUL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2 (E - Syntax error (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1
+         E -  FUL
+
+   1 -  SEL$1 / P@SEL$1
+           -  FULL(p)
+
+18 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ batch tuning FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ batch for index tuning FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ NO_PARALLEL(p FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (E - Syntax error (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1
+         E -  NO_PARALLEL(p
+
+16 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ INDEX() FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (E - Syntax error (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1
+         E -  INDEX(
+
+16 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ NO_PARALLEL(p), FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+         U -  NO_PARALLEL(p)
+
+16 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ batch FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ tuning FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FUL FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2 (E - Syntax error (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1
+         E -  FUL
+
+   1 -  SEL$1 / P@SEL$1
+           -  FULL(p)
+
+18 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ for FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+9 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(p) batch tuning */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+           -  FULL(p)
+
+15 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(p) */ /* batch tuning */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+           -  FULL(p)
+
+15 rows selected.
+
+[4] 문법은 맞지만 쓰이지 않는 힌트
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(p) INDEX(p ix_purchase_status) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2 (U - Unused (2))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+         U -  FULL(p) / hint conflicts with another in sibling query block
+         U -  INDEX(p ix_purchase_status) / hint conflicts with another in sibling query block
+
+17 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ INDEX(p ix_purchase_cust) */ memo FROM purchase p WHERE status = 'DONE';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+         U -  INDEX(p ix_purchase_cust) / index specified in the hint doesn't exist
+
+15 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ INDEX(p ix_purchase_customer) */ memo FROM purchase p WHERE status = 'DONE';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2152438889
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX FULL SCAN                   | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+           -  INDEX(p ix_purchase_customer)
+
+16 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ INDEX(p ix_purchase_memo) */ memo FROM purchase p WHERE status = 'DONE';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+         U -  INDEX(p ix_purchase_memo)
+
+15 rows selected.
+
+>> ALTER TABLE purchase MODIFY memo NOT NULL;
+
+Table altered.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ INDEX(p ix_purchase_memo) */ memo FROM purchase p WHERE status = 'DONE';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 3097624436
+
+----------------------------------------------------------------
+| Id  | Operation                           | Name             |
+----------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                  |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE         |
+|   2 |   INDEX FULL SCAN                   | IX_PURCHASE_MEMO |
+----------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+           -  INDEX(p ix_purchase_memo)
+
+16 rows selected.
+
+>> ALTER TABLE purchase MODIFY memo NULL;
+
+Table altered.
+
+>> EXPLAIN PLAN FOR
+>> SELECT memo FROM purchase p WHERE status = 'DONE';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+8 rows selected.
+
+[5] 조인 힌트
+>> EXPLAIN PLAN FOR
+>> SELECT c.region, p.memo
+>>   FROM customer c JOIN purchase p ON p.customer_id = c.customer_id
+>>  WHERE p.status = 'CANCEL';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 767791944
+
+---------------------------------------
+| Id  | Operation          | Name     |
+---------------------------------------
+|   0 | SELECT STATEMENT   |          |
+|   1 |  HASH JOIN         |          |
+|   2 |   TABLE ACCESS FULL| CUSTOMER |
+|   3 |   TABLE ACCESS FULL| PURCHASE |
+---------------------------------------
+
+10 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ USE_NL(c) */ c.region, p.memo
+>>   FROM customer c JOIN purchase p ON p.customer_id = c.customer_id
+>>  WHERE p.status = 'CANCEL';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 767791944
+
+---------------------------------------
+| Id  | Operation          | Name     |
+---------------------------------------
+|   0 | SELECT STATEMENT   |          |
+|   1 |  HASH JOIN         |          |
+|   2 |   TABLE ACCESS FULL| CUSTOMER |
+|   3 |   TABLE ACCESS FULL| PURCHASE |
+---------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   2 -  SEL$58A6D7F6 / C@SEL$1
+         U -  USE_NL(c)
+
+17 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ LEADING(c) USE_NL(c) */ c.region, p.memo
+>>   FROM customer c JOIN purchase p ON p.customer_id = c.customer_id
+>>  WHERE p.status = 'CANCEL';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 767791944
+
+---------------------------------------
+| Id  | Operation          | Name     |
+---------------------------------------
+|   0 | SELECT STATEMENT   |          |
+|   1 |  HASH JOIN         |          |
+|   2 |   TABLE ACCESS FULL| CUSTOMER |
+|   3 |   TABLE ACCESS FULL| PURCHASE |
+---------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$58A6D7F6
+           -  LEADING(c)
+
+   2 -  SEL$58A6D7F6 / C@SEL$1
+         U -  USE_NL(c)
+
+20 rows selected.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'TYPICAL -ROWS -BYTES -COST -PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 767791944
+
+--------------------------------------------------
+| Id  | Operation          | Name     | Time     |
+--------------------------------------------------
+|   0 | SELECT STATEMENT   |          | 00:00:01 |
+|   1 |  HASH JOIN         |          | 00:00:01 |
+|   2 |   TABLE ACCESS FULL| CUSTOMER | 00:00:01 |
+|   3 |   TABLE ACCESS FULL| PURCHASE | 00:00:01 |
+--------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   2 -  SEL$58A6D7F6 / C@SEL$1
+         U -  USE_NL(c)
+
+Note
+-----
+   - this is an adaptive plan
+
+21 rows selected.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT_UNUSED'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 767791944
+
+---------------------------------------
+| Id  | Operation          | Name     |
+---------------------------------------
+|   0 | SELECT STATEMENT   |          |
+|   1 |  HASH JOIN         |          |
+|   2 |   TABLE ACCESS FULL| CUSTOMER |
+|   3 |   TABLE ACCESS FULL| PURCHASE |
+---------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   2 -  SEL$58A6D7F6 / C@SEL$1
+         U -  USE_NL(c)
+
+17 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ LEADING(c) USE_NL(p) */ c.region, p.memo
+>>   FROM customer c JOIN purchase p ON p.customer_id = c.customer_id
+>>  WHERE p.status = 'CANCEL';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1233616219
+
+-------------------------------------------------------------
+| Id  | Operation                    | Name                 |
+-------------------------------------------------------------
+|   0 | SELECT STATEMENT             |                      |
+|   1 |  NESTED LOOPS                |                      |
+|   2 |   NESTED LOOPS               |                      |
+|   3 |    TABLE ACCESS FULL         | CUSTOMER             |
+|   4 |    INDEX RANGE SCAN          | IX_PURCHASE_CUSTOMER |
+|   5 |   TABLE ACCESS BY INDEX ROWID| PURCHASE             |
+-------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2
+---------------------------------------------------------------------------
+
+   1 -  SEL$58A6D7F6
+           -  LEADING(c)
+
+   4 -  SEL$58A6D7F6 / P@SEL$1
+           -  USE_NL(p)
+
+22 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ LEADING(c) LEADING(p) */ c.region, p.memo
+>>   FROM customer c JOIN purchase p ON p.customer_id = c.customer_id
+>>  WHERE p.status = 'CANCEL';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 767791944
+
+---------------------------------------
+| Id  | Operation          | Name     |
+---------------------------------------
+|   0 | SELECT STATEMENT   |          |
+|   1 |  HASH JOIN         |          |
+|   2 |   TABLE ACCESS FULL| CUSTOMER |
+|   3 |   TABLE ACCESS FULL| PURCHASE |
+---------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2 (U - Unused (2))
+---------------------------------------------------------------------------
+
+   1 -  SEL$58A6D7F6
+         U -  LEADING(c) / hint conflicts with another in sibling query block
+         U -  LEADING(p) / hint conflicts with another in sibling query block
+
+18 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ ORDERED LEADING(p) */ c.region, p.memo
+>>   FROM customer c JOIN purchase p ON p.customer_id = c.customer_id
+>>  WHERE p.status = 'CANCEL';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 767791944
+
+---------------------------------------
+| Id  | Operation          | Name     |
+---------------------------------------
+|   0 | SELECT STATEMENT   |          |
+|   1 |  HASH JOIN         |          |
+|   2 |   TABLE ACCESS FULL| CUSTOMER |
+|   3 |   TABLE ACCESS FULL| PURCHASE |
+---------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$58A6D7F6
+         U -  LEADING(p) / hint overridden by another in parent query block
+           -  ORDERED
+
+18 rows selected.
+
+[6] 질의 블록
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(p) */ v.memo
+>>   FROM (SELECT p.memo FROM purchase p WHERE p.customer_id = 77) v;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (N - Unresolved (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$F5BB74E1
+         N -  FULL(p)
+
+16 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(v.p) */ v.memo
+>>   FROM (SELECT p.memo FROM purchase p WHERE p.customer_id = 77) v;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1
+---------------------------------------------------------------------------
+
+   1 -  SEL$F5BB74E1 / P@SEL$2
+           -  FULL(v.p)
+
+15 rows selected.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(@target p) */ v.memo
+>>   FROM (SELECT /*+ QB_NAME(target) */ p.memo FROM purchase p WHERE p.customer_id = 77) v;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +ALIAS +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 2913724801
+
+--------------------------------------
+| Id  | Operation         | Name     |
+--------------------------------------
+|   0 | SELECT STATEMENT  |          |
+|   1 |  TABLE ACCESS FULL| PURCHASE |
+--------------------------------------
+
+Query Block Name / Object Alias (identified by operation id):
+-------------------------------------------------------------
+
+   1 - SEL$E8333E8B / P@TARGET
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 2
+---------------------------------------------------------------------------
+
+   1 -  SEL$E8333E8B
+           -  QB_NAME(target)
+
+   1 -  SEL$E8333E8B / P@TARGET
+           -  FULL(@target p)
+
+23 rows selected.
+
+[7] OPTIMIZER_IGNORE_HINTS
+>> ALTER SESSION SET optimizer_ignore_hints = TRUE;
+
+Session altered.
+
+>> EXPLAIN PLAN FOR
+>> SELECT /*+ FULL(p) */ memo FROM purchase p WHERE customer_id = 77;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +HINT_REPORT'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 662393774
+
+--------------------------------------------------------------------
+| Id  | Operation                           | Name                 |
+--------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                      |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PURCHASE             |
+|   2 |   INDEX RANGE SCAN                  | IX_PURCHASE_CUSTOMER |
+--------------------------------------------------------------------
+
+Hint Report (identified by operation id / Query Block Name / Object Alias):
+Total hints for statement: 1 (U - Unused (1))
+---------------------------------------------------------------------------
+
+   1 -  SEL$1 / P@SEL$1
+         U -  FULL(p) / rejected by IGNORE_OPTIM_EMBEDDED_HINTS
+
+16 rows selected.
+
+>> ALTER SESSION SET optimizer_ignore_hints = FALSE;
+
+Session altered.
+
+[8] 결과를 바꾸는 힌트
+>> INSERT INTO customer VALUES (1, 'SEOUL');
+INSERT INTO customer VALUES (1, 'SEOUL')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (BLOGDEMO.PK_CUSTOMER) violated
+
+
+>> INSERT /*+ IGNORE_ROW_ON_DUPKEY_INDEX(customer, pk_customer) */ INTO customer
+>> VALUES (1, 'SEOUL');
+
+0 rows created.
+
+>> INSERT /*+ IGNORE_ROW_ON_DUPKEY_INDEX(customer, pk_customr) */ INTO customer
+>> VALUES (1, 'SEOUL');
+INSERT /*+ IGNORE_ROW_ON_DUPKEY_INDEX(customer, pk_customr) */ INTO customer
+                                                                    *
+ERROR at line 1:
+ORA-38913: Index specified in the index hint is invalid
+
+
+>> ROLLBACK;
+
+Rollback complete.
+
+[정리]
+>> DROP TABLE purchase PURGE;
+
+Table dropped.
+
+>> DROP TABLE customer PURGE;
+
+Table dropped.
+
+>> SELECT COUNT(*) AS tab_left FROM user_tables;
+
+  TAB_LEFT
+----------
+         0
+
+1 row selected.
+
+>> Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
