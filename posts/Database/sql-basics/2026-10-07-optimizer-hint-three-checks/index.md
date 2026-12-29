@@ -16,6 +16,7 @@ topic_id: db-012
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`optimizer-hint`)
+> - [Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인](../../oracle/2026-12-29-oracle19c-optimizer-hints/index.md) — Oracle 19c
 > - [Tibero 7 옵티마이저 힌트 — 쓰는 문법과 적용됐는지 확인하는 방법](../../tibero/2026-09-29-tibero7-optimizer-hints/index.md) — Tibero 7
 <!-- related:end -->
 

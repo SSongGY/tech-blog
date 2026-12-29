@@ -18,6 +18,7 @@ topic_id: tb-007
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`optimizer-hint`)
+> - [Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인](../../oracle/2026-12-29-oracle19c-optimizer-hints/index.md) — Oracle 19c
 > - [옵티마이저 힌트를 쓰기 전에 확인할 3가지 — 통계·데이터·스키마](../../sql-basics/2026-10-07-optimizer-hint-three-checks/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 <!-- related:end -->
 
