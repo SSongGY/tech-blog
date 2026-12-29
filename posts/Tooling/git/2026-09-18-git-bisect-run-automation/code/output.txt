@@ -3,44 +3,50 @@
 #
 # 글        : posts\Tooling\git\2026-09-18-git-bisect-run-automation
 # 명령      : python bisect_demo.py
-# 수행 시각 : 2026-09-23 09:04 (대한민국 표준시)
-# 소요      : 13.2초
+# 수행 시각 : 2026-12-29 10:41 (대한민국 표준시)
+# 소요      : 11.7초
 # 실행 환경 : Python 3.13.5 / Windows 11
 #             SQLite 3.49.1 (파이썬 내장)
 # 선언 환경 : git 2.54.0.windows.1, Python 3.13.5
 # 종료 코드 : 0
 
-커밋 64개 생성 · 버그 유입 지점 r041 (837d199b)
+$ python bisect_demo.py
+커밋 64개 생성 · 버그 유입 지점 r041 (4b3da675)
 판정 불가 커밋: r039, r043, r047
 이론상 필요한 테스트 횟수: 약 log2(64) = 6회
 
-----------------------------------------------------------------------
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
+==== 1. 판정 불가 커밋에 125를 돌려준다 ====
+Bisecting: 31 revisions left to test after this (roughly 5 steps)
+[2f5d6af62b3029bc1d2b6d68ed02a39b7a999b84] r031: 일상적인 수정
+running 'python' '../check_commit.py'
 Bisecting: 15 revisions left to test after this (roughly 4 steps)
-[49f5648c594ffe46be6b4374253de6bec8d150be] r047: 일상적인 수정
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
+[d361b66a72aba51679cf28e7d2c150bad23a2829] r047: 일상적인 수정
+running 'python' '../check_commit.py'
 Bisecting: 15 revisions left to test after this (roughly 4 steps)
-[829afd2dfca0dc2c48215dd7c85901b8fac605e3] r033: 일상적인 수정
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
+[0380069194b30ecf2793172438c903ec5eb2a97d] r061: 일상적인 수정
+running 'python' '../check_commit.py'
 Bisecting: 14 revisions left to test after this (roughly 4 steps)
-[b2fb17ae2a0cd0c572c0733287c2bf63e2509d1b] r048: 일상적인 수정
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
-Bisecting: 7 revisions left to test after this (roughly 3 steps)
-[1185ae756639349f678011e298e23e1fea9477dd] r040: 일상적인 수정
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
+[4487ce67dc02213a942510908e716eb73b79e52c] r046: 일상적인 수정
+running 'python' '../check_commit.py'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[4187aab0c9b949a46fe889f61676e5164b172df4] r039: 일상적인 수정
+running 'python' '../check_commit.py'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[f6cfcf622d78af63eea7f749a3b4c0b8a8794270] r038: 일상적인 수정
+running 'python' '../check_commit.py'
 Bisecting: 3 revisions left to test after this (roughly 2 steps)
-[7c8f0ffcd6c3cba6babd972af2922d79d6a9c8fe] r044: 일상적인 수정
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
+[94cbfa24e0403e28536e37a5db275e96de0b77d9] r042: 일상적인 수정
+running 'python' '../check_commit.py'
 Bisecting: 1 revision left to test after this (roughly 1 step)
-[12a9a2388eca43bd3eb5179dbdf32b352ba8b17c] r042: 일상적인 수정
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
+[7f5fc241b07baf35e08aa47a9da736a7f5647c37] r040: 일상적인 수정
+running 'python' '../check_commit.py'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
-[837d199b9230bb1b50d152d073bbc4d0c08d55b4] r041: 일상적인 수정
-running 'C:\Users\song\AppData\Local\Programs\Python\Python313\python.exe' 'C:\Users\song\AppData\Local\Temp\bisect_demo_ufptjw1t\check_commit.py'
-837d199b9230bb1b50d152d073bbc4d0c08d55b4 is the first bad commit
-commit 837d199b9230bb1b50d152d073bbc4d0c08d55b4
+[4b3da675e6407e12018ad0753e0a44dd9248aebc] r041: 일상적인 수정
+running 'python' '../check_commit.py'
+4b3da675e6407e12018ad0753e0a44dd9248aebc is the first bad commit
+commit 4b3da675e6407e12018ad0753e0a44dd9248aebc
 Author: bisect demo <demo@example.com>
-Date:   Wed Sep 23 09:04:56 2026 +0900
+Date:   Fri Sep 18 09:00:00 2026 +0900
 
     r041: 일상적인 수정
 
@@ -49,7 +55,43 @@ Date:   Wed Sep 23 09:04:56 2026 +0900
  2 files changed, 3 insertions(+), 3 deletions(-)
 bisect found first bad commit
 ----------------------------------------------------------------------
-찾은 커밋   : 837d199b
-실제 버그   : 837d199b
+찾은 커밋   : r041 4b3da675
+실제 버그   : r041 4b3da675
 일치 여부   : 일치
-테스트 횟수 : 8회 (전수 조사라면 64회)
+테스트 횟수 : 9회 (전수 조사라면 64회)
+
+==== 2. 판정 불가 커밋에 1을 돌려준다 ====
+Bisecting: 31 revisions left to test after this (roughly 5 steps)
+[2f5d6af62b3029bc1d2b6d68ed02a39b7a999b84] r031: 일상적인 수정
+running 'python' '../check_no_skip.py'
+Bisecting: 15 revisions left to test after this (roughly 4 steps)
+[d361b66a72aba51679cf28e7d2c150bad23a2829] r047: 일상적인 수정
+running 'python' '../check_no_skip.py'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[4187aab0c9b949a46fe889f61676e5164b172df4] r039: 일상적인 수정
+running 'python' '../check_no_skip.py'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[53616cfe912131fdf38da0141d85a77872d920f3] r035: 일상적인 수정
+running 'python' '../check_no_skip.py'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[c227b84f53c2429ccf961ace85a9ea5e85529b4b] r037: 일상적인 수정
+running 'python' '../check_no_skip.py'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[f6cfcf622d78af63eea7f749a3b4c0b8a8794270] r038: 일상적인 수정
+running 'python' '../check_no_skip.py'
+4187aab0c9b949a46fe889f61676e5164b172df4 is the first bad commit
+commit 4187aab0c9b949a46fe889f61676e5164b172df4
+Author: bisect demo <demo@example.com>
+Date:   Fri Sep 18 09:00:00 2026 +0900
+
+    r039: 일상적인 수정
+
+ CHANGELOG.md |  2 +-
+ stats.py     | 11 ++---------
+ 2 files changed, 3 insertions(+), 10 deletions(-)
+bisect found first bad commit
+----------------------------------------------------------------------
+찾은 커밋   : r039 4187aab0
+실제 버그   : r041 4b3da675
+일치 여부   : 불일치
+테스트 횟수 : 6회 (전수 조사라면 64회)
