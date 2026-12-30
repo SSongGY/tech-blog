@@ -10781,3 +10781,25 @@ topics:
     code: sql
     origin: manual
     status: done
+  - id: pe-388
+    title: "REST 제약조건 6가지와 균일 인터페이스 — HTTP API가 REST가 되는 조건"
+    category: PE
+    subcategory: software-engineering
+    track: pe
+    tags: [정보관리기술사, software-engineering, 개념정리]
+    difficulty: 중급
+    angle: "필딩 논문 5장의 제약 6가지가 각각 무엇을 얻고 무엇을 잃는지, 균일 인터페이스 4가지와 HATEOAS, 흔한 JSON over HTTP API가 어느 제약을 빠뜨리는지"
+    code: none
+    origin: exam
+    status: todo
+  - id: pe-389
+    title: "API 인가 취약점 3종 — 객체·속성·기능 단위 인가를 나눠 확인하는 이유"
+    category: PE
+    subcategory: security
+    track: pe
+    tags: [정보관리기술사, security, 개념정리]
+    difficulty: 중급
+    angle: "OWASP API Security Top 10 2023의 API1·API3·API5를 구분하고, 게이트웨이와 서비스가 각각 맡을 수 있는 인가 범위를 NIST SP 800-228로 정리"
+    code: none
+    origin: exam
+    status: todo

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="340" fill="#f8fafc"/>
+
+  <rect x="30" y="40" width="150" height="150" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="105" y="104" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">외부 이용자</text>
+  <text x="105" y="130" font-size="13" text-anchor="middle" fill="#111827">앱 · 제휴사 · 개발자</text>
+
+  <line x1="180" y1="115" x2="256" y2="115" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="218" y="104" font-size="13" text-anchor="middle" fill="#111827">TLS</text>
+
+  <rect x="260" y="40" width="220" height="150" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="370" y="68" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">API 게이트웨이</text>
+  <text x="370" y="96" font-size="14" text-anchor="middle" fill="#111827">인증 (키 · 토큰)</text>
+  <text x="370" y="120" font-size="14" text-anchor="middle" fill="#111827">호출량 제한</text>
+  <text x="370" y="144" font-size="14" text-anchor="middle" fill="#111827">형식 · 크기 검증</text>
+  <text x="370" y="168" font-size="14" text-anchor="middle" fill="#111827">호출 기록</text>
+
+  <line x1="480" y1="115" x2="556" y2="115" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="560" y="40" width="290" height="150" rx="6" fill="#ffffff" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="705" y="68" font-size="15" font-weight="bold" text-anchor="middle" fill="#2d6a4f">API 서비스</text>
+  <text x="705" y="96" font-size="14" text-anchor="middle" fill="#111827">객체 단위 인가 — 이 주문이 내 것인가</text>
+  <text x="705" y="120" font-size="14" text-anchor="middle" fill="#111827">속성 단위 인가 — 이 항목을 봐도 되나</text>
+  <text x="705" y="144" font-size="14" text-anchor="middle" fill="#111827">기능 단위 인가 — 이 동작을 해도 되나</text>
+  <text x="705" y="168" font-size="14" text-anchor="middle" fill="#111827">외부 응답 검증 · 나가는 주소 제한</text>
+
+  <line x1="370" y1="236" x2="370" y2="194" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="705" y1="236" x2="705" y2="194" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="260" y="240" width="590" height="70" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="555" y="268" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">배포 전 — API 명세와 목록</text>
+  <text x="555" y="292" font-size="14" text-anchor="middle" fill="#111827">요청·응답 스키마 · 값의 범위 · 소유자 · 버전과 폐기 일정</text>
+</svg>

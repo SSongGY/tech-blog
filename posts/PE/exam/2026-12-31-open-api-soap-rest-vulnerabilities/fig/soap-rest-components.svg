@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="400" fill="#f8fafc"/>
+
+  <!-- SOAP -->
+  <text x="220" y="34" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">SOAP — 메시지를 규격으로 정한다</text>
+  <rect x="40" y="54" width="360" height="230" rx="6" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <text x="60" y="80" font-size="15" font-weight="bold" fill="#111827">Envelope (필수) — XML 최상위 요소</text>
+  <rect x="60" y="96" width="320" height="56" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="220" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">Header (선택)</text>
+  <text x="220" y="141" font-size="13" text-anchor="middle" fill="#111827">보안 토큰 · 서명 등 부가 정보</text>
+  <rect x="60" y="164" width="320" height="106" rx="6" fill="#f1f5f9" stroke="#374151" stroke-width="1.5"/>
+  <text x="220" y="188" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">Body (필수) — 요청·응답 내용</text>
+  <rect x="80" y="202" width="280" height="54" rx="6" fill="#ffffff" stroke="#9d0208" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="220" y="225" font-size="14" font-weight="bold" text-anchor="middle" fill="#9d0208">Fault (오류일 때만)</text>
+  <text x="220" y="245" font-size="13" text-anchor="middle" fill="#111827">Code · Reason 필수</text>
+  <text x="220" y="318" font-size="14" text-anchor="middle" fill="#111827">계약: WSDL</text>
+  <text x="220" y="342" font-size="14" text-anchor="middle" fill="#111827">전송: HTTP 등 하위 프로토콜에 바인딩</text>
+  <text x="220" y="366" font-size="14" text-anchor="middle" fill="#111827">동작의 뜻은 Body 안에 있다</text>
+
+  <line x1="440" y1="24" x2="440" y2="376" stroke="#94a3b8" stroke-width="1"/>
+
+  <!-- REST -->
+  <text x="660" y="34" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">REST — 자원과 제약으로 정한다</text>
+  <rect x="480" y="54" width="360" height="56" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="660" y="78" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">클라이언트</text>
+  <text x="660" y="99" font-size="13" text-anchor="middle" fill="#111827">요청마다 필요한 정보를 모두 담는다</text>
+
+  <line x1="560" y1="110" x2="560" y2="207" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="574" y="140" font-size="13" fill="#111827">① 메서드</text>
+  <text x="574" y="162" font-size="13" fill="#111827">② 자원 식별자</text>
+  <text x="574" y="184" font-size="13" fill="#111827">GET /orders/7</text>
+  <line x1="712" y1="211" x2="712" y2="114" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="726" y="140" font-size="13" fill="#111827">③ 표현</text>
+  <text x="726" y="162" font-size="13" fill="#111827">JSON · XML 등</text>
+  <text x="726" y="184" font-size="13" fill="#111827">+ 상태 코드</text>
+
+  <rect x="480" y="211" width="360" height="73" rx="6" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <text x="660" y="240" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">자원(Resource) — 원 서버</text>
+  <text x="660" y="264" font-size="13" text-anchor="middle" fill="#111827">세션 상태를 서버에 두지 않는다</text>
+  <text x="660" y="318" font-size="14" text-anchor="middle" fill="#111827">계약: OpenAPI 명세 등 (REST의 요건은 아님)</text>
+  <text x="660" y="342" font-size="14" text-anchor="middle" fill="#111827">전송: 대부분 HTTP를 그대로 쓴다</text>
+  <text x="660" y="366" font-size="14" text-anchor="middle" fill="#111827">동작의 뜻은 HTTP 메서드에 있다</text>
+</svg>
