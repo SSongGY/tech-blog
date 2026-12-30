@@ -6,16 +6,23 @@
 ## 요구 사항
 
 - Python 3.9 이상 (표준 라이브러리만 사용, 추가 설치 없음)
+- `sqlite3` 명령줄 도구 (실행계획 예제에만 쓴다)
 
 ## 실행
 
 ```bash
-python index_probe.py
+python index_probe.py && sqlite3 -echo -table -nullvalue NULL < index_plans.sql 2>&1
 ```
 
-Windows 콘솔에서 한글이 깨지면 `PYTHONUTF8=1`을 앞에 붙인다.
+앞쪽 `index_probe.py`가 시간을 재고, 뒤쪽 `index_plans.sql`이 실행계획을 트리로 찍는다.
+둘은 따로 돌려도 된다. Windows 콘솔에서 한글이 깨지면 `PYTHONUTF8=1`을 앞에 붙인다.
+
+`index_plans.sql`은 같은 분포의 20만 행을 SQL로 만든다. 행 하나하나의 값은 파이썬 난수로 만든
+`index_probe.py`의 데이터와 다르다.
 
 ## 출력 구성
+
+`index_probe.py`가 찍는 것이다.
 
 | 섹션 | 내용 |
 |---|---|
