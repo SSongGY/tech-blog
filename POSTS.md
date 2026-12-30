@@ -1,13 +1,14 @@
 # 글 목록
 
-총 **1087편** · 갱신 2026-12-30
+총 **1088편** · 갱신 2026-12-30
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
-## DB문법 (basics) — 146편
+## DB문법 (basics) — 147편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-30 | [자정을 넘긴 근무 시간을 SQL로 날짜별로 나눠 합산하기](posts/Database/sql-basics/2026-12-30-sql-split-interval-across-midnight/index.md) | 중급 | SQLite 3.55.0 | 실행 검증 |
 | 2026-12-24 | [SQL로 만 나이와 근속 연수 구하기 — 연도만 빼면 틀리는 날](posts/Database/sql-basics/2026-12-24-sql-age-years-between-dates/index.md) | 입문 | SQLite 3.55.0 | 실행 검증 |
 | 2026-12-21 | [빠진 번호 찾기 — 일련번호의 틈을 범위로 뽑는 세 가지 방법](posts/Database/sql-basics/2026-12-21-sql-find-missing-numbers-gap-ranges/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-12-20 | [매출이 없는 날도 0으로 채우기 — 빈 날짜가 빠지면 이동 평균이 틀리는 이유](posts/Database/sql-basics/2026-12-20-gap-filling-calendar-moving-average/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
