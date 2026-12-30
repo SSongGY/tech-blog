@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <rect x="0" y="0" width="880" height="380" fill="#fbfaf7"/>
+  <text x="440" y="34" font-size="17" font-weight="bold" fill="#1f2933" text-anchor="middle">36시간 근무 한 건을 자정 두 곳에서 잘라 세 조각으로 나눈다</text>
+
+  <!-- 날짜 머리: 하루 = 225px, 1시간 = 9.375px -->
+  <text x="282" y="76" font-size="14" fill="#1f2933" text-anchor="middle">2026-12-30</text>
+  <text x="507" y="76" font-size="14" fill="#1f2933" text-anchor="middle">2026-12-31</text>
+  <text x="732" y="76" font-size="14" fill="#1f2933" text-anchor="middle">2027-01-01</text>
+
+  <!-- 자정 경계 -->
+  <line x1="170" y1="88" x2="170" y2="270" stroke="#9aa5b1" stroke-dasharray="4 4"/>
+  <line x1="395" y1="88" x2="395" y2="270" stroke="#b45309" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="620" y1="88" x2="620" y2="270" stroke="#b45309" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="845" y1="88" x2="845" y2="270" stroke="#9aa5b1" stroke-dasharray="4 4"/>
+
+  <!-- 원래 근무: 12-30 20:00 ~ 01-01 08:00 -->
+  <text x="85" y="122" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="middle">원래 근무</text>
+  <text x="85" y="142" font-size="13" fill="#52606d" text-anchor="middle">shift 한 행</text>
+  <rect x="357.5" y="104" width="337.5" height="44" fill="#e4e7eb" stroke="#52606d"/>
+  <text x="507" y="131" font-size="14" fill="#1f2933" text-anchor="middle">36시간</text>
+  <text x="350" y="131" font-size="13" fill="#52606d" text-anchor="end">20:00 시작</text>
+  <text x="702" y="131" font-size="13" fill="#52606d" text-anchor="start">08:00 종료</text>
+
+  <!-- 나눈 조각 -->
+  <text x="85" y="202" font-size="14" font-weight="bold" fill="#2d6a4f" text-anchor="middle">나눈 조각</text>
+  <text x="85" y="222" font-size="13" fill="#52606d" text-anchor="middle">날짜마다 한 행</text>
+  <rect x="357.5" y="184" width="37.5" height="44" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+  <rect x="395" y="184" width="225" height="44" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+  <rect x="620" y="184" width="75" height="44" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+  <text x="350" y="211" font-size="14" fill="#2d6a4f" text-anchor="end">4시간</text>
+  <text x="507" y="211" font-size="14" fill="#2d6a4f" text-anchor="middle">24시간</text>
+  <text x="657" y="211" font-size="14" fill="#2d6a4f" text-anchor="middle">8시간</text>
+
+  <text x="395" y="290" font-size="13" fill="#b45309" text-anchor="middle">12-31 00:00</text>
+  <text x="620" y="290" font-size="13" fill="#b45309" text-anchor="middle">01-01 00:00</text>
+
+  <!-- 자르는 식 -->
+  <text x="440" y="326" font-size="14" fill="#1f2933" text-anchor="middle">조각의 시작 = MAX(근무 시작, 그날 00:00)</text>
+  <text x="440" y="352" font-size="14" fill="#1f2933" text-anchor="middle">조각의 끝 = MIN(근무 종료, 다음 날 00:00)</text>
+</svg>
