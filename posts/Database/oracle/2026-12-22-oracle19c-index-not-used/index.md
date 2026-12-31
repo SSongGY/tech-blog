@@ -18,7 +18,7 @@ topic_id: or-021
 
 <!-- related:start -->
 > **같은 기능을 다른 환경에서 다룬 글** (`index-usage`)
-> - [B-Tree 인덱스를 못 타는 조건들](../../sql-basics/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5
+> - [B-Tree 인덱스를 못 타는 조건들](../../sql-basics/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5, sqlite3 명령줄 도구 3.55.0
 <!-- related:end -->
 
 ## 들어가며
