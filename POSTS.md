@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1089편** · 갱신 2026-12-31
+총 **1090편** · 갱신 2026-12-31
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -189,10 +189,11 @@
 | 2026-09-22 | [Tibero 7 계층 질의 — CONNECT BY로 조직도를 조회하고 순환 참조를 다루는 방법](posts/Database/tibero/2026-09-22-tibero7-connect-by-hierarchy/index.md) | 중급 | Tibero 7.2 | 실행 검증 |
 | 2026-09-18 | [Tibero 7 시퀀스 — 만드는 방법과 번호가 건너뛰는 이유](posts/Database/tibero/2026-09-18-tibero7-sequence-cache/index.md) | 입문 | Tibero 7.2 | 실행 검증 |
 
-## 기술사 (pe) — 359편
+## 기술사 (pe) — 360편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2026-12-31 | [성능 테스트의 유형 5가지 — 부하·스트레스·스파이크·내구성·용량을 부하 모양과 판정 지표로 구분하기](posts/PE/software-engineering/2026-12-31-performance-test-types-load-stress-spike-endurance-capacity/index.md) | 중급 | Python 3.13.5, ISTQB CT-PT Syllabus Version 2018 (2018-12-09), ISO/IEC/IEEE 29119-1:2022 (프랑스어판 표본), ISO/IEC/IEEE 29119-1:2013 (용어집 인용) | 실행 검증 |
 | 2026-12-28 | [소비자 주도 계약 테스트 — 소비자의 기대를 계약으로 남기고 제공자가 검증하는 절차](posts/PE/software-engineering/2026-12-28-consumer-driven-contract-testing/index.md) | 중급 | I. Robinson, Consumer-Driven Contracts (martinfowler.com, 2006-06-12), M. Fowler, Contract Test (2011-01-12, 2018-01-01 개명), Pact Docs (2026-12-28 열람, 쪽마다 2020~2026 갱신), Pact Specification 4.0 | 문서 근거 |
 | 2026-12-28 | [카오스 엔지니어링의 원칙 5가지와 실험 절차 4단계 — 실험군을 줄이면 약점을 찾는 비율이 얼마나 떨어지는가](posts/PE/software-engineering/2026-12-28-chaos-engineering-principles-experiment-procedure/index.md) | 중급 | Python 3.13.5, Principles of Chaos Engineering (2019-03 개정), NIST SP 800-84 (2006-09), NIST SP 800-34 Rev.1 (2010-05), AWS Fault Injection Service User Guide (2026-12-28 열람) | 실행 검증 |
 | 2026-12-25 | [기능 토글의 4가지 유형 — 수명과 판정 방식으로 나누고 제거 기준을 정하는 방법](posts/PE/software-engineering/2026-12-25-feature-toggle-four-types-lifecycle/index.md) | 중급 | P. Hodgson, Feature Toggles (martinfowler.com, 2017-10-09 개정), OpenFeature 명세 (2026-12-25 열람), SEC Release No. 70694 (2013-10-16), DORA Trunk-based development (2026-12-25 열람) | 문서 근거 |
