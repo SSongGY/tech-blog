@@ -10637,7 +10637,7 @@ topics:
     angle: "ISO/IEC/IEEE 29119와 ISTQB 성능 테스트 실라버스의 유형 정의를 대조하고, 부하 모양과 판정 지표로 구분"
     code: none
     origin: exam
-    status: todo
+    status: done
   - id: pe-377
     title: "탐색적 테스트 — 세션과 차터로 명세가 부족한 기능을 시험하고 결과를 남기는 방법"
     category: PE

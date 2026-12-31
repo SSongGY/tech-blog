@@ -688,7 +688,7 @@
 | 2026-09-21 | [트랜잭션 격리 수준별로 실제 무슨 이상 현상이 보이는가](posts/Database/sql-basics/2026-09-21-isolation-level-anomalies/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [git bisect로 버그가 들어온 커밋을 자동으로 찾기](posts/Tooling/git/2026-09-18-git-bisect-run-automation/index.md) | 중급 | git 2.54.0.windows.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sql-basics/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
-| 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
+| 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, sqlite3 명령줄 도구 3.55.0 | 실행 검증 |
 
 ## 기출문제 (exam) — 210편
 
@@ -1197,7 +1197,7 @@
 **`index-usage`**
 
 - [Oracle 19c 인덱스를 못 타는 조건들 — SQLite와 같은 11가지를 나란히](posts/Database/oracle/2026-12-22-oracle19c-index-not-used/index.md) — Oracle 19c
-- [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5
+- [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) — SQLite 3.49.1, Python 3.13.5, sqlite3 명령줄 도구 3.55.0
 
 **`merge`**
 
