@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1090편** · 갱신 2027-01-01
+총 **1091편** · 갱신 2027-01-01
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -691,10 +691,11 @@
 | 2026-09-18 | [복합 인덱스의 컬럼 순서가 성능을 가르는 이유](posts/Database/sql-basics/2026-09-18-composite-index-column-order/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [B-Tree 인덱스를 못 타는 조건들](posts/Database/sql-basics/2026-09-18-btree-index-not-used/index.md) | 중급 | SQLite 3.49.1, Python 3.13.5, sqlite3 명령줄 도구 3.55.0 | 실행 검증 |
 
-## 기출문제 (exam) — 210편
+## 기출문제 (exam) — 211편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2027-01-01 | [기출문제 — 클라우드 전환 사업의 단계별 감리 방법과 검토 항목](posts/PE/exam/2027-01-01-cloud-migration-audit-stages-and-review-items/index.md) | 중급 | 지능정보기술 감리 실무 가이드 Ⅱ편 클라우드 정보화사업 감리 점검가이드 (NIA, 2023.2), 정보시스템 감리기준 (행정안전부고시 제2024-53호, 2024.6.27.), 전자정부법 (법률 제21394호, 2026.2.27. 일부개정) 제2조제14호 | 문서 근거 |
 | 2026-12-31 | [기출문제 — 개방형 API의 특징, SOAP와 REST의 구성요소, 취약점과 대응 방안](posts/PE/exam/2026-12-31-open-api-soap-rest-vulnerabilities/index.md) | 중급 | NIST SP 800-228 (2025-06), OWASP API Security Top 10 2023, W3C SOAP 1.2 제2판 (2007-04-27), Fielding 박사학위 논문 5장 (2000), RFC 9110 (2022-06), RFC 9700 (2025-01) | 문서 근거 |
 | 2026-12-30 | [기출문제 — AI 시스템의 법적 이슈·윤리적 문제·기술적 문제와 해결 방안](posts/PE/exam/2026-12-30-ai-system-legal-ethical-technical-issues/index.md) | 중급 | 인공지능 기본법 법률 제21311호 (2026-01-20 일부개정), 개인정보 보호법 제37조의2 (2024-03-15 시행), 대한민국 인공지능 윤리원칙 (관계부처 합동, 2026-08-21), NIST AI 100-1 AI RMF 1.0 (2023-01), NIST AI 600-1 (2024-07), NIST AI 100-2 E2025 (2025-03), Directive (EU) 2024/2853 | 문서 근거 |
 | 2026-12-29 | [기출문제 — 멀티 GPU 학습 기술의 개념·장점과 환경 구축 시 고려사항](posts/PE/exam/2026-12-29-multi-gpu-training-concept-and-setup-considerations/index.md) | 중급 | PyTorch 2.16 문서, TensorFlow Distributed training 가이드 (2026-12 확인), NVIDIA NCCL 2.32.3 문서, NVIDIA Mixed Precision Training 가이드 (2026-12 확인), Goyal et al., arXiv:1706.02677 v2 (2018-04), Sergeev & Del Balso, arXiv:1802.05799 v3 (2018-02), Shoeybi et al., arXiv:1909.08053 v4 (2020-03) | 문서 근거 |
