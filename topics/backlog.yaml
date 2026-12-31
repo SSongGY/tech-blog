@@ -10803,3 +10803,14 @@ topics:
     code: none
     origin: exam
     status: todo
+  - id: pe-390
+    title: "클라우드 전환 전략 — 재호스팅부터 폐기까지 전환 방식의 구분과 선택 기준"
+    category: PE
+    subcategory: it-management
+    track: pe
+    tags: [정보관리기술사, it-management, 개념정리]
+    difficulty: 중급
+    angle: "전환 방식(재호스팅·재플랫폼·재구성 등)을 애플리케이션 변경량으로 구분하고, 방식마다 전환 비용·검증 범위·감리 초점이 어떻게 달라지는지"
+    code: none
+    origin: exam
+    status: todo

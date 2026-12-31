@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="400" fill="#fbfbf8"/>
+
+  <text x="440" y="34" font-size="18" font-weight="bold" text-anchor="middle" fill="#1b1b1b">클라우드 전환 감리 점검 체계 — 3단계 · 16활동 · 22검토항목</text>
+
+  <!-- 단계 1 -->
+  <rect x="30" y="60" width="250" height="190" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="155" y="88" font-size="16" font-weight="bold" text-anchor="middle" fill="#1b1b1b">① 전환 계획수립 및 준비</text>
+  <text x="155" y="112" font-size="14" text-anchor="middle" fill="#333333">활동 10개 · 검토항목 13개</text>
+  <line x1="46" y1="124" x2="264" y2="124" stroke="#bbbbbb" stroke-width="1"/>
+  <text x="46" y="148" font-size="13" fill="#1b1b1b">공통 5 : 타당성, 영향도, 구성·사용량,</text>
+  <text x="46" y="168" font-size="13" fill="#1b1b1b">구축·테스트 계획(2)</text>
+  <text x="46" y="194" font-size="13" fill="#1b1b1b">민간 6 : 전환방식, 비용, 보안성 검토,</text>
+  <text x="46" y="214" font-size="13" fill="#1b1b1b">SLA 정의, 발주·선정, 계약</text>
+  <text x="46" y="238" font-size="13" fill="#1b1b1b">정부 2 : 계정·권한, 방화벽 포트</text>
+
+  <!-- 단계 2 -->
+  <rect x="315" y="60" width="250" height="190" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="440" y="88" font-size="16" font-weight="bold" text-anchor="middle" fill="#1b1b1b">② 클라우드 전환</text>
+  <text x="440" y="112" font-size="14" text-anchor="middle" fill="#333333">활동 5개 · 검토항목 8개</text>
+  <line x1="331" y1="124" x2="549" y2="124" stroke="#bbbbbb" stroke-width="1"/>
+  <text x="331" y="148" font-size="13" fill="#1b1b1b">공통 8 : AP 수정·시험, SW 이관,</text>
+  <text x="331" y="168" font-size="13" fill="#1b1b1b">연계 변경, 이용환경 설정,</text>
+  <text x="331" y="188" font-size="13" fill="#1b1b1b">보안 취약점, 데이터 이관·검증,</text>
+  <text x="331" y="208" font-size="13" fill="#1b1b1b">통합시험, 성능·호환성</text>
+
+  <!-- 단계 3 -->
+  <rect x="600" y="60" width="250" height="190" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="725" y="88" font-size="16" font-weight="bold" text-anchor="middle" fill="#1b1b1b">③ 서비스 안정화</text>
+  <text x="725" y="112" font-size="14" text-anchor="middle" fill="#333333">활동 1개 · 검토항목 1개</text>
+  <line x1="616" y1="124" x2="834" y2="124" stroke="#bbbbbb" stroke-width="1"/>
+  <text x="616" y="148" font-size="13" fill="#1b1b1b">공통 1 : 개시 후 AP·상용SW</text>
+  <text x="616" y="168" font-size="13" fill="#1b1b1b">기술지원, 모니터링·튜닝</text>
+
+  <line x1="280" y1="155" x2="313" y2="155" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="565" y1="155" x2="598" y2="155" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 적용모델 -->
+  <rect x="30" y="280" width="820" height="96" rx="8" fill="#f1f3f5" stroke="#888888" stroke-width="1"/>
+  <text x="46" y="306" font-size="14" font-weight="bold" fill="#1b1b1b">적용모델별 검토항목 수 (합계 22)</text>
+  <text x="46" y="332" font-size="13" fill="#1b1b1b">공통 14 — 정부·민간 클라우드 전환 모두에 적용</text>
+  <text x="46" y="356" font-size="13" fill="#1b1b1b">정부 전용 2 — G-클라우드 전환 : 14 + 2 = 16개</text>
+  <text x="450" y="356" font-size="13" fill="#1b1b1b">민간 전용 6 — 민간 클라우드 전환 : 14 + 6 = 20개</text>
+</svg>
