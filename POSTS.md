@@ -1,6 +1,6 @@
 # 글 목록
 
-총 **1091편** · 갱신 2027-01-01
+총 **1092편** · 갱신 2027-01-01
 
 > 이 파일은 `python scripts/blog.py index`가 생성한다. 직접 고치지 말 것.
 
@@ -156,10 +156,11 @@
 | 2026-09-21 | [ORDER BY — 여러 컬럼으로 정렬하기와 NULL이 놓이는 자리](posts/Database/sql-basics/2026-09-21-order-by-null-placement/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 | 2026-09-18 | [SELECT 기본 — 필요한 컬럼만 골라야 하는 이유와 별칭을 쓸 수 있는 자리](posts/Database/sql-basics/2026-09-18-select-columns-and-aliases/index.md) | 입문 | SQLite 3.49.1, Python 3.13.5 | 실행 검증 |
 
-## DB기능 (product) — 28편
+## DB기능 (product) — 29편
 
 | 날짜 | 제목 | 난이도 | 환경 | 검증 |
 |---|---|---|---|---|
+| 2027-01-01 | [Oracle 19c 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN](posts/Database/oracle/2027-01-01-oracle19c-explain-plan-dbms-xplan/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-29 | [Oracle 19c 옵티마이저 힌트 — 문법과 적용 확인](posts/Database/oracle/2026-12-29-oracle19c-optimizer-hints/index.md) | 심화 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-26 | [Oracle 19c 인덱스 종류 — B-Tree 말고 무엇이 있는가](posts/Database/oracle/2026-12-26-oracle19c-index-types/index.md) | 중급 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
 | 2026-12-23 | [Oracle 19c 파티션 테이블 — 종류별로 언제 쓰는가](posts/Database/oracle/2026-12-23-oracle19c-partition-table-types/index.md) | 심화 | Oracle Database 19c Enterprise Edition 19.3.0.0.0 | 실행 검증 |
@@ -1166,6 +1167,7 @@
 
 **`explain-plan`**
 
+- [Oracle 19c 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN](posts/Database/oracle/2027-01-01-oracle19c-explain-plan-dbms-xplan/index.md) — Oracle 19c
 - [실행계획의 비용(cost)은 무엇을 세는 숫자인가](posts/Database/sql-basics/2026-09-30-optimizer-cost-stale-statistics/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [EXPLAIN QUERY PLAN 읽는 법 — 표를 전부 읽는지 일부만 읽는지 구분하기](posts/Database/sql-basics/2026-10-08-explain-query-plan-reading/index.md) — SQLite 3.49.1, Python 3.13.5, Windows 11
 - [Tibero 7 실행계획 보기 — EXPLAIN PLAN과 DBMS_XPLAN](posts/Database/tibero/2026-09-30-tibero7-explain-plan-dbms-xplan/index.md) — Tibero 7
