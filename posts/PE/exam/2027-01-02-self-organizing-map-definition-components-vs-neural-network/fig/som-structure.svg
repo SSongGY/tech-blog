@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <title>SOM의 구조: 입력 벡터, 2차원 격자의 노드, 승자 노드와 이웃</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="410" fill="#fafaf7"/>
+
+  <!-- 입력 -->
+  <text x="130" y="128" font-size="14" text-anchor="middle" fill="#333333">입력</text>
+  <rect x="40" y="140" width="180" height="70" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="130" y="170" font-size="15" text-anchor="middle" fill="#111111" font-weight="bold">입력 벡터 x(t)</text>
+  <text x="130" y="193" font-size="13" text-anchor="middle" fill="#333333">n차원 데이터 한 건</text>
+
+  <line x1="220" y1="175" x2="408" y2="175" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="314" y="163" font-size="13" text-anchor="middle" fill="#333333">모든 노드와 거리 비교</text>
+
+  <text x="40" y="262" font-size="13" fill="#333333">갱신 규칙</text>
+  <text x="40" y="286" font-size="14" fill="#111111">m_i ← m_i + h_ci(t)·(x − m_i)</text>
+
+  <!-- 격자 -->
+  <text x="580" y="42" font-size="14" text-anchor="middle" fill="#333333">2차원 격자의 노드, 노드마다 모델 벡터 m_i</text>
+
+  <circle cx="580" cy="155" r="88" fill="none" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <g fill="#ffffff" stroke="#777777" stroke-width="1.5">
+    <circle cx="440" cy="90" r="14"/><circle cx="510" cy="90" r="14"/><circle cx="650" cy="90" r="14"/><circle cx="720" cy="90" r="14"/>
+    <circle cx="440" cy="155" r="14"/><circle cx="720" cy="155" r="14"/>
+    <circle cx="440" cy="220" r="14"/><circle cx="510" cy="220" r="14"/><circle cx="650" cy="220" r="14"/><circle cx="720" cy="220" r="14"/>
+    <circle cx="440" cy="285" r="14"/><circle cx="510" cy="285" r="14"/><circle cx="580" cy="285" r="14"/><circle cx="650" cy="285" r="14"/><circle cx="720" cy="285" r="14"/>
+  </g>
+  <g fill="#b7dfc9" stroke="#2d6a4f" stroke-width="1.5">
+    <circle cx="580" cy="90" r="14"/><circle cx="510" cy="155" r="14"/><circle cx="650" cy="155" r="14"/><circle cx="580" cy="220" r="14"/>
+  </g>
+  <circle cx="580" cy="155" r="14" fill="#2d6a4f" stroke="#2d6a4f" stroke-width="1.5"/>
+
+  <!-- 범례 -->
+  <circle cx="436" cy="345" r="9" fill="#2d6a4f"/>
+  <text x="454" y="350" font-size="13" fill="#111111">승자 노드 c: 입력과 가장 가까운 모델 벡터를 가진 노드</text>
+  <circle cx="436" cy="377" r="9" fill="#b7dfc9" stroke="#2d6a4f" stroke-width="1.5"/>
+  <text x="454" y="382" font-size="13" fill="#111111">이웃 노드: 승자와 함께 갱신. 점선은 이웃 반경 σ(t)</text>
+</svg>
