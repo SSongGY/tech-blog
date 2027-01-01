@@ -1,0 +1,561 @@
+# 이 파일은 예제를 실제로 돌린 기록이다.
+# scripts/blog.py run-example 이 만든다. 손으로 고치지 않는다.
+#
+# 글        : posts\Database\oracle\2027-01-01-oracle19c-explain-plan-dbms-xplan
+# 명령      : sqlplus <사용자>/<비밀번호>@<접속문자열> @explain_plan.sql
+# 수행 시각 : 2027-01-01 19:10 (대한민국 표준시)
+# 소요      : 43.0초
+# 실행 환경 : 원격 Oracle 인스턴스 (접속 지점은 기록하지 않는다)
+#             Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+# 선언 환경 : Oracle Database 19c Enterprise Edition 19.3.0.0.0
+# 올린 파일 : explain_plan.sql
+# 종료 코드 : 0
+# 수행 쿼리 : '>> ' 로 시작하는 줄
+
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Fri Jan 1 10:11:27 2027
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+SQL> Connected.
+>> SQL> SQL> -- Oracle 19c 실행계획 보기 — EXPLAIN PLAN, DBMS_XPLAN, AUTOTRACE
+>> SELECT banner FROM v$version WHERE banner LIKE 'Oracle%';
+
+BANNER
+------------------------------------------------------------------------
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+
+1 row selected.
+
+[0] 예제 데이터
+>> CREATE TABLE xp_emp (
+>>   emp_id   NUMBER       NOT NULL,
+>>   emp_name VARCHAR2(20) NOT NULL,
+>>   dept_id  NUMBER       NOT NULL,
+>>   status   VARCHAR2(10) NOT NULL,
+>>   CONSTRAINT pk_xp_emp PRIMARY KEY (emp_id)
+>> );
+
+Table created.
+
+>> INSERT INTO xp_emp
+>> SELECT LEVEL, 'EMP' || LEVEL, MOD(LEVEL, 100) + 1,
+>>        CASE WHEN MOD(LEVEL, 100) = 0 THEN 'LEAVE' ELSE 'ACTIVE' END
+>>   FROM dual CONNECT BY LEVEL <= 20000;
+
+20000 rows created.
+
+>> COMMIT;
+
+Commit complete.
+
+>> CREATE INDEX ix_xp_emp_dept ON xp_emp (dept_id);
+
+Index created.
+
+>> CREATE INDEX ix_xp_emp_status ON xp_emp (status);
+
+Index created.
+
+>> EXEC DBMS_STATS.GATHER_TABLE_STATS(USER, 'XP_EMP', method_opt => 'FOR ALL COLUMNS SIZE 1')
+
+PL/SQL procedure successfully completed.
+
+>> SELECT status, COUNT(*) AS row_count FROM xp_emp GROUP BY status ORDER BY status;
+
+STATUS                          ROW_COUNT
+------------------------------ ----------
+ACTIVE                              19800
+LEAVE                                 200
+
+2 rows selected.
+
+[0-B] 이 계정이 가진 권한과 롤
+>> SELECT privilege FROM session_privs ORDER BY privilege;
+
+PRIVILEGE
+----------------------------
+CREATE PROCEDURE
+CREATE SEQUENCE
+CREATE SESSION
+CREATE TABLE
+CREATE VIEW
+
+5 rows selected.
+
+>> SELECT granted_role FROM user_role_privs ORDER BY granted_role;
+
+no rows selected
+
+[1-A] EXPLAIN PLAN 과 DISPLAY 기본 형식
+>> EXPLAIN PLAN FOR
+>> SELECT emp_name FROM xp_emp WHERE dept_id = 7;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY);
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1923855983
+
+----------------------------------------------------------------------------
+| Id  | Operation         | Name   | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |        |   200 |  2400 |    23   (0)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| XP_EMP |   200 |  2400 |    23   (0)| 00:00:01 |
+----------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("DEPT_ID"=7)
+
+13 rows selected.
+
+[1-B] PLAN_TABLE 은 무엇인가
+>> SELECT synonym_name, table_owner, table_name FROM all_synonyms
+>>  WHERE synonym_name = 'PLAN_TABLE' AND owner = 'PUBLIC';
+
+SYNONYM_NAME   TABLE_OWNER  TABLE_NAME
+-------------- ------------ --------------
+PLAN_TABLE     SYS          PLAN_TABLE$
+
+1 row selected.
+
+>> SELECT table_name, temporary, duration FROM all_tables
+>>  WHERE owner = 'SYS' AND table_name = 'PLAN_TABLE$';
+
+TABLE_NAME     TEMPORARY DURATION
+-------------- --------- ----------------
+PLAN_TABLE$    Y         SYS$SESSION
+
+1 row selected.
+
+>> SELECT statement_id, id, parent_id, operation, options, object_name, cardinality
+>>   FROM plan_table ORDER BY id;
+
+STATEMENT_ID         ID  PARENT_ID OPERATION          OPTIONS    OBJECT_NAME  CARDINALITY
+------------ ---------- ---------- ------------------ ---------- ------------ -----------
+                      0            SELECT STATEMENT                                   200
+                      1          0 TABLE ACCESS       FULL       XP_EMP               200
+
+2 rows selected.
+
+[1-C] STATEMENT_ID 로 여러 계획을 구별한다
+>> EXPLAIN PLAN SET STATEMENT_ID = 'by_dept' FOR
+>> SELECT emp_name FROM xp_emp WHERE dept_id = 7;
+
+Explained.
+
+>> EXPLAIN PLAN SET STATEMENT_ID = 'by_pk' FOR
+>> SELECT emp_name FROM xp_emp WHERE emp_id = 7;
+
+Explained.
+
+>> SELECT statement_id, COUNT(*) AS plan_rows FROM plan_table
+>>  GROUP BY statement_id ORDER BY statement_id;
+
+STATEMENT_ID  PLAN_ROWS
+------------ ----------
+by_dept               2
+by_pk                 3
+                      2
+
+3 rows selected.
+
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 3433912907
+
+-------------------------------------------------
+| Id  | Operation                   | Name      |
+-------------------------------------------------
+|   0 | SELECT STATEMENT            |           |
+|   1 |  TABLE ACCESS BY INDEX ROWID| XP_EMP    |
+|   2 |   INDEX UNIQUE SCAN         | PK_XP_EMP |
+-------------------------------------------------
+
+9 rows selected.
+
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'by_dept', 'BASIC'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1923855983
+
+------------------------------------
+| Id  | Operation         | Name   |
+------------------------------------
+|   0 | SELECT STATEMENT  |        |
+|   1 |  TABLE ACCESS FULL| XP_EMP |
+------------------------------------
+
+8 rows selected.
+
+[1-D] 형식 — 묶음과 가감
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'by_dept', 'BASIC +PREDICATE +ROWS'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1923855983
+
+--------------------------------------------
+| Id  | Operation         | Name   | Rows  |
+--------------------------------------------
+|   0 | SELECT STATEMENT  |        |   200 |
+|*  1 |  TABLE ACCESS FULL| XP_EMP |   200 |
+--------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("DEPT_ID"=7)
+
+13 rows selected.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'by_dept', 'TYPICAL -BYTES -COST'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1923855983
+
+-------------------------------------------------------
+| Id  | Operation         | Name   | Rows  | Time     |
+-------------------------------------------------------
+|   0 | SELECT STATEMENT  |        |   200 | 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| XP_EMP |   200 | 00:00:01 |
+-------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("DEPT_ID"=7)
+
+13 rows selected.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'by_dept', 'ALL'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1923855983
+
+----------------------------------------------------------------------------
+| Id  | Operation         | Name   | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |        |   200 |  2400 |    23   (0)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| XP_EMP |   200 |  2400 |    23   (0)| 00:00:01 |
+----------------------------------------------------------------------------
+
+Query Block Name / Object Alias (identified by operation id):
+-------------------------------------------------------------
+
+   1 - SEL$1 / XP_EMP@SEL$1
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("DEPT_ID"=7)
+
+Column Projection Information (identified by operation id):
+-----------------------------------------------------------
+
+   1 - "EMP_NAME"[VARCHAR2,20]
+
+23 rows selected.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'by_dept', 'BASIC +NOSUCH'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Error: format 'BASIC +NOSUCH' not valid for DBMS_XPLAN.DISPLAY()
+
+1 row selected.
+
+[1-E] EXPLAIN PLAN 은 문장을 수행하지 않는다
+>> EXPLAIN PLAN SET STATEMENT_ID = 'upd' FOR
+>> UPDATE xp_emp SET status = 'LEAVE' WHERE dept_id = 7;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'upd', 'BASIC +ROWS'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 4291646392
+
+---------------------------------------------
+| Id  | Operation          | Name   | Rows  |
+---------------------------------------------
+|   0 | UPDATE STATEMENT   |        |   200 |
+|   1 |  UPDATE            | XP_EMP |       |
+|   2 |   TABLE ACCESS FULL| XP_EMP |   200 |
+---------------------------------------------
+
+9 rows selected.
+
+>> SELECT COUNT(*) AS leave_in_dept7 FROM xp_emp WHERE dept_id = 7 AND status = 'LEAVE';
+
+LEAVE_IN_DEPT7
+--------------
+             0
+
+1 row selected.
+
+[1-F] 자동 커밋이 없다 — ROLLBACK 하면 계획도 사라진다
+>> SELECT COUNT(*) AS plan_rows FROM plan_table;
+
+ PLAN_ROWS
+----------
+        10
+
+1 row selected.
+
+>> ROLLBACK;
+
+Rollback complete.
+
+>> SELECT COUNT(*) AS plan_rows FROM plan_table;
+
+ PLAN_ROWS
+----------
+         0
+
+1 row selected.
+
+>> SELECT plan_table_output AS plan_line FROM TABLE(DBMS_XPLAN.DISPLAY);
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Error: cannot fetch last explain plan from PLAN_TABLE
+
+1 row selected.
+
+[1-G] 바인드 변수가 있는 문장
+>> EXEC :v_dept := 7
+
+PL/SQL procedure successfully completed.
+
+>> EXPLAIN PLAN FOR
+>> SELECT emp_name FROM xp_emp WHERE dept_id = :v_dept;
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1923855983
+
+------------------------------------
+| Id  | Operation         | Name   |
+------------------------------------
+|   0 | SELECT STATEMENT  |        |
+|*  1 |  TABLE ACCESS FULL| XP_EMP |
+------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("DEPT_ID"=TO_NUMBER(:V_DEPT))
+
+13 rows selected.
+
+[1-H] 예측 행 수는 통계에서 나온 값이다
+>> EXPLAIN PLAN FOR
+>> SELECT emp_name FROM xp_emp WHERE status = 'LEAVE';
+
+Explained.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +ROWS +PREDICATE'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+Plan hash value: 1923855983
+
+--------------------------------------------
+| Id  | Operation         | Name   | Rows  |
+--------------------------------------------
+|   0 | SELECT STATEMENT  |        | 10000 |
+|*  1 |  TABLE ACCESS FULL| XP_EMP | 10000 |
+--------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("STATUS"='LEAVE')
+
+13 rows selected.
+
+>> SELECT COUNT(*) AS actual_rows FROM xp_emp WHERE status = 'LEAVE';
+
+ACTUAL_ROWS
+-----------
+        200
+
+1 row selected.
+
+[2-A] DISPLAY_CURSOR — 방금 수행한 문장의 계획
+>> SELECT /*+ GATHER_PLAN_STATISTICS */ COUNT(emp_name) AS leave_count
+>>   FROM xp_emp WHERE status = 'LEAVE';
+
+LEAVE_COUNT
+-----------
+        200
+
+1 row selected.
+
+>> SELECT plan_table_output AS plan_line
+>>   FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(NULL, NULL, 'ALLSTATS LAST'));
+
+PLAN_LINE
+------------------------------------------------------------------------------------------------
+User has no SELECT privilege on V$SESSION
+
+1 row selected.
+
+[2-B] 필요한 뷰를 이 계정이 읽을 수 있는가
+>> SELECT COUNT(*) AS cnt FROM v$session;
+SELECT COUNT(*) AS cnt FROM v$session
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+>> SELECT COUNT(*) AS cnt FROM v$sql;
+SELECT COUNT(*) AS cnt FROM v$sql
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+>> SELECT COUNT(*) AS cnt FROM v$sql_plan;
+SELECT COUNT(*) AS cnt FROM v$sql_plan
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+>> SELECT COUNT(*) AS cnt FROM v$sql_plan_statistics_all;
+SELECT COUNT(*) AS cnt FROM v$sql_plan_statistics_all
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+[3-A] AUTOTRACE — 계획만
+>> SELECT emp_name FROM xp_emp WHERE dept_id = 7;
+
+Execution Plan
+----------------------------------------------------------
+Plan hash value: 1923855983
+
+----------------------------------------------------------------------------
+| Id  | Operation         | Name   | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |        |   200 |  2400 |    23   (0)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| XP_EMP |   200 |  2400 |    23   (0)| 00:00:01 |
+----------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("DEPT_ID"=7)
+
+[3-B] AUTOTRACE — 수행하고 계획을 붙인다
+>> SELECT COUNT(emp_name) AS leave_count FROM xp_emp WHERE status = 'LEAVE';
+
+LEAVE_COUNT
+-----------
+        200
+
+1 row selected.
+
+
+Execution Plan
+----------------------------------------------------------
+Plan hash value: 1342569138
+
+------------------------------------------------------------------------------------------
+| Id  | Operation             | Name             | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT      |                  |     1 |     7 |    16   (0)| 00:00:01 |
+|   1 |  SORT AGGREGATE       |                  |     1 |     7 |            |          |
+|*  2 |   INDEX FAST FULL SCAN| IX_XP_EMP_STATUS | 10000 | 70000 |    16   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("STATUS"='LEAVE')
+
+[3-C] AUTOTRACE — 통계
+SP2-0618: Cannot find the Session Identifier.  Check PLUSTRACE role is enabled
+SP2-0611: Error enabling STATISTICS report
+>> SELECT COUNT(emp_name) AS leave_count FROM xp_emp WHERE status = 'LEAVE';
+
+LEAVE_COUNT
+-----------
+        200
+
+1 row selected.
+
+[3-D] AUTOTRACE TRACEONLY EXPLAIN 은 DML 을 수행하는가
+>> UPDATE xp_emp SET status = 'LEAVE' WHERE dept_id = 7;
+
+200 rows updated.
+
+
+Execution Plan
+----------------------------------------------------------
+Plan hash value: 4291646392
+
+-----------------------------------------------------------------------------
+| Id  | Operation          | Name   | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------
+|   0 | UPDATE STATEMENT   |        |   200 |  2000 |    23   (0)| 00:00:01 |
+|   1 |  UPDATE            | XP_EMP |       |       |            |          |
+|*  2 |   TABLE ACCESS FULL| XP_EMP |   200 |  2000 |    23   (0)| 00:00:01 |
+-----------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("DEPT_ID"=7)
+
+>> SELECT COUNT(*) AS leave_in_dept7 FROM xp_emp WHERE dept_id = 7 AND status = 'LEAVE';
+
+LEAVE_IN_DEPT7
+--------------
+           200
+
+1 row selected.
+
+>> ROLLBACK;
+
+Rollback complete.
+
+[정리]
+>> DROP TABLE xp_emp PURGE;
+
+Table dropped.
+
+>> SELECT COUNT(*) AS tab_left FROM user_tables;
+
+  TAB_LEFT
+----------
+         0
+
+1 row selected.
+
+>> Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0

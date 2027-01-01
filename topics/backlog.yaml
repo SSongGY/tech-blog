@@ -1335,7 +1335,7 @@ topics:
     difficulty: 중급
     angle: "계획을 뽑는 세 가지 경로와 각각이 보여주는 것의 차이"
     code: sql
-    status: todo
+    status: done
   - id: or-009
     title: "Oracle 19c 트랜잭션 격리 수준 — 지원 범위와 설정"
     category: Database
