@@ -65,8 +65,65 @@ Google SRE 책의 연쇄 장애 장은 재시도에 "항상 난수를 섞은 지
 ## 실습 예제
 
 전체 소스: [`code/retry_storm.py`](code/retry_storm.py), 실행 기록: [`code/output.txt`](code/output.txt).
+
 클라이언트 100개가 0ms에 동시에 요청한다. 서버는 10ms 칸마다 5건만 받고 나머지는 즉시 거절한다. 그래서 아무리 잘해도
 20칸(마지막 칸 시작 190ms)이 걸리고 호출은 최소 100회다. base 10ms, cap 2,000ms, 시드 20261006.
+
+### 백오프 규칙과 서버 모델
+
+비교하는 방식 6가지다. 각 함수는 실패 횟수 `attempt`(1부터)와 직전 대기 `prev`를 받아 이번 대기(ms)를 돌려준다.
+
+```python
+BASE_MS = 10
+CAP_MS = 2000
+
+def no_backoff(attempt, prev, rng):
+    return BASE_MS
+
+def exponential(attempt, prev, rng):
+    return min(CAP_MS, BASE_MS * 2 ** attempt)
+
+def exponential_grpc_jitter(attempt, prev, rng):
+    # gRPC 연결 백오프처럼 계산값의 ±20% 만 흔든다
+    backoff = min(CAP_MS, BASE_MS * 2 ** attempt)
+    return backoff + rng.uniform(-0.2 * backoff, 0.2 * backoff)
+
+def full_jitter(attempt, prev, rng):
+    return rng.uniform(0, min(CAP_MS, BASE_MS * 2 ** attempt))
+
+def equal_jitter(attempt, prev, rng):
+    temp = min(CAP_MS, BASE_MS * 2 ** attempt)
+    return temp / 2 + rng.uniform(0, temp / 2)
+
+def decorrelated_jitter(attempt, prev, rng):
+    return min(CAP_MS, rng.uniform(BASE_MS, prev * 3))
+```
+
+서버는 보낸 시각이 빠른 요청부터 꺼내, 그 칸에 자리가 남았으면 받고 아니면 거절한다. 거절된 클라이언트는
+백오프 함수가 돌려준 만큼 기다렸다가 다시 줄에 선다.
+
+```python
+while queue:
+    sent_at, cid, attempt, prev = heapq.heappop(queue)
+    slot = int(sent_at // SLOT_MS)
+    total_calls += 1
+    slot_load[slot] += 1
+    if accepted_in_slot[slot] < CAPACITY_PER_SLOT:
+        accepted_in_slot[slot] += 1
+        finished_at = max(finished_at, sent_at)
+        continue
+    if attempt >= MAX_ATTEMPTS:
+        gave_up += 1
+        continue
+    wait = backoff(attempt, prev, rng)
+    heapq.heappush(queue, (sent_at + wait, cid, attempt + 1, wait))
+```
+
+아래 결과는 전부 다음 명령 한 번의 출력이다.
+
+```bash
+python retry_storm.py
+```
 
 ### 방식별 결과
 
@@ -82,6 +139,15 @@ Google SRE 책의 연쇄 장애 장은 재시도에 "항상 난수를 섞은 지
 (실습 1번 출력을 표로 옮겼다. 포기한 클라이언트는 모든 방식에서 0이다.)
 
 ### 지터가 없으면 같은 칸에 몰린다
+
+지수와 전체 지터의 앞쪽 400ms를 10ms 칸으로 나눠 칸마다 들어온 요청 수를 찍는다.
+
+```python
+print_timeline("지수", results["지수"]["slot_load"], 400)
+print_timeline("지수 + 전체 지터", results["지수 + 전체 지터"]["slot_load"], 400)
+```
+
+**실행 결과**
 
 ```text
   [지수] 0~400ms 칸별 요청 수 (10ms 칸, 처리 한도 5)
@@ -107,13 +173,26 @@ Google SRE 책의 연쇄 장애 장은 재시도에 "항상 난수를 섞은 지
 
 **±20% 지터는 시드에 따라 결과가 크게 흔들렸다.** 실습 3번에서 시드 1~5로 다시 돌렸다.
 
+```python
+for seed in (1, 2, 3, 4, 5):
+    full = simulate(full_jitter, seed)
+    equal = simulate(equal_jitter, seed)
+    grpc = simulate(exponential_grpc_jitter, seed)
+    print(f"  {seed:8d} | {full['calls']:5d} / {full['finished_ms']:6.0f}ms "
+          f"| {equal['calls']:5d} / {equal['finished_ms']:6.0f}ms "
+          f"| {grpc['calls']:5d} / {grpc['finished_ms']:6.0f}ms")
+```
+
+**실행 결과**
+
 ```text
   시드     | 전체 지터 호출/완료 | 절반 지터 호출/완료 | ±20% 호출/완료
          1 |   421 /    398ms |   409 /    498ms |   414 /    694ms
+         2 |   418 /    506ms |   415 /    576ms |   414 /    681ms
          3 |   426 /    427ms |   417 /    540ms |   426 /   1411ms
+         4 |   415 /    528ms |   407 /    527ms |   402 /    676ms
+         5 |   420 /    402ms |   413 /    532ms |   413 /    680ms
 ```
-
-(5줄 중 2줄을 옮겼다. 원문은 `output.txt`의 3번이다.)
 
 호출 수는 세 방식이 400대로 비슷하다. 완료 시각은 전체 지터가 다섯 번 중 네 번 가장 짧았고(시드 4에서는 절반 지터와
 528ms 대 527ms), ±20%는 다섯 번 모두 가장 길었다(시드 3에서 1,411ms). 폭이 좁으면 늦게 남은 몇 클라이언트가 계속
