@@ -39,7 +39,9 @@ verified: true
 
 ![차등 맨체스터 — 같은 비트열, 두 가지 규약](fig/dme-waveform.svg)
 
-> **출처**: [IEEE 802.3cg Draft D0.3 §147.4.2 PMA Transmit function](https://www.ieee802.org/3/cg/public/Nov2017/8023cg_D0p3_T1S_revB.PDF) · [US4675884A Decoding circuit (IEEE 802.5 초안 인용)](https://patents.google.com/patent/US4675884A/en) — 파형은 [code/output.txt](code/output.txt)의 실제 부호화 결과
+> **출처**: [IEEE 802.3cg Draft D0.3 §147.4.2 PMA Transmit function](https://www.ieee802.org/3/cg/public/Nov2017/8023cg_D0p3_T1S_revB.PDF) · [US4675884A Decoding circuit (IEEE 802.5 초안 인용)](https://patents.google.com/patent/US4675884A/en)
+>
+> 파형은 [code/output.txt](code/output.txt)의 실제 부호화 결과다.
 
 두 규약 모두 **천이 2자리 중 한 자리는 항상 천이, 다른 한 자리의 천이 유무가 데이터**다.
 어느 자리를 데이터로 쓰느냐만 반대다.
