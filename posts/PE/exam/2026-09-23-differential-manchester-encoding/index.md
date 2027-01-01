@@ -52,15 +52,48 @@ verified: true
 | 1 | 시작에 천이 **없음** | 중간에 천이 **있음** |
 | 다른 이름 | — | Biphase Mark Code와 같은 형태 |
 
+두 규약을 코드로 옮기면 다음과 같다. 비트 하나를 반 비트 두 칸(+1/-1)으로 만든다.
+
+```python
+def encode_8025(bits, level=1):
+    halves = []
+    for bit in bits:
+        if bit == 0:
+            level = -level  # 0 만 경계에서 뒤집는다
+        halves.append(level)
+        level = -level  # 중간 천이는 비트 값과 무관하게 넣는다
+        halves.append(level)
+    return halves
+
+def encode_t1s(bits, level=1):
+    halves = []
+    for bit in bits:
+        level = -level  # 클록 천이: 모든 비트의 시작
+        halves.append(level)
+        if bit == 1:
+            level = -level  # 데이터 천이: 1 일 때만 비트 중간
+        halves.append(level)
+    return halves
+```
+
 8비트 `01001110`을 두 규약으로 부호화한 결과다. 반 비트 한 칸이 문자 하나다.
+
+```bash
+python dme.py
+```
+
+**실행 결과**
 
 ```text
 [IEEE 802.5]
   파형          : _‾‾_‾_‾__‾‾__‾_‾
   비트당 천이 수: [2, 1, 2, 2, 1, 1, 1, 2]
+  레벨 합(DC)   : 0
+
 [10BASE-T1S]
   파형          : __‾_‾‾__‾_‾_‾_‾‾
   비트당 천이 수: [1, 2, 1, 1, 2, 2, 2, 1]
+  레벨 합(DC)   : 0
 ```
 
 비트당 천이는 1번 또는 2번이다. 0번인 칸은 없다. 이것이 클록 복원의 근거이며,
